@@ -433,7 +433,7 @@
             <div class="flex items-center justify-between mb-3">
               <div>
                 <h3 class="text-sm font-extrabold text-slate-900">% Penyimpangan Terbanyak per Batch</h3>
-                <p class="text-xs text-slate-500">Kontribusi penyimpangan Batch 1 s/d Batch 4</p>
+                <p class="text-xs text-slate-500">Distribusi penyimpangan pada Batch 1, 2, 3, dan 4</p>
               </div>
               <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i>
             </div>
@@ -446,52 +446,79 @@
       <!-- VIEW 2: MENU MASTER DATA KARYAWAN                                 -->
       <!-- ================================================================= -->
       <section id="view-master" class="app-view hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs">
-          <div class="mb-4">
-            <h3 class="text-base font-extrabold text-slate-900">Form Master Data Karyawan (PIC Verifikasi)</h3>
-            <p class="text-xs text-slate-500">Identitas ini akan otomatis dipanggil pada pilihan pengguna saat Mandor / Kaur / Kasi / Auditor melakukan verifikasi.</p>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Form Master Data Karyawan</h3>
+            <p class="text-xs text-slate-500">
+              Identitas ini akan otomatis dipanggil saat PIC melakukan Verifikasi. Untuk <strong>Kaur</strong>, tampil pilihan <strong>Wilayah</strong> &amp; <strong>Coverage Multi-Blok</strong>; untuk <strong>Kasi</strong>, coverage otomatis <strong>All Blok / Semua Wilayah</strong>.
+            </p>
           </div>
 
-          <form id="masterEmployeeForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <form id="masterEmployeeForm" class="space-y-4">
             <input type="hidden" id="empEditId" value="" />
 
-            <div>
-              <label for="empJabatan" class="block text-xs font-bold text-slate-700 mb-1">Nama Jabatan</label>
-              <select id="empJabatan" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500">
-                <option value="Mandor">Mandor</option>
-                <option value="Kaur">Kaur</option>
-                <option value="Kasi">Kasi</option>
-                <option value="Auditor">Auditor</option>
-              </select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+              <div>
+                <label for="empJabatan" class="block text-xs font-bold text-slate-700 mb-1">Nama Jabatan</label>
+                <select id="empJabatan" required onchange="handleEmpJabatanChange()" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500">
+                  <option value="Mandor">Mandor</option>
+                  <option value="Kaur">Kaur</option>
+                  <option value="Kasi">Kasi</option>
+                  <option value="Auditor">Auditor</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="empNama" class="block text-xs font-bold text-slate-700 mb-1">Nama</label>
+                <input type="text" id="empNama" required placeholder="Contoh: Ahmad Fauzi" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
+              </div>
+
+              <div id="empBlokSingleWrapper">
+                <label for="empBlok" class="block text-xs font-bold text-slate-700 mb-1">Blok (A01 s/d A13)</label>
+                <select id="empBlok" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500"></select>
+              </div>
+
+              <div id="empWilayahWrapper">
+                <label for="empWilayah" class="block text-xs font-bold text-slate-700 mb-1">Wilayah (1, 2, 3)</label>
+                <select id="empWilayah" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500">
+                  <option value="1">Wilayah 1</option>
+                  <option value="2">Wilayah 2</option>
+                  <option value="3">Wilayah 3</option>
+                </select>
+              </div>
+
+              <div id="empCoverageAllBadge" class="hidden lg:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Coverage Area</label>
+                <div class="w-full border border-blue-200 bg-blue-50 text-blue-800 rounded-xl px-3 py-2.5 text-xs font-extrabold">
+                  All Blok / Semua Wilayah
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button type="submit" id="btnSaveEmployee" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span id="btnSaveEmployeeText">Simpan</span>
+                </button>
+                <button type="button" id="btnCancelEditEmp" onclick="resetEmployeeForm()" class="hidden px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-bold">
+                  Batal
+                </button>
+              </div>
             </div>
 
-            <div>
-              <label for="empNama" class="block text-xs font-bold text-slate-700 mb-1">Nama</label>
-              <input type="text" id="empNama" required placeholder="Contoh: Ahmad Fauzi" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
-            </div>
-
-            <div>
-              <label for="empBlok" class="block text-xs font-bold text-slate-700 mb-1">Blok (A01 s/d A13)</label>
-              <select id="empBlok" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500"></select>
-            </div>
-
-            <div>
-              <label for="empWilayah" class="block text-xs font-bold text-slate-700 mb-1">Wilayah (1, 2, 3)</label>
-              <select id="empWilayah" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500">
-                <option value="1">Wilayah 1</option>
-                <option value="2">Wilayah 2</option>
-                <option value="3">Wilayah 3</option>
-              </select>
-            </div>
-
-            <div class="flex gap-2">
-              <button type="submit" id="btnSaveEmployee" class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-xs transition">
-                <i data-lucide="save" class="w-4 h-4"></i>
-                <span id="btnSaveEmployeeText">Simpan</span>
-              </button>
-              <button type="button" id="btnCancelEditEmp" onclick="resetEmployeeForm()" class="hidden px-3 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-xs font-bold">
-                Batal
-              </button>
+            <!-- Multi-Blok Coverage Selector khusus Kaur -->
+            <div id="empKaurMultiBlokWrapper" class="hidden p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-extrabold text-amber-950">Coverage Multi-Blok Kaur (Pilih 1 atau lebih blok)</label>
+                  <p class="text-[11px] text-amber-800">Kaur akan otomatis muncul saat verifikasi pada blok-blok yang dicentang di bawah ini.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="toggleAllKaurBloks(true)" class="text-[11px] font-bold text-amber-900 underline">Pilih Semua</button>
+                  <span class="text-amber-300">|</span>
+                  <button type="button" onclick="toggleAllKaurBloks(false)" class="text-[11px] font-bold text-slate-600 underline">Reset</button>
+                </div>
+              </div>
+              <div id="empKaurBlokCheckboxes" class="grid grid-cols-4 sm:grid-cols-7 md:grid-cols-13 gap-2"></div>
             </div>
           </form>
         </div>
@@ -524,7 +551,7 @@
                   <th class="py-3 px-4">No</th>
                   <th class="py-3 px-4">Nama Jabatan</th>
                   <th class="py-3 px-4">Nama</th>
-                  <th class="py-3 px-4">Blok</th>
+                  <th class="py-3 px-4">Blok / Coverage</th>
                   <th class="py-3 px-4">Wilayah</th>
                   <th class="py-3 px-4 text-right">Aksi</th>
                 </tr>
@@ -714,27 +741,46 @@
               <i data-lucide="upload-cloud" class="w-4 h-4"></i> Kirim Semua Data Lokal ke Sheets
             </button>
           </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-extrabold text-slate-800">Sinkronisasi Master Data Karyawan (<code class="font-mono bg-slate-100 px-1 rounded">Master_Karyawan</code>)</div>
+              <p class="text-[11px] text-slate-500">Kirim atau tarik daftar PIC Mandor/Kaur/Kasi/Auditor ke tab <code class="font-mono">Master_Karyawan</code></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="syncEmployeesFromSheets()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold">
+                <i data-lucide="users" class="w-3.5 h-3.5"></i> Tarik Karyawan dari Sheets
+              </button>
+              <button type="button" onclick="pushEmployeesToSheets()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Kirim Karyawan ke Sheets
+              </button>
+            </div>
+          </div>
         </div>
 
+        <!-- Backup / Restore / Reset Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
           <div>
-            <h3 class="text-base font-extrabold text-slate-900">Cadangan Data Lokal (JSON / CSV) &amp; Reset</h3>
-            <p class="text-xs text-slate-500">Ekspor atau impor seluruh database (Master Karyawan &amp; Hasil Verifikasi) atau muat ulang data sampel DB_Verifiaksi</p>
+            <h3 class="text-base font-extrabold text-slate-900">Backup, Restore &amp; Kelola Data Lokal</h3>
+            <p class="text-xs text-slate-500">Simpan cadangan JSON, muat ulang data sample DB_Verifiaksi, atau bersihkan log lokal</p>
           </div>
 
           <div class="flex flex-wrap gap-2.5">
             <button type="button" onclick="exportAllJSON()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
-              <i data-lucide="file-json" class="w-4 h-4"></i> Ekspor Backup JSON
+              <i data-lucide="file-json" class="w-4 h-4"></i> Export Backup JSON
             </button>
+
             <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer">
-              <i data-lucide="upload" class="w-4 h-4"></i> Impor Backup JSON
-              <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importAllJSON(event)" />
+              <i data-lucide="folder-up" class="w-4 h-4"></i> Import Backup JSON
+              <input type="file" accept="application/json" onchange="importAllJSON(event)" class="hidden" />
             </label>
-            <button type="button" onclick="resetToSampleData()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">
-              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Muat Ulang Sample DB_Verifiaksi
+
+            <button type="button" onclick="resetToSampleData()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Muat Ulang Data Sample
             </button>
+
             <button type="button" onclick="clearAllVerificationRecords()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold">
-              <i data-lucide="trash-2" class="w-4 h-4"></i> Kosongkan Log Verifikasi
+              <i data-lucide="trash-2" class="w-4 h-4"></i> Kosongkan Log Lokal
             </button>
           </div>
         </div>
@@ -1004,21 +1050,21 @@
     const INITIAL_EMPLOYEES = [
       { id: 'EMP-01', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1' },
       { id: 'EMP-02', jabatan: 'Mandor', nama: 'Slamet Riyadi', blok: 'A02', wilayah: '1' },
-      { id: 'EMP-03', jabatan: 'Kaur', nama: 'Dewi Sartika', blok: 'A02', wilayah: '1' },
+      { id: 'EMP-03', jabatan: 'Kaur', nama: 'Dewi Sartika', blok: 'A01, A02, A03, A04', wilayah: '1' },
       { id: 'EMP-04', jabatan: 'Mandor', nama: 'Agus Setiawan', blok: 'A03', wilayah: '1' },
       { id: 'EMP-05', jabatan: 'Mandor', nama: 'Hendra Wijaya', blok: 'A04', wilayah: '1' },
-      { id: 'EMP-06', jabatan: 'Kaur', nama: 'Siti Aminah', blok: 'A05', wilayah: '2' },
+      { id: 'EMP-06', jabatan: 'Kaur', nama: 'Siti Aminah', blok: 'A05, A06, A07, A08', wilayah: '2' },
       { id: 'EMP-07', jabatan: 'Mandor', nama: 'Dedi Kurniawan', blok: 'A06', wilayah: '2' },
-      { id: 'EMP-08', jabatan: 'Kaur', nama: 'Sri Wahyuni', blok: 'A06', wilayah: '2' },
+      { id: 'EMP-08', jabatan: 'Kaur', nama: 'Sri Wahyuni', blok: 'A06, A07', wilayah: '2' },
       { id: 'EMP-09', jabatan: 'Mandor', nama: 'Rudi Hartono', blok: 'A07', wilayah: '2' },
       { id: 'EMP-10', jabatan: 'Mandor', nama: 'Eko Prasetyo', blok: 'A08', wilayah: '2' },
       { id: 'EMP-11', jabatan: 'Mandor', nama: 'Bambang Pamungkas', blok: 'A09', wilayah: '3' },
-      { id: 'EMP-12', jabatan: 'Kaur', nama: 'Nurul Hidayah', blok: 'A10', wilayah: '3' },
+      { id: 'EMP-12', jabatan: 'Kaur', nama: 'Nurul Hidayah', blok: 'A09, A10, A11, A12, A13', wilayah: '3' },
       { id: 'EMP-13', jabatan: 'Mandor', nama: 'Andi Saputra', blok: 'A11', wilayah: '3' },
       { id: 'EMP-14', jabatan: 'Mandor', nama: 'Yusuf Maulana', blok: 'A12', wilayah: '3' },
       { id: 'EMP-15', jabatan: 'Mandor', nama: 'Wahyu Nugroho', blok: 'A13', wilayah: '3' },
-      { id: 'EMP-16', jabatan: 'Kasi', nama: 'Ir. Gunawan Wibisono', blok: 'Semua Blok', wilayah: '1' },
-      { id: 'EMP-17', jabatan: 'Auditor', nama: 'Rina Marlina, S.T.', blok: 'Semua Blok', wilayah: '1' }
+      { id: 'EMP-16', jabatan: 'Kasi', nama: 'Ir. Gunawan Wibisono', blok: 'All Blok', wilayah: 'All Wilayah' },
+      { id: 'EMP-17', jabatan: 'Auditor', nama: 'Rina Marlina, S.T.', blok: 'A01', wilayah: '1' }
     ];
 
     let deferredInstallPrompt = null;
@@ -1033,7 +1079,6 @@
         if (!ctx) return '';
 
         const r = Math.round(size * 0.22);
-        // Rounded rect background (#1e293b)
         ctx.fillStyle = '#1e293b';
         ctx.beginPath();
         ctx.moveTo(r, 0);
@@ -1048,19 +1093,16 @@
         ctx.closePath();
         ctx.fill();
 
-        // Inner emerald ring
         ctx.strokeStyle = '#10b981';
         ctx.lineWidth = Math.max(4, Math.round(size * 0.035));
         ctx.strokeRect(size * 0.11, size * 0.11, size * 0.78, size * 0.78);
 
-        // KP monogram
         ctx.fillStyle = '#ffffff';
         ctx.font = `800 ${Math.round(size * 0.34)}px Inter, Arial, sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('KP', size * 0.5, size * 0.45);
 
-        // Check badge accent bar
         ctx.fillStyle = '#10b981';
         ctx.fillRect(size * 0.24, size * 0.71, size * 0.52, Math.max(6, Math.round(size * 0.06)));
 
@@ -1084,7 +1126,6 @@
         appleIconLink.href = icon192;
       }
 
-      // Dynamic Web App Manifest via Blob URL
       const manifestLink = document.getElementById('pwaManifestLink');
       if (manifestLink) {
         const icons = [];
@@ -1114,7 +1155,6 @@
 
       updatePWAStatusUI();
 
-      // Service Worker registration via Blob URL (only on http/https origins)
       const swStatusEl = document.getElementById('pwaSwStatusLabel');
       const isHttpOrigin = window.location.protocol === 'https:' || window.location.protocol === 'http:';
       if ('serviceWorker' in navigator && isHttpOrigin) {
@@ -1287,7 +1327,6 @@
       };
 
       return [
-        // 9 Catatan Aktual dari DB_Verifiaksi (04 - 06 Des 2026)
         makeRec('VKP-20261204-01', '2026-12-04', '07:45', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 8, 9, []),
         makeRec('VKP-20261204-02', '2026-12-04', '08:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 4, 8, ['Setting']),
         makeRec('VKP-20261204-03', '2026-12-04', '10:20', 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 3, 7, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop']),
@@ -1297,8 +1336,6 @@
         makeRec('VKP-20261206-07', '2026-12-06', '08:05', 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 8, 7, 6, ['Setting', 'M. Jumputan']),
         makeRec('VKP-20261206-08', '2026-12-06', '10:00', 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 7, 7, ['Cek timbangan', 'Setting']),
         makeRec('VKP-20261206-09', '2026-12-06', '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 6, 6, 5, ['Garis bantu', 'Genggam <5btg']),
-
-        // Tambahan data historis (Minggu sebelumnya & Bulan lalu) agar Trend Mingguan/Bulanan langsung terhitung
         makeRec('VKP-20261128-10', '2026-11-28', '08:30', 'A02', '1', 5, 2, 'Mandor', 'Slamet Riyadi', 7, 5, 7, ['Perataan', 'Tarikan stang', 'Genggam <5btg']),
         makeRec('VKP-20261126-11', '2026-11-26', '09:15', 'A06', '2', 9, 3, 'Kaur', 'Sri Wahyuni', 7, 6, 6, ['Lorot dan Setting', 'Pesutan', 'Kebersihan - Ban Giling']),
         makeRec('VKP-20261124-12', '2026-11-24', '10:40', 'A01', '1', 3, 1, 'Mandor', 'Budi Santoso', 8, 8, 8, ['Setting']),
@@ -1322,13 +1359,13 @@
       },
       entry: {
         batch: 1,
-        checks: {} // map of itemId -> boolean (true = Centang, false = Silang)
+        checks: {}
       },
       dashboard: {
         preset: 'all',
-        chartMode: 'total' // 'total' | 'blok' | 'batch'
+        chartMode: 'total'
       },
-      reportMode: 'daily', // 'daily' | 'weekly' | 'monthly'
+      reportMode: 'daily',
       gasConfig: {
         url: '',
         sheet: 'Verifikasi'
@@ -1392,7 +1429,6 @@
     }
 
     function populateStaticDropdowns() {
-      // Populate Blok selects
       const blokSelectIds = ['picBlokSelect', 'empBlok', 'filterEmpBlok', 'entryBlok', 'dashConcernBlokSelect', 'repBlokFilter'];
       blokSelectIds.forEach(id => {
         const el = document.getElementById(id);
@@ -1406,38 +1442,41 @@
           opt.textContent = b;
           el.appendChild(opt);
         });
-        if (id === 'empBlok') {
-          const allOpt = document.createElement('option');
-          allOpt.value = 'Semua Blok';
-          allOpt.textContent = 'Semua Blok (Kasi / Auditor)';
-          el.appendChild(allOpt);
-        }
       });
 
-      // Default concern blok A02 (memiliki contoh penyimpangan kaya di sample)
-      document.getElementById('dashConcernBlokSelect').value = 'A02';
+      const kaurBoxContainer = document.getElementById('empKaurBlokCheckboxes');
+      if (kaurBoxContainer) {
+        kaurBoxContainer.innerHTML = BLOCKS.map(b => `
+          <label class="cursor-pointer select-none">
+            <input type="checkbox" name="empKaurBlok" value="${b}" class="peer sr-only" />
+            <div class="py-2 px-2 rounded-lg border border-slate-300 bg-white text-center font-mono text-xs font-bold text-slate-700 peer-checked:bg-amber-600 peer-checked:border-amber-700 peer-checked:text-white transition">
+              ${b}
+            </div>
+          </label>
+        `).join('');
+      }
+      handleEmpJabatanChange();
 
-      // Populate Score Dropdowns 1 - 10
-      ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
-        const sel = document.getElementById(id);
-        sel.innerHTML = '';
-        for (let i = 1; i <= 10; i++) {
+      const scoreSelectIds = ['scoreVisual', 'scoreDimensi', 'scoreBerat'];
+      scoreSelectIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = '';
+        for (let n = 1; n <= 10; n++) {
           const opt = document.createElement('option');
-          opt.value = String(i);
-          opt.textContent = String(i);
-          if (i === 8) opt.selected = true;
-          sel.appendChild(opt);
+          opt.value = String(n);
+          opt.textContent = String(n);
+          if (n === 8) opt.selected = true;
+          el.appendChild(opt);
         }
       });
 
-      // Set default report dates
       const todayStr = getTodayISO();
       document.getElementById('repDailyDate').value = '2026-12-06';
       document.getElementById('repWeekInput').value = '2026-W49';
       document.getElementById('repMonthInput').value = '2026-12';
       document.getElementById('entryTanggal').value = todayStr;
 
-      // Load GAS settings UI
       document.getElementById('gasWebAppUrl').value = state.gasConfig.url || '';
       document.getElementById('gasTargetSheet').value = state.gasConfig.sheet || 'Verifikasi';
       updateGasStatusUI();
@@ -1510,10 +1549,9 @@
         blokWrapper.classList.add('hidden');
       }
 
-      // Filter karyawan sesuai Jabatan & Blok (jika Mandor/Kaur)
       let filteredEmp = state.employees.filter(e => e.jabatan === jabatan);
       if (needsBlok) {
-        const blockSpecific = filteredEmp.filter(e => e.blok === state.pic.blok);
+        const blockSpecific = filteredEmp.filter(e => employeeCoversBlok(e, state.pic.blok));
         filteredEmp = blockSpecific.length > 0 ? blockSpecific : filteredEmp;
       }
 
@@ -1521,7 +1559,8 @@
       filteredEmp.forEach(emp => {
         const opt = document.createElement('option');
         opt.value = emp.id;
-        opt.textContent = needsBlok ? `${emp.nama} (${emp.blok} · Wil.${emp.wilayah})` : `${emp.nama} (Wil.${emp.wilayah})`;
+        const wilText = emp.wilayah === 'All Wilayah' ? 'All Wilayah' : `Wil.${emp.wilayah}`;
+        opt.textContent = needsBlok ? `${emp.nama} (${emp.blok} · ${wilText})` : `${emp.nama} (${wilText})`;
         namaEl.appendChild(opt);
       });
 
@@ -1566,17 +1605,18 @@
       const { jabatan, blok, nama, wilayah } = state.pic;
       const needsBlok = jabatan === 'Mandor' || jabatan === 'Kaur';
       const initials = (nama || jabatan).split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const wilLabel = wilayah === 'All Wilayah' ? 'All Wilayah' : `Wil. ${wilayah || '1'}`;
 
-      document.getElementById('sidebarWilayahBadge').textContent = `Wil. ${wilayah || '1'}`;
+      document.getElementById('sidebarWilayahBadge').textContent = wilLabel;
       document.getElementById('topbarPicAvatar').textContent = initials || 'KP';
       document.getElementById('topbarPicName').textContent = nama || jabatan;
       document.getElementById('topbarPicMeta').textContent = needsBlok
-        ? `${jabatan} · Blok ${blok} · Wil. ${wilayah || '1'}`
-        : `${jabatan} · Lintas Blok · Wil. ${wilayah || '1'}`;
+        ? `${jabatan} · Blok ${blok} · ${wilLabel}`
+        : `${jabatan} · ${wilLabel}`;
 
       document.getElementById('modalPicSummary').textContent = needsBlok
-        ? `${jabatan} — ${nama} (Blok ${blok} / Wilayah ${wilayah || '1'})`
-        : `${jabatan} — ${nama} (Wilayah ${wilayah || '1'})`;
+        ? `${jabatan} — ${nama} (Blok ${blok} / ${wilLabel})`
+        : `${jabatan} — ${nama} (${wilLabel})`;
     }
 
     // =========================================================================
@@ -1597,7 +1637,6 @@
     function navigateTo(viewName) {
       state.activeView = viewName;
 
-      // Update active nav link style
       document.querySelectorAll('.nav-link').forEach(btn => {
         const isTarget = btn.getAttribute('data-nav') === viewName;
         if (isTarget) {
@@ -1607,7 +1646,6 @@
         }
       });
 
-      // Toggle views
       document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
       const targetSec = document.getElementById(`view-${viewName}`);
       if (targetSec) targetSec.classList.remove('hidden');
@@ -1640,7 +1678,6 @@
       modal.classList.remove('hidden');
       document.getElementById('entryTanggal').value = getTodayISO();
 
-      // Auto-fill blok jika Mandor / Kaur
       if ((state.pic.jabatan === 'Mandor' || state.pic.jabatan === 'Kaur') && BLOCKS.includes(state.pic.blok)) {
         document.getElementById('entryBlok').value = state.pic.blok;
       }
@@ -1662,7 +1699,6 @@
       state.entry.batch = Number(batchNum);
       state.entry.checks = {};
 
-      // Style active batch button
       document.querySelectorAll('.batch-choice-btn').forEach(btn => {
         const b = Number(btn.getAttribute('data-batch-btn'));
         if (b === state.entry.batch) {
@@ -1675,7 +1711,6 @@
       const cfg = BATCH_CONFIG[state.entry.batch];
       document.getElementById('batchChecklistTitle').textContent = `Master List Verifikasi — ${cfg.title}`;
 
-      // Initialize default state (all true / Centang)
       cfg.items.forEach(item => {
         state.entry.checks[item.id] = true;
       });
@@ -1814,9 +1849,8 @@
       const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const id = `VKP-${Date.now()}`;
 
-      // Lookup wilayah berdasarkan blok / PIC
-      const matchedEmp = state.employees.find(emp => emp.blok === blok);
-      const wilayah = matchedEmp ? matchedEmp.wilayah : (state.pic.wilayah || '1');
+      const matchedEmp = state.employees.find(emp => employeeCoversBlok(emp, blok) && emp.wilayah && emp.wilayah !== 'All Wilayah');
+      const wilayah = matchedEmp ? matchedEmp.wilayah : (state.pic.wilayah && state.pic.wilayah !== 'All Wilayah' ? state.pic.wilayah : '1');
 
       const newRecord = {
         id,
@@ -1850,11 +1884,9 @@
 
       showToast(`Verifikasi Blok ${blok} NBK ${nbkRaw} (${statusKonsistensi}) tersimpan.`, 'success');
 
-      // Refresh current view
       if (state.activeView === 'dashboard') renderDashboard();
       if (state.activeView === 'laporan') renderReports();
 
-      // Auto-push jika URL Google Apps Script sudah dikonfigurasi
       if (state.gasConfig.url) {
         await pushSingleRecordToSheets(newRecord);
       }
@@ -1863,17 +1895,84 @@
     // =========================================================================
     // 7. MENU MASTER DATA KARYAWAN
     // =========================================================================
+    function parseBlokList(blokStr) {
+      if (!blokStr) return [];
+      return String(blokStr).split(',').map(s => s.trim()).filter(b => BLOCKS.includes(b));
+    }
+
+    function employeeCoversBlok(emp, targetBlok) {
+      if (!emp || !emp.blok) return false;
+      const raw = String(emp.blok).trim();
+      if (raw === 'All Blok' || raw === 'Semua Blok') return true;
+      if (raw === targetBlok) return true;
+      return parseBlokList(raw).includes(targetBlok);
+    }
+
+    function handleEmpJabatanChange() {
+      const jabatan = document.getElementById('empJabatan').value;
+      const singleBlokWrap = document.getElementById('empBlokSingleWrapper');
+      const wilayahWrap = document.getElementById('empWilayahWrapper');
+      const kaurMultiWrap = document.getElementById('empKaurMultiBlokWrapper');
+      const kasiAllBadge = document.getElementById('empCoverageAllBadge');
+
+      if (jabatan === 'Kaur') {
+        singleBlokWrap.classList.add('hidden');
+        wilayahWrap.classList.remove('hidden');
+        kaurMultiWrap.classList.remove('hidden');
+        kasiAllBadge.classList.add('hidden');
+      } else if (jabatan === 'Kasi') {
+        singleBlokWrap.classList.add('hidden');
+        wilayahWrap.classList.add('hidden');
+        kaurMultiWrap.classList.add('hidden');
+        kasiAllBadge.classList.remove('hidden');
+      } else {
+        singleBlokWrap.classList.remove('hidden');
+        wilayahWrap.classList.remove('hidden');
+        kaurMultiWrap.classList.add('hidden');
+        kasiAllBadge.classList.add('hidden');
+      }
+    }
+
+    function toggleAllKaurBloks(checked) {
+      document.querySelectorAll('input[name="empKaurBlok"]').forEach(cb => {
+        cb.checked = checked;
+      });
+    }
+
+    function getSelectedKaurBloks() {
+      return Array.from(document.querySelectorAll('input[name="empKaurBlok"]:checked')).map(cb => cb.value);
+    }
+
+    function setSelectedKaurBloks(blokList) {
+      const set = new Set(blokList);
+      document.querySelectorAll('input[name="empKaurBlok"]').forEach(cb => {
+        cb.checked = set.has(cb.value);
+      });
+    }
+
     document.getElementById('masterEmployeeForm').addEventListener('submit', function (e) {
       e.preventDefault();
       const editId = document.getElementById('empEditId').value;
       const jabatan = document.getElementById('empJabatan').value;
       const nama = document.getElementById('empNama').value.trim();
-      const blok = document.getElementById('empBlok').value;
-      const wilayah = document.getElementById('empWilayah').value;
+      let blok = document.getElementById('empBlok').value;
+      let wilayah = document.getElementById('empWilayah').value;
 
       if (!nama) {
         showToast('Nama karyawan wajib diisi.', 'error');
         return;
+      }
+
+      if (jabatan === 'Kaur') {
+        const selectedBloks = getSelectedKaurBloks();
+        if (selectedBloks.length === 0) {
+          showToast('Pilih minimal 1 blok coverage untuk Kaur.', 'error');
+          return;
+        }
+        blok = selectedBloks.join(', ');
+      } else if (jabatan === 'Kasi') {
+        blok = 'All Blok';
+        wilayah = 'All Wilayah';
       }
 
       if (editId) {
@@ -1897,6 +1996,9 @@
       resetEmployeeForm();
       renderEmployeeTable();
       refreshPicDropdowns(true);
+      if (state.gasConfig.url) {
+        pushEmployeesToSheets(true);
+      }
     });
 
     function editEmployee(id) {
@@ -1905,8 +2007,18 @@
       document.getElementById('empEditId').value = emp.id;
       document.getElementById('empJabatan').value = emp.jabatan;
       document.getElementById('empNama').value = emp.nama;
-      document.getElementById('empBlok').value = emp.blok;
-      document.getElementById('empWilayah').value = emp.wilayah;
+      handleEmpJabatanChange();
+
+      if (emp.jabatan === 'Kaur') {
+        setSelectedKaurBloks(parseBlokList(emp.blok));
+        document.getElementById('empWilayah').value = ['1', '2', '3'].includes(emp.wilayah) ? emp.wilayah : '1';
+      } else if (emp.jabatan === 'Kasi') {
+        // Coverage otomatis All Blok / Semua Wilayah
+      } else {
+        document.getElementById('empBlok').value = BLOCKS.includes(emp.blok) ? emp.blok : 'A01';
+        document.getElementById('empWilayah').value = ['1', '2', '3'].includes(emp.wilayah) ? emp.wilayah : '1';
+      }
+
       document.getElementById('btnSaveEmployeeText').textContent = 'Update';
       document.getElementById('btnCancelEditEmp').classList.remove('hidden');
       document.getElementById('empNama').focus();
@@ -1928,6 +2040,8 @@
       document.getElementById('empJabatan').value = 'Mandor';
       document.getElementById('empBlok').value = 'A01';
       document.getElementById('empWilayah').value = '1';
+      setSelectedKaurBloks([]);
+      handleEmpJabatanChange();
       document.getElementById('btnSaveEmployeeText').textContent = 'Simpan';
       document.getElementById('btnCancelEditEmp').classList.add('hidden');
     }
@@ -1938,7 +2052,7 @@
 
       const list = state.employees.filter(e => {
         if (filterJab !== 'ALL' && e.jabatan !== filterJab) return false;
-        if (filterBlk !== 'ALL' && e.blok !== filterBlk) return false;
+        if (filterBlk !== 'ALL' && !employeeCoversBlok(e, filterBlk)) return false;
         return true;
       });
 
@@ -1964,8 +2078,8 @@
             <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${badgeColors[emp.jabatan] || 'bg-slate-100 text-slate-700'}">${escapeHTML(emp.jabatan)}</span>
           </td>
           <td class="py-3 px-4 font-bold text-slate-900">${escapeHTML(emp.nama)}</td>
-          <td class="py-3 px-4 font-mono font-bold text-slate-700">${escapeHTML(emp.blok)}</td>
-          <td class="py-3 px-4 text-xs font-semibold text-slate-600">Wilayah ${escapeHTML(emp.wilayah)}</td>
+          <td class="py-3 px-4 font-mono font-bold text-slate-700 text-xs">${escapeHTML(emp.blok)}</td>
+          <td class="py-3 px-4 text-xs font-semibold text-slate-600">${emp.wilayah === 'All Wilayah' ? 'All Wilayah' : 'Wilayah ' + escapeHTML(emp.wilayah)}</td>
           <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
             <button type="button" onclick="editEmployee('${emp.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Edit</button>
             <button type="button" onclick="deleteEmployee('${emp.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">Hapus</button>
@@ -2130,7 +2244,6 @@
         startEl.value = '';
         endEl.value = '';
       } else {
-        // Gunakan tanggal paling akhir dari dataset (atau hari ini) sebagai acuan
         const maxDate = getDatasetMaxDate();
         endEl.value = maxDate;
         const d = new Date(maxDate + 'T00:00:00');
@@ -2176,9 +2289,8 @@
       renderRankingBatch(filtered, totalSilang);
     }
 
-    // Trend Penyimpangan vs Periode Sebelumnya (Mingguan / Bulanan)
     function renderTrendCard() {
-      const mode = document.getElementById('dashTrendMode').value; // 'weekly' | 'monthly'
+      const mode = document.getElementById('dashTrendMode').value;
       const days = mode === 'weekly' ? 7 : 30;
       const labelMode = mode === 'weekly' ? 'Mingguan' : 'Bulanan';
 
@@ -2191,7 +2303,7 @@
       curStart.setDate(curStart.getDate() - (days - 1));
 
       const prevEnd = new Date(curStart);
-      prevEnd.setDate(prevEnd.getDate() - 1);
+      prevEnd.setDate(prevEnd.setDate() - 1);
 
       const prevStart = new Date(prevEnd);
       prevStart.setDate(prevStart.getDate() - (days - 1));
@@ -2240,7 +2352,6 @@
       detailEl.textContent = `Periode ini: ${curSilang} silang vs Sebelumnya: ${prevSilang} silang`;
     }
 
-    // Chart Jenis Penyimpangan Teknis by % diurutkan berdasarkan nilai (General)
     function renderChartJenisGeneral(records, totalSilang) {
       const freqMap = {};
       records.forEach(r => {
@@ -2304,7 +2415,6 @@
       });
     }
 
-    // 3 Concern Utama Penyimpangan per Masing-Masing Blok (Blok dipilih user)
     function renderConcernPerBlok(preFiltered) {
       const records = preFiltered || getDashboardFilteredRecords();
       const selectedBlok = document.getElementById('dashConcernBlokSelect').value || 'A02';
@@ -2372,7 +2482,6 @@
       `).join('');
     }
 
-    // Chart Penyimpangan Teknis Proses per Batch, Blok / Total
     function setBatchBlokChartMode(mode) {
       state.dashboard.chartMode = mode;
       document.querySelectorAll('.chart-mode-btn').forEach(btn => {
@@ -2446,7 +2555,6 @@
       });
     }
 
-    // Ranking Penyimpangan per Blok
     function renderRankingBlok(records, totalSilang) {
       const container = document.getElementById('rankingBlokContainer');
       const ranked = BLOCKS.map(blk => {
@@ -2472,7 +2580,6 @@
       }).join('');
     }
 
-    // Prosentase Penyimpangan Teknis Terbanyak berdasarkan Blok dan NBK
     function renderRankingBlokNbk(records, totalSilang) {
       const container = document.getElementById('rankingBlokNbkContainer');
       const comboMap = {};
@@ -2511,7 +2618,6 @@
       `).join('');
     }
 
-    // Prosentase Penyimpangan Teknis Terbanyak berdasarkan Batch
     function renderRankingBatch(records, totalSilang) {
       const container = document.getElementById('rankingBatchContainer');
       const batches = [1, 2, 3, 4].map(bNum => {
@@ -2604,42 +2710,124 @@
       }
     }
 
-    async function syncWithGoogleSheets() {
+    async function pushEmployeesToSheets(silent = false) {
+      if (!state.gasConfig.url) {
+        if (!silent) showToast('Isi URL Google Apps Script Web App terlebih dahulu.', 'error');
+        return;
+      }
+      try {
+        if (!silent) showToast('Mengirim Master Data Karyawan ke Sheets...', 'info');
+        await fetch(state.gasConfig.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sheet: 'Master_Karyawan',
+            type: 'employees',
+            records: state.employees
+          })
+        });
+        if (!silent) showToast(`${state.employees.length} data karyawan dikirim ke tab Master_Karyawan.`, 'success');
+      } catch (err) {
+        if (!silent) showToast('Gagal mengirim data karyawan: ' + err.message, 'error');
+      }
+    }
+
+    async function syncEmployeesFromSheets() {
       if (!state.gasConfig.url) {
         showToast('URL Web App belum diisi. Buka menu Pengaturan & Integrasi DB.', 'info');
         return;
       }
       try {
-        showToast('Menarik data dari Google Sheets...', 'info');
-        const url = `${state.gasConfig.url}?sheet=${encodeURIComponent(state.gasConfig.sheet || 'Verifikasi')}`;
+        showToast('Menarik Master Data Karyawan dari Sheets...', 'info');
+        const url = `${state.gasConfig.url}?sheet=Master_Karyawan`;
         const res = await fetch(url);
         const json = await res.json();
         if (json.status === 'ok' && Array.isArray(json.data)) {
-          // Merge by ID / timestamp_server
-          const existingMap = new Map(state.records.map(r => [r.id || r.timestamp_server, r]));
+          if (json.data.length === 0) {
+            showToast('Tab Master_Karyawan di Sheets masih kosong.', 'info');
+            return;
+          }
+          const empMap = new Map(state.employees.map(e => [e.id, e]));
           json.data.forEach(row => {
-            const key = row.id || row.timestamp_server || `GS-${Math.random()}`;
-            existingMap.set(key, {
-              ...row,
-              id: key,
+            const id = String(row.id || ('EMP-' + Math.random())).trim();
+            empMap.set(id, {
+              id,
+              jabatan: String(row.jabatan || 'Mandor'),
+              nama: String(row.nama || ''),
+              blok: String(row.blok || 'A01'),
+              wilayah: String(row.wilayah || '1')
+            });
+          });
+          state.employees = Array.from(empMap.values());
+          saveEmployees();
+          renderEmployeeTable();
+          refreshPicDropdowns(true);
+          showToast(`Master Data Karyawan diperbarui (${state.employees.length} personel).`, 'success');
+        } else {
+          showToast('Format respon Master_Karyawan tidak valid.', 'error');
+        }
+      } catch (err) {
+        showToast('Gagal menarik data karyawan: ' + err.message, 'error');
+      }
+    }
+
+    async function syncWithGoogleSheets() {
+      if (!state.gasConfig.url) {
+        showToast('URL Web App belum diisi. Buka menu Pengaturan & Integrasi DB.', 'info');
+        return;
+      }
+
+      try {
+        showToast('Menarik data dari Google Sheets...', 'info');
+        const sheetParam = encodeURIComponent(state.gasConfig.sheet || 'Verifikasi');
+        const url = `${state.gasConfig.url}?sheet=${sheetParam}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (json.status === 'ok' && Array.isArray(json.data)) {
+          const existingMap = new Map(state.records.map(r => [r.id, r]));
+          json.data.forEach(row => {
+            const recId = String(row.id || '').trim() || `VKP-SH-${Math.random().toString(36).slice(2, 8)}`;
+            let parsedDetail = row.detail_json;
+            if (typeof parsedDetail === 'string' && parsedDetail.trim() !== '') {
+              try {
+                parsedDetail = JSON.parse(parsedDetail);
+              } catch (e) {}
+            }
+
+            existingMap.set(recId, {
+              id: recId,
+              timestamp_server: String(row.timestamp_server || ''),
+              tanggal: String(row.tanggal || getTodayISO()),
+              jam: String(row.jam || ''),
+              blok: String(row.blok || 'A01'),
+              wilayah: String(row.wilayah || '1'),
+              nbk: String(row.nbk || ''),
               batch: Number(row.batch || 1),
+              jabatan: String(row.jabatan || 'Mandor'),
+              nama_pic: String(row.nama_pic || ''),
+              status_konsistensi: String(row.status_konsistensi || (Number(row.jumlah_silang || 0) === 0 ? 'Konsisten' : 'Ada Penyimpangan')),
               jumlah_silang: Number(row.jumlah_silang || 0),
               skor_visual: Number(row.skor_visual || 8),
               skor_dimensi: Number(row.skor_dimensi || 8),
               skor_berat: Number(row.skor_berat || 8),
-              nama_pic: row.nama_pic || row.jabatan || '-'
+              item_menyimpang: String(row.item_menyimpang || ''),
+              catatan: String(row.catatan || ''),
+              detail_json: parsedDetail || {}
             });
           });
-          state.records = Array.from(existingMap.values()).sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+
+          state.records = Array.from(existingMap.values()).sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)));
           saveRecords();
           renderDashboard();
           renderReports();
-          showToast(`Sinkronisasi selesai (${state.records.length} total rekaman).`, 'success');
+          showToast(`Sinkronisasi selesai (${json.data.length} baris dari Sheets).`, 'success');
         } else {
-          showToast('Format respon Google Sheets tidak valid.', 'error');
+          showToast('Respon Google Sheets tidak valid.', 'error');
         }
       } catch (err) {
-        showToast('Gagal sinkronisasi: ' + err.message, 'error');
+        showToast('Gagal sinkronisasi Google Sheets: ' + err.message, 'error');
       }
     }
 
