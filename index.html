@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verifikasi Konsistensi Proses</title>
+  <title>Verifikasi Konsistensi Proses - DB_Verifiaksi</title>
   <style>
     :root {
       --bg-page: #f3f5f8;
       --bg-card: #ffffff;
-      --bg-nav: #0f172a;
-      --bg-nav-soft: #1e293b;
+      --bg-sidebar: #0f172a;
+      --bg-sidebar-soft: #1e293b;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
@@ -23,6 +23,7 @@
       --err-bg: #fee2e2;
       --err-text: #991b1b;
       --radius: 12px;
+      --sidebar-w: 248px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
@@ -34,78 +35,63 @@
       background: var(--bg-page);
       color: var(--text-main);
       line-height: 1.45;
+      overflow-x: hidden;
     }
 
-    .topbar {
-      background: var(--bg-nav);
+    .app-shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
       color: #ffffff;
-      padding: 10px 18px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 30;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      transition: transform 0.22s ease;
+      overflow-y: auto;
     }
+
+    .sidebar-top { padding: 16px 14px; }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.2px;
+      font-size: 13.5px;
+      line-height: 1.25;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
     }
 
     .brand-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 8px;
       background: #22c55e;
       color: #052e16;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 14px;
     }
 
-    .nav-tabs {
+    .sidebar-status-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-sidebar-soft);
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: #cbd5e1;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      background: var(--bg-nav-soft);
-      color: #ffffff;
-    }
-
-    .nav-btn.active {
-      background: #ffffff;
-      color: var(--bg-nav);
-      font-weight: 600;
-    }
-
-    .right-controls {
-      display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .mode-pill {
@@ -115,63 +101,122 @@
       font-weight: 600;
       background: var(--warn-bg);
       color: var(--warn-text);
-      white-space: nowrap;
-    }
-
-    .mode-pill.online {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    .role-box {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--bg-nav-soft);
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      color: #e2e8f0;
+      justify-content: center;
+      width: fit-content;
     }
+
+    .mode-pill.online { background: var(--ok-bg); color: var(--ok-text); }
+
+    .role-box { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #e2e8f0; }
 
     .role-avatar {
       background: #f59e0b;
       color: #111827;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
+      padding: 3px 6px;
+      border-radius: 6px;
       font-size: 11px;
     }
 
-    .role-select, .input, .select {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 13px;
-      background: #ffffff;
-      color: var(--text-main);
-    }
-
     .role-select {
+      flex: 1;
       background: #0f172a;
       color: #ffffff;
-      border-color: #334155;
-      padding: 4px 8px;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      min-height: 36px;
     }
 
-    .container {
-      max-width: 1360px;
-      margin: 18px auto;
-      padding: 0 18px 36px;
+    .nav-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin: 14px 6px 6px;
+      font-weight: 700;
     }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      min-height: 42px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .nav-btn:hover { background: var(--bg-sidebar-soft); color: #ffffff; }
+    .nav-btn.active { background: #ffffff; color: var(--bg-sidebar); font-weight: 700; }
+
+    .sidebar-footer {
+      padding: 12px 14px 16px;
+      border-top: 1px solid #1e293b;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 40;
+    }
+
+    .sidebar-backdrop.open { display: block; }
+
+    .main-wrap { flex: 1; margin-left: var(--sidebar-w); min-width: 0; }
+
+    .mobile-header {
+      display: none;
+      background: var(--bg-sidebar);
+      color: #ffffff;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+    }
+
+    .hamburger-btn {
+      background: var(--bg-sidebar-soft);
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      min-width: 40px;
+      height: 40px;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container { max-width: 1320px; margin: 16px auto; padding: 0 16px 40px; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .header-bar {
@@ -182,23 +227,28 @@
       gap: 12px;
     }
 
-    .page-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .page-sub {
-      margin: 3px 0 0;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
+    .page-title { margin: 0; font-size: 19px; font-weight: 700; }
+    .page-sub { margin: 3px 0 0; color: var(--text-muted); font-size: 12.5px; }
 
     .filter-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .input, .select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-height: 40px;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text-main);
     }
 
     .btn {
@@ -206,208 +256,143 @@
       background: #ffffff;
       color: var(--text-main);
       padding: 8px 12px;
+      min-height: 40px;
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      transition: 0.15s ease;
     }
 
     .btn:hover { background: #f8fafc; }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-sync {
-      border-color: #bfdbfe;
-      color: var(--accent-blue);
-      background: #eff6ff;
-    }
-
+    .btn-sync { border-color: #bfdbfe; color: var(--accent-blue); background: #eff6ff; }
     .btn-sync:hover { background: #dbeafe; }
-
-    .btn-danger {
-      border-color: #fecaca;
-      color: var(--err-text);
-      background: #fff5f5;
-    }
+    .btn-danger { border-color: #fecaca; color: var(--err-text); background: #fff5f5; }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .kpi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
+      min-height: 108px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 118px;
     }
 
-    .kpi-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .kpi-val {
-      font-size: 28px;
-      font-weight: 800;
-      margin: 10px 0 4px;
-    }
-
+    .kpi-top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; margin: 8px 0 3px; }
     .kpi-val.green { color: var(--primary); }
     .kpi-val.red { color: #dc2626; }
     .kpi-val.amber { color: #d97706; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
 
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 14px;
-    }
-
-    .legend {
-      display: flex;
-      gap: 10px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
+    .split-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; }
+    .legend { display: flex; gap: 10px; font-size: 12px; font-weight: 600; }
     .lg-ok { color: var(--primary-dark); }
     .lg-mid { color: #d97706; }
     .lg-low { color: #dc2626; }
 
     .block-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
     }
 
     .block-item {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px 8px;
       background: #f8fafc;
       text-align: center;
     }
 
-    .block-code {
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
+    .block-code { font-weight: 700; font-size: 12.5px; margin-bottom: 3px; }
+    .block-pct { font-size: 15px; font-weight: 800; }
+    .block-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    .block-pct {
-      font-size: 16px;
-      font-weight: 800;
-    }
+    .batch-row { margin-top: 12px; }
+    .batch-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
 
-    .block-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: #334155; }
 
-    .batch-row {
-      margin-top: 12px;
-    }
-
-    .batch-head {
+    .preset-bar {
+      margin-top: 14px;
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .bar-track {
-      height: 10px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .form-grid {
+    .check-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #334155;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th {
-      background: #f8fafc;
-      color: #334155;
-      font-weight: 700;
-    }
-
-    .status-banner {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
       margin-top: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      min-height: 44px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .summary-strip {
+      margin-top: 12px;
       padding: 10px 12px;
       border-radius: 8px;
+      background: #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
       font-size: 13px;
-      display: none;
     }
 
+    .table-wrap { overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; }
+
+    .status-banner { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none; }
     .status-banner.show { display: block; }
     .status-banner.ok { background: var(--ok-bg); color: var(--ok-text); }
     .status-banner.err { background: var(--err-bg); color: var(--err-text); }
@@ -415,343 +400,496 @@
 
     .hidden { display: none !important; }
 
-    @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+      .mobile-header { display: flex; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .container { margin: 12px auto; padding: 0 12px 36px; }
+      .card { padding: 14px; border-radius: 10px; }
+      .page-title { font-size: 17px; }
+      .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      #filterBlok { grid-column: 1 / -1; }
+      #btnQuickInput { grid-column: 1 / -1; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-val { font-size: 22px; }
       .split-grid { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
+      .field[style*="grid-column: span 2"] { grid-column: auto !important; }
+      .check-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">✓</span>
-      <span>VERIFIKASI KONSISTENSI PROSES</span>
-    </div>
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-    <nav class="nav-tabs" aria-label="Menu Utama">
-      <button type="button" class="nav-btn active" data-page="dashboard">Dashboard</button>
-      <button type="button" class="nav-btn" data-page="entry">Entry Verifikasi</button>
-      <button type="button" class="nav-btn" data-page="analisa">Analisa</button>
-      <button type="button" class="nav-btn" data-page="karpro">Profile ID Karpro</button>
-      <button type="button" class="nav-btn" data-page="laporan">Laporan</button>
-    </nav>
-
-    <div class="right-controls">
-      <span id="modeBadge" class="mode-pill">● Mode Lokal</span>
-      <div class="role-box">
-        <span id="roleAvatar" class="role-avatar">MD</span>
-        <span>Jabatan:</span>
-        <select id="roleSelect" class="role-select" aria-label="Pilih Jabatan">
-          <option value="Mandor">Mandor</option>
-          <option value="Kaur Produksi">Kaur Produksi</option>
-          <option value="Kasi Produksi">Kasi Produksi</option>
-          <option value="QC / Auditor">QC / Auditor</option>
-        </select>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="card">
-      <div class="header-bar">
-        <div>
-          <h1 id="pageHeading" class="page-title">Dashboard Interaktif Konsistensi Proses</h1>
-          <p id="pageSubheading" class="page-sub">Ringkasan pemantauan verifikasi lapangan per Blok dan Batch produksi</p>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigasi">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-badge">✓</span>
+          <span>VERIFIKASI KONSISTENSI PROSES</span>
         </div>
 
-        <div class="filter-row">
-          <select id="filterBlok" class="select" aria-label="Filter Blok">
-            <option value="Semua Blok">Semua Blok</option>
-          </select>
-          <input id="filterStartDate" type="date" class="input" aria-label="Tanggal Mulai" />
-          <span style="font-size:12px;color:var(--text-muted)">s/d</span>
-          <input id="filterEndDate" type="date" class="input" aria-label="Tanggal Akhir" />
-          <button type="button" id="btnResetFilter" class="btn">Reset Filter</button>
-          <button type="button" id="btnSyncSheets" class="btn btn-sync">↻ Sinkron Sheets</button>
-          <button type="button" id="btnQuickInput" class="btn btn-primary">+ Input Verifikasi</button>
+        <div class="sidebar-status-box">
+          <span id="modeBadge" class="mode-pill">● Mode Lokal</span>
+          <div class="role-box">
+            <span id="roleAvatar" class="role-avatar">MD</span>
+            <select id="roleSelect" class="role-select" aria-label="Pilih Jabatan">
+              <option value="Mandor">Mandor</option>
+              <option value="Kaur">Kaur</option>
+              <option value="Kasi">Kasi</option>
+            </select>
+          </div>
         </div>
+
+        <div class="nav-label">Menu Utama</div>
+        <nav class="nav-list">
+          <button type="button" class="nav-btn active" data-page="dashboard">
+            <span>📊</span><span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="entry">
+            <span>📝</span><span>Entry Verifikasi</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="analisa">
+            <span>📈</span><span>Analisa</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="karpro">
+            <span>🪪</span><span>Profile ID Karpro</span>
+          </button>
+          <button type="button" class="nav-btn" data-page="laporan">
+            <span>📄</span><span>Laporan</span>
+          </button>
+        </nav>
       </div>
 
-      <div id="statusBanner" class="status-banner" role="status"></div>
-    </section>
-
-    <section id="page-dashboard" class="page-view">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-top"><span>Total Verifikasi</span><span>📋</span></div>
-          <div id="kpiTotalVerif" class="kpi-val">0</div>
-          <div class="kpi-sub">Seluruh rekaman</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span>Tingkat Konsistensi</span><span>✓</span></div>
-          <div id="kpiKonsistensi" class="kpi-val green">0%</div>
-          <div class="kpi-sub">Item memenuhi standar (✓)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span>Total Penyimpangan</span><span>⚠</span></div>
-          <div id="kpiPenyimpangan" class="kpi-val red">0</div>
-          <div class="kpi-sub">Item tanda silang (✕)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span>Blok Perlu Perhatian</span><span>💡</span></div>
-          <div id="kpiBlokPerhatian" class="kpi-val amber">-</div>
-          <div class="kpi-sub">Penyimpangan tertinggi</div>
-        </div>
+      <div class="sidebar-footer">
+        Target: <strong>DB_Verifiaksi</strong> (Verifikasi / Data_Verifikasi)
       </div>
+    </aside>
 
-      <div class="split-grid">
-        <div class="card">
+    <div class="main-wrap">
+      <header class="mobile-header">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="btnToggleSidebar" class="hamburger-btn" aria-label="Buka Menu">☰</button>
+          <strong style="font-size:13.5px;">Verifikasi Konsistensi</strong>
+        </div>
+        <span id="mobileRoleLabel" style="font-size:12px;background:#1e293b;padding:5px 8px;border-radius:7px;">Mandor</span>
+      </header>
+
+      <main class="container">
+        <section class="card">
           <div class="header-bar">
             <div>
-              <h2 style="margin:0;font-size:16px;">Tingkat Konsistensi per Blok (A01 – A13)</h2>
-              <p class="page-sub">Persentase item sesuai standar (✓) pada masing-masing blok</p>
-            </div>
-            <div class="legend">
-              <span class="lg-ok">■ ≥90%</span>
-              <span class="lg-mid">■ 75-89%</span>
-              <span class="lg-low">■ &lt;75%</span>
-            </div>
-          </div>
-          <div id="blockGrid" class="block-grid"></div>
-        </div>
-
-        <div class="card">
-          <h2 style="margin:0;font-size:16px;">Konsistensi &amp; Penyimpangan per Batch</h2>
-          <p class="page-sub">Distribusi hasil verifikasi Batch 1 sampai Batch 4</p>
-          <div id="batchContainer" class="batch-row"></div>
-          <div style="margin-top:16px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)">
-            <span>Standar Skor Cek Hasil: 1 – 10</span>
-            <span>Rata-rata: <strong id="avgSkor">-</strong></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="page-entry" class="page-view hidden">
-      <div class="card">
-        <h2 style="margin:0 0 12px;font-size:16px;">Form Input Verifikasi Konsistensi Proses</h2>
-        <form id="verifForm">
-          <div class="form-grid">
-            <div class="field">
-              <label for="fTanggal">Tanggal</label>
-              <input id="fTanggal" type="date" class="input" required />
-            </div>
-            <div class="field">
-              <label for="fBlok">Blok Produksi</label>
-              <select id="fBlok" class="select" required></select>
-            </div>
-            <div class="field">
-              <label for="fBatch">Batch</label>
-              <select id="fBatch" class="select" required>
-                <option value="Batch 1">Batch 1</option>
-                <option value="Batch 2">Batch 2</option>
-                <option value="Batch 3">Batch 3</option>
-                <option value="Batch 4">Batch 4</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fNik">NIK Karpro</label>
-              <input id="fNik" type="text" class="input" placeholder="Contoh: KRP-001" />
-            </div>
-            <div class="field">
-              <label for="fNama">Nama Karpro</label>
-              <input id="fNama" type="text" class="input" placeholder="Nama karyawan proses" required />
-            </div>
-            <div class="field">
-              <label for="fSkor">Skor Cek Hasil (1 - 10)</label>
-              <input id="fSkor" type="number" min="1" max="10" step="0.5" class="input" value="8" required />
-            </div>
-            <div class="field">
-              <label for="fSesuai">Jumlah Item Sesuai Standar (✓)</label>
-              <input id="fSesuai" type="number" min="0" class="input" value="10" required />
-            </div>
-            <div class="field">
-              <label for="fPenyimpangan">Jumlah Item Penyimpangan (✕)</label>
-              <input id="fPenyimpangan" type="number" min="0" class="input" value="0" required />
-            </div>
-            <div class="field">
-              <label for="fCatatan">Catatan / Keterangan</label>
-              <input id="fCatatan" type="text" class="input" placeholder="Catatan temuan atau tindakan korektif" />
+              <h1 id="pageHeading" class="page-title">Dashboard Interaktif Konsistensi Proses</h1>
+              <p id="pageSubheading" class="page-sub">Ringkasan pemantauan verifikasi lapangan per Blok dan Batch produksi</p>
             </div>
           </div>
 
-          <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary">Simpan Verifikasi</button>
-            <button type="button" id="btnClearForm" class="btn">Bersihkan Form</button>
+          <div class="filter-row">
+            <select id="filterBlok" class="select" aria-label="Filter Blok">
+              <option value="Semua Blok">Semua Blok</option>
+            </select>
+            <input id="filterStartDate" type="date" class="input" aria-label="Tanggal Mulai" />
+            <input id="filterEndDate" type="date" class="input" aria-label="Tanggal Akhir" />
+            <button type="button" id="btnResetFilter" class="btn">Reset Filter</button>
+            <button type="button" id="btnSyncSheets" class="btn btn-sync">↻ Sinkron Sheets</button>
+            <button type="button" id="btnQuickInput" class="btn btn-primary">+ Input Verifikasi</button>
           </div>
-        </form>
-      </div>
-    </section>
 
-    <section id="page-analisa" class="page-view hidden">
-      <div class="card">
-        <h2 style="margin:0 0 6px;font-size:16px;">Analisa Penyimpangan &amp; Skor per Blok</h2>
-        <p class="page-sub">Identifikasi blok dengan penyimpangan tertinggi dan rata-rata skor cek hasil</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Blok</th>
-                <th>Jumlah Record</th>
-                <th>Item Sesuai (✓)</th>
-                <th>Penyimpangan (✕)</th>
-                <th>Konsistensi</th>
-                <th>Rata-rata Skor</th>
-                <th>Status Tindakan</th>
-              </tr>
-            </thead>
-            <tbody id="analisaTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+          <div id="statusBanner" class="status-banner" role="status"></div>
+        </section>
 
-    <section id="page-karpro" class="page-view hidden">
-      <div class="card">
-        <h2 style="margin:0 0 6px;font-size:16px;">Rekap Profile ID Karpro</h2>
-        <p class="page-sub">Ringkasan riwayat verifikasi, total penyimpangan, dan skor berdasarkan NIK / Nama Karpro</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>NIK</th>
-                <th>Nama Karpro</th>
-                <th>Blok Terakhir</th>
-                <th>Jumlah Verifikasi</th>
-                <th>Total Penyimpangan (✕)</th>
-                <th>Rata-rata Skor</th>
-              </tr>
-            </thead>
-            <tbody id="karproTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="page-laporan" class="page-view hidden">
-      <div class="card">
-        <div class="header-bar">
-          <div>
-            <h2 style="margin:0;font-size:16px;">Laporan Detail Verifikasi Proses</h2>
-            <p class="page-sub">Data terfilter siap tinjau atau ekspor CSV</p>
+        <section id="page-dashboard" class="page-view">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Verifikasi</span><span>📋</span></div>
+              <div id="kpiTotalVerif" class="kpi-val">0</div>
+              <div class="kpi-sub">Seluruh rekaman</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Tingkat Konsistensi</span><span>✓</span></div>
+              <div id="kpiKonsistensi" class="kpi-val green">0%</div>
+              <div class="kpi-sub">Item memenuhi standar (✓)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Total Penyimpangan</span><span>⚠</span></div>
+              <div id="kpiPenyimpangan" class="kpi-val red">0</div>
+              <div class="kpi-sub">Item tanda silang (✕)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top"><span>Blok Perlu Perhatian</span><span>💡</span></div>
+              <div id="kpiBlokPerhatian" class="kpi-val amber">-</div>
+              <div class="kpi-sub">Penyimpangan tertinggi</div>
+            </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="btnExportCsv" class="btn">Ekspor CSV</button>
-            <button type="button" id="btnResetLocalData" class="btn btn-danger">Reset Data Lokal</button>
+
+          <div class="split-grid">
+            <div class="card">
+              <div class="header-bar">
+                <div>
+                  <h2 style="margin:0;font-size:15.5px;">Tingkat Konsistensi per Blok (A01 – A13)</h2>
+                  <p class="page-sub">Persentase item sesuai standar (✓) pada masing-masing blok</p>
+                </div>
+                <div class="legend">
+                  <span class="lg-ok">■ ≥90%</span>
+                  <span class="lg-mid">■ 75-89%</span>
+                  <span class="lg-low">■ &lt;75%</span>
+                </div>
+              </div>
+              <div id="blockGrid" class="block-grid"></div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin:0;font-size:15.5px;">Konsistensi &amp; Penyimpangan per Batch</h2>
+              <p class="page-sub">Distribusi hasil verifikasi Batch 1 sampai Batch 4</p>
+              <div id="batchContainer" class="batch-row"></div>
+              <div style="margin-top:16px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)">
+                <span>Rata-rata Visual / Dimensi / Berat</span>
+                <span><strong id="avgSkor">-</strong></span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Tanggal</th>
-                <th>Blok</th>
-                <th>Batch</th>
-                <th>Jabatan</th>
-                <th>NIK</th>
-                <th>Nama Karpro</th>
-                <th>Sesuai (✓)</th>
-                <th>Penyimpangan (✕)</th>
-                <th>Skor</th>
-                <th>Catatan</th>
-              </tr>
-            </thead>
-            <tbody id="laporanTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
+        </section>
+
+        <section id="page-entry" class="page-view hidden">
+          <div class="card">
+            <h2 style="margin:0 0 12px;font-size:16px;">Form Input Verifikasi Konsistensi Proses</h2>
+            <form id="verifForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="fTanggal">Tanggal</label>
+                  <input id="fTanggal" type="date" class="input" required />
+                </div>
+                <div class="field">
+                  <label for="fBlok">Blok</label>
+                  <select id="fBlok" class="select" required></select>
+                </div>
+                <div class="field">
+                  <label for="fNbk">NBK</label>
+                  <input id="fNbk" type="number" min="1" class="input" placeholder="Contoh: 20" required />
+                </div>
+                <div class="field">
+                  <label for="fBatch">Batch</label>
+                  <select id="fBatch" class="select" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fSkorVisual">Skor Visual (1 - 10)</label>
+                  <input id="fSkorVisual" type="number" min="1" max="10" class="input" value="8" required />
+                </div>
+                <div class="field">
+                  <label for="fSkorDimensi">Skor Dimensi (1 - 10)</label>
+                  <input id="fSkorDimensi" type="number" min="1" max="10" class="input" value="8" required />
+                </div>
+                <div class="field">
+                  <label for="fSkorBerat">Skor Berat (1 - 10)</label>
+                  <input id="fSkorBerat" type="number" min="1" max="10" class="input" value="8" required />
+                </div>
+                <div class="field" style="grid-column: span 2;">
+                  <label for="fCatatan">Catatan</label>
+                  <input id="fCatatan" type="text" class="input" placeholder="Opsional — otomatis terisi jika ada item menyimpang atau semua standar terpenuhi" />
+                </div>
+              </div>
+
+              <div class="preset-bar">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:13px;">Set Checklist:</strong>
+                  <select id="checklistGroupSelect" class="select" aria-label="Pilih Kelompok Checklist">
+                    <option value="all">Semua Item (15 Item)</option>
+                    <option value="set4">Set 4 Item (Timbangan / Setting)</option>
+                    <option value="set11">Set 11 Item (Urap / Giling / Kebersihan)</option>
+                  </select>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button type="button" id="btnCheckAll" class="btn">Centang Semua (✓)</button>
+                  <button type="button" id="btnUncheckAll" class="btn">Kosongkan Semua (✕)</button>
+                </div>
+              </div>
+
+              <div id="checklistContainer" class="check-grid"></div>
+
+              <div class="summary-strip">
+                <span>Status: <strong id="calcStatus">Konsisten</strong></span>
+                <span>Jumlah Silang (✕): <strong id="calcSilang">0</strong></span>
+                <span>Item Menyimpang: <strong id="calcMenyimpang">-</strong></span>
+              </div>
+
+              <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Simpan Verifikasi</button>
+                <button type="button" id="btnClearForm" class="btn">Reset Form</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="page-analisa" class="page-view hidden">
+          <div class="card">
+            <h2 style="margin:0 0 6px;font-size:16px;">Analisa Penyimpangan &amp; Skor per Blok</h2>
+            <p class="page-sub">Ringkasan jumlah silang (✕), rata-rata skor visual/dimensi/berat, dan item menyimpang per blok</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Blok</th>
+                    <th>Jumlah Verifikasi</th>
+                    <th>Konsisten</th>
+                    <th>Ada Penyimpangan</th>
+                    <th>Jumlah Silang (✕)</th>
+                    <th>Rata-rata Skor (V/D/B)</th>
+                    <th>Temuan Utama</th>
+                  </tr>
+                </thead>
+                <tbody id="analisaTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-karpro" class="page-view hidden">
+          <div class="card">
+            <h2 style="margin:0 0 6px;font-size:16px;">Rekap per Jabatan &amp; NBK</h2>
+            <p class="page-sub">Ringkasan verifikasi berdasarkan jabatan pemeriksa dan NBK</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Jabatan</th>
+                    <th>NBK</th>
+                    <th>Blok</th>
+                    <th>Batch</th>
+                    <th>Status Konsistensi</th>
+                    <th>Jumlah Silang (✕)</th>
+                  </tr>
+                </thead>
+                <tbody id="karproTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-laporan" class="page-view hidden">
+          <div class="card">
+            <div class="header-bar">
+              <div>
+                <h2 style="margin:0;font-size:16px;">Laporan Detail Verifikasi Proses</h2>
+                <p class="page-sub">Struktur kolom sesuai sheet Verifikasi / Data_Verifikasi di DB_Verifiaksi</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btnExportCsv" class="btn">Ekspor CSV</button>
+                <button type="button" id="btnResetLocalData" class="btn btn-danger">Reset Data Lokal</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID (VKP)</th>
+                    <th>Tanggal</th>
+                    <th>Jam</th>
+                    <th>Blok</th>
+                    <th>NBK</th>
+                    <th>Batch</th>
+                    <th>Jabatan</th>
+                    <th>Status Konsistensi</th>
+                    <th>Jumlah Silang</th>
+                    <th>Skor V/D/B</th>
+                    <th>Item Menyimpang</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="laporanTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script>
     (function () {
-      // 1. KONFIGURASI APLIKASI & ENDPOINT GOOGLE SHEETS
+      const CHECKLIST_SET_4 = [
+        { id: 'cek_timbangan', label: 'Cek timbangan' },
+        { id: 'setting', label: 'Setting' },
+        { id: 'garis_bantu', label: 'Garis bantu' },
+        { id: 'm_jumputan', label: 'M. Jumputan' }
+      ];
+
+      const CHECKLIST_SET_11 = [
+        { id: 'urap_jumputan', label: 'Urap & jumputan' },
+        { id: 'perataan', label: 'Perataan' },
+        { id: 'cocohan', label: 'Cocohan' },
+        { id: 'tarikan_stang', label: 'Tarikan stang' },
+        { id: 'peletakan_ambri', label: 'Peletakan ambri' },
+        { id: 'pesutan', label: 'Pesutan' },
+        { id: 'genggam_5btg', label: 'Genggam <5btg' },
+        { id: 'timbangan_rbt', label: 'Timbangan rbt' },
+        { id: 'kebersihan_lop', label: 'Kebersihan - Lop' },
+        { id: 'kebersihan_batukan', label: 'Kebersihan - Batukan' },
+        { id: 'kebersihan_ban_giling', label: 'Kebersihan - Ban Giling' }
+      ];
+
       const APP_CONFIG = {
-        WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbxl7hqk1KSHsrctrRrXpJjbgVfFfnpNXt9awT5oaNwHOUz7PI3y_9R9Udh69cX4gbej/exec',
-        DEFAULT_SHEET: 'Verifikasi_Proses',
-        STORAGE_KEY: 'verifikasi_konsistensi_records_v1',
-        ROLE_KEY: 'verifikasi_konsistensi_role_v1',
+        // Tempel URL Web App Google Apps Script untuk spreadsheet DB_Verifiaksi (berakhiran /exec)
+        WEB_APP_URL: 'https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID/exec',
+        SHEET_NAME: 'Verifikasi',
+        STORAGE_KEY: 'db_verifiaksi_records_v4',
+        ROLE_KEY: 'db_verifiaksi_role_v4',
         BLOCKS: [
           'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07',
           'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'C01', 'C02'
         ],
-        BATCHES: ['Batch 1', 'Batch 2', 'Batch 3', 'Batch 4']
+        BATCHES: ['1', '2', '3', '4'],
+        CHECKLIST_GROUPS: {
+          all: [...CHECKLIST_SET_4, ...CHECKLIST_SET_11],
+          set4: CHECKLIST_SET_4,
+          set11: CHECKLIST_SET_11
+        }
       };
 
       const state = {
         page: 'dashboard',
         role: 'Mandor',
+        checklistGroup: 'all',
         records: [],
-        filters: {
-          blok: 'Semua Blok',
-          startDate: '',
-          endDate: ''
-        },
+        filters: { blok: 'Semua Blok', startDate: '', endDate: '' },
         syncMode: 'local'
       };
 
-      // 2. MODUL SINKRONISASI GOOGLE SHEETS (GET & POST)
+      function getActiveChecklistItems() {
+        return APP_CONFIG.CHECKLIST_GROUPS[state.checklistGroup] || APP_CONFIG.CHECKLIST_GROUPS.all;
+      }
+
+      function openSidebar() {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('sidebarBackdrop').classList.add('open');
+      }
+
+      function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarBackdrop').classList.remove('open');
+      }
+
       function hasValidEndpoint() {
         const url = String(APP_CONFIG.WEB_APP_URL || '').trim();
         return Boolean(url) && !url.includes('GANTI_DENGAN_DEPLOYMENT_ID');
       }
 
-      async function fetchRecordsFromSheets(filters) {
-        if (!hasValidEndpoint()) {
-          throw new Error('URL Web App Google Sheets belum diisi pada APP_CONFIG.WEB_APP_URL.');
-        }
-
-        const params = new URLSearchParams({
-          sheet: APP_CONFIG.DEFAULT_SHEET,
-          blok: (filters && filters.blok) || 'Semua Blok',
-          startDate: (filters && filters.startDate) || '',
-          endDate: (filters && filters.endDate) || ''
-        });
-
-        const res = await fetch(`${APP_CONFIG.WEB_APP_URL.trim()}?${params.toString()}`, {
-          cache: 'no-store'
-        });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} saat mengambil data dari Google Sheets.`);
-        }
-
-        const payload = await res.json();
-        if (!payload || payload.status !== 'ok' || !Array.isArray(payload.data)) {
-          throw new Error((payload && payload.message) || 'Respons data dari Google Sheets tidak valid.');
-        }
-
-        return payload.data;
+      function formatNowParts() {
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const tanggal = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+        const jam = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        const timestamp = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        return { tanggal, jam, timestamp };
       }
 
-      async function pushRecordToSheets(record) {
-        if (!hasValidEndpoint()) {
-          return { ok: false, reason: 'Endpoint belum dikonfigurasi' };
+      function parseDetailJson(rawDetail, fallbackId, fallbackJam, vScore, dScore, bScore) {
+        let parsed = null;
+        if (typeof rawDetail === 'string' && rawDetail.trim()) {
+          try { parsed = JSON.parse(rawDetail); } catch (_) { parsed = null; }
+        } else if (rawDetail && typeof rawDetail === 'object') {
+          parsed = rawDetail;
         }
 
-        const res = await fetch(APP_CONFIG.WEB_APP_URL.trim(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            sheet: APP_CONFIG.DEFAULT_SHEET,
-            records: [record]
-          })
-        });
+        const checks = Array.isArray(parsed && parsed.checks) ? parsed.checks : [];
+        const scores = (parsed && parsed.scores) || {
+          visual: vScore,
+          dimensi: dScore,
+          berat: bScore
+        };
 
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status} saat mengirim data ke Google Sheets.`);
-        }
-
-        const payload = await res.json();
-        if (!payload || payload.status !== 'ok') {
-          throw new Error((payload && payload.message) || 'Gagal menyimpan data ke Google Sheets.');
-        }
-
-        return { ok: true, result: payload };
+        return {
+          id: (parsed && parsed.id) || fallbackId || ('VKP-' + Date.now()),
+          jam: (parsed && parsed.jam) || fallbackJam || '',
+          checks: checks,
+          scores: {
+            visual: Number(scores.visual ?? vScore) || 0,
+            dimensi: Number(scores.dimensi ?? dScore) || 0,
+            berat: Number(scores.berat ?? bScore) || 0
+          }
+        };
       }
 
-      // 3. UTILITAS DATA & TAMPILAN
+      function sanitizeRecord(raw) {
+        const src = raw && typeof raw === 'object' ? raw : {};
+        const nowParts = formatNowParts();
+
+        const skorVisual = Math.min(10, Math.max(0, Number(src.skor_visual ?? 8) || 0));
+        const skorDimensi = Math.min(10, Math.max(0, Number(src.skor_dimensi ?? 8) || 0));
+        const skorBerat = Math.min(10, Math.max(0, Number(src.skor_berat ?? 8) || 0));
+
+        const detail = parseDetailJson(
+          src.detail_json,
+          src.id || ('VKP-' + Date.now() + '-' + Math.floor(Math.random() * 1000)),
+          src.jam || nowParts.jam,
+          skorVisual,
+          skorDimensi,
+          skorBerat
+        );
+
+        const failedLabels = detail.checks.length
+          ? detail.checks.filter(c => !c.pass).map(c => c.label)
+          : String(src.item_menyimpang || '')
+              .split(',')
+              .map(s => s.trim())
+              .filter(Boolean);
+
+        const jumlahSilang = Number(src.jumlah_silang ?? failedLabels.length) || 0;
+        const statusKonsistensi = jumlahSilang > 0 ? 'Ada Penyimpangan' : 'Konsisten';
+        const itemMenyimpang = failedLabels.join(', ');
+        const catatan = String(src.catatan || '').trim() ||
+          (jumlahSilang === 0 ? 'Semua standar terpenuhi' : itemMenyimpang);
+
+        return {
+          id: detail.id,
+          timestamp_server: String(src.timestamp_server || src.timestamp || nowParts.timestamp).trim(),
+          tanggal: String(src.tanggal || nowParts.tanggal).slice(0, 10),
+          jam: String(src.jam || detail.jam || nowParts.jam).trim(),
+          blok: String(src.blok || 'A01').trim().toUpperCase(),
+          nbk: String(src.nbk ?? '').trim(),
+          batch: String(src.batch ?? '1').replace(/^Batch\s*/i, '').trim() || '1',
+          jabatan: String(src.jabatan || state.role || 'Mandor').trim(),
+          status_konsistensi: statusKonsistensi,
+          jumlah_silang: jumlahSilang,
+          skor_visual: skorVisual,
+          skor_dimensi: skorDimensi,
+          skor_berat: skorBerat,
+          item_menyimpang: itemMenyimpang,
+          catatan: catatan,
+          detail_json: {
+            id: detail.id,
+            jam: String(src.jam || detail.jam || nowParts.jam).trim(),
+            checks: detail.checks,
+            scores: {
+              visual: skorVisual,
+              dimensi: skorDimensi,
+              berat: skorBerat
+            }
+          }
+        };
+      }
+
+      function loadLocalRecords() {
+        try {
+          const raw = localStorage.getItem(APP_CONFIG.STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.map(sanitizeRecord) : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveLocalRecords() {
+        localStorage.setItem(APP_CONFIG.STORAGE_KEY, JSON.stringify(state.records));
+      }
+
       function showBanner(msg, type) {
         const el = document.getElementById('statusBanner');
         if (!el) return;
@@ -759,16 +897,12 @@
         el.className = 'status-banner show ' + (type || 'info');
       }
 
-      function updateRoleAvatar(roleName) {
-        const avatar = document.getElementById('roleAvatar');
-        if (!avatar) return;
-        const map = {
-          'Mandor': 'MD',
-          'Kaur Produksi': 'KR',
-          'Kasi Produksi': 'KS',
-          'QC / Auditor': 'QC'
-        };
-        avatar.textContent = map[roleName] || 'MD';
+      function updateRoleUI(role) {
+        const av = document.getElementById('roleAvatar');
+        const mobileLbl = document.getElementById('mobileRoleLabel');
+        const map = { Mandor: 'MD', Kaur: 'KR', Kasi: 'KS' };
+        if (av) av.textContent = map[role] || role.slice(0, 2).toUpperCase();
+        if (mobileLbl) mobileLbl.textContent = role;
       }
 
       function updateModeBadge() {
@@ -783,48 +917,46 @@
         }
       }
 
-      function sanitizeRecord(raw) {
-        const src = raw && typeof raw === 'object' ? raw : {};
-        const sesuai = Math.max(0, Number(src.item_sesuai ?? src.sesuai ?? 0) || 0);
-        const penyimpangan = Math.max(0, Number(src.item_penyimpangan ?? src.penyimpangan ?? 0) || 0);
-        const skorNum = Number(src.skor_cek ?? src.skor ?? 0);
-        const skor = isNaN(skorNum) ? 0 : Math.min(10, Math.max(0, skorNum));
-        const today = new Date().toISOString().slice(0, 10);
+      function renderChecklistInputs() {
+        const container = document.getElementById('checklistContainer');
+        if (!container) return;
+        container.innerHTML = '';
 
-        return {
-          id: String(src.id || ('VER-' + Date.now() + '-' + Math.floor(Math.random() * 1000))).trim(),
-          tanggal: String(src.tanggal || today).slice(0, 10),
-          blok: String(src.blok || 'A01').trim().toUpperCase(),
-          batch: String(src.batch || 'Batch 1').trim(),
-          jabatan: String(src.jabatan || state.role || 'Mandor').trim(),
-          nik_karpro: String(src.nik_karpro || src.nik || '-').trim() || '-',
-          nama_karpro: String(src.nama_karpro || src.nama || '-').trim() || '-',
-          item_sesuai: sesuai,
-          item_penyimpangan: penyimpangan,
-          total_item: sesuai + penyimpangan,
-          skor_cek: skor,
-          catatan: String(src.catatan || '').trim(),
-          synced_at: String(src.synced_at || '').trim()
-        };
+        getActiveChecklistItems().forEach(item => {
+          const row = document.createElement('label');
+          row.className = 'check-item';
+          row.innerHTML = `
+            <span>${item.label}</span>
+            <input type="checkbox" class="chk-standard" data-id="${item.id}" data-label="${item.label}" checked />
+          `;
+          row.querySelector('input').addEventListener('change', updateFormCalculation);
+          container.appendChild(row);
+        });
+
+        updateFormCalculation();
       }
 
-      function loadLocalRecords() {
-        try {
-          const raw = localStorage.getItem(APP_CONFIG.STORAGE_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed.map(sanitizeRecord) : [];
-        } catch (err) {
-          return [];
-        }
+      function getFormChecklistState() {
+        const checks = [];
+        document.querySelectorAll('.chk-standard').forEach(cb => {
+          checks.push({
+            id: cb.dataset.id,
+            label: cb.dataset.label,
+            pass: Boolean(cb.checked)
+          });
+        });
+        return checks;
       }
 
-      function saveLocalRecords() {
-        try {
-          localStorage.setItem(APP_CONFIG.STORAGE_KEY, JSON.stringify(state.records));
-        } catch (err) {
-          showBanner('Gagal menyimpan ke localStorage: ' + err.message, 'err');
-        }
+      function updateFormCalculation() {
+        const checks = getFormChecklistState();
+        const failed = checks.filter(c => !c.pass).map(c => c.label);
+        const jumlahSilang = failed.length;
+        const status = jumlahSilang > 0 ? 'Ada Penyimpangan' : 'Konsisten';
+
+        document.getElementById('calcStatus').textContent = status;
+        document.getElementById('calcSilang').textContent = String(jumlahSilang);
+        document.getElementById('calcMenyimpang').textContent = failed.length ? failed.join(', ') : '-';
       }
 
       function populateDropdowns() {
@@ -853,57 +985,38 @@
         }
 
         if (fTanggal && !fTanggal.value) {
-          fTanggal.value = new Date().toISOString().slice(0, 10);
+          fTanggal.value = formatNowParts().tanggal;
         }
       }
 
-      function switchPage(targetPage) {
-        const validPages = ['dashboard', 'entry', 'analisa', 'karpro', 'laporan'];
-        const pageName = validPages.includes(targetPage) ? targetPage : 'dashboard';
-        state.page = pageName;
+      function switchPage(pageName) {
+        const valid = ['dashboard', 'entry', 'analisa', 'karpro', 'laporan'];
+        const target = valid.includes(pageName) ? pageName : 'dashboard';
+        state.page = target;
 
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.page === pageName);
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.page === target);
         });
-
         document.querySelectorAll('.page-view').forEach(sec => {
-          sec.classList.toggle('hidden', sec.id !== 'page-' + pageName);
+          sec.classList.toggle('hidden', sec.id !== 'page-' + target);
         });
 
-        const headingMap = {
-          dashboard: ['Dashboard Interaktif Konsistensi Proses', 'Ringkasan pemantauan verifikasi lapangan per Blok dan Batch produksi'],
-          entry: ['Entry Verifikasi Konsistensi Proses', 'Input hasil pemeriksaan lapangan per Blok, Batch, dan Karpro'],
-          analisa: ['Analisa Konsistensi & Penyimpangan', 'Evaluasi tingkat kepatuhan standar dan skor cek hasil per blok'],
-          karpro: ['Profile ID Karpro', 'Pantauan performa verifikasi berdasarkan identitas Karpro'],
-          laporan: ['Laporan Verifikasi Proses', 'Daftar lengkap data verifikasi sesuai filter aktif']
-        };
-
-        const hEl = document.getElementById('pageHeading');
-        const sEl = document.getElementById('pageSubheading');
-        if (hEl && headingMap[pageName]) hEl.textContent = headingMap[pageName][0];
-        if (sEl && headingMap[pageName]) sEl.textContent = headingMap[pageName][1];
-
+        closeSidebar();
         renderAll();
       }
 
       function getFilteredRecords() {
         return state.records.filter(r => {
           if (state.filters.blok && state.filters.blok !== 'Semua Blok') {
-            if (String(r.blok).toUpperCase() !== String(state.filters.blok).toUpperCase()) {
-              return false;
-            }
+            if (r.blok !== state.filters.blok) return false;
           }
-          if (state.filters.startDate && r.tanggal < state.filters.startDate) {
-            return false;
-          }
-          if (state.filters.endDate && r.tanggal > state.filters.endDate) {
-            return false;
-          }
+          if (state.filters.startDate && r.tanggal < state.filters.startDate) return false;
+          if (state.filters.endDate && r.tanggal > state.filters.endDate) return false;
           return true;
         });
       }
 
-      function getConsistencyColor(pct, hasData) {
+      function getColor(pct, hasData) {
         if (!hasData) return '#64748b';
         if (pct >= 90) return '#15803d';
         if (pct >= 75) return '#d97706';
@@ -912,76 +1025,88 @@
 
       function renderDashboard(rows) {
         const totalVerif = rows.length;
-        const totalSesuai = rows.reduce((acc, r) => acc + r.item_sesuai, 0);
-        const totalPenyimpangan = rows.reduce((acc, r) => acc + r.item_penyimpangan, 0);
-        const totalItem = totalSesuai + totalPenyimpangan;
-        const konsistensiPct = totalItem > 0 ? Math.round((totalSesuai / totalItem) * 100) : 0;
+        const totalSilang = rows.reduce((s, r) => s + r.jumlah_silang, 0);
+        const totalChecks = rows.reduce((s, r) => {
+          const cLen = (r.detail_json && Array.isArray(r.detail_json.checks) && r.detail_json.checks.length) || getActiveChecklistItems().length;
+          return s + cLen;
+        }, 0);
+        const totalPass = Math.max(0, totalChecks - totalSilang);
+        const pctKonsistensi = totalChecks > 0 ? Math.round((totalPass / totalChecks) * 100) : 0;
 
-        const skorValid = rows.map(r => Number(r.skor_cek)).filter(n => !isNaN(n) && n > 0);
-        const avgSkor = skorValid.length
-          ? (skorValid.reduce((a, b) => a + b, 0) / skorValid.length).toFixed(1)
-          : '-';
-
-        const devByBlock = {};
+        const devByBlok = {};
         rows.forEach(r => {
-          devByBlock[r.blok] = (devByBlock[r.blok] || 0) + r.item_penyimpangan;
+          devByBlok[r.blok] = (devByBlok[r.blok] || 0) + r.jumlah_silang;
         });
 
-        let worstBlock = '-';
-        let maxDev = 0;
-        Object.entries(devByBlock).forEach(([blok, dev]) => {
-          if (dev > maxDev) {
-            maxDev = dev;
-            worstBlock = blok;
+        let worstBlok = '-';
+        let maxSilang = 0;
+        Object.entries(devByBlok).forEach(([blok, silang]) => {
+          if (silang > maxSilang) {
+            maxSilang = silang;
+            worstBlok = blok;
           }
         });
 
         document.getElementById('kpiTotalVerif').textContent = String(totalVerif);
-        document.getElementById('kpiKonsistensi').textContent = (totalItem > 0 ? konsistensiPct : 0) + '%';
-        document.getElementById('kpiPenyimpangan').textContent = String(totalPenyimpangan);
-        document.getElementById('kpiBlokPerhatian').textContent = maxDev > 0 ? `${worstBlock} (${maxDev})` : '-';
-        document.getElementById('avgSkor').textContent = avgSkor;
+        document.getElementById('kpiKonsistensi').textContent = (totalChecks > 0 ? pctKonsistensi : 0) + '%';
+        document.getElementById('kpiPenyimpangan').textContent = String(totalSilang);
+        document.getElementById('kpiBlokPerhatian').textContent = maxSilang > 0 ? `${worstBlok} (${maxSilang})` : '-';
+
+        if (totalVerif > 0) {
+          const avgV = (rows.reduce((s, r) => s + r.skor_visual, 0) / totalVerif).toFixed(1);
+          const avgD = (rows.reduce((s, r) => s + r.skor_dimensi, 0) / totalVerif).toFixed(1);
+          const avgB = (rows.reduce((s, r) => s + r.skor_berat, 0) / totalVerif).toFixed(1);
+          document.getElementById('avgSkor').textContent = `V: ${avgV} · D: ${avgD} · B: ${avgB}`;
+        } else {
+          document.getElementById('avgSkor').textContent = '-';
+        }
 
         const blockGrid = document.getElementById('blockGrid');
         blockGrid.innerHTML = '';
         APP_CONFIG.BLOCKS.forEach(blok => {
           const bRows = rows.filter(r => r.blok === blok);
-          const bSesuai = bRows.reduce((s, r) => s + r.item_sesuai, 0);
-          const bDev = bRows.reduce((s, r) => s + r.item_penyimpangan, 0);
-          const bTotal = bSesuai + bDev;
-          const pct = bTotal > 0 ? Math.round((bSesuai / bTotal) * 100) : 0;
+          const bSilang = bRows.reduce((s, r) => s + r.jumlah_silang, 0);
+          const bTotalChecks = bRows.reduce((s, r) => {
+            const cLen = (r.detail_json && Array.isArray(r.detail_json.checks) && r.detail_json.checks.length) || getActiveChecklistItems().length;
+            return s + cLen;
+          }, 0);
+          const bPass = Math.max(0, bTotalChecks - bSilang);
+          const pct = bTotalChecks > 0 ? Math.round((bPass / bTotalChecks) * 100) : 0;
 
-          const div = document.createElement('div');
-          div.className = 'block-item';
-          div.innerHTML = `
+          const card = document.createElement('div');
+          card.className = 'block-item';
+          card.innerHTML = `
             <div class="block-code">${blok}</div>
-            <div class="block-pct" style="color:${getConsistencyColor(pct, bTotal > 0)}">${bTotal > 0 ? pct + '%' : '-'}</div>
-            <div class="block-meta">✓ ${bSesuai} · ✕ ${bDev}</div>
+            <div class="block-pct" style="color:${getColor(pct, bTotalChecks > 0)}">${bTotalChecks > 0 ? pct + '%' : '-'}</div>
+            <div class="block-meta">✓ ${bPass} · ✕ ${bSilang}</div>
           `;
-          blockGrid.appendChild(div);
+          blockGrid.appendChild(card);
         });
 
         const batchContainer = document.getElementById('batchContainer');
         batchContainer.innerHTML = '';
-        APP_CONFIG.BATCHES.forEach(batchName => {
-          const mRows = rows.filter(r => r.batch === batchName);
-          const mSesuai = mRows.reduce((s, r) => s + r.item_sesuai, 0);
-          const mDev = mRows.reduce((s, r) => s + r.item_penyimpangan, 0);
-          const mTotal = mSesuai + mDev;
-          const pct = mTotal > 0 ? Math.round((mSesuai / mTotal) * 100) : 0;
+        APP_CONFIG.BATCHES.forEach(batchNo => {
+          const mRows = rows.filter(r => r.batch === batchNo);
+          const mSilang = mRows.reduce((s, r) => s + r.jumlah_silang, 0);
+          const mTotalChecks = mRows.reduce((s, r) => {
+            const cLen = (r.detail_json && Array.isArray(r.detail_json.checks) && r.detail_json.checks.length) || getActiveChecklistItems().length;
+            return s + cLen;
+          }, 0);
+          const mPass = Math.max(0, mTotalChecks - mSilang);
+          const pct = mTotalChecks > 0 ? Math.round((mPass / mTotalChecks) * 100) : 0;
 
-          const wrap = document.createElement('div');
-          wrap.className = 'batch-row';
-          wrap.innerHTML = `
+          const div = document.createElement('div');
+          div.className = 'batch-row';
+          div.innerHTML = `
             <div class="batch-head">
-              <span>${batchName} (${mRows.length} data)</span>
-              <span>${mTotal > 0 ? pct + '% (✕ ' + mDev + ')' : '0%'}</span>
+              <span>Batch ${batchNo} (${mRows.length} data)</span>
+              <span>${mTotalChecks > 0 ? pct + '% (✕ ' + mSilang + ')' : '0%'}</span>
             </div>
             <div class="bar-track">
-              <div class="bar-fill" style="width:${pct}%;background:${getConsistencyColor(pct, mTotal > 0)}"></div>
+              <div class="bar-fill" style="width:${pct}%;background:${getColor(pct, mTotalChecks > 0)}"></div>
             </div>
           `;
-          batchContainer.appendChild(wrap);
+          batchContainer.appendChild(div);
         });
       }
 
@@ -991,29 +1116,30 @@
 
         APP_CONFIG.BLOCKS.forEach(blok => {
           const bRows = rows.filter(r => r.blok === blok);
-          const sesuai = bRows.reduce((s, r) => s + r.item_sesuai, 0);
-          const dev = bRows.reduce((s, r) => s + r.item_penyimpangan, 0);
-          const total = sesuai + dev;
-          const pct = total > 0 ? Math.round((sesuai / total) * 100) : 0;
-          const scores = bRows.map(r => r.skor_cek).filter(n => n > 0);
-          const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '-';
+          const konsistenCount = bRows.filter(r => r.jumlah_silang === 0).length;
+          const devCount = bRows.filter(r => r.jumlah_silang > 0).length;
+          const totalSilang = bRows.reduce((s, r) => s + r.jumlah_silang, 0);
 
-          let statusText = 'Belum Ada Data';
-          if (total > 0) {
-            if (pct >= 90 && dev === 0) statusText = 'Sesuai Standar';
-            else if (pct >= 75) statusText = 'Pantau / Pembinaan';
-            else statusText = 'Perlu Perbaikan Segera';
-          }
+          const avgV = bRows.length ? (bRows.reduce((s, r) => s + r.skor_visual, 0) / bRows.length).toFixed(1) : '-';
+          const avgD = bRows.length ? (bRows.reduce((s, r) => s + r.skor_dimensi, 0) / bRows.length).toFixed(1) : '-';
+          const avgB = bRows.length ? (bRows.reduce((s, r) => s + r.skor_berat, 0) / bRows.length).toFixed(1) : '-';
+
+          const temuanSet = new Set();
+          bRows.forEach(r => {
+            if (r.item_menyimpang) {
+              r.item_menyimpang.split(',').map(x => x.trim()).filter(Boolean).forEach(x => temuanSet.add(x));
+            }
+          });
 
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td><strong>${blok}</strong></td>
             <td>${bRows.length}</td>
-            <td>${sesuai}</td>
-            <td>${dev}</td>
-            <td>${total > 0 ? pct + '%' : '-'}</td>
-            <td>${avg}</td>
-            <td>${statusText}</td>
+            <td>${konsistenCount}</td>
+            <td>${devCount}</td>
+            <td>${totalSilang}</td>
+            <td>${bRows.length ? `${avgV} / ${avgD} / ${avgB}` : '-'}</td>
+            <td>${temuanSet.size ? Array.from(temuanSet).join(', ') : '-'}</td>
           `;
           tbody.appendChild(tr);
         });
@@ -1023,43 +1149,20 @@
         const tbody = document.getElementById('karproTableBody');
         tbody.innerHTML = '';
 
-        const map = new Map();
-        rows.forEach(r => {
-          const key = `${r.nik_karpro}__${r.nama_karpro}`;
-          if (!map.has(key)) {
-            map.set(key, {
-              nik: r.nik_karpro,
-              nama: r.nama_karpro,
-              blok: r.blok,
-              count: 0,
-              dev: 0,
-              scores: []
-            });
-          }
-          const item = map.get(key);
-          item.blok = r.blok;
-          item.count += 1;
-          item.dev += r.item_penyimpangan;
-          if (r.skor_cek > 0) item.scores.push(r.skor_cek);
-        });
-
-        if (map.size === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Belum ada data Karpro pada filter ini.</td></tr>';
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Belum ada data verifikasi sesuai filter.</td></tr>';
           return;
         }
 
-        map.forEach(item => {
-          const avg = item.scores.length
-            ? (item.scores.reduce((a, b) => a + b, 0) / item.scores.length).toFixed(1)
-            : '-';
+        rows.forEach(r => {
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td>${item.nik}</td>
-            <td><strong>${item.nama}</strong></td>
-            <td>${item.blok}</td>
-            <td>${item.count}</td>
-            <td>${item.dev}</td>
-            <td>${avg}</td>
+            <td><strong>${r.jabatan}</strong></td>
+            <td>${r.nbk || '-'}</td>
+            <td>${r.blok}</td>
+            <td>Batch ${r.batch}</td>
+            <td>${r.status_konsistensi}</td>
+            <td>${r.jumlah_silang}</td>
           `;
           tbody.appendChild(tr);
         });
@@ -1070,7 +1173,7 @@
         tbody.innerHTML = '';
 
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text-muted)">Tidak ada rekaman verifikasi sesuai filter.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;color:var(--text-muted)">Tidak ada data sesuai filter.</td></tr>';
           return;
         }
 
@@ -1079,14 +1182,15 @@
           tr.innerHTML = `
             <td>${r.id}</td>
             <td>${r.tanggal}</td>
+            <td>${r.jam}</td>
             <td>${r.blok}</td>
+            <td>${r.nbk}</td>
             <td>${r.batch}</td>
             <td>${r.jabatan}</td>
-            <td>${r.nik_karpro}</td>
-            <td>${r.nama_karpro}</td>
-            <td>${r.item_sesuai}</td>
-            <td>${r.item_penyimpangan}</td>
-            <td>${r.skor_cek}</td>
+            <td>${r.status_konsistensi}</td>
+            <td>${r.jumlah_silang}</td>
+            <td>${r.skor_visual} / ${r.skor_dimensi} / ${r.skor_berat}</td>
+            <td>${r.item_menyimpang || '-'}</td>
             <td>${r.catatan}</td>
           `;
           tbody.appendChild(tr);
@@ -1102,27 +1206,54 @@
         renderLaporan(filtered);
       }
 
-      async function handleSyncSheets() {
+      async function syncFromSheets() {
         if (!hasValidEndpoint()) {
           state.syncMode = 'local';
           renderAll();
-          showBanner('WEB_APP_URL belum diisi. Aplikasi berjalan di Mode Lokal (data tersimpan di browser).', 'info');
+          showBanner('WEB_APP_URL belum diisi. Berjalan di Mode Lokal.', 'info');
           return;
         }
 
         try {
-          showBanner('Menyinkronkan data dari Google Sheets...', 'info');
-          const rows = await fetchRecordsFromSheets(state.filters);
-          state.records = rows.map(sanitizeRecord);
+          showBanner('Menarik data dari DB_Verifiaksi...', 'info');
+          const params = new URLSearchParams({
+            sheet: APP_CONFIG.SHEET_NAME,
+            blok: state.filters.blok || 'Semua Blok',
+            startDate: state.filters.startDate || '',
+            endDate: state.filters.endDate || ''
+          });
+          const res = await fetch(`${APP_CONFIG.WEB_APP_URL.trim()}?${params.toString()}`, { cache: 'no-store' });
+          const payload = await res.json();
+          if (!payload || payload.status !== 'ok' || !Array.isArray(payload.data)) {
+            throw new Error((payload && payload.message) || 'Respons tidak valid.');
+          }
+          state.records = payload.data.map(sanitizeRecord);
           state.syncMode = 'sheets';
           saveLocalRecords();
           renderAll();
-          showBanner(`Sinkronisasi berhasil (${state.records.length} data dimuat dari Google Sheets).`, 'ok');
+          showBanner(`Sinkronisasi berhasil (${state.records.length} data dari DB_Verifiaksi).`, 'ok');
         } catch (err) {
           state.syncMode = 'local';
           renderAll();
-          showBanner('Gagal sinkron ke Google Sheets, tetap di Mode Lokal: ' + err.message, 'err');
+          showBanner('Gagal sinkron ke DB_Verifiaksi, tetap di Mode Lokal: ' + err.message, 'err');
         }
+      }
+
+      async function pushRecordToSheets(record) {
+        if (!hasValidEndpoint()) return { ok: false };
+        const res = await fetch(APP_CONFIG.WEB_APP_URL.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            sheet: APP_CONFIG.SHEET_NAME,
+            records: [record]
+          })
+        });
+        const payload = await res.json();
+        if (!payload || payload.status !== 'ok') {
+          throw new Error((payload && payload.message) || 'Gagal kirim ke DB_Verifiaksi.');
+        }
+        return { ok: true };
       }
 
       function exportCsv() {
@@ -1131,32 +1262,36 @@
           showBanner('Tidak ada data untuk diekspor.', 'info');
           return;
         }
-
         const headers = [
-          'id', 'tanggal', 'blok', 'batch', 'jabatan',
-          'nik_karpro', 'nama_karpro', 'item_sesuai',
-          'item_penyimpangan', 'total_item', 'skor_cek', 'catatan'
+          'timestamp_server', 'tanggal', 'jam', 'blok', 'nbk', 'batch', 'jabatan',
+          'status_konsistensi', 'jumlah_silang', 'skor_visual', 'skor_dimensi', 'skor_berat',
+          'item_menyimpang', 'catatan', 'detail_json'
         ];
-
-        const csvLines = [
+        const lines = [
           headers.join(','),
           ...rows.map(r => headers.map(h => {
-            const val = String(r[h] ?? '').replace(/"/g, '""');
-            return `"${val}"`;
+            const val = h === 'detail_json' ? JSON.stringify(r[h]) : String(r[h] ?? '');
+            return `"${val.replace(/"/g, '""')}"`;
           }).join(','))
         ];
-
-        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
-        link.download = `laporan-verifikasi-${new Date().toISOString().slice(0, 10)}.csv`;
+        link.download = `db-verifiaksi-${formatNowParts().tanggal}.csv`;
         link.click();
         URL.revokeObjectURL(link.href);
-        showBanner('File CSV berhasil diunduh.', 'ok');
+        showBanner('CSV berhasil diunduh.', 'ok');
       }
 
-      // 4. EVENT LISTENERS & INISIALISASI
       function bindEvents() {
+        document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+          const sb = document.getElementById('sidebar');
+          if (sb.classList.contains('open')) closeSidebar();
+          else openSidebar();
+        });
+
+        document.getElementById('sidebarBackdrop').addEventListener('click', closeSidebar);
+
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.addEventListener('click', () => switchPage(btn.dataset.page));
         });
@@ -1168,138 +1303,137 @@
             state.role = savedRole;
             roleSelect.value = savedRole;
           }
-          updateRoleAvatar(state.role);
+          updateRoleUI(state.role);
           roleSelect.addEventListener('change', e => {
             state.role = e.target.value;
             localStorage.setItem(APP_CONFIG.ROLE_KEY, state.role);
-            updateRoleAvatar(state.role);
-            showBanner('Jabatan aktif diubah ke: ' + state.role, 'info');
+            updateRoleUI(state.role);
           });
         }
 
-        const filterBlok = document.getElementById('filterBlok');
-        const filterStart = document.getElementById('filterStartDate');
-        const filterEnd = document.getElementById('filterEndDate');
+        document.getElementById('checklistGroupSelect').addEventListener('change', e => {
+          state.checklistGroup = e.target.value;
+          renderChecklistInputs();
+        });
 
-        if (filterBlok) {
-          filterBlok.addEventListener('change', e => {
-            state.filters.blok = e.target.value;
-            renderAll();
-          });
-        }
+        document.getElementById('filterBlok').addEventListener('change', e => {
+          state.filters.blok = e.target.value;
+          renderAll();
+        });
+        document.getElementById('filterStartDate').addEventListener('change', e => {
+          state.filters.startDate = e.target.value;
+          renderAll();
+        });
+        document.getElementById('filterEndDate').addEventListener('change', e => {
+          state.filters.endDate = e.target.value;
+          renderAll();
+        });
 
-        if (filterStart) {
-          filterStart.addEventListener('change', e => {
-            state.filters.startDate = e.target.value;
-            renderAll();
-          });
-        }
+        document.getElementById('btnResetFilter').addEventListener('click', () => {
+          state.filters = { blok: 'Semua Blok', startDate: '', endDate: '' };
+          document.getElementById('filterBlok').value = 'Semua Blok';
+          document.getElementById('filterStartDate').value = '';
+          document.getElementById('filterEndDate').value = '';
+          renderAll();
+        });
 
-        if (filterEnd) {
-          filterEnd.addEventListener('change', e => {
-            state.filters.endDate = e.target.value;
-            renderAll();
-          });
-        }
+        document.getElementById('btnSyncSheets').addEventListener('click', syncFromSheets);
+        document.getElementById('btnQuickInput').addEventListener('click', () => switchPage('entry'));
 
-        const btnReset = document.getElementById('btnResetFilter');
-        if (btnReset) {
-          btnReset.addEventListener('click', () => {
-            state.filters = { blok: 'Semua Blok', startDate: '', endDate: '' };
-            if (filterBlok) filterBlok.value = 'Semua Blok';
-            if (filterStart) filterStart.value = '';
-            if (filterEnd) filterEnd.value = '';
-            renderAll();
-            showBanner('Filter dikembalikan ke semula.', 'info');
-          });
-        }
+        document.getElementById('btnCheckAll').addEventListener('click', () => {
+          document.querySelectorAll('.chk-standard').forEach(cb => { cb.checked = true; });
+          updateFormCalculation();
+        });
 
-        const btnSync = document.getElementById('btnSyncSheets');
-        if (btnSync) {
-          btnSync.addEventListener('click', handleSyncSheets);
-        }
+        document.getElementById('btnUncheckAll').addEventListener('click', () => {
+          document.querySelectorAll('.chk-standard').forEach(cb => { cb.checked = false; });
+          updateFormCalculation();
+        });
 
-        const btnQuickInput = document.getElementById('btnQuickInput');
-        if (btnQuickInput) {
-          btnQuickInput.addEventListener('click', () => switchPage('entry'));
-        }
+        document.getElementById('verifForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const now = formatNowParts();
+          const checks = getFormChecklistState();
+          const failed = checks.filter(c => !c.pass).map(c => c.label);
+          const jumlahSilang = failed.length;
+          const vScore = Number(document.getElementById('fSkorVisual').value) || 8;
+          const dScore = Number(document.getElementById('fSkorDimensi').value) || 8;
+          const bScore = Number(document.getElementById('fSkorBerat').value) || 8;
+          const idVkp = 'VKP-' + Date.now();
+          const rawCatatan = document.getElementById('fCatatan').value.trim();
 
-        const form = document.getElementById('verifForm');
-        if (form) {
-          form.addEventListener('submit', async e => {
-            e.preventDefault();
-            const record = sanitizeRecord({
-              tanggal: document.getElementById('fTanggal').value,
-              blok: document.getElementById('fBlok').value,
-              batch: document.getElementById('fBatch').value,
-              jabatan: state.role,
-              nik_karpro: document.getElementById('fNik').value,
-              nama_karpro: document.getElementById('fNama').value,
-              item_sesuai: document.getElementById('fSesuai').value,
-              item_penyimpangan: document.getElementById('fPenyimpangan').value,
-              skor_cek: document.getElementById('fSkor').value,
-              catatan: document.getElementById('fCatatan').value
-            });
-
-            state.records.unshift(record);
-            saveLocalRecords();
-            renderAll();
-
-            try {
-              const pushed = await pushRecordToSheets(record);
-              if (pushed && pushed.ok) {
-                state.syncMode = 'sheets';
-                updateModeBadge();
-                showBanner(`Data ${record.id} tersimpan dan terkirim ke Google Sheets.`, 'ok');
-              } else {
-                showBanner(`Data ${record.id} tersimpan di Mode Lokal.`, 'ok');
-              }
-            } catch (err) {
-              state.syncMode = 'local';
-              updateModeBadge();
-              showBanner(`Data ${record.id} tersimpan lokal; gagal kirim ke Sheets: ${err.message}`, 'err');
+          const record = sanitizeRecord({
+            id: idVkp,
+            timestamp_server: now.timestamp,
+            tanggal: document.getElementById('fTanggal').value || now.tanggal,
+            jam: now.jam,
+            blok: document.getElementById('fBlok').value,
+            nbk: document.getElementById('fNbk').value,
+            batch: document.getElementById('fBatch').value,
+            jabatan: state.role,
+            status_konsistensi: jumlahSilang > 0 ? 'Ada Penyimpangan' : 'Konsisten',
+            jumlah_silang: jumlahSilang,
+            skor_visual: vScore,
+            skor_dimensi: dScore,
+            skor_berat: bScore,
+            item_menyimpang: failed.join(', '),
+            catatan: rawCatatan || (jumlahSilang === 0 ? 'Semua standar terpenuhi' : failed.join(', ')),
+            detail_json: {
+              id: idVkp,
+              jam: now.jam,
+              checks: checks,
+              scores: { visual: vScore, dimensi: dScore, berat: bScore }
             }
-
-            document.getElementById('fNik').value = '';
-            document.getElementById('fNama').value = '';
-            document.getElementById('fCatatan').value = '';
           });
-        }
 
-        const btnClear = document.getElementById('btnClearForm');
-        if (btnClear && form) {
-          btnClear.addEventListener('click', () => {
-            form.reset();
-            document.getElementById('fTanggal').value = new Date().toISOString().slice(0, 10);
-            document.getElementById('fSkor').value = '8';
-            document.getElementById('fSesuai').value = '10';
-            document.getElementById('fPenyimpangan').value = '0';
-          });
-        }
+          state.records.unshift(record);
+          saveLocalRecords();
+          renderAll();
 
-        const btnExport = document.getElementById('btnExportCsv');
-        if (btnExport) {
-          btnExport.addEventListener('click', exportCsv);
-        }
+          try {
+            const pushed = await pushRecordToSheets(record);
+            if (pushed && pushed.ok) {
+              state.syncMode = 'sheets';
+              updateModeBadge();
+              showBanner(`Verifikasi ${record.id} tersimpan & terkirim ke DB_Verifiaksi.`, 'ok');
+            } else {
+              showBanner(`Verifikasi ${record.id} tersimpan di Mode Lokal.`, 'ok');
+            }
+          } catch (err) {
+            state.syncMode = 'local';
+            updateModeBadge();
+            showBanner(`Verifikasi ${record.id} tersimpan lokal; gagal kirim ke DB_Verifiaksi: ${err.message}`, 'err');
+          }
+        });
 
-        const btnResetLocal = document.getElementById('btnResetLocalData');
-        if (btnResetLocal) {
-          btnResetLocal.addEventListener('click', () => {
-            state.records = [];
-            saveLocalRecords();
-            renderAll();
-            showBanner('Seluruh data lokal pada browser telah direset.', 'info');
-          });
-        }
+        document.getElementById('btnClearForm').addEventListener('click', () => {
+          document.getElementById('fNbk').value = '';
+          document.getElementById('fCatatan').value = '';
+          document.getElementById('fSkorVisual').value = '8';
+          document.getElementById('fSkorDimensi').value = '8';
+          document.getElementById('fSkorBerat').value = '8';
+          document.querySelectorAll('.chk-standard').forEach(cb => { cb.checked = true; });
+          updateFormCalculation();
+        });
+
+        document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+
+        document.getElementById('btnResetLocalData').addEventListener('click', () => {
+          state.records = [];
+          saveLocalRecords();
+          renderAll();
+          showBanner('Data lokal dihapus.', 'info');
+        });
       }
 
       document.addEventListener('DOMContentLoaded', () => {
         populateDropdowns();
+        renderChecklistInputs();
         state.records = loadLocalRecords();
         bindEvents();
         switchPage('dashboard');
         if (hasValidEndpoint()) {
-          handleSyncSheets();
+          syncFromSheets();
         }
       });
     })();
