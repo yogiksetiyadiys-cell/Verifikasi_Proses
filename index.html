@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta name="description" content="Aplikasi Progressive Web App Verifikasi Teknis Proses Produksi SKT (Konsistensi Proses)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Konsistensi" />
+  <link id="pwaManifestLink" rel="manifest" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" />
   <title>KONSISTENSI PROSES — Verifikasi Teknis Produksi SKT</title>
 
   <!-- Tailwind CSS -->
@@ -215,6 +222,14 @@
 
       <!-- Active PIC Pill Badge -->
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnInstallApp" onclick="triggerInstallApp()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition" title="Instal Aplikasi ke HP / Perangkat">
+          <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
+          <span>Instal App</span>
+        </button>
+        <button type="button" onclick="openInstallGuideModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold transition" title="Panduan Instal di HP Android & iOS">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span class="hidden md:inline">Panduan HP</span>
+        </button>
         <div class="flex items-center gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-xl border border-slate-700 shadow-xs">
           <div class="w-6 h-6 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center" id="topbarPicAvatar">MD</div>
           <div class="text-left leading-tight">
@@ -629,40 +644,78 @@
       <!-- VIEW 4: PENGATURAN & INTEGRASI DB (GOOGLE SHEETS / JSON / CSV)    -->
       <!-- ================================================================= -->
       <section id="view-settings" class="app-view hidden space-y-6">
+        <!-- PWA Install & Offline Status Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img id="settingsAppIconPreview" alt="Ikon Aplikasi Konsistensi Proses" class="w-12 h-12 rounded-2xl border border-slate-200 shadow-xs shrink-0" />
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Status Instalasi PWA &amp; Mode Offline (HP / Desktop)</h3>
+                <p class="text-xs text-slate-500">Manifest (<code class="font-mono bg-slate-100 px-1 rounded">Konsistensi</code>), Ikon 192/512px, &amp; Service Worker aktif</p>
+              </div>
+            </div>
+            <span id="pwaInstallStatusBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 self-start">Memeriksa Status...</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500 font-semibold">Mode Tampilan</div>
+              <div id="pwaDisplayModeLabel" class="font-mono font-extrabold text-slate-900 mt-0.5">Browser Tab</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500 font-semibold">Service Worker</div>
+              <div id="pwaSwStatusLabel" class="font-mono font-extrabold text-slate-900 mt-0.5">Menginisialisasi...</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-slate-500 font-semibold">URL GitHub Pages Target</div>
+              <div class="font-mono font-bold text-emerald-700 truncate mt-0.5" title="https://yogiksetiyadiys-cell.github.io/Verifikasi_Proses/">yogiksetiyadiys-cell.github.io/Verifikasi_Proses/</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="btnSettingsInstallApp" onclick="triggerInstallApp()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+              <i data-lucide="download" class="w-4 h-4"></i> Instal Aplikasi di Perangkat Ini
+            </button>
+            <button type="button" onclick="openInstallGuideModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+              <i data-lucide="smartphone" class="w-4 h-4"></i> Cara Instal di HP (Android &amp; iPhone)
+            </button>
+          </div>
+        </div>
+
+        <!-- Google Sheets DB_VERIFIKASI Sync Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">Integrasi Google Sheets (DB_VERIFIKASI)</h3>
-              <p class="text-xs text-slate-500">Hubungkan aplikasi ini ke Google Apps Script Web App (<code class="font-mono bg-slate-100 px-1 rounded">/exec</code>) untuk sinkronisasi 2 arah</p>
+              <p class="text-xs text-slate-500">Hubungkan URL Web App Google Apps Script untuk sinkronisasi otomatis ke spreadsheet</p>
             </div>
-            <span id="settingsConnectionBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800">Mode Lokal</span>
+            <span id="settingsConnectionBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start">Mode Lokal</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="md:col-span-2">
-              <label for="gasWebAppUrl" class="block text-xs font-bold text-slate-700 mb-1">URL Google Apps Script Web App (/exec)</label>
-              <input type="url" id="gasWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white focus:outline-none focus:border-emerald-500" />
+              <label for="gasWebAppUrl" class="block text-xs font-bold text-slate-700 mb-1">URL Google Apps Script Web App</label>
+              <input type="url" id="gasWebAppUrl" placeholder="https://script.google.com/macros/s/.../exec" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
             </div>
             <div>
-              <label for="gasTargetSheet" class="block text-xs font-bold text-slate-700 mb-1">Nama Sheet Target</label>
-              <input type="text" id="gasTargetSheet" value="Verifikasi" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500" />
+              <label for="gasTargetSheet" class="block text-xs font-bold text-slate-700 mb-1">Nama Tab Sheet</label>
+              <input type="text" id="gasTargetSheet" value="Verifikasi" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-2.5 pt-2">
+          <div class="flex flex-wrap gap-2.5">
             <button type="button" onclick="saveGasSettings()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-              <i data-lucide="save" class="w-4 h-4"></i> Simpan Konfigurasi
+              <i data-lucide="save" class="w-4 h-4"></i> Simpan Pengaturan GAS
             </button>
-            <button type="button" onclick="syncWithGoogleSheets()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Tarik &amp; Sinkron Data Sekarang
+            <button type="button" onclick="syncWithGoogleSheets()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+              <i data-lucide="download-cloud" class="w-4 h-4"></i> Tarik Data dari Sheets
             </button>
-            <button type="button" onclick="pushAllLocalToSheets()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">
+            <button type="button" onclick="pushAllLocalToSheets()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold">
               <i data-lucide="upload-cloud" class="w-4 h-4"></i> Kirim Semua Data Lokal ke Sheets
             </button>
           </div>
         </div>
 
-        <!-- Backup JSON / CSV & Reset Sample -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
           <div>
             <h3 class="text-base font-extrabold text-slate-900">Cadangan Data Lokal (JSON / CSV) &amp; Reset</h3>
@@ -691,160 +744,181 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- FLOATING ACTION BUTTON (FAB) MENU ENTRY - FIXED BOTTOM CENTER         -->
+  <!-- FLOATING ACTION BUTTON: MENU ENTRY (BAWAH TENGAH LAYAR SELALU MUNCUL) -->
   <!-- ===================================================================== -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 no-print">
-    <button type="button" onclick="openEntryModal()" class="group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-sm px-6 py-3.5 rounded-full shadow-xl shadow-emerald-900/30 border-2 border-white transition-all">
-      <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
-        <i data-lucide="clipboard-plus" class="w-4 h-4"></i>
-      </span>
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 lg:left-[calc(50%+9rem)] z-40 no-print">
+    <button type="button" onclick="openEntryModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-extrabold text-sm shadow-xl shadow-emerald-900/30 border-2 border-white transition">
+      <i data-lucide="plus-circle" class="w-5 h-5"></i>
       <span>ENTRY VERIFIKASI</span>
     </button>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL / PAGE FORM ENTRY VERIFIKASI TEKNIS PROSES                      -->
+  <!-- MODAL FORM ENTRY VERIFIKASI PROSES                                    -->
   <!-- ===================================================================== -->
   <div id="entryModal" class="fixed inset-0 z-[70] hidden bg-slate-900/75 backdrop-blur-xs overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
-    <div class="min-h-screen px-3 py-4 sm:p-6 flex items-start justify-center">
-      <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
-
+    <div class="min-h-screen px-3 sm:px-4 py-6 flex items-center justify-center">
+      <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         <!-- Modal Header -->
-        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
-              <i data-lucide="clipboard-check" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h3 id="entryModalTitle" class="font-extrabold text-base leading-tight">ENTRY VERIFIKASI TEKNIS PROSES</h3>
-              <p class="text-[11px] text-slate-400">Metode 2 Tombol: Centang (✓ Sesuai) / Silang (✕ Menyimpang)</p>
-            </div>
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <h3 id="entryModalTitle" class="font-extrabold text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-400"></i>
+              <span>Entry Verifikasi Teknis Proses</span>
+            </h3>
+            <p id="modalPicSummary" class="text-[11px] text-emerald-400 font-medium mt-0.5">Mandor — Budi Santoso (Blok A01 / Wilayah 1)</p>
           </div>
           <button type="button" onclick="closeEntryModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white" aria-label="Tutup Form">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
 
-        <!-- Identitas PIC Aktif Banner -->
-        <div class="bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 text-amber-900 font-bold">
-            <i data-lucide="badge-check" class="w-4 h-4 text-amber-600 shrink-0"></i>
-            <span>PIC Verifikasi: <span id="modalPicSummary" class="underline">Mandor - Budi Santoso (Blok A01 / Wil. 1)</span></span>
-          </div>
-          <button type="button" onclick="closeEntryModal(); toggleSidebar(true);" class="text-amber-800 hover:text-amber-950 font-bold underline">Ganti PIC</button>
-        </div>
-
-        <form id="entryVerificationForm" class="p-5 space-y-5">
+        <!-- Modal Body Form -->
+        <form id="entryVerificationForm" class="p-4 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
           <!-- Tanggal, Blok, NBK -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="entryTanggal" class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
-              <input type="date" id="entryTanggal" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white focus:outline-none focus:border-emerald-500" />
+              <input type="date" id="entryTanggal" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
             </div>
-
             <div>
               <label for="entryBlok" class="block text-xs font-bold text-slate-700 mb-1">Blok (A01 s/d A13)</label>
               <select id="entryBlok" required class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-bold bg-white focus:outline-none focus:border-emerald-500"></select>
             </div>
-
             <div>
-              <label for="entryNbk" class="block text-xs font-bold text-slate-700 mb-1">NBK (Numeric)</label>
-              <input type="text" id="entryNbk" inputmode="numeric" pattern="[0-9]*" required placeholder="Contoh: 12" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-mono font-bold bg-white focus:outline-none focus:border-emerald-500" />
+              <label for="entryNbk" class="block text-xs font-bold text-slate-700 mb-1">NBK (Numerik)</label>
+              <input type="text" id="entryNbk" inputmode="numeric" pattern="[0-9]+" required placeholder="Contoh: 20" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-mono font-bold bg-white focus:outline-none focus:border-emerald-500" />
             </div>
           </div>
 
           <!-- Batch by Choice (1, 2, 3, 4) -->
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Batch (Batch by Choice)</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="radiogroup" aria-label="Pilih Batch">
-              <button type="button" onclick="selectEntryBatch(1)" data-batch-btn="1" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-xs transition">
-                Batch 1 <span class="block text-[10px] font-normal opacity-90">Awal Proses</span>
-              </button>
-              <button type="button" onclick="selectEntryBatch(2)" data-batch-btn="2" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">
-                Batch 2 <span class="block text-[10px] font-normal text-slate-500">Proses + Kebersihan</span>
-              </button>
-              <button type="button" onclick="selectEntryBatch(3)" data-batch-btn="3" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">
-                Batch 3 <span class="block text-[10px] font-normal text-slate-500">Lorot + Proses</span>
-              </button>
-              <button type="button" onclick="selectEntryBatch(4)" data-batch-btn="4" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">
-                Batch 4 <span class="block text-[10px] font-normal text-slate-500">Proses + Kebersihan</span>
-              </button>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Batch by Choice (1, 2, 3, 4)</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" data-batch-btn="1" onclick="selectEntryBatch(1)" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-xs transition">Batch 1</button>
+              <button type="button" data-batch-btn="2" onclick="selectEntryBatch(2)" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">Batch 2</button>
+              <button type="button" data-batch-btn="3" onclick="selectEntryBatch(3)" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">Batch 3</button>
+              <button type="button" data-batch-btn="4" onclick="selectEntryBatch(4)" class="batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition">Batch 4</button>
             </div>
           </div>
 
-          <!-- Quick Action Set All Check -->
-          <div class="flex items-center justify-between bg-slate-100 px-3.5 py-2.5 rounded-xl border border-slate-200">
-            <span class="text-xs font-bold text-slate-700" id="batchChecklistTitle">Master List Verifikasi — Batch 1 (Awal Proses)</span>
-            <button type="button" onclick="setAllCurrentBatchPass()" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 underline">
-              Centang Semua (✓)
-            </button>
-          </div>
-
-          <!-- Dynamic Checklist Items Container -->
-          <div id="dynamicBatchChecklist" class="space-y-2.5"></div>
-
-          <!-- Cek Hasil (3 Cell Sejajar Satu Baris: Visual, Dimensi, Berat dropdown 1-10) -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <div class="flex items-center justify-between mb-2.5">
-              <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
-                <i data-lucide="sliders" class="w-4 h-4 text-emerald-600"></i> Cek Hasil (Skor 1 – 10)
-              </span>
-              <span class="text-[11px] text-slate-500">3 Cell Sejajar</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-              <div>
-                <label for="scoreVisual" class="block text-xs font-bold text-slate-700 mb-1 text-center">Visual</label>
-                <select id="scoreVisual" class="w-full border border-slate-300 rounded-xl px-2 py-2.5 text-sm font-mono font-extrabold text-center bg-white focus:outline-none focus:border-emerald-500"></select>
-              </div>
-              <div>
-                <label for="scoreDimensi" class="block text-xs font-bold text-slate-700 mb-1 text-center">Dimensi</label>
-                <select id="scoreDimensi" class="w-full border border-slate-300 rounded-xl px-2 py-2.5 text-sm font-mono font-extrabold text-center bg-white focus:outline-none focus:border-emerald-500"></select>
-              </div>
-              <div>
-                <label for="scoreBerat" class="block text-xs font-bold text-slate-700 mb-1 text-center">Berat</label>
-                <select id="scoreBerat" class="w-full border border-slate-300 rounded-xl px-2 py-2.5 text-sm font-mono font-extrabold text-center bg-white focus:outline-none focus:border-emerald-500"></select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kebersihan Section (Hanya muncul untuk Batch 2, 3, 4) -->
-          <div id="kebersihanSection" class="hidden bg-emerald-50/50 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+          <!-- Master List Verifikasi per Batch -->
+          <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-emerald-900 uppercase tracking-wide flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i> Kebersihan (3 Sub Kategori)
-              </span>
-              <span class="text-[11px] text-emerald-700 font-semibold">Centang / Silang</span>
+              <h4 id="batchChecklistTitle" class="text-xs sm:text-sm font-extrabold text-slate-900">Master List Verifikasi — Batch 1 (Awal Proses)</h4>
+              <button type="button" onclick="setAllCurrentBatchPass()" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 underline">Centang Semua (✓)</button>
             </div>
+            <div id="dynamicBatchChecklist" class="space-y-2"></div>
+          </div>
+
+          <!-- Cek Hasil (3 Cell Sejajar Satu Baris: Visual, Dimensi, Berat 1-10) -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Cek Hasil (Skala 1 – 10)</h4>
+              <span class="text-[11px] text-slate-500">3 cell sejajar</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label for="scoreVisual" class="block text-xs font-bold text-slate-700 mb-1">Visual</label>
+                <select id="scoreVisual" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-extrabold bg-white focus:outline-none focus:border-emerald-500"></select>
+              </div>
+              <div>
+                <label for="scoreDimensi" class="block text-xs font-bold text-slate-700 mb-1">Dimensi</label>
+                <select id="scoreDimensi" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-extrabold bg-white focus:outline-none focus:border-emerald-500"></select>
+              </div>
+              <div>
+                <label for="scoreBerat" class="block text-xs font-bold text-slate-700 mb-1">Berat</label>
+                <select id="scoreBerat" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-extrabold bg-white focus:outline-none focus:border-emerald-500"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kebersihan (Muncul untuk Batch 2, 3, 4: Lop, Batukan, Ban Giling) -->
+          <div id="kebersihanSection" class="hidden space-y-2.5">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Kebersihan (Lop, Batukan &amp; Ban Giling)</h4>
             <div id="kebersihanChecklist" class="space-y-2"></div>
           </div>
 
-          <!-- Catatan -->
+          <!-- Catatan Tambahan -->
           <div>
-            <label for="entryCatatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan (Opsional — otomatis terisi daftar item menyimpang jika kosong)</label>
-            <input type="text" id="entryCatatan" placeholder="Contoh: Perlu penyetelan ulang tarikan stang..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
+            <label for="entryCatatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="entryCatatan" placeholder="Keterangan tambahan lapangan jika ada..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-500" />
           </div>
 
-          <!-- Live Calculation Summary Box -->
+          <!-- Live Calculation Banner -->
           <div id="entryLiveSummary" class="rounded-xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-emerald-50 border-emerald-200">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
               <span id="liveStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-              <span class="text-xs font-extrabold text-slate-900">Status Otomatis: <span id="liveStatusText" class="text-emerald-700">Konsisten</span></span>
+              <span>Status: <span id="liveStatusText" class="text-emerald-700">Konsisten</span></span>
             </div>
             <div class="text-xs font-mono font-bold text-slate-700">
               Jumlah Silang (✕): <span id="liveSilangCount" class="text-red-600">0</span>
             </div>
           </div>
 
-          <!-- Submit Buttons -->
-          <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
-            <button type="button" onclick="closeEntryModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-100">
-              Batal
-            </button>
-            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md">
-              <i data-lucide="check-circle" class="w-4 h-4"></i> Simpan Verifikasi
+          <!-- Form Action Buttons -->
+          <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold">Batal</button>
+            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>Simpan Verifikasi</span>
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PANDUAN INSTAL PWA DI HP (ANDROID & IOS SAFARI)                 -->
+  <!-- ===================================================================== -->
+  <div id="installGuideModal" class="fixed inset-0 z-[80] hidden bg-slate-900/75 backdrop-blur-xs overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+    <div class="min-h-screen px-4 py-6 flex items-center justify-center">
+      <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400"></i>
+            <h3 id="installGuideTitle" class="font-extrabold text-sm sm:text-base">Instal KONSISTENSI PROSES di HP</h3>
+          </div>
+          <button type="button" onclick="closeInstallGuideModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white" aria-label="Tutup Panduan">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4 text-xs sm:text-sm text-slate-700">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5">
+            <div class="font-extrabold text-emerald-900 flex items-center gap-1.5">
+              <span>Android (Chrome / Edge / Samsung Internet)</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-emerald-950">
+              <li>Buka tautan HTTPS (<span class="font-mono">https://yogiksetiyadiys-cell.github.io/Verifikasi_Proses/</span>).</li>
+              <li>Ketuk tombol <strong>Instal App</strong> di atas atau ketuk menu <strong>⋮ (titik tiga)</strong> di pojok kanan atas browser.</li>
+              <li>Pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke Layar utama</strong>, lalu konfirmasi <strong>Instal</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-extrabold text-slate-900">iPhone / iPad (Safari iOS)</div>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-slate-700">
+              <li>Buka halaman ini menggunakan <strong>Safari</strong> melalui koneksi HTTPS.</li>
+              <li>Ketuk ikon <strong>Share</strong> (kotak dengan panah ke atas) di bagian bawah/atas layar.</li>
+              <li>Gulir ke bawah dan pilih <strong>Add to Home Screen</strong> (<em>Tambah ke Layar Utama</em>), lalu ketuk <strong>Add</strong>.</li>
+            </ol>
+          </div>
+
+          <p class="text-[11px] text-slate-500">
+            Catatan: Jika dibuka langsung dari file lokal (<code class="font-mono">file://</code>), beberapa browser memblokir Service Worker / prompt otomatis. Gunakan hosting HTTPS seperti GitHub Pages untuk pengalaman instalasi penuh.
+          </p>
+
+          <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" id="btnModalInstallNow" onclick="triggerInstallApp()" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
+              Instal Sekarang
+            </button>
+            <button type="button" onclick="closeInstallGuideModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+              Mengerti
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -859,26 +933,26 @@
     const BLOCKS = ['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13'];
 
     const STORAGE_KEYS = {
-      EMPLOYEES: 'kp_skt_employees_v1',
-      RECORDS: 'kp_skt_records_v1',
-      PIC_STATE: 'kp_skt_pic_state_v1',
-      GAS_CONFIG: 'kp_skt_gas_config_v1'
+      EMPLOYEES: 'kp_pwa_employees_v1',
+      RECORDS: 'kp_pwa_records_v1',
+      PIC_STATE: 'kp_pwa_pic_state_v1',
+      GAS_CONFIG: 'kp_pwa_gas_config_v1'
     };
 
-    // Definisi Master List Verifikasi per Batch persis sesuai spesifikasi
     const BATCH_CONFIG = {
       1: {
         title: 'Batch 1 (Awal Proses)',
+        hasKebersihan: false,
         items: [
           { id: 'cek_timbangan', label: 'Cek timbangan' },
           { id: 'setting', label: 'Setting' },
           { id: 'garis_bantu', label: 'Garis bantu' },
           { id: 'm_jumputan', label: 'M. Jumputan' }
-        ],
-        hasKebersihan: false
+        ]
       },
       2: {
         title: 'Batch 2',
+        hasKebersihan: true,
         items: [
           { id: 'urap_jumputan', label: 'Urap & jumputan' },
           { id: 'perataan', label: 'Perataan' },
@@ -888,11 +962,11 @@
           { id: 'pesutan', label: 'Pesutan' },
           { id: 'genggam_5btg', label: 'Genggam <5btg' },
           { id: 'timbangan_rbt', label: 'Timbangan rbt' }
-        ],
-        hasKebersihan: true
+        ]
       },
       3: {
         title: 'Batch 3',
+        hasKebersihan: true,
         items: [
           { id: 'lorot_setting', label: 'Lorot dan Setting' },
           { id: 'urap_jumputan', label: 'Urap & jumputan' },
@@ -903,11 +977,11 @@
           { id: 'pesutan', label: 'Pesutan' },
           { id: 'genggam_5btg', label: 'Genggam <5btg' },
           { id: 'timbangan_rbt', label: 'Timbangan rbt' }
-        ],
-        hasKebersihan: true
+        ]
       },
       4: {
         title: 'Batch 4',
+        hasKebersihan: true,
         items: [
           { id: 'urap_jumputan', label: 'Urap & jumputan' },
           { id: 'perataan', label: 'Perataan' },
@@ -917,59 +991,269 @@
           { id: 'pesutan', label: 'Pesutan' },
           { id: 'genggam_5btg', label: 'Genggam <5btg' },
           { id: 'timbangan_rbt', label: 'Timbangan rbt' }
-        ],
-        hasKebersihan: true
+        ]
       }
     };
 
     const KEBERSIHAN_SUBITEMS = [
-      { id: 'kebersihan_lop', label: 'Kebersihan - Lop', shortLabel: 'Lop' },
-      { id: 'kebersihan_batukan', label: 'Kebersihan - Batukan', shortLabel: 'Batukan' },
-      { id: 'kebersihan_ban_giling', label: 'Kebersihan - Ban Giling', shortLabel: 'Ban Giling' }
+      { id: 'kebersihan_lop', shortLabel: 'Lop', label: 'Kebersihan - Lop' },
+      { id: 'kebersihan_batukan', shortLabel: 'Batukan', label: 'Kebersihan - Batukan' },
+      { id: 'kebersihan_ban_giling', shortLabel: 'Ban Giling', label: 'Kebersihan - Ban Giling' }
     ];
 
-    // Pre-populate Master Data Karyawan realistis (A01-A13, Wilayah 1, 2, 3)
     const INITIAL_EMPLOYEES = [
       { id: 'EMP-01', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1' },
       { id: 'EMP-02', jabatan: 'Mandor', nama: 'Slamet Riyadi', blok: 'A02', wilayah: '1' },
-      { id: 'EMP-03', jabatan: 'Mandor', nama: 'Agus Setiawan', blok: 'A03', wilayah: '1' },
-      { id: 'EMP-04', jabatan: 'Mandor', nama: 'Hendra Wijaya', blok: 'A04', wilayah: '1' },
-      { id: 'EMP-05', jabatan: 'Mandor', nama: 'Eko Prasetyo', blok: 'A05', wilayah: '2' },
-      { id: 'EMP-06', jabatan: 'Mandor', nama: 'Dedi Kurniawan', blok: 'A06', wilayah: '2' },
-      { id: 'EMP-07', jabatan: 'Mandor', nama: 'Rudi Hartono', blok: 'A07', wilayah: '2' },
-      { id: 'EMP-08', jabatan: 'Mandor', nama: 'Joko Susilo', blok: 'A08', wilayah: '2' },
-      { id: 'EMP-09', jabatan: 'Mandor', nama: 'Bambang Pamungkas', blok: 'A09', wilayah: '3' },
-      { id: 'EMP-10', jabatan: 'Mandor', nama: 'Wahyu Hidayat', blok: 'A10', wilayah: '3' },
-      { id: 'EMP-11', jabatan: 'Mandor', nama: 'Andi Saputra', blok: 'A11', wilayah: '3' },
-      { id: 'EMP-12', jabatan: 'Mandor', nama: 'Surya Permana', blok: 'A12', wilayah: '3' },
-      { id: 'EMP-13', jabatan: 'Mandor', nama: 'Fajar Nugroho', blok: 'A13', wilayah: '3' },
-      { id: 'EMP-14', jabatan: 'Kaur', nama: 'Rina Marlina', blok: 'A01', wilayah: '1' },
-      { id: 'EMP-15', jabatan: 'Kaur', nama: 'Dewi Sartika', blok: 'A02', wilayah: '1' },
-      { id: 'EMP-16', jabatan: 'Kaur', nama: 'Siti Aminah', blok: 'A05', wilayah: '2' },
-      { id: 'EMP-17', jabatan: 'Kaur', nama: 'Sri Wahyuni', blok: 'A06', wilayah: '2' },
-      { id: 'EMP-18', jabatan: 'Kaur', nama: 'Nurul Hidayah', blok: 'A10', wilayah: '3' },
-      { id: 'EMP-19', jabatan: 'Kasi', nama: 'Yogik Setiyadi', blok: 'Semua Blok', wilayah: '1' },
-      { id: 'EMP-20', jabatan: 'Kasi', nama: 'Heri Kuswanto', blok: 'Semua Blok', wilayah: '2' },
-      { id: 'EMP-21', jabatan: 'Auditor', nama: 'Ratna Sari (QA)', blok: 'Semua Blok', wilayah: '1' },
-      { id: 'EMP-22', jabatan: 'Auditor', nama: 'Dimas Pratama (Audit)', blok: 'Semua Blok', wilayah: '2' }
+      { id: 'EMP-03', jabatan: 'Kaur', nama: 'Dewi Sartika', blok: 'A02', wilayah: '1' },
+      { id: 'EMP-04', jabatan: 'Mandor', nama: 'Agus Setiawan', blok: 'A03', wilayah: '1' },
+      { id: 'EMP-05', jabatan: 'Mandor', nama: 'Hendra Wijaya', blok: 'A04', wilayah: '1' },
+      { id: 'EMP-06', jabatan: 'Kaur', nama: 'Siti Aminah', blok: 'A05', wilayah: '2' },
+      { id: 'EMP-07', jabatan: 'Mandor', nama: 'Dedi Kurniawan', blok: 'A06', wilayah: '2' },
+      { id: 'EMP-08', jabatan: 'Kaur', nama: 'Sri Wahyuni', blok: 'A06', wilayah: '2' },
+      { id: 'EMP-09', jabatan: 'Mandor', nama: 'Rudi Hartono', blok: 'A07', wilayah: '2' },
+      { id: 'EMP-10', jabatan: 'Mandor', nama: 'Eko Prasetyo', blok: 'A08', wilayah: '2' },
+      { id: 'EMP-11', jabatan: 'Mandor', nama: 'Bambang Pamungkas', blok: 'A09', wilayah: '3' },
+      { id: 'EMP-12', jabatan: 'Kaur', nama: 'Nurul Hidayah', blok: 'A10', wilayah: '3' },
+      { id: 'EMP-13', jabatan: 'Mandor', nama: 'Andi Saputra', blok: 'A11', wilayah: '3' },
+      { id: 'EMP-14', jabatan: 'Mandor', nama: 'Yusuf Maulana', blok: 'A12', wilayah: '3' },
+      { id: 'EMP-15', jabatan: 'Mandor', nama: 'Wahyu Nugroho', blok: 'A13', wilayah: '3' },
+      { id: 'EMP-16', jabatan: 'Kasi', nama: 'Ir. Gunawan Wibisono', blok: 'Semua Blok', wilayah: '1' },
+      { id: 'EMP-17', jabatan: 'Auditor', nama: 'Rina Marlina, S.T.', blok: 'Semua Blok', wilayah: '1' }
     ];
 
-    // Pre-load 9 Sample Data Aktual dari DB_Verifiaksi (2026-12-04 s/d 2026-12-06) + Data Multi-Periode untuk Trend
+    let deferredInstallPrompt = null;
+
+    // Generate custom industrial KP verification icon via Canvas as PNG Data URL
+    function generateAppIconDataUrl(size = 512) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const r = Math.round(size * 0.22);
+        // Rounded rect background (#1e293b)
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner emerald ring
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = Math.max(4, Math.round(size * 0.035));
+        ctx.strokeRect(size * 0.11, size * 0.11, size * 0.78, size * 0.78);
+
+        // KP monogram
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${Math.round(size * 0.34)}px Inter, Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('KP', size * 0.5, size * 0.45);
+
+        // Check badge accent bar
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(size * 0.24, size * 0.71, size * 0.52, Math.max(6, Math.round(size * 0.06)));
+
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setupPWAFeatures() {
+      const icon192 = generateAppIconDataUrl(192);
+      const icon512 = generateAppIconDataUrl(512);
+
+      const previewImg = document.getElementById('settingsAppIconPreview');
+      if (previewImg && icon192) {
+        previewImg.src = icon192;
+      }
+
+      const appleIconLink = document.getElementById('appleTouchIconLink');
+      if (appleIconLink && icon192) {
+        appleIconLink.href = icon192;
+      }
+
+      // Dynamic Web App Manifest via Blob URL
+      const manifestLink = document.getElementById('pwaManifestLink');
+      if (manifestLink) {
+        const icons = [];
+        if (icon192) {
+          icons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
+        }
+        if (icon512) {
+          icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+        }
+        const manifestObj = {
+          name: 'Konsistensi Proses',
+          short_name: 'Konsistensi',
+          description: 'Verifikasi Teknis Proses Produksi SKT (Batch 1–4, Blok A01–A13)',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          theme_color: '#1e293b',
+          background_color: '#f8fafc',
+          icons
+        };
+        try {
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          manifestLink.href = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+
+      updatePWAStatusUI();
+
+      // Service Worker registration via Blob URL (only on http/https origins)
+      const swStatusEl = document.getElementById('pwaSwStatusLabel');
+      const isHttpOrigin = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+      if ('serviceWorker' in navigator && isHttpOrigin) {
+        const swCode = `
+          const CACHE_NAME = 'konsistensi-proses-pwa-v1';
+          self.addEventListener('install', (event) => {
+            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+            );
+          });
+          self.addEventListener('activate', (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) => Promise.all(
+                keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+              )).then(() => self.clients.claim())
+            );
+          });
+          self.addEventListener('fetch', (event) => {
+            if (event.request.method !== 'GET') return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                return cached || fetch(event.request).then((res) => {
+                  const copy = res.clone();
+                  caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                  return res;
+                }).catch(() => cached);
+              })
+            );
+          });
+        `;
+        try {
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: './' })
+            .then(() => {
+              if (swStatusEl) swStatusEl.textContent = 'Aktif (Cache Siap)';
+            })
+            .catch(() => {
+              if (swStatusEl) swStatusEl.textContent = 'Mode Lokal / Terbatas';
+            });
+        } catch (e) {
+          if (swStatusEl) swStatusEl.textContent = 'Tidak Tersedia';
+        }
+      } else if (swStatusEl) {
+        swStatusEl.textContent = isHttpOrigin ? 'Tidak Didukung Browser' : 'Mode File Lokal (HTTPS untuk SW)';
+      }
+    }
+
+    function isStandaloneMode() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    function updatePWAStatusUI() {
+      const badge = document.getElementById('pwaInstallStatusBadge');
+      const modeLbl = document.getElementById('pwaDisplayModeLabel');
+      const topBtn = document.getElementById('btnInstallApp');
+      const modalBtn = document.getElementById('btnModalInstallNow');
+
+      if (isStandaloneMode()) {
+        if (modeLbl) modeLbl.textContent = 'Standalone (Terinstal)';
+        if (badge) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+          badge.textContent = 'Terinstal di Perangkat';
+        }
+        if (topBtn) topBtn.classList.add('hidden');
+        if (modalBtn) modalBtn.classList.add('hidden');
+      } else {
+        if (modeLbl) modeLbl.textContent = 'Browser Web';
+        if (deferredInstallPrompt) {
+          if (badge) {
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+            badge.textContent = 'Siap Diinstal (Prompt Tersedia)';
+          }
+          if (topBtn) topBtn.classList.remove('hidden');
+          if (modalBtn) modalBtn.classList.remove('hidden');
+        } else {
+          if (badge) {
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
+            badge.textContent = 'Siap Add to Home Screen';
+          }
+          if (topBtn) topBtn.classList.add('hidden');
+          if (modalBtn) modalBtn.classList.add('hidden');
+        }
+      }
+    }
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Aplikasi Konsistensi Proses sedang diinstal ke HP/perangkat.', 'success');
+        } else {
+          showToast('Instalasi dibatalkan.', 'info');
+        }
+        deferredInstallPrompt = null;
+        updatePWAStatusUI();
+      } else {
+        openInstallGuideModal();
+      }
+    }
+
+    function openInstallGuideModal() {
+      document.getElementById('installGuideModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeInstallGuideModal() {
+      document.getElementById('installGuideModal').classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updatePWAStatusUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updatePWAStatusUI();
+      closeInstallGuideModal();
+      showToast('KONSISTENSI PROSES berhasil diinstal ke layar utama!', 'success');
+    });
+
     function buildSampleRecords() {
-      const makeRec = (id, tanggal, jam, blok, wilayah, nbk, batch, jabatan, namaPic, visual, dimensi, berat, failedLabels) => {
-        const bNum = Number(batch);
-        const cfg = BATCH_CONFIG[bNum] || BATCH_CONFIG[1];
+      const makeRec = (id, tanggal, jam, blok, wilayah, nbk, bNum, jabatan, namaPic, visual, dimensi, berat, failedLabels) => {
+        const cfg = BATCH_CONFIG[bNum];
         const checks = cfg.items.map(it => ({
           id: it.id,
           label: it.label,
           pass: !failedLabels.includes(it.label)
         }));
         if (cfg.hasKebersihan) {
-          KEBERSIHAN_SUBITEMS.forEach(k => {
+          KEBERSIHAN_SUBITEMS.forEach(sub => {
             checks.push({
-              id: k.id,
-              label: k.label,
-              pass: !failedLabels.includes(k.label)
+              id: sub.id,
+              label: sub.label,
+              pass: !failedLabels.includes(sub.label)
             });
           });
         }
@@ -2485,6 +2769,7 @@
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadFromStorage();
+      setupPWAFeatures();
       populateStaticDropdowns();
       initPicControls();
       updateSidebarCounters();
