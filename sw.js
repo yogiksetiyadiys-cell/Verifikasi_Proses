@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vkp-pwa-cache-v1';
+const CACHE_NAME = 'vkp-pwa-cache-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -26,7 +26,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = event.request.url;
-  // Jangan cache request ke Google Apps Script agar sinkronisasi selalu fresh
   if (url.includes('script.google.com') || url.includes('script.googleusercontent.com')) {
     return;
   }

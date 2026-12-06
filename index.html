@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VERIFIKASI KONSISTENSI PROSES</title>
   <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Verifikasi VKP" />
+  <meta name="msapplication-TileColor" content="#0f172a" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='256' cy='256' r='160' fill='none' stroke='%2310b981' stroke-width='36'/%3E%3Cpath d='M186 258l48 48 96-104' fill='none' stroke='%2310b981' stroke-width='38' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Ccircle cx='256' cy='256' r='160' fill='none' stroke='%2310b981' stroke-width='36'/%3E%3Cpath d='M186 258l48 48 96-104' fill='none' stroke='%2310b981' stroke-width='38' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -3804,6 +3806,33 @@
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
     }
+  </script>
+  <!-- Deteksi Mode Standalone PWA & Cegah Buka Tab Browser Eksternal -->
+  <script>
+    (function () {
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+
+      if (isStandalone) {
+        document.documentElement.classList.add('pwa-standalone');
+        // Pastikan tautan internal tetap di dalam jendela aplikasi standalone
+        document.addEventListener('click', function (event) {
+          const anchor = event.target.closest('a[href]');
+          if (!anchor) return;
+          const href = anchor.getAttribute('href');
+          if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+          try {
+            const url = new URL(href, window.location.href);
+            if (url.origin === window.location.origin) {
+              event.preventDefault();
+              window.location.assign(url.href);
+            }
+          } catch (e) {}
+        });
+      }
+    })();
   </script>
 </body>
 </html>
