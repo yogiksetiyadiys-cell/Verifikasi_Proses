@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VERIFIKASI KONSISTENSI PROSES</title>
+  <title>Konsistensi Proses — Aplikasi Web (Sinkronisasi Google Sheets)</title>
   <style>
     :root {
-      --bg-page: #f1f5f9;
+      --bg-page: #eef2f6;
       --bg-card: #ffffff;
-      --bg-sidebar: #0f172a;
-      --bg-sidebar-soft: #1e293b;
+      --bg-soft: #f8fafc;
+      --sidebar-bg: #0f172a;
+      --sidebar-soft: #1e293b;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
-      --primary: #16a34a;
-      --primary-dark: #15803d;
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --primary-light: #dcfce7;
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
       --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --ok-soft: #dcfce7;
-      --ok-text: #166534;
-      --err-text: #991b1b;
-      --radius: 12px;
-      --sidebar-w: 252px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --danger-light: #fee2e2;
+      --warn: #d97706;
+      --warn-light: #fef3c7;
+      --sidebar-w: 268px;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -36,101 +39,163 @@
       overflow-x: hidden;
     }
 
-    .app-shell { display: flex; min-height: 100vh; }
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
 
     /* SIDEBAR */
     .sidebar {
       width: var(--sidebar-w);
       flex-shrink: 0;
-      background: var(--bg-sidebar);
+      background: var(--sidebar-bg);
       color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       position: fixed;
       top: 0;
       left: 0;
       bottom: 0;
-      z-index: 50;
-      transition: transform 0.22s ease;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       overflow-y: auto;
+      transition: transform 0.22s ease;
     }
 
-    .sidebar-top { padding: 16px 14px; }
+    .sidebar-inner {
+      padding: 16px 14px;
+    }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 13.5px;
-      line-height: 1.25;
       padding-bottom: 14px;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid var(--sidebar-soft);
     }
 
-    .brand-badge {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      border-radius: 8px;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: #22c55e;
       color: #052e16;
+      font-weight: 900;
+      font-size: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
       font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
     }
 
-    .user-box {
-      margin-top: 12px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--bg-sidebar-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .user-label {
+    .brand-sub {
       font-size: 11px;
       color: #94a3b8;
-      font-weight: 600;
     }
 
-    .user-select {
+    .pic-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--sidebar-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pic-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+    }
+
+    .sidebar-select {
       width: 100%;
       background: #0f172a;
       color: #ffffff;
       border: 1px solid #334155;
       border-radius: 8px;
       padding: 8px 10px;
+      min-height: 38px;
       font-size: 13px;
-      min-height: 40px;
     }
 
-    .nav-label {
+    .pic-badge {
+      font-size: 11.5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      word-break: break-word;
+    }
+
+    .sync-status-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--sidebar-soft);
+      border: 1px solid #334155;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sync-dot-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #94a3b8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.ok { background: #22c55e; }
+    .dot.err { background: #ef4444; }
+    .dot.warn { background: #f59e0b; }
+
+    .nav-section-title {
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: #94a3b8;
-      margin: 14px 6px 6px;
-      font-weight: 700;
+      margin: 16px 6px 8px;
     }
 
-    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
     .nav-btn {
       width: 100%;
       background: transparent;
       color: #cbd5e1;
       border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 10px 12px;
-      min-height: 42px;
+      border-radius: 10px;
+      padding: 11px 12px;
+      min-height: 44px;
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -138,12 +203,20 @@
       text-align: left;
     }
 
-    .nav-btn:hover { background: var(--bg-sidebar-soft); color: #ffffff; }
-    .nav-btn.active { background: #ffffff; color: var(--bg-sidebar); font-weight: 700; }
+    .nav-btn:hover {
+      background: var(--sidebar-soft);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--sidebar-bg);
+      font-weight: 700;
+    }
 
     .sidebar-footer {
       padding: 12px 14px 16px;
-      border-top: 1px solid #1e293b;
+      border-top: 1px solid var(--sidebar-soft);
       font-size: 11.5px;
       color: #94a3b8;
     }
@@ -152,43 +225,53 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
-      z-index: 40;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
     }
 
     .sidebar-backdrop.open { display: block; }
 
-    .main-wrap { flex: 1; margin-left: var(--sidebar-w); min-width: 0; }
+    /* MAIN CONTENT */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      padding-bottom: 92px;
+    }
 
-    /* MOBILE TOP BAR */
-    .mobile-header {
+    .mobile-topbar {
       display: none;
-      background: var(--bg-sidebar);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--sidebar-bg);
       color: #ffffff;
       padding: 10px 14px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 35;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
     }
 
     .hamburger-btn {
-      background: var(--bg-sidebar-soft);
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      background: var(--sidebar-soft);
       color: #ffffff;
       border: 1px solid #334155;
-      border-radius: 8px;
-      min-width: 42px;
-      height: 42px;
-      font-size: 18px;
+      font-size: 19px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
-    .container { max-width: 1280px; margin: 16px auto; padding: 0 16px 40px; }
+    .container {
+      max-width: 1340px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
 
     .card {
       background: var(--bg-card);
@@ -199,37 +282,92 @@
       margin-bottom: 14px;
     }
 
-    .header-bar {
+    .card-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .page-title { margin: 0; font-size: 19px; font-weight: 800; }
-    .page-sub { margin: 3px 0 0; color: var(--text-muted); font-size: 12.5px; }
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
 
-    .input, .select {
+    .page-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .input, .select, .textarea-code {
+      width: 100%;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 9px;
+      padding: 9px 11px;
       min-height: 42px;
       font-size: 13.5px;
       background: #ffffff;
       color: var(--text-main);
-      width: 100%;
+    }
+
+    .textarea-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      min-height: 190px;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.5;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: #ffffff;
       color: var(--text-main);
-      padding: 8px 14px;
+      border-radius: 10px;
+      padding: 9px 14px;
       min-height: 42px;
-      border-radius: 8px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -237,21 +375,35 @@
       gap: 6px;
     }
 
-    .btn:hover { background: #f8fafc; }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-danger { border-color: #fecaca; color: var(--err-text); background: #fff5f5; }
+    .btn:hover { background: var(--bg-soft); }
 
-    /* ENTRY FORM */
-    .entry-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .btn-primary:hover { background: var(--primary-hover); }
 
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-warn {
+      background: var(--warn);
+      border-color: var(--warn);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: #fff5f5;
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    /* BATCH CHOICE PILLS */
     .batch-choice-group {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -260,98 +412,90 @@
 
     .batch-choice-btn {
       min-height: 44px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
       color: var(--text-main);
-      border-radius: 8px;
-      font-size: 13.5px;
       font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
     }
 
     .batch-choice-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--sidebar-bg);
+      border-color: var(--sidebar-bg);
       color: #ffffff;
     }
 
-    .section-title {
-      margin: 18px 0 8px;
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .master-list {
+    /* CHECKLIST ITEM & 2-BUTTON CENTANG / SILANG */
+    .check-list-stack {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-top: 12px;
     }
 
-    .verif-row {
+    .check-row-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f8fafc;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      min-height: 50px;
     }
 
-    .verif-label {
+    .check-item-name {
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-main);
     }
 
-    /* 2 TOMBOL: CENTANG ATAU SILANG */
     .two-btn-group {
-      display: inline-flex;
+      display: flex;
       gap: 6px;
       flex-shrink: 0;
     }
 
-    .btn-centang, .btn-silang {
-      min-width: 46px;
+    .choice-btn {
+      min-width: 54px;
       min-height: 40px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: #ffffff;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
     }
 
-    .btn-centang.active {
+    .choice-btn.ok.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
     }
 
-    .btn-silang.active {
+    .choice-btn.x.active {
       background: var(--danger);
       border-color: var(--danger);
       color: #ffffff;
     }
 
-    /* CEK HASIL (VISUAL, DIMENSI, BERAT 1-10) */
-    .cek-hasil-card {
+    /* CEK HASIL 3 CELL SEJAJAR */
+    .cek-hasil-box {
       margin-top: 12px;
       padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
     }
 
     .cek-hasil-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: #1e293b;
     }
 
@@ -361,23 +505,22 @@
       gap: 10px;
     }
 
-    /* KEBERSIHAN (LOP, BATUKAN, BAN GILING) */
     .kebersihan-box {
       margin-top: 12px;
       padding: 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
       background: #ffffff;
     }
 
     .kebersihan-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       margin-bottom: 8px;
-      color: #1e293b;
+      color: #0f172a;
     }
 
-    /* ANALISA & OUTPUT */
+    /* DASHBOARD KPI & CHARTS */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -393,63 +536,179 @@
       box-shadow: var(--shadow);
     }
 
-    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-    .kpi-num { font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
 
-    .analisa-grid {
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 6px 0 2px;
+    }
+
+    .kpi-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .dash-2col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
 
-    .bar-item { margin-top: 10px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
-    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--danger); border-radius: 999px; }
-
-    .report-tabs {
+    .bar-list {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .report-tab-btn.active {
-      background: var(--bg-sidebar);
-      border-color: var(--bg-sidebar);
-      color: #ffffff;
-    }
-
-    .table-wrap { overflow-x: auto; margin-top: 10px; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { background: #f8fafc; font-weight: 700; color: #334155; }
-
-    .status-banner {
+      flex-direction: column;
+      gap: 10px;
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.danger { background: var(--danger); }
+    .bar-fill.ok { background: var(--primary); }
+
+    .concern-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
       font-size: 13px;
+    }
+
+    .concern-list li {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .pill-ok { background: var(--primary-light); color: var(--primary-hover); }
+    .pill-err { background: var(--danger-light); color: var(--danger); }
+    .pill-warn { background: var(--warn-light); color: #92400e; }
+
+    .toast-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
       display: none;
     }
-    .status-banner.show { display: block; }
-    .status-banner.ok { background: var(--ok-soft); color: var(--ok-text); }
-    .status-banner.err { background: var(--danger-soft); color: var(--err-text); }
+
+    .toast-banner.show { display: block; }
+    .toast-banner.ok { background: var(--primary-light); color: var(--primary-hover); }
+    .toast-banner.err { background: var(--danger-light); color: var(--danger); }
+    .toast-banner.info { background: var(--accent-light); color: var(--accent); }
 
     .hidden { display: none !important; }
 
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ICON ENTRY SELALU MUNCUL DI BAWAH TENGAH PAGE */
+    .floating-entry-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+    }
+
+    .floating-entry-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      padding: 11px 22px;
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .floating-entry-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* RESPONSIVE HP */
     @media (max-width: 900px) {
-      .mobile-header { display: flex; }
+      .mobile-topbar { display: flex; }
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .main-wrap { margin-left: 0; }
-      .container { margin: 12px auto; padding: 0 12px 36px; }
-      .card { padding: 14px; }
-      .page-title { font-size: 17px; }
-      .entry-meta-grid { grid-template-columns: 1fr; }
+      .main-area { margin-left: 0; }
+      .container { padding: 0 12px; margin: 12px auto; }
+      .card { padding: 14px; border-radius: 12px; }
+      .page-title { font-size: 18px; }
+      .form-grid, .form-grid-3, .form-grid-2, .dash-2col { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-value { font-size: 20px; }
+      .batch-choice-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cek-hasil-grid { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .analisa-grid { grid-template-columns: 1fr; }
+      .check-row-card { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -457,248 +716,453 @@
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
   <div class="app-shell">
-    <aside id="sidebar" class="sidebar" aria-label="Menu Navigasi">
-      <div class="sidebar-top">
+    <!-- SIDEBAR MENU -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu Samping">
+      <div class="sidebar-inner">
         <div class="brand">
-          <span class="brand-badge">✓</span>
-          <span>VERIFIKASI KONSISTENSI PROSES</span>
+          <div class="brand-icon">✓</div>
+          <div>
+            <div class="brand-title">KONSISTENSI PROSES</div>
+            <div class="brand-sub">Aplikasi Verifikasi Web</div>
+          </div>
         </div>
 
-        <div class="user-box">
-          <label for="penggunaSelect" class="user-label">Pengguna</label>
-          <select id="penggunaSelect" class="user-select">
-            <option value="Karpro">Karpro</option>
+        <div class="pic-box">
+          <div class="pic-label">Pengguna / PIC Aktif</div>
+          <select id="userRoleSelect" class="sidebar-select" aria-label="Pilih Jabatan Pengguna">
             <option value="Mandor">Mandor</option>
             <option value="Kaur">Kaur</option>
-            <option value="Admin">Admin</option>
+            <option value="Kasi">Kasi</option>
+            <option value="Auditor">Auditor</option>
           </select>
+
+          <div id="mandorKaurFilterBox" class="hidden">
+            <label for="picBlokSelect" style="font-size:11.5px;color:#cbd5e1;display:block;margin-bottom:4px;">
+              Mandor Blok Berapa
+            </label>
+            <select id="picBlokSelect" class="sidebar-select" aria-label="Pilih Blok Mandor/Kaur"></select>
+
+            <label for="picNamaSelect" style="font-size:11.5px;color:#cbd5e1;display:block;margin-top:8px;margin-bottom:4px;">
+              Nama (Master Data Karyawan)
+            </label>
+            <select id="picNamaSelect" class="sidebar-select" aria-label="Pilih Nama PIC"></select>
+          </div>
+
+          <div id="picActiveSummary" class="pic-badge">PIC: Mandor · Blok A01</div>
         </div>
 
-        <div class="nav-label">Menu</div>
+        <div class="sync-status-box">
+          <div class="sync-dot-row">
+            <span id="sidebarSyncDot" class="dot"></span>
+            <span id="sidebarSyncLabel">Google Sheets: Belum Dikonfigurasi</span>
+          </div>
+          <div id="sidebarQueueInfo">Antrean pending: 0 data</div>
+          <div id="sidebarLastSyncInfo">Sinkron terakhir: -</div>
+        </div>
+
+        <div class="nav-section-title">Navigasi Menu</div>
         <nav class="nav-list">
-          <button type="button" class="nav-btn active" data-page="entry">
+          <button type="button" class="nav-btn active" data-tab="dashboard">
+            <span>📊</span><span>Dashboard Interaktif</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="entry">
             <span>📝</span><span>Menu Entry</span>
           </button>
-          <button type="button" class="nav-btn" data-page="analisa">
-            <span>📈</span><span>Menu Analisa</span>
+          <button type="button" class="nav-btn" data-tab="master">
+            <span>👥</span><span>Master Data Karyawan</span>
           </button>
-          <button type="button" class="nav-btn" data-page="output">
-            <span>📊</span><span>Output &amp; Dashboard</span>
+          <button type="button" class="nav-btn" data-tab="laporan">
+            <span>📄</span><span>Menu Laporan</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="sheets">
+            <span>☁️</span><span>Sinkronisasi Sheets</span>
           </button>
         </nav>
       </div>
 
       <div class="sidebar-footer">
-        Berbasis Web · Pengguna: <strong id="footerPengguna">Karpro</strong>
+        Penyimpanan lokal (LocalStorage) + Sinkronisasi Google Sheets Web App
       </div>
     </aside>
 
-    <div class="main-wrap">
-      <header class="mobile-header">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" id="btnToggleSidebar" class="hamburger-btn" aria-label="Buka Menu">☰</button>
-          <strong style="font-size:13.5px;">VERIFIKASI KONSISTENSI PROSES</strong>
+    <!-- AREA UTAMA -->
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" id="btnOpenSidebar" class="hamburger-btn" aria-label="Buka Menu">☰</button>
+          <div>
+            <div style="font-size:14px;font-weight:800;">KONSISTENSI PROSES</div>
+            <div id="mobilePicSub" style="font-size:11px;color:#cbd5e1;">Mandor · Blok A01</div>
+          </div>
         </div>
-        <span id="mobilePenggunaBadge" style="font-size:12px;background:#1e293b;padding:5px 8px;border-radius:7px;">Karpro</span>
+        <button type="button" id="btnMobileQuickSync" class="btn btn-accent" style="min-height:36px;padding:6px 10px;font-size:12px;">
+          Sync Sheets
+        </button>
       </header>
 
       <main class="container">
-        <div id="statusBanner" class="status-banner" role="status"></div>
+        <div id="toastBanner" class="toast-banner" role="status"></div>
 
-        <!-- MENU ENTRY -->
-        <section id="page-entry" class="page-view">
+        <!-- ================= MENU DASHBOARD INTERAKTIF ================= -->
+        <section id="tab-dashboard" class="tab-panel">
           <div class="card">
-            <h1 class="page-title">MENU ENTRY</h1>
-            <p class="page-sub">Input verifikasi konsistensi proses berdasarkan Tanggal, Blok, NBK, Batch, dan Master List Verifikasi</p>
+            <div class="card-header">
+              <div>
+                <h1 class="page-title">Menu Dashboard Interaktif</h1>
+                <p class="page-sub">Pemantauan penyimpangan teknis proses per Blok, NBK, Batch, dan periode waktu</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btnDashPullSheets" class="btn btn-accent">Tarik Data dari Sheets</button>
+                <button type="button" id="btnDashPushPending" class="btn btn-primary">Kirim Antrean Pending</button>
+              </div>
+            </div>
 
-            <form id="entryForm" style="margin-top:14px;">
-              <div class="entry-meta-grid">
+            <div class="form-grid">
+              <div class="field">
+                <label for="dashStartDate">Periode Tanggal Mulai</label>
+                <input id="dashStartDate" type="date" class="input" />
+              </div>
+              <div class="field">
+                <label for="dashEndDate">Periode Tanggal Akhir</label>
+                <input id="dashEndDate" type="date" class="input" />
+              </div>
+              <div class="field">
+                <label for="dashConcernBlok">Blok untuk 3 Concern Utama</label>
+                <select id="dashConcernBlok" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="dashChartScope">Chart Penyimpangan per Batch</label>
+                <select id="dashChartScope" class="select">
+                  <option value="ALL">Total Semua Blok</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Verifikasi</div>
+              <div id="kpiTotalVerif" class="kpi-value">0</div>
+              <div class="kpi-note">Sesuai periode terpilih</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Item Silang (✕)</div>
+              <div id="kpiTotalSilang" class="kpi-value" style="color:var(--danger);">0</div>
+              <div class="kpi-note">Penyimpangan teknis tercatat</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Trend Mingguan</div>
+              <div id="kpiTrendMingguan" class="kpi-value">0%</div>
+              <div id="kpiTrendMingguanSub" class="kpi-note">vs 7 hari sebelumnya</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Trend Bulanan</div>
+              <div id="kpiTrendBulanan" class="kpi-value">0%</div>
+              <div id="kpiTrendBulananSub" class="kpi-note">vs 30 hari sebelumnya</div>
+            </div>
+          </div>
+
+          <div class="dash-2col">
+            <div class="card">
+              <h2 class="section-title">Ranking Penyimpangan per Blok</h2>
+              <p class="page-sub">Diurutkan dari jumlah penyimpangan (✕) tertinggi ke terendah</p>
+              <div id="rankingBlokList" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title">3 Concern Utama Penyimpangan per Blok</h2>
+              <p id="concernBlokSubtitle" class="page-sub">Blok terpilih: A01</p>
+              <ol id="concernBlokList" class="concern-list"></ol>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title">Chart Jenis Penyimpangan Teknis (% General)</h2>
+              <p class="page-sub">Persentase tiap jenis penyimpangan diurutkan berdasarkan nilai tertinggi</p>
+              <div id="jenisPenyimpanganChart" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title">Chart Penyimpangan Teknis per Batch</h2>
+              <p id="batchChartSubtitle" class="page-sub">Cakupan: Total Semua Blok</p>
+              <div id="batchPenyimpanganChart" class="bar-list"></div>
+            </div>
+          </div>
+
+          <div class="dash-2col">
+            <div class="card">
+              <h2 class="section-title">Penyimpangan Teknis Terbanyak per Blok &amp; NBK</h2>
+              <p class="page-sub">Persentase kontribusi penyimpangan berdasarkan kombinasi Blok dan NBK</p>
+              <div id="topBlokNbkList" class="bar-list"></div>
+            </div>
+
+            <div class="card">
+              <h2 class="section-title">Penyimpangan Teknis Terbanyak per Batch</h2>
+              <p class="page-sub">Persentase penyimpangan terbanyak pada Batch 1 s/d Batch 4</p>
+              <div id="topBatchList" class="bar-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= MENU ENTRY ================= -->
+        <section id="tab-entry" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h1 class="page-title">Menu Entry Verifikasi Proses</h1>
+                <p id="entryPicInfo" class="page-sub">PIC Pemeriksa: Mandor · Blok A01</p>
+              </div>
+              <span id="entrySyncBadge" class="pill pill-warn">Auto-Sync: Menunggu Konfigurasi</span>
+            </div>
+
+            <form id="entryForm">
+              <div class="form-grid-3">
                 <div class="field">
-                  <label for="fTanggal">1. Tanggal</label>
-                  <input id="fTanggal" type="date" class="input" required />
+                  <label for="entryTanggal">Tanggal</label>
+                  <input id="entryTanggal" type="date" class="input" required />
                 </div>
-
                 <div class="field">
-                  <label for="fBlok">2. Blok (A01 s/d A13)</label>
-                  <select id="fBlok" class="select" required></select>
+                  <label for="entryBlok">Blok (A01 – A13)</label>
+                  <select id="entryBlok" class="select" required></select>
                 </div>
-
                 <div class="field">
-                  <label for="fNbk">3. NBK (Free Text Numeric)</label>
-                  <input id="fNbk" type="text" inputmode="numeric" pattern="[0-9]*" class="input" placeholder="Masukkan angka NBK" required />
+                  <label for="entryNbk">NBK (Angka)</label>
+                  <input id="entryNbk" type="number" inputmode="numeric" min="1" class="input" placeholder="Masukkan nomor NBK" required />
                 </div>
               </div>
 
               <div class="field" style="margin-top:12px;">
-                <label>4. Batch by Choice (1, 2, 3 dan 4)</label>
-                <div id="batchChoiceGroup" class="batch-choice-group">
-                  <button type="button" class="batch-choice-btn active" data-batch="1">Batch 1</button>
+                <label>Batch by Choice (1, 2, 3 dan 4)</label>
+                <div class="batch-choice-group" role="group" aria-label="Pilih Batch">
+                  <button type="button" class="batch-choice-btn active" data-batch="1">Batch 1 (Awal Proses)</button>
                   <button type="button" class="batch-choice-btn" data-batch="2">Batch 2</button>
                   <button type="button" class="batch-choice-btn" data-batch="3">Batch 3</button>
                   <button type="button" class="batch-choice-btn" data-batch="4">Batch 4</button>
                 </div>
               </div>
 
-              <h2 class="section-title">5. Master List Verifikasi per Batch (<span id="activeBatchHeading">Batch 1 (awal proses)</span>)</h2>
-              <div id="masterListContainer"></div>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+                <div class="card-header" style="margin-bottom:6px;">
+                  <div>
+                    <h2 id="batchChecklistHeading" class="section-title">Master List Verifikasi — Batch 1 (Awal Proses)</h2>
+                    <p class="page-sub">Gunakan tombol Centang (✓) atau Silang (✕) pada setiap item</p>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" id="btnSetAllOk" class="btn">Semua Centang (✓)</button>
+                    <button type="button" id="btnSetAllX" class="btn">Semua Silang (✕)</button>
+                  </div>
+                </div>
 
-              <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="submit" class="btn btn-primary">Simpan Verifikasi</button>
+                <div id="batchChecklistArea"></div>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label for="entryCatatan">Catatan Tambahan (Opsional)</label>
+                <input id="entryCatatan" type="text" class="input" placeholder="Tulis keterangan atau tindakan perbaikan jika ada silang (✕)" />
+              </div>
+
+              <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Simpan Hasil Verifikasi</button>
                 <button type="button" id="btnResetEntry" class="btn">Reset Form</button>
               </div>
             </form>
           </div>
         </section>
 
-        <!-- MENU ANALISA -->
-        <section id="page-analisa" class="page-view hidden">
+        <!-- ================= MENU MASTER DATA KARYAWAN ================= -->
+        <section id="tab-master" class="tab-panel hidden">
           <div class="card">
-            <div class="header-bar">
+            <div class="card-header">
               <div>
-                <h1 class="page-title">MENU ANALISA</h1>
-                <p class="page-sub">Prosentase penyimpangan teknis proses terbanyak berdasarkan NBK dan Kategori</p>
+                <h1 class="page-title">Master Data Karyawan</h1>
+                <p class="page-sub">Identitas PIC yang dipanggil saat Mandor / Kaur melakukan verifikasi</p>
               </div>
-              <button type="button" id="btnRefreshAnalisa" class="btn">Refresh Analisa</button>
             </div>
+
+            <form id="masterForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="masterJabatan">Nama Jabatan</label>
+                  <select id="masterJabatan" class="select" required>
+                    <option value="Mandor">Mandor</option>
+                    <option value="Kaur">Kaur</option>
+                    <option value="Kasi">Kasi</option>
+                    <option value="Auditor">Auditor</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="masterNama">Nama</label>
+                  <input id="masterNama" type="text" class="input" placeholder="Masukkan nama lengkap karyawan" required />
+                </div>
+                <div class="field">
+                  <label for="masterBlok">Blok (A01 s/d A13)</label>
+                  <select id="masterBlok" class="select" required></select>
+                </div>
+                <div class="field">
+                  <label for="masterWilayah">Wilayah (1, 2 dan 3)</label>
+                  <select id="masterWilayah" class="select" required>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+              </div>
+            </form>
           </div>
 
-          <div class="analisa-grid">
-            <div class="card">
-              <h2 style="margin:0 0 4px;font-size:15.5px;">Penyimpangan Teknis Terbanyak Berdasarkan NBK</h2>
-              <p class="page-sub">Urutan NBK dengan prosentase penyimpangan (silang) tertinggi</p>
-              <div id="analisaNbkBars"></div>
-            </div>
-
-            <div class="card">
-              <h2 style="margin:0 0 4px;font-size:15.5px;">Penyimpangan Teknis Terbanyak Berdasarkan Kategori</h2>
-              <p class="page-sub">Urutan item / sub-kategori verifikasi dengan prosentase penyimpangan tertinggi</p>
-              <div id="analisaKategoriBars"></div>
+          <div class="card">
+            <h2 class="section-title">Daftar Master Data Karyawan</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Jabatan</th>
+                    <th>Nama</th>
+                    <th>Blok</th>
+                    <th>Wilayah</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="masterTableBody"></tbody>
+              </table>
             </div>
           </div>
         </section>
 
-        <!-- OUTPUT & DASHBOARD INTERAKTIF -->
-        <section id="page-output" class="page-view hidden">
+        <!-- ================= MENU LAPORAN ================= -->
+        <section id="tab-laporan" class="tab-panel hidden">
           <div class="card">
-            <div class="header-bar">
+            <div class="card-header">
               <div>
-                <h1 class="page-title">OUTPUT — DASHBOARD INTERAKTIF &amp; LAPORAN</h1>
-                <p class="page-sub">Dashboard Interaktif, Laporan Harian, Laporan Mingguan, dan Laporan Bulanan</p>
+                <h1 class="page-title">Menu Laporan</h1>
+                <p class="page-sub">Rekap data verifikasi Harian, Mingguan, dan Bulanan</p>
               </div>
-              <button type="button" id="btnClearAllData" class="btn btn-danger">Hapus Semua Data</button>
-            </div>
-
-            <div class="report-tabs" style="margin-top:12px;">
-              <button type="button" class="btn report-tab-btn active" data-out="dashboard">Dashboard Interaktif</button>
-              <button type="button" class="btn report-tab-btn" data-out="harian">Laporan Harian</button>
-              <button type="button" class="btn report-tab-btn" data-out="mingguan">Laporan Mingguan</button>
-              <button type="button" class="btn report-tab-btn" data-out="bulanan">Laporan Bulanan</button>
-            </div>
-          </div>
-
-          <div id="out-dashboard" class="out-panel">
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <div class="kpi-label">Total Entry Verifikasi</div>
-                <div id="dashTotalEntry" class="kpi-num">0</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Total Centang (✓)</div>
-                <div id="dashTotalCentang" class="kpi-num" style="color:#16a34a;">0</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Total Silang (✕)</div>
-                <div id="dashTotalSilang" class="kpi-num" style="color:#dc2626;">0</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Prosentase Penyimpangan</div>
-                <div id="dashPctSilang" class="kpi-num">0%</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="btnLapHarian" class="btn btn-primary">Laporan Harian</button>
+                <button type="button" id="btnLapMingguan" class="btn">Laporan Mingguan</button>
+                <button type="button" id="btnLapBulanan" class="btn">Laporan Bulanan</button>
               </div>
             </div>
 
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:15.5px;">Ringkasan per Blok (A01 – A13)</h2>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Blok</th>
-                      <th>Jumlah Entry</th>
-                      <th>Centang (✓)</th>
-                      <th>Silang (✕)</th>
-                      <th>% Penyimpangan</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dashBlokBody"></tbody>
-                </table>
+            <div class="form-grid-3" style="margin-bottom:10px;">
+              <div class="field">
+                <label for="lapTanggalAcuan">Tanggal Acuan</label>
+                <input id="lapTanggalAcuan" type="date" class="input" />
               </div>
+              <div class="field">
+                <label for="lapBlokFilter">Filter Blok</label>
+                <select id="lapBlokFilter" class="select">
+                  <option value="SEMUA">Semua Blok (A01–A13)</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <button type="button" id="btnExportLaporanCsv" class="btn btn-accent">Unduh CSV Laporan</button>
+              </div>
+            </div>
+
+            <div id="laporanRingkasan" class="page-sub" style="font-weight:700;color:var(--text-main);margin-bottom:8px;"></div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Blok</th>
+                    <th>NBK</th>
+                    <th>Batch</th>
+                    <th>PIC / Jabatan</th>
+                    <th>Status</th>
+                    <th>Sync Sheets</th>
+                    <th>Jumlah Silang (✕)</th>
+                    <th>Visual / Dimensi / Berat</th>
+                    <th>Item Silang (✕)</th>
+                    <th>Catatan</th>
+                  </tr>
+                </thead>
+                <tbody id="laporanTableBody"></tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div id="out-harian" class="out-panel hidden">
-            <div class="card">
-              <div class="header-bar">
-                <h2 style="margin:0;font-size:15.5px;">Laporan Harian</h2>
-                <input id="filterTanggalHarian" type="date" class="input" style="max-width:200px;" />
+        <!-- ================= MENU SINKRONISASI GOOGLE SHEETS ================= -->
+        <section id="tab-sheets" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h1 class="page-title">Sinkronisasi Data ke Google Sheets</h1>
+                <p class="page-sub">Hubungkan aplikasi web ke Google Apps Script Web App untuk kirim otomatis, antrean offline, dan tarik data (pull)</p>
               </div>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Tanggal</th>
-                      <th>Pengguna</th>
-                      <th>Blok</th>
-                      <th>NBK</th>
-                      <th>Batch</th>
-                      <th>Centang (✓)</th>
-                      <th>Silang (✕)</th>
-                      <th>Skor V/D/B</th>
-                      <th>Item Silang</th>
-                    </tr>
-                  </thead>
-                  <tbody id="laporanHarianBody"></tbody>
-                </table>
-              </div>
+              <span id="sheetsConfigPill" class="pill pill-warn">Belum Terhubung</span>
             </div>
+
+            <form id="sheetsConfigForm">
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="sheetsWebAppUrl">URL Web App Google Apps Script (<code>/exec</code>)</label>
+                  <input id="sheetsWebAppUrl" type="url" class="input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+                </div>
+                <div class="field">
+                  <label for="sheetsTabName">Nama Tab Sheet Tujuan</label>
+                  <input id="sheetsTabName" type="text" class="input" value="Verifikasi" placeholder="Contoh: Verifikasi" />
+                </div>
+              </div>
+
+              <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+                <label class="toggle-row">
+                  <input id="sheetsAutoSync" type="checkbox" checked />
+                  <span>Otomatis kirim data ke Google Sheets setiap kali simpan Entry</span>
+                </label>
+                <label class="toggle-row">
+                  <input id="sheetsAutoPullOnOpen" type="checkbox" />
+                  <span>Otomatis tarik (pull) data terbaru dari Google Sheets saat membuka Dashboard</span>
+                </label>
+              </div>
+
+              <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan Sheets</button>
+                <button type="button" id="btnSyncNowAll" class="btn btn-accent">Kirim Semua Data ke Sheets</button>
+                <button type="button" id="btnSyncPendingOnly" class="btn btn-warn">Kirim Antrean Pending Saja</button>
+                <button type="button" id="btnPullFromSheets" class="btn">Tarik (Pull) Data dari Sheets</button>
+                <button type="button" id="btnTestSheetsConn" class="btn">Tes Koneksi</button>
+              </div>
+            </form>
           </div>
 
-          <div id="out-mingguan" class="out-panel hidden">
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:15.5px;">Laporan Mingguan</h2>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Periode Minggu</th>
-                      <th>Jumlah Entry</th>
-                      <th>Centang (✓)</th>
-                      <th>Silang (✕)</th>
-                      <th>% Penyimpangan</th>
-                    </tr>
-                  </thead>
-                  <tbody id="laporanMingguanBody"></tbody>
-                </table>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">Kode Google Apps Script (<code>Code.gs</code>)</h2>
+                <p class="page-sub">Salin ke <strong>Extensions → Apps Script</strong> di Google Sheets Anda, lalu deploy sebagai <strong>Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>)</p>
               </div>
+              <button type="button" id="btnCopyAppsScript" class="btn btn-accent">Salin Kode Apps Script</button>
             </div>
+            <textarea id="appsScriptCodeArea" class="textarea-code" readonly></textarea>
           </div>
 
-          <div id="out-bulanan" class="out-panel hidden">
-            <div class="card">
-              <h2 style="margin:0 0 8px;font-size:15.5px;">Laporan Bulanan</h2>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Bulan</th>
-                      <th>Jumlah Entry</th>
-                      <th>Centang (✓)</th>
-                      <th>Silang (✕)</th>
-                      <th>% Penyimpangan</th>
-                    </tr>
-                  </thead>
-                  <tbody id="laporanBulananBody"></tbody>
-                </table>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="section-title">Log Sinkronisasi</h2>
+                <p class="page-sub">Riwayat pengiriman &amp; penarikan data Google Sheets</p>
               </div>
+              <button type="button" id="btnClearSyncLog" class="btn btn-danger" style="min-height:36px;padding:6px 12px;">Bersihkan Log</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                    <th>Status</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="syncLogTableBody"></tbody>
+              </table>
             </div>
           </div>
         </section>
@@ -706,75 +1170,264 @@
     </div>
   </div>
 
+  <!-- ICON MENU ENTRY POSISI DI BAWAH TENGAH PAGE SELALU MUNCUL -->
+  <div class="floating-entry-wrap">
+    <button type="button" id="btnFloatingEntry" class="floating-entry-btn" aria-label="Buka Menu Entry">
+      <span>📝</span>
+      <span>ENTRY</span>
+    </button>
+  </div>
+
   <script>
     (function () {
-      const STORAGE_KEY = 'vkp_konsep_asli_v1';
-      const USER_KEY = 'vkp_pengguna_aktif_v1';
-
-      const BLOKS = [
+      const BLOCKS = [
         'A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07',
         'A08', 'A09', 'A10', 'A11', 'A12', 'A13'
       ];
 
+      const STORAGE_KEYS = {
+        EMPLOYEES: 'kp_master_karyawan_v1',
+        RECORDS: 'kp_verifikasi_records_v1',
+        SESSION: 'kp_session_pic_v1',
+        SHEETS_CFG: 'kp_sheets_config_v1',
+        SYNC_LOG: 'kp_sheets_sync_log_v1'
+      };
+
+      const APPS_SCRIPT_TEMPLATE = `const DEFAULT_SHEET = 'Verifikasi';
+
+const HEADERS = [
+  'id',
+  'timestamp_server',
+  'tanggal',
+  'blok',
+  'nbk',
+  'batch',
+  'jabatan',
+  'pic_blok',
+  'pic_nama',
+  'pic_display',
+  'jumlah_silang',
+  'visual',
+  'dimensi',
+  'berat',
+  'item_silang',
+  'catatan',
+  'detail_json'
+];
+
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) || {};
+    const action = String(params.action || 'list').trim();
+    const sheetName = String(params.sheet || DEFAULT_SHEET).trim();
+    const sheet = getOrCreateSheet_(sheetName);
+
+    if (action === 'ping') {
+      return jsonOut_({
+        status: 'ok',
+        message: 'Terhubung ke Google Sheets',
+        sheet: sheet.getName(),
+        rows: Math.max(0, sheet.getLastRow() - 1)
+      });
+    }
+
+    const lastRow = sheet.getLastRow();
+    const records = [];
+    if (lastRow > 1) {
+      const values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+      for (let i = 0; i < values.length; i++) {
+        const r = values[i];
+        if (r.every(v => v === '' || v === null)) continue;
+
+        const silangItems = String(r[14] || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const isoTanggal = r[2] instanceof Date
+          ? Utilities.formatDate(r[2], Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyy-MM-dd')
+          : String(r[2] || '').slice(0, 10);
+
+        records.push({
+          id: String(r[0] || ('GS-' + (i + 1))),
+          tanggal: isoTanggal,
+          blok: String(r[3] || 'A01').trim(),
+          nbk: String(r[4] || '').trim(),
+          batch: String(r[5] || '1').replace(/^Batch\s*/i, '').trim(),
+          jabatan: String(r[6] || 'Mandor').trim(),
+          pic_blok: String(r[7] || '').trim(),
+          pic_nama: String(r[8] || '').trim(),
+          pic_display: String(r[9] || r[6] || 'Mandor').trim(),
+          jumlah_silang: Number(r[10]) || silangItems.length,
+          visual: Number(r[11]) || 8,
+          dimensi: Number(r[12]) || 8,
+          berat: Number(r[13]) || 8,
+          silang_items: silangItems,
+          catatan: String(r[15] || '').trim(),
+          synced_sheets: true
+        });
+      }
+    }
+
+    return jsonOut_({
+      status: 'ok',
+      sheet: sheet.getName(),
+      count: records.length,
+      data: records
+    });
+  } catch (err) {
+    return jsonOut_({
+      status: 'error',
+      message: err && err.message ? err.message : String(err)
+    });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+    const raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    const body = JSON.parse(raw);
+
+    const sheetName = String(body.sheet || DEFAULT_SHEET).trim();
+    const records = Array.isArray(body.records) ? body.records : (body.record ? [body.record] : []);
+
+    if (!records.length) {
+      return jsonOut_({ status: 'error', message: 'Tidak ada records dikirim.' });
+    }
+
+    const sheet = getOrCreateSheet_(sheetName);
+    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+    const serverTs = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm:ss');
+
+    const existingIds = new Map();
+    const lastRow = sheet.getLastRow();
+    if (lastRow > 1) {
+      const idCol = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (let i = 0; i < idCol.length; i++) {
+        const existingId = String(idCol[i][0] || '').trim();
+        if (existingId) existingIds.set(existingId, i + 2);
+      }
+    }
+
+    const toAppend = [];
+    let updatedCount = 0;
+
+    records.forEach(rec => {
+      const id = String(rec.id || ('KP-' + Date.now())).trim();
+      const silangArr = Array.isArray(rec.silang_items)
+        ? rec.silang_items
+        : String(rec.item_silang || '').split(',').map(s => s.trim()).filter(Boolean);
+
+      const rowData = [
+        id,
+        serverTs,
+        String(rec.tanggal || '').slice(0, 10),
+        String(rec.blok || 'A01').trim(),
+        String(rec.nbk || '').trim(),
+        String(rec.batch || '1').trim(),
+        String(rec.jabatan || 'Mandor').trim(),
+        String(rec.pic_blok || '').trim(),
+        String(rec.pic_nama || '').trim(),
+        String(rec.pic_display || rec.jabatan || 'Mandor').trim(),
+        Number(rec.jumlah_silang ?? silangArr.length) || 0,
+        Number(rec.visual) || 8,
+        Number(rec.dimensi) || 8,
+        Number(rec.berat) || 8,
+        silangArr.join(', '),
+        String(rec.catatan || '').trim(),
+        JSON.stringify(rec)
+      ];
+
+      if (existingIds.has(id)) {
+        sheet.getRange(existingIds.get(id), 1, 1, HEADERS.length).setValues([rowData]);
+        updatedCount++;
+      } else {
+        toAppend.push(rowData);
+      }
+    });
+
+    if (toAppend.length) {
+      const startRow = sheet.getLastRow() + 1;
+      sheet.getRange(startRow, 1, toAppend.length, HEADERS.length).setValues(toAppend);
+    }
+
+    return jsonOut_({
+      status: 'ok',
+      sheet: sheet.getName(),
+      appended: toAppend.length,
+      updated: updatedCount
+    });
+  } catch (err) {
+    return jsonOut_({
+      status: 'error',
+      message: err && err.message ? err.message : String(err)
+    });
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
+}
+
+function getOrCreateSheet_(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+  }
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function jsonOut_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
       const BATCH_1_ITEMS = [
-        'Cek timbangan',
-        'Setting',
-        'Garis bantu',
-        'M. Jumputan'
+        { key: 'cek_timbangan', label: 'Cek timbangan' },
+        { key: 'setting', label: 'Setting' },
+        { key: 'garis_bantu', label: 'Garis bantu' },
+        { key: 'm_jumputan', label: 'M. Jumputan' }
       ];
 
-      const BATCH_2_4_BASE_ITEMS = [
-        'Urap & jumputan',
-        'Perataan',
-        'Cocohan',
-        'Tarikan stang',
-        'Peletakan ambri',
-        'Pesutan',
-        'Genggam <5btg',
-        'Timbangan rbt'
+      const BATCH_2_4_SHARED_ITEMS = [
+        { key: 'urap_jumputan', label: 'Urap & jumputan' },
+        { key: 'perataan', label: 'Perataan' },
+        { key: 'cocohan', label: 'Cocohan' },
+        { key: 'tarikan_stang', label: 'Tarikan stang' },
+        { key: 'peletakan_ambri', label: 'Peletakan ambri' },
+        { key: 'pesutan', label: 'Pesutan' },
+        { key: 'genggam_5btg', label: 'Genggam <5btg' },
+        { key: 'timbangan_rbt', label: 'Timbangan rbt' }
       ];
 
-      const KEBERSIHAN_SUB = [
-        'Kebersihan - Lop',
-        'Kebersihan - Batukan',
-        'Kebersihan - Ban Giling'
+      const KEBERSIHAN_ITEMS = [
+        { key: 'kebersihan_lop', label: 'Kebersihan - Lop' },
+        { key: 'kebersihan_batukan', label: 'Kebersihan - Batukan' },
+        { key: 'kebersihan_ban_giling', label: 'Kebersihan - Ban Giling' }
       ];
 
-      function getBatchConfig(batchNo) {
-        const b = String(batchNo);
-        if (b === '1') {
-          return {
-            title: 'Batch 1 (awal proses)',
-            items: [...BATCH_1_ITEMS],
-            hasCekHasil: true,
-            hasKebersihan: false
-          };
+      function getItemsForBatch(batchNum) {
+        if (String(batchNum) === '1') return [...BATCH_1_ITEMS];
+        if (String(batchNum) === '3') {
+          return [{ key: 'lorot_setting', label: 'Lorot dan Setting' }, ...BATCH_2_4_SHARED_ITEMS];
         }
-        if (b === '3') {
-          return {
-            title: 'Batch 3',
-            items: ['Lorot dan Setting', ...BATCH_2_4_BASE_ITEMS],
-            hasCekHasil: true,
-            hasKebersihan: true
-          };
-        }
-        return {
-          title: `Batch ${b}`,
-          items: [...BATCH_2_4_BASE_ITEMS],
-          hasCekHasil: true,
-          hasKebersihan: true
-        };
+        return [...BATCH_2_4_SHARED_ITEMS];
       }
 
-      const state = {
-        page: 'entry',
-        outputTab: 'dashboard',
-        pengguna: 'Karpro',
-        batch: '1',
-        itemStates: {}, // label -> 'centang' | 'silang'
-        skorHasil: { visual: '8', dimensi: '8', berat: '8' },
-        records: []
-      };
+      function getAllPossibleItemLabels() {
+        const set = new Set();
+        BATCH_1_ITEMS.forEach(i => set.add(i.label));
+        BATCH_2_4_SHARED_ITEMS.forEach(i => set.add(i.label));
+        set.add('Lorot dan Setting');
+        KEBERSIHAN_ITEMS.forEach(i => set.add(i.label));
+        return Array.from(set);
+      }
 
       function todayISO() {
         const d = new Date();
@@ -782,24 +1435,85 @@
         return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
       }
 
-      function loadRecords() {
+      function nowTimeStr() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      const DEFAULT_EMPLOYEES = [
+        { id: 'emp-1', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1' },
+        { id: 'emp-2', jabatan: 'Mandor', nama: 'Agus Wijaya', blok: 'A02', wilayah: '1' },
+        { id: 'emp-3', jabatan: 'Mandor', nama: 'Hendra Saputra', blok: 'A03', wilayah: '1' },
+        { id: 'emp-4', jabatan: 'Kaur', nama: 'Rendra Pratama', blok: 'A01', wilayah: '1' },
+        { id: 'emp-5', jabatan: 'Kaur', nama: 'Dedi Kurniawan', blok: 'A04', wilayah: '2' },
+        { id: 'emp-6', jabatan: 'Kasi', nama: 'Yogik Dwi Setiyadi', blok: 'A01', wilayah: '1' },
+        { id: 'emp-7', jabatan: 'Auditor', nama: 'Tim Audit Mutu', blok: 'A01', wilayah: '1' }
+      ];
+
+      const state = {
+        activeTab: 'dashboard',
+        reportMode: 'harian',
+        entryBatch: '1',
+        session: {
+          role: 'Mandor',
+          blok: 'A01',
+          nama: ''
+        },
+        sheetsCfg: {
+          webAppUrl: '',
+          sheetName: 'Verifikasi',
+          autoSync: true,
+          autoPullOnOpen: false,
+          lastSyncAt: '-',
+          lastStatus: 'idle'
+        },
+        employees: [],
+        records: [],
+        syncLogs: [],
+        itemStates: {},
+        kebersihanStates: {},
+        scores: { visual: '8', dimensi: '8', berat: '8' }
+      };
+
+      function loadJSON(key, fallback) {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          const parsed = JSON.parse(raw || '[]');
-          return Array.isArray(parsed) ? parsed : [];
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
         } catch (_) {
-          return [];
+          return fallback;
         }
       }
 
-      function saveRecords() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+      function saveJSON(key, val) {
+        localStorage.setItem(key, JSON.stringify(val));
       }
 
-      function showBanner(msg, type) {
-        const el = document.getElementById('statusBanner');
+      function addSyncLog(aksi, status, keterangan) {
+        state.syncLogs.unshift({
+          waktu: nowTimeStr(),
+          aksi: aksi,
+          status: status,
+          keterangan: keterangan
+        });
+        if (state.syncLogs.length > 60) {
+          state.syncLogs = state.syncLogs.slice(0, 60);
+        }
+        saveJSON(STORAGE_KEYS.SYNC_LOG, state.syncLogs);
+        renderSyncLogTable();
+      }
+
+      function showToast(msg, type) {
+        const el = document.getElementById('toastBanner');
+        if (!el) return;
         el.textContent = msg;
-        el.className = 'status-banner show ' + (type || 'ok');
+        el.className = 'toast-banner show ' + (type || 'info');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.remove('show');
+        }, 4000);
       }
 
       function openSidebar() {
@@ -812,448 +1526,1162 @@
         document.getElementById('sidebarBackdrop').classList.remove('open');
       }
 
-      function initDefaultItemStatesForBatch() {
-        const cfg = getBatchConfig(state.batch);
-        const allLabels = [...cfg.items, ...(cfg.hasKebersihan ? KEBERSIHAN_SUB : [])];
-        const next = {};
-        allLabels.forEach(lbl => {
-          next[lbl] = state.itemStates[lbl] || 'centang';
-        });
-        state.itemStates = next;
+      function normalizeRecord(raw) {
+        const silangList = Array.isArray(raw.silang_items)
+          ? raw.silang_items.map(s => String(s).trim()).filter(Boolean)
+          : String(raw.item_silang || '').split(',').map(s => s.trim()).filter(Boolean);
+
+        const jumlahSilang = raw.jumlah_silang !== undefined && raw.jumlah_silang !== null
+          ? (Number(raw.jumlah_silang) || 0)
+          : silangList.length;
+
+        return {
+          id: String(raw.id || ('KP-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+          tanggal: String(raw.tanggal || todayISO()).slice(0, 10),
+          blok: String(raw.blok || 'A01').trim(),
+          nbk: String(raw.nbk ?? '').trim(),
+          batch: String(raw.batch || '1').replace(/^Batch\s*/i, '').trim() || '1',
+          jabatan: String(raw.jabatan || 'Mandor').trim(),
+          pic_blok: String(raw.pic_blok || '').trim(),
+          pic_nama: String(raw.pic_nama || '').trim(),
+          pic_display: String(raw.pic_display || raw.jabatan || 'Mandor').trim(),
+          visual: Number(raw.visual) || 8,
+          dimensi: Number(raw.dimensi) || 8,
+          berat: Number(raw.berat) || 8,
+          silang_items: silangList,
+          jumlah_silang: jumlahSilang,
+          catatan: String(raw.catatan || '').trim(),
+          synced_sheets: Boolean(raw.synced_sheets)
+        };
       }
 
-      function renderMasterList() {
-        const cfg = getBatchConfig(state.batch);
-        document.getElementById('activeBatchHeading').textContent = cfg.title;
-        initDefaultItemStatesForBatch();
+      function updateSheetsStatusUI() {
+        const hasUrl = Boolean(String(state.sheetsCfg.webAppUrl || '').trim());
+        const pendingCount = state.records.filter(r => !r.synced_sheets).length;
 
-        const container = document.getElementById('masterListContainer');
-        container.innerHTML = '';
+        const dot = document.getElementById('sidebarSyncDot');
+        const lbl = document.getElementById('sidebarSyncLabel');
+        const qInfo = document.getElementById('sidebarQueueInfo');
+        const lastInfo = document.getElementById('sidebarLastSyncInfo');
+        const cfgPill = document.getElementById('sheetsConfigPill');
+        const entryBadge = document.getElementById('entrySyncBadge');
 
-        const listEl = document.createElement('div');
-        listEl.className = 'master-list';
+        if (qInfo) qInfo.textContent = `Antrean pending: ${pendingCount} data`;
+        if (lastInfo) lastInfo.textContent = `Sinkron terakhir: ${state.sheetsCfg.lastSyncAt || '-'}`;
 
-        cfg.items.forEach(label => {
-          const val = state.itemStates[label] || 'centang';
-          const row = document.createElement('div');
-          row.className = 'verif-row';
-          row.innerHTML = `
-            <span class="verif-label">${label}</span>
-            <div class="two-btn-group">
-              <button type="button" class="btn-centang ${val === 'centang' ? 'active' : ''}" title="Centang">✓</button>
-              <button type="button" class="btn-silang ${val === 'silang' ? 'active' : ''}" title="Silang">✕</button>
-            </div>
-          `;
-          const btnC = row.querySelector('.btn-centang');
-          const btnS = row.querySelector('.btn-silang');
-
-          btnC.addEventListener('click', () => {
-            state.itemStates[label] = 'centang';
-            btnC.classList.add('active');
-            btnS.classList.remove('active');
-          });
-          btnS.addEventListener('click', () => {
-            state.itemStates[label] = 'silang';
-            btnS.classList.add('active');
-            btnC.classList.remove('active');
-          });
-
-          listEl.appendChild(row);
-        });
-
-        container.appendChild(listEl);
-
-        if (cfg.hasCekHasil) {
-          const scoreBox = document.createElement('div');
-          scoreBox.className = 'cek-hasil-card';
-
-          const makeScoreOptions = selected => {
-            let opts = '';
-            for (let i = 1; i <= 10; i++) {
-              opts += `<option value="${i}" ${String(selected) === String(i) ? 'selected' : ''}>${i}</option>`;
-            }
-            return opts;
-          };
-
-          scoreBox.innerHTML = `
-            <div class="cek-hasil-title">Cek hasil (Angka 1 – 10)</div>
-            <div class="cek-hasil-grid">
-              <div class="field">
-                <label for="selVisual">Visual</label>
-                <select id="selVisual" class="select">${makeScoreOptions(state.skorHasil.visual)}</select>
-              </div>
-              <div class="field">
-                <label for="selDimensi">Dimensi</label>
-                <select id="selDimensi" class="select">${makeScoreOptions(state.skorHasil.dimensi)}</select>
-              </div>
-              <div class="field">
-                <label for="selBerat">Berat</label>
-                <select id="selBerat" class="select">${makeScoreOptions(state.skorHasil.berat)}</select>
-              </div>
-            </div>
-          `;
-          container.appendChild(scoreBox);
-
-          scoreBox.querySelector('#selVisual').addEventListener('change', e => {
-            state.skorHasil.visual = e.target.value;
-          });
-          scoreBox.querySelector('#selDimensi').addEventListener('change', e => {
-            state.skorHasil.dimensi = e.target.value;
-          });
-          scoreBox.querySelector('#selBerat').addEventListener('change', e => {
-            state.skorHasil.berat = e.target.value;
-          });
+        if (!hasUrl) {
+          if (dot) dot.className = 'dot';
+          if (lbl) lbl.textContent = 'Google Sheets: Belum Dikonfigurasi';
+          if (cfgPill) {
+            cfgPill.className = 'pill pill-warn';
+            cfgPill.textContent = 'Belum Terhubung';
+          }
+          if (entryBadge) {
+            entryBadge.className = 'pill pill-warn';
+            entryBadge.textContent = 'Simpan Lokal (Sheets Belum Diset)';
+          }
+          return;
         }
 
-        if (cfg.hasKebersihan) {
+        if (state.sheetsCfg.lastStatus === 'error') {
+          if (dot) dot.className = 'dot err';
+          if (lbl) lbl.textContent = 'Google Sheets: Gagal Sync';
+          if (cfgPill) {
+            cfgPill.className = 'pill pill-err';
+            cfgPill.textContent = 'Error Sync';
+          }
+        } else {
+          if (dot) dot.className = 'dot ok';
+          if (lbl) lbl.textContent = `Sheets Siap (${state.sheetsCfg.sheetName || 'Verifikasi'})`;
+          if (cfgPill) {
+            cfgPill.className = 'pill pill-ok';
+            cfgPill.textContent = 'Web App Terpasang';
+          }
+        }
+
+        if (entryBadge) {
+          if (state.sheetsCfg.autoSync) {
+            entryBadge.className = 'pill pill-ok';
+            entryBadge.textContent = 'Auto-Sync Sheets: Aktif';
+          } else {
+            entryBadge.className = 'pill pill-warn';
+            entryBadge.textContent = 'Auto-Sync Sheets: Nonaktif';
+          }
+        }
+      }
+
+      async function pushRecordsToSheets(recordsToPush, labelAksi) {
+        const url = String(state.sheetsCfg.webAppUrl || '').trim();
+        if (!url) {
+          showToast('URL Web App Google Sheets belum diisi di menu Sinkronisasi Sheets.', 'err');
+          return { ok: false, reason: 'no_url' };
+        }
+        if (!recordsToPush.length) {
+          showToast('Tidak ada data untuk dikirim ke Google Sheets.', 'info');
+          return { ok: true, sent: 0 };
+        }
+
+        const sheetName = String(state.sheetsCfg.sheetName || 'Verifikasi').trim() || 'Verifikasi';
+
+        try {
+          const resp = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              sheet: sheetName,
+              records: recordsToPush
+            })
+          });
+
+          const text = await resp.text();
+          let data = {};
+          try {
+            data = JSON.parse(text);
+          } catch (_) {
+            throw new Error('Respon Web App bukan JSON valid.');
+          }
+
+          if (!resp.ok || data.status === 'error') {
+            throw new Error(data.message || ('HTTP ' + resp.status));
+          }
+
+          const pushedIds = new Set(recordsToPush.map(r => r.id));
+          state.records = state.records.map(r => pushedIds.has(r.id) ? Object.assign({}, r, { synced_sheets: true }) : r);
+          saveJSON(STORAGE_KEYS.RECORDS, state.records);
+
+          state.sheetsCfg.lastSyncAt = nowTimeStr();
+          state.sheetsCfg.lastStatus = 'ok';
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+
+          const ket = `Terkirim ${recordsToPush.length} data ke tab "${sheetName}" (Baru: ${data.appended ?? '-'}, Update: ${data.updated ?? '-'})`;
+          addSyncLog(labelAksi || 'Kirim Data', 'Berhasil', ket);
+          showToast(ket, 'ok');
+          return { ok: true, sent: recordsToPush.length };
+        } catch (err) {
+          const errMsg = err && err.message ? err.message : String(err);
+          state.sheetsCfg.lastStatus = 'error';
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+          addSyncLog(labelAksi || 'Kirim Data', 'Gagal', errMsg);
+          showToast(`Gagal kirim ke Sheets: ${errMsg}. Data tetap aman di lokal.`, 'err');
+          return { ok: false, reason: errMsg };
+        }
+      }
+
+      async function pullRecordsFromSheets(silent) {
+        const url = String(state.sheetsCfg.webAppUrl || '').trim();
+        if (!url) {
+          if (!silent) showToast('URL Web App Google Sheets belum diisi.', 'err');
+          return;
+        }
+        const sheetName = String(state.sheetsCfg.sheetName || 'Verifikasi').trim() || 'Verifikasi';
+        const sep = url.indexOf('?') === -1 ? '?' : '&';
+        const endpoint = `${url}${sep}action=list&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+
+        try {
+          const resp = await fetch(endpoint, { method: 'GET' });
+          const text = await resp.text();
+          let data = {};
+          try {
+            data = JSON.parse(text);
+          } catch (_) {
+            throw new Error('Respon GET Web App bukan JSON valid.');
+          }
+          if (!resp.ok || data.status === 'error' || !Array.isArray(data.data)) {
+            throw new Error(data.message || 'Format data dari Sheets tidak sesuai.');
+          }
+
+          const byId = new Map();
+          state.records.forEach(r => byId.set(r.id, normalizeRecord(r)));
+
+          data.data.forEach(remote => {
+            const norm = normalizeRecord(Object.assign({}, remote, { synced_sheets: true }));
+            if (byId.has(norm.id)) {
+              const local = byId.get(norm.id);
+              byId.set(norm.id, local.synced_sheets ? norm : local);
+            } else {
+              byId.set(norm.id, norm);
+            }
+          });
+
+          state.records = Array.from(byId.values()).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+          saveJSON(STORAGE_KEYS.RECORDS, state.records);
+
+          state.sheetsCfg.lastSyncAt = nowTimeStr();
+          state.sheetsCfg.lastStatus = 'ok';
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+          renderCurrentTab();
+
+          const ket = `Ditarik ${data.data.length} baris dari tab "${sheetName}". Total data lokal: ${state.records.length}.`;
+          addSyncLog('Tarik (Pull)', 'Berhasil', ket);
+          if (!silent) showToast(ket, 'ok');
+        } catch (err) {
+          const errMsg = err && err.message ? err.message : String(err);
+          state.sheetsCfg.lastStatus = 'error';
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+          addSyncLog('Tarik (Pull)', 'Gagal', errMsg);
+          if (!silent) showToast(`Gagal tarik dari Sheets: ${errMsg}`, 'err');
+        }
+      }
+
+      async function testSheetsConnection() {
+        const url = String(state.sheetsCfg.webAppUrl || '').trim();
+        if (!url) {
+          showToast('Masukkan URL Web App terlebih dahulu.', 'err');
+          return;
+        }
+        const sheetName = String(state.sheetsCfg.sheetName || 'Verifikasi').trim() || 'Verifikasi';
+        const sep = url.indexOf('?') === -1 ? '?' : '&';
+        const endpoint = `${url}${sep}action=ping&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+
+        try {
+          const resp = await fetch(endpoint, { method: 'GET' });
+          const data = await resp.json();
+          if (!resp.ok || data.status === 'error') {
+            throw new Error(data.message || 'Koneksi gagal.');
+          }
+          state.sheetsCfg.lastStatus = 'ok';
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+          const msg = `Koneksi berhasil ke sheet "${data.sheet || sheetName}" (${data.rows ?? 0} baris data).`;
+          addSyncLog('Tes Koneksi', 'Berhasil', msg);
+          showToast(msg, 'ok');
+        } catch (err) {
+          const errMsg = err && err.message ? err.message : String(err);
+          state.sheetsCfg.lastStatus = 'error';
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+          addSyncLog('Tes Koneksi', 'Gagal', errMsg);
+          showToast(`Tes koneksi gagal: ${errMsg}`, 'err');
+        }
+      }
+
+      function populateBlockSelects() {
+        const selects = [
+          { el: document.getElementById('picBlokSelect'), includeAll: false },
+          { el: document.getElementById('entryBlok'), includeAll: false },
+          { el: document.getElementById('masterBlok'), includeAll: false },
+          { el: document.getElementById('dashConcernBlok'), includeAll: false },
+          { el: document.getElementById('dashChartScope'), includeAll: true },
+          { el: document.getElementById('lapBlokFilter'), includeAll: true }
+        ];
+
+        selects.forEach(({ el, includeAll }) => {
+          if (!el) return;
+          const prev = el.value;
+          el.innerHTML = '';
+          if (includeAll) {
+            const allOpt = document.createElement('option');
+            allOpt.value = el.id === 'lapBlokFilter' ? 'SEMUA' : 'ALL';
+            allOpt.textContent = 'Total Semua Blok';
+            el.appendChild(allOpt);
+          }
+          BLOCKS.forEach(b => {
+            const opt = document.createElement('option');
+            opt.value = b;
+            opt.textContent = b;
+            el.appendChild(opt);
+          });
+          if (prev && Array.from(el.options).some(o => o.value === prev)) {
+            el.value = prev;
+          }
+        });
+      }
+
+      function syncPicSelectorOptions() {
+        const role = state.session.role;
+        const filterBox = document.getElementById('mandorKaurFilterBox');
+        const blokSel = document.getElementById('picBlokSelect');
+        const namaSel = document.getElementById('picNamaSelect');
+
+        const isMandorOrKaur = role === 'Mandor' || role === 'Kaur';
+        if (filterBox) {
+          filterBox.classList.toggle('hidden', !isMandorOrKaur);
+        }
+
+        if (isMandorOrKaur) {
+          if (!BLOCKS.includes(state.session.blok)) {
+            state.session.blok = 'A01';
+          }
+          if (blokSel) blokSel.value = state.session.blok;
+
+          const matchedEmployees = state.employees.filter(
+            e => e.jabatan === role && e.blok === state.session.blok
+          );
+
+          if (namaSel) {
+            namaSel.innerHTML = '';
+            if (matchedEmployees.length > 0) {
+              matchedEmployees.forEach(emp => {
+                const opt = document.createElement('option');
+                opt.value = emp.nama;
+                opt.textContent = `${emp.nama} (Wil. ${emp.wilayah})`;
+                namaSel.appendChild(opt);
+              });
+              const validPrev = matchedEmployees.some(e => e.nama === state.session.nama);
+              state.session.nama = validPrev ? state.session.nama : matchedEmployees[0].nama;
+              namaSel.value = state.session.nama;
+            } else {
+              const fallbackOpt = document.createElement('option');
+              fallbackOpt.value = '';
+              fallbackOpt.textContent = `Belum ada ${role} di Blok ${state.session.blok}`;
+              namaSel.appendChild(fallbackOpt);
+              state.session.nama = '';
+            }
+          }
+        } else {
+          const sameRole = state.employees.filter(e => e.jabatan === role);
+          state.session.nama = sameRole.length ? sameRole[0].nama : role;
+        }
+
+        saveJSON(STORAGE_KEYS.SESSION, state.session);
+        updatePicSummaryUI();
+      }
+
+      function getPicDisplayString() {
+        const role = state.session.role;
+        if (role === 'Mandor' || role === 'Kaur') {
+          const namaPart = state.session.nama ? state.session.nama : 'Nama belum dipilih';
+          return `${role} · Blok ${state.session.blok} · ${namaPart}`;
+        }
+        return `${role}${state.session.nama ? ' · ' + state.session.nama : ''}`;
+      }
+
+      function updatePicSummaryUI() {
+        const text = `PIC: ${getPicDisplayString()}`;
+        const sideBadge = document.getElementById('picActiveSummary');
+        const mobSub = document.getElementById('mobilePicSub');
+        const entryInfo = document.getElementById('entryPicInfo');
+        if (sideBadge) sideBadge.textContent = text;
+        if (mobSub) mobSub.textContent = getPicDisplayString();
+        if (entryInfo) entryInfo.textContent = `PIC Pemeriksa: ${getPicDisplayString()}`;
+      }
+
+      function initChecklistStatesForBatch(batchNum, defaultStatus) {
+        const status = defaultStatus || 'ok';
+        const items = getItemsForBatch(batchNum);
+        state.itemStates = {};
+        items.forEach(it => {
+          state.itemStates[it.key] = status;
+        });
+
+        state.kebersihanStates = {};
+        if (String(batchNum) !== '1') {
+          KEBERSIHAN_ITEMS.forEach(k => {
+            state.kebersihanStates[k.key] = status;
+          });
+        }
+      }
+
+      function createScoreSelect(id, labelText, currentVal) {
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        const lbl = document.createElement('label');
+        lbl.setAttribute('for', id);
+        lbl.textContent = labelText;
+
+        const sel = document.createElement('select');
+        sel.id = id;
+        sel.className = 'select';
+        for (let n = 1; n <= 10; n++) {
+          const opt = document.createElement('option');
+          opt.value = String(n);
+          opt.textContent = String(n);
+          if (String(n) === String(currentVal)) opt.selected = true;
+          sel.appendChild(opt);
+        }
+
+        sel.addEventListener('change', () => {
+          if (id === 'scoreVisual') state.scores.visual = sel.value;
+          if (id === 'scoreDimensi') state.scores.dimensi = sel.value;
+          if (id === 'scoreBerat') state.scores.berat = sel.value;
+        });
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(sel);
+        return wrap;
+      }
+
+      function renderBatchChecklist() {
+        const area = document.getElementById('batchChecklistArea');
+        const heading = document.getElementById('batchChecklistHeading');
+        if (!area) return;
+
+        const b = String(state.entryBatch);
+        const titles = {
+          '1': 'Master List Verifikasi — Batch 1 (Awal Proses)',
+          '2': 'Master List Verifikasi — Batch 2',
+          '3': 'Master List Verifikasi — Batch 3',
+          '4': 'Master List Verifikasi — Batch 4'
+        };
+        if (heading) heading.textContent = titles[b] || `Master List Verifikasi — Batch ${b}`;
+
+        area.innerHTML = '';
+        const listDiv = document.createElement('div');
+        listDiv.className = 'check-list-stack';
+
+        const items = getItemsForBatch(b);
+        items.forEach(item => {
+          const curVal = state.itemStates[item.key] || 'ok';
+          const row = document.createElement('div');
+          row.className = 'check-row-card';
+
+          const span = document.createElement('span');
+          span.className = 'check-item-name';
+          span.textContent = item.label;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'two-btn-group';
+
+          const btnOk = document.createElement('button');
+          btnOk.type = 'button';
+          btnOk.className = 'choice-btn ok' + (curVal === 'ok' ? ' active' : '');
+          btnOk.textContent = '✓';
+          btnOk.title = 'Centang (Sesuai)';
+          btnOk.addEventListener('click', () => {
+            state.itemStates[item.key] = 'ok';
+            renderBatchChecklist();
+          });
+
+          const btnX = document.createElement('button');
+          btnX.type = 'button';
+          btnX.className = 'choice-btn x' + (curVal === 'x' ? ' active' : '');
+          btnX.textContent = '✕';
+          btnX.title = 'Silang (Penyimpangan)';
+          btnX.addEventListener('click', () => {
+            state.itemStates[item.key] = 'x';
+            renderBatchChecklist();
+          });
+
+          btnGroup.appendChild(btnOk);
+          btnGroup.appendChild(btnX);
+          row.appendChild(span);
+          row.appendChild(btnGroup);
+          listDiv.appendChild(row);
+        });
+
+        area.appendChild(listDiv);
+
+        const cekHasilBox = document.createElement('div');
+        cekHasilBox.className = 'cek-hasil-box';
+        const cekTitle = document.createElement('div');
+        cekTitle.className = 'cek-hasil-title';
+        cekTitle.textContent = 'Cek hasil (Visual, Dimensi, Berat — Dropdown 1 s/d 10)';
+
+        const cekGrid = document.createElement('div');
+        cekGrid.className = 'cek-hasil-grid';
+        cekGrid.appendChild(createScoreSelect('scoreVisual', 'Visual (1 - 10)', state.scores.visual));
+        cekGrid.appendChild(createScoreSelect('scoreDimensi', 'Dimensi (1 - 10)', state.scores.dimensi));
+        cekGrid.appendChild(createScoreSelect('scoreBerat', 'Berat (1 - 10)', state.scores.berat));
+
+        cekHasilBox.appendChild(cekTitle);
+        cekHasilBox.appendChild(cekGrid);
+        area.appendChild(cekHasilBox);
+
+        if (b !== '1') {
           const kebBox = document.createElement('div');
           kebBox.className = 'kebersihan-box';
-          kebBox.innerHTML = `<div class="kebersihan-title">Kebersihan (Lop, Batukan, Ban Giling)</div>`;
+          const kebTitle = document.createElement('div');
+          kebTitle.className = 'kebersihan-title';
+          kebTitle.textContent = 'Kebersihan (Centang ✓ / Silang ✕)';
+          kebBox.appendChild(kebTitle);
 
-          const subList = document.createElement('div');
-          subList.className = 'master-list';
+          const kebStack = document.createElement('div');
+          kebStack.className = 'check-list-stack';
 
-          KEBERSIHAN_SUB.forEach(subLabel => {
-            const val = state.itemStates[subLabel] || 'centang';
-            const row = document.createElement('div');
-            row.className = 'verif-row';
-            row.innerHTML = `
-              <span class="verif-label">${subLabel}</span>
-              <div class="two-btn-group">
-                <button type="button" class="btn-centang ${val === 'centang' ? 'active' : ''}" title="Centang">✓</button>
-                <button type="button" class="btn-silang ${val === 'silang' ? 'active' : ''}" title="Silang">✕</button>
-              </div>
-            `;
-            const btnC = row.querySelector('.btn-centang');
-            const btnS = row.querySelector('.btn-silang');
+          KEBERSIHAN_ITEMS.forEach(kItem => {
+            const curK = state.kebersihanStates[kItem.key] || 'ok';
+            const kRow = document.createElement('div');
+            kRow.className = 'check-row-card';
 
-            btnC.addEventListener('click', () => {
-              state.itemStates[subLabel] = 'centang';
-              btnC.classList.add('active');
-              btnS.classList.remove('active');
+            const kLbl = document.createElement('span');
+            kLbl.className = 'check-item-name';
+            kLbl.textContent = kItem.label;
+
+            const kBtns = document.createElement('div');
+            kBtns.className = 'two-btn-group';
+
+            const bOk = document.createElement('button');
+            bOk.type = 'button';
+            bOk.className = 'choice-btn ok' + (curK === 'ok' ? ' active' : '');
+            bOk.textContent = '✓';
+            bOk.addEventListener('click', () => {
+              state.kebersihanStates[kItem.key] = 'ok';
+              renderBatchChecklist();
             });
-            btnS.addEventListener('click', () => {
-              state.itemStates[subLabel] = 'silang';
-              btnS.classList.add('active');
-              btnC.classList.remove('active');
+
+            const bX = document.createElement('button');
+            bX.type = 'button';
+            bX.className = 'choice-btn x' + (curK === 'x' ? ' active' : '');
+            bX.textContent = '✕';
+            bX.addEventListener('click', () => {
+              state.kebersihanStates[kItem.key] = 'x';
+              renderBatchChecklist();
             });
 
-            subList.appendChild(row);
+            kBtns.appendChild(bOk);
+            kBtns.appendChild(bX);
+            kRow.appendChild(kLbl);
+            kRow.appendChild(kBtns);
+            kebStack.appendChild(kRow);
           });
 
-          kebBox.appendChild(subList);
-          container.appendChild(kebBox);
+          kebBox.appendChild(kebStack);
+          area.appendChild(kebBox);
         }
       }
 
-      function renderAnalisa() {
-        const nbkMap = {};
-        const katMap = {};
+      function switchTab(tabName) {
+        const validTabs = ['dashboard', 'entry', 'master', 'laporan', 'sheets'];
+        const target = validTabs.includes(tabName) ? tabName : 'dashboard';
+        state.activeTab = target;
 
-        state.records.forEach(rec => {
-          const nbkKey = rec.nbk || '-';
-          if (!nbkMap[nbkKey]) nbkMap[nbkKey] = { total: 0, silang: 0 };
-
-          (rec.checks || []).forEach(ch => {
-            nbkMap[nbkKey].total += 1;
-            if (ch.status === 'silang') nbkMap[nbkKey].silang += 1;
-
-            if (!katMap[ch.label]) katMap[ch.label] = { total: 0, silang: 0 };
-            katMap[ch.label].total += 1;
-            if (ch.status === 'silang') katMap[ch.label].silang += 1;
-          });
-        });
-
-        const renderBars = (targetId, mapObj, prefixLabel) => {
-          const el = document.getElementById(targetId);
-          const entries = Object.entries(mapObj)
-            .map(([k, v]) => ({
-              key: k,
-              silang: v.silang,
-              total: v.total,
-              pct: v.total > 0 ? Math.round((v.silang / v.total) * 100) : 0
-            }))
-            .sort((a, b) => b.pct - a.pct || b.silang - a.silang);
-
-          if (!entries.length) {
-            el.innerHTML = '<p class="page-sub">Belum ada data verifikasi.</p>';
-            return;
-          }
-
-          el.innerHTML = entries.map(item => `
-            <div class="bar-item">
-              <div class="bar-head">
-                <span>${prefixLabel}${item.key} (✕ ${item.silang}/${item.total})</span>
-                <span>${item.pct}%</span>
-              </div>
-              <div class="bar-track">
-                <div class="bar-fill" style="width:${item.pct}%;"></div>
-              </div>
-            </div>
-          `).join('');
-        };
-
-        renderBars('analisaNbkBars', nbkMap, 'NBK ');
-        renderBars('analisaKategoriBars', katMap, '');
-      }
-
-      function getWeekKey(dateStr) {
-        const d = new Date(dateStr + 'T00:00:00');
-        if (Number.isNaN(d.getTime())) return dateStr;
-        const firstJan = new Date(d.getFullYear(), 0, 1);
-        const days = Math.floor((d - firstJan) / 86400000);
-        const week = Math.ceil((days + firstJan.getDay() + 1) / 7);
-        return `${d.getFullYear()}-W${String(week).padStart(2, '0')}`;
-      }
-
-      function renderOutput() {
-        let totalCentang = 0;
-        let totalSilang = 0;
-
-        state.records.forEach(r => {
-          totalCentang += Number(r.jumlah_centang || 0);
-          totalSilang += Number(r.jumlah_silang || 0);
-        });
-
-        const totalItem = totalCentang + totalSilang;
-        const pctSilang = totalItem > 0 ? Math.round((totalSilang / totalItem) * 100) : 0;
-
-        document.getElementById('dashTotalEntry').textContent = String(state.records.length);
-        document.getElementById('dashTotalCentang').textContent = String(totalCentang);
-        document.getElementById('dashTotalSilang').textContent = String(totalSilang);
-        document.getElementById('dashPctSilang').textContent = `${pctSilang}%`;
-
-        // Dashboard per Blok
-        const blokBody = document.getElementById('dashBlokBody');
-        blokBody.innerHTML = BLOKS.map(b => {
-          const rows = state.records.filter(r => r.blok === b);
-          const c = rows.reduce((s, r) => s + Number(r.jumlah_centang || 0), 0);
-          const x = rows.reduce((s, r) => s + Number(r.jumlah_silang || 0), 0);
-          const tot = c + x;
-          const pct = tot > 0 ? Math.round((x / tot) * 100) : 0;
-          return `
-            <tr>
-              <td><strong>${b}</strong></td>
-              <td>${rows.length}</td>
-              <td>${c}</td>
-              <td>${x}</td>
-              <td>${tot > 0 ? pct + '%' : '-'}</td>
-            </tr>
-          `;
-        }).join('');
-
-        // Laporan Harian
-        const tglFilter = document.getElementById('filterTanggalHarian').value;
-        const harianRows = tglFilter
-          ? state.records.filter(r => r.tanggal === tglFilter)
-          : state.records;
-
-        const harianBody = document.getElementById('laporanHarianBody');
-        if (!harianRows.length) {
-          harianBody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">Tidak ada data harian.</td></tr>';
-        } else {
-          harianBody.innerHTML = harianRows.map(r => {
-            const silangLabels = (r.checks || [])
-              .filter(ch => ch.status === 'silang')
-              .map(ch => ch.label)
-              .join(', ');
-            const sc = r.cek_hasil || {};
-            return `
-              <tr>
-                <td>${r.tanggal}</td>
-                <td>${r.pengguna}</td>
-                <td>${r.blok}</td>
-                <td>${r.nbk}</td>
-                <td>Batch ${r.batch}</td>
-                <td>${r.jumlah_centang}</td>
-                <td>${r.jumlah_silang}</td>
-                <td>V:${sc.visual || '-'} / D:${sc.dimensi || '-'} / B:${sc.berat || '-'}</td>
-                <td>${silangLabels || '-'}</td>
-              </tr>
-            `;
-          }).join('');
-        }
-
-        // Laporan Mingguan & Bulanan
-        const agg = (keyFn) => {
-          const map = {};
-          state.records.forEach(r => {
-            const k = keyFn(r.tanggal);
-            if (!map[k]) map[k] = { entry: 0, c: 0, x: 0 };
-            map[k].entry += 1;
-            map[k].c += Number(r.jumlah_centang || 0);
-            map[k].x += Number(r.jumlah_silang || 0);
-          });
-          return Object.entries(map).sort((a, b) => b[0].localeCompare(a[0]));
-        };
-
-        const renderAggRows = (tbodyId, entries, emptyColspan) => {
-          const tb = document.getElementById(tbodyId);
-          if (!entries.length) {
-            tb.innerHTML = `<tr><td colspan="${emptyColspan}" style="text-align:center;color:#64748b;">Belum ada data.</td></tr>`;
-            return;
-          }
-          tb.innerHTML = entries.map(([k, v]) => {
-            const tot = v.c + v.x;
-            const pct = tot > 0 ? Math.round((v.x / tot) * 100) : 0;
-            return `
-              <tr>
-                <td><strong>${k}</strong></td>
-                <td>${v.entry}</td>
-                <td>${v.c}</td>
-                <td>${v.x}</td>
-                <td>${pct}%</td>
-              </tr>
-            `;
-          }).join('');
-        };
-
-        renderAggRows('laporanMingguanBody', agg(getWeekKey), 5);
-        renderAggRows('laporanBulananBody', agg(d => String(d || '').slice(0, 7)), 5);
-      }
-
-      function switchPage(pageName) {
-        state.page = pageName;
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.page === pageName);
+          btn.classList.toggle('active', btn.dataset.tab === target);
         });
-        document.querySelectorAll('.page-view').forEach(sec => {
-          sec.classList.toggle('hidden', sec.id !== 'page-' + pageName);
+
+        document.querySelectorAll('.tab-panel').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== 'tab-' + target);
         });
+
         closeSidebar();
-        if (pageName === 'analisa') renderAnalisa();
-        if (pageName === 'output') renderOutput();
+        renderCurrentTab();
       }
 
-      function switchOutputTab(tabName) {
-        state.outputTab = tabName;
-        document.querySelectorAll('.report-tab-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.out === tabName);
+      function getDashboardFilteredRecords() {
+        const start = document.getElementById('dashStartDate').value;
+        const end = document.getElementById('dashEndDate').value;
+        return state.records.filter(r => {
+          if (start && r.tanggal < start) return false;
+          if (end && r.tanggal > end) return false;
+          return true;
         });
-        document.querySelectorAll('.out-panel').forEach(panel => {
-          panel.classList.toggle('hidden', panel.id !== 'out-' + tabName);
+      }
+
+      function shiftISO(isoStr, deltaDays) {
+        const parts = String(isoStr || todayISO()).split('-');
+        const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        dt.setDate(dt.getDate() + deltaDays);
+        const pad = n => String(n).padStart(2, '0');
+        return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+      }
+
+      function renderBarRows(container, items, barClass) {
+        if (!container) return;
+        container.innerHTML = '';
+        if (!items.length) {
+          container.innerHTML = '<div class="page-sub">Belum ada data penyimpangan pada periode ini.</div>';
+          return;
+        }
+        const maxVal = Math.max(...items.map(i => i.value), 1);
+        items.forEach(item => {
+          const pctWidth = Math.min(100, Math.round((item.value / maxVal) * 100));
+          const row = document.createElement('div');
+          row.innerHTML = `
+            <div class="bar-item-head">
+              <span>${item.label}</span>
+              <span>${item.display}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${barClass || ''}" style="width:${pctWidth}%"></div>
+            </div>
+          `;
+          container.appendChild(row);
         });
-        renderOutput();
+      }
+
+      function renderDashboard() {
+        const rows = getDashboardFilteredRecords();
+        const totalSilang = rows.reduce((s, r) => s + r.jumlah_silang, 0);
+
+        document.getElementById('kpiTotalVerif').textContent = String(rows.length);
+        document.getElementById('kpiTotalSilang').textContent = String(totalSilang);
+
+        const refDate = document.getElementById('dashEndDate').value || todayISO();
+        const wStart = shiftISO(refDate, -6);
+        const prevWStart = shiftISO(refDate, -13);
+        const prevWEnd = shiftISO(refDate, -7);
+
+        const curWeekSilang = state.records
+          .filter(r => r.tanggal >= wStart && r.tanggal <= refDate)
+          .reduce((s, r) => s + r.jumlah_silang, 0);
+        const prevWeekSilang = state.records
+          .filter(r => r.tanggal >= prevWStart && r.tanggal <= prevWEnd)
+          .reduce((s, r) => s + r.jumlah_silang, 0);
+
+        const weekDelta = prevWeekSilang > 0
+          ? Math.round(((curWeekSilang - prevWeekSilang) / prevWeekSilang) * 100)
+          : (curWeekSilang > 0 ? 100 : 0);
+
+        const weekEl = document.getElementById('kpiTrendMingguan');
+        weekEl.textContent = (weekDelta >= 0 ? '+' : '') + weekDelta + '%';
+        weekEl.style.color = weekDelta > 0 ? 'var(--danger)' : 'var(--primary)';
+        document.getElementById('kpiTrendMingguanSub').textContent = `7hr: ${curWeekSilang} silang vs ${prevWeekSilang} silang`;
+
+        const mStart = shiftISO(refDate, -29);
+        const prevMStart = shiftISO(refDate, -59);
+        const prevMEnd = shiftISO(refDate, -30);
+
+        const curMonthSilang = state.records
+          .filter(r => r.tanggal >= mStart && r.tanggal <= refDate)
+          .reduce((s, r) => s + r.jumlah_silang, 0);
+        const prevMonthSilang = state.records
+          .filter(r => r.tanggal >= prevMStart && r.tanggal <= prevMEnd)
+          .reduce((s, r) => s + r.jumlah_silang, 0);
+
+        const monthDelta = prevMonthSilang > 0
+          ? Math.round(((curMonthSilang - prevMonthSilang) / prevMonthSilang) * 100)
+          : (curMonthSilang > 0 ? 100 : 0);
+
+        const monthEl = document.getElementById('kpiTrendBulanan');
+        monthEl.textContent = (monthDelta >= 0 ? '+' : '') + monthDelta + '%';
+        monthEl.style.color = monthDelta > 0 ? 'var(--danger)' : 'var(--primary)';
+        document.getElementById('kpiTrendBulananSub').textContent = `30hr: ${curMonthSilang} silang vs ${prevMonthSilang} silang`;
+
+        const blokMap = {};
+        BLOCKS.forEach(b => { blokMap[b] = 0; });
+        rows.forEach(r => {
+          blokMap[r.blok] = (blokMap[r.blok] || 0) + r.jumlah_silang;
+        });
+        const rankedBlok = Object.entries(blokMap)
+          .sort((a, b) => b[1] - a[1])
+          .map(([blok, val], idx) => ({
+            label: `#${idx + 1} Blok ${blok}`,
+            value: val,
+            display: `${val} silang (✕)`
+          }));
+        renderBarRows(document.getElementById('rankingBlokList'), rankedBlok, 'danger');
+
+        const concernBlok = document.getElementById('dashConcernBlok').value || 'A01';
+        document.getElementById('concernBlokSubtitle').textContent = `Blok terpilih: ${concernBlok}`;
+        const concernCounts = {};
+        rows.filter(r => r.blok === concernBlok).forEach(r => {
+          r.silang_items.forEach(lbl => {
+            concernCounts[lbl] = (concernCounts[lbl] || 0) + 1;
+          });
+        });
+        const top3Concern = Object.entries(concernCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3);
+
+        const concernUl = document.getElementById('concernBlokList');
+        concernUl.innerHTML = '';
+        if (!top3Concern.length) {
+          concernUl.innerHTML = '<li>Tidak ada penyimpangan tercatat pada blok ini.</li>';
+        } else {
+          top3Concern.forEach(([lbl, cnt]) => {
+            const li = document.createElement('li');
+            li.textContent = `${lbl} — ${cnt} kali silang (✕)`;
+            concernUl.appendChild(li);
+          });
+        }
+
+        const jenisCounts = {};
+        getAllPossibleItemLabels().forEach(l => { jenisCounts[l] = 0; });
+        rows.forEach(r => {
+          r.silang_items.forEach(lbl => {
+            jenisCounts[lbl] = (jenisCounts[lbl] || 0) + 1;
+          });
+        });
+        const sortedJenis = Object.entries(jenisCounts)
+          .sort((a, b) => b[1] - a[1])
+          .map(([lbl, cnt]) => {
+            const pct = totalSilang > 0 ? Math.round((cnt / totalSilang) * 100) : 0;
+            return {
+              label: lbl,
+              value: pct,
+              display: `${pct}% (${cnt})`
+            };
+          });
+        renderBarRows(document.getElementById('jenisPenyimpanganChart'), sortedJenis, '');
+
+        const scope = document.getElementById('dashChartScope').value || 'ALL';
+        document.getElementById('batchChartSubtitle').textContent =
+          scope === 'ALL' ? 'Cakupan: Total Semua Blok' : `Cakupan: Blok ${scope}`;
+
+        const scopeRows = scope === 'ALL' ? rows : rows.filter(r => r.blok === scope);
+        const batchSilangMap = { '1': 0, '2': 0, '3': 0, '4': 0 };
+        scopeRows.forEach(r => {
+          batchSilangMap[r.batch] = (batchSilangMap[r.batch] || 0) + r.jumlah_silang;
+        });
+        const scopeTotalSilang = Object.values(batchSilangMap).reduce((a, b) => a + b, 0);
+        const batchChartItems = ['1', '2', '3', '4'].map(bNo => {
+          const val = batchSilangMap[bNo];
+          const pct = scopeTotalSilang > 0 ? Math.round((val / scopeTotalSilang) * 100) : 0;
+          return {
+            label: `Batch ${bNo}`,
+            value: val,
+            display: `${val} silang (${pct}%)`
+          };
+        });
+        renderBarRows(document.getElementById('batchPenyimpanganChart'), batchChartItems, 'ok');
+
+        const blokNbkMap = {};
+        rows.forEach(r => {
+          if (r.jumlah_silang <= 0) return;
+          const key = `${r.blok} · NBK ${r.nbk || '-'}`;
+          blokNbkMap[key] = (blokNbkMap[key] || 0) + r.jumlah_silang;
+        });
+        const sortedBlokNbk = Object.entries(blokNbkMap)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 6)
+          .map(([k, val]) => {
+            const pct = totalSilang > 0 ? Math.round((val / totalSilang) * 100) : 0;
+            return {
+              label: k,
+              value: pct,
+              display: `${pct}% (${val})`
+            };
+          });
+        renderBarRows(document.getElementById('topBlokNbkList'), sortedBlokNbk, 'danger');
+
+        const allBatchSilang = { '1': 0, '2': 0, '3': 0, '4': 0 };
+        rows.forEach(r => {
+          allBatchSilang[r.batch] = (allBatchSilang[r.batch] || 0) + r.jumlah_silang;
+        });
+        const sortedTopBatch = Object.entries(allBatchSilang)
+          .sort((a, b) => b[1] - a[1])
+          .map(([bNo, val]) => {
+            const pct = totalSilang > 0 ? Math.round((val / totalSilang) * 100) : 0;
+            return {
+              label: `Batch ${bNo}`,
+              value: pct,
+              display: `${pct}% (${val})`
+            };
+          });
+        renderBarRows(document.getElementById('topBatchList'), sortedTopBatch, '');
+      }
+
+      function renderMasterTable() {
+        const tbody = document.getElementById('masterTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        if (!state.employees.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Belum ada master data karyawan.</td></tr>';
+          return;
+        }
+
+        state.employees.forEach(emp => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${emp.jabatan}</strong></td>
+            <td>${emp.nama}</td>
+            <td>${emp.blok}</td>
+            <td>Wilayah ${emp.wilayah}</td>
+            <td><button type="button" class="btn btn-danger" style="min-height:34px;padding:4px 10px;" data-del-emp="${emp.id}">Hapus</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-del-emp]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delEmp;
+            state.employees = state.employees.filter(e => e.id !== id);
+            saveJSON(STORAGE_KEYS.EMPLOYEES, state.employees);
+            syncPicSelectorOptions();
+            renderMasterTable();
+            showToast('Data karyawan dihapus.', 'info');
+          });
+        });
+      }
+
+      function getFilteredReportRows() {
+        const acuan = document.getElementById('lapTanggalAcuan').value || todayISO();
+        const blokFilter = document.getElementById('lapBlokFilter').value || 'SEMUA';
+
+        let minDate = acuan;
+        let maxDate = acuan;
+        if (state.reportMode === 'mingguan') minDate = shiftISO(acuan, -6);
+        else if (state.reportMode === 'bulanan') minDate = shiftISO(acuan, -29);
+
+        return state.records.filter(r => {
+          if (r.tanggal < minDate || r.tanggal > maxDate) return false;
+          if (blokFilter !== 'SEMUA' && r.blok !== blokFilter) return false;
+          return true;
+        });
+      }
+
+      function renderLaporan() {
+        const modeLabelMap = {
+          harian: 'Laporan Harian',
+          mingguan: 'Laporan Mingguan (7 Hari)',
+          bulanan: 'Laporan Bulanan (30 Hari)'
+        };
+
+        document.getElementById('btnLapHarian').classList.toggle('btn-primary', state.reportMode === 'harian');
+        document.getElementById('btnLapMingguan').classList.toggle('btn-primary', state.reportMode === 'mingguan');
+        document.getElementById('btnLapBulanan').classList.toggle('btn-primary', state.reportMode === 'bulanan');
+
+        const rows = getFilteredReportRows();
+        const totalSilang = rows.reduce((s, r) => s + r.jumlah_silang, 0);
+        document.getElementById('laporanRingkasan').textContent =
+          `${modeLabelMap[state.reportMode]} · ${rows.length} data verifikasi · Total Silang: ${totalSilang}`;
+
+        const tbody = document.getElementById('laporanTableBody');
+        tbody.innerHTML = '';
+
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text-muted)">Tidak ada data pada periode laporan ini.</td></tr>';
+          return;
+        }
+
+        rows.forEach(r => {
+          const pillClass = r.jumlah_silang > 0 ? 'pill-err' : 'pill-ok';
+          const statusText = r.jumlah_silang > 0 ? 'Penyimpangan' : 'Sesuai';
+          const syncPill = r.synced_sheets
+            ? '<span class="pill pill-ok">Tersinkron</span>'
+            : '<span class="pill pill-warn">Pending</span>';
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${r.tanggal}</td>
+            <td><strong>${r.blok}</strong></td>
+            <td>${r.nbk}</td>
+            <td>Batch ${r.batch}</td>
+            <td>${r.pic_display}</td>
+            <td><span class="pill ${pillClass}">${statusText}</span></td>
+            <td>${syncPill}</td>
+            <td>${r.jumlah_silang}</td>
+            <td>V:${r.visual} / D:${r.dimensi} / B:${r.berat}</td>
+            <td>${r.silang_items.length ? r.silang_items.join(', ') : '-'}</td>
+            <td>${r.catatan || '-'}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderSyncLogTable() {
+        const tbody = document.getElementById('syncLogTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        if (!state.syncLogs.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted)">Belum ada log sinkronisasi.</td></tr>';
+          return;
+        }
+        state.syncLogs.forEach(item => {
+          const badge = item.status === 'Berhasil'
+            ? '<span class="pill pill-ok">Berhasil</span>'
+            : '<span class="pill pill-err">Gagal</span>';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${item.waktu}</td>
+            <td><strong>${item.aksi}</strong></td>
+            <td>${badge}</td>
+            <td>${item.keterangan}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderCurrentTab() {
+        updatePicSummaryUI();
+        updateSheetsStatusUI();
+        if (state.activeTab === 'dashboard') renderDashboard();
+        if (state.activeTab === 'entry') renderBatchChecklist();
+        if (state.activeTab === 'master') renderMasterTable();
+        if (state.activeTab === 'laporan') renderLaporan();
+        if (state.activeTab === 'sheets') renderSyncLogTable();
       }
 
       function bindEvents() {
-        document.getElementById('btnToggleSidebar').addEventListener('click', () => {
-          const sb = document.getElementById('sidebar');
-          if (sb.classList.contains('open')) closeSidebar();
-          else openSidebar();
-        });
+        document.getElementById('btnOpenSidebar').addEventListener('click', openSidebar);
         document.getElementById('sidebarBackdrop').addEventListener('click', closeSidebar);
 
         document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchPage(btn.dataset.page));
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        const userSel = document.getElementById('penggunaSelect');
-        const savedUser = localStorage.getItem(USER_KEY);
-        if (savedUser) {
-          state.pengguna = savedUser;
-          userSel.value = savedUser;
-        }
-        const syncUserLabels = () => {
-          document.getElementById('footerPengguna').textContent = state.pengguna;
-          document.getElementById('mobilePenggunaBadge').textContent = state.pengguna;
-        };
-        syncUserLabels();
-        userSel.addEventListener('change', e => {
-          state.pengguna = e.target.value;
-          localStorage.setItem(USER_KEY, state.pengguna);
-          syncUserLabels();
+        document.getElementById('btnFloatingEntry').addEventListener('click', () => {
+          switchTab('entry');
         });
 
+        document.getElementById('btnMobileQuickSync').addEventListener('click', async () => {
+          const pending = state.records.filter(r => !r.synced_sheets);
+          if (pending.length) {
+            await pushRecordsToSheets(pending, 'Quick Sync Pending');
+          } else {
+            await pullRecordsFromSheets(false);
+          }
+        });
+
+        document.getElementById('btnDashPullSheets').addEventListener('click', () => pullRecordsFromSheets(false));
+        document.getElementById('btnDashPushPending').addEventListener('click', () => {
+          const pending = state.records.filter(r => !r.synced_sheets);
+          pushRecordsToSheets(pending, 'Kirim Antrean Pending');
+        });
+
+        // PIC Jabatan, Blok, Nama
+        document.getElementById('userRoleSelect').addEventListener('change', e => {
+          state.session.role = e.target.value;
+          syncPicSelectorOptions();
+        });
+
+        document.getElementById('picBlokSelect').addEventListener('change', e => {
+          state.session.blok = e.target.value;
+          syncPicSelectorOptions();
+        });
+
+        document.getElementById('picNamaSelect').addEventListener('change', e => {
+          state.session.nama = e.target.value;
+          saveJSON(STORAGE_KEYS.SESSION, state.session);
+          updatePicSummaryUI();
+        });
+
+        // Batch by choice (1, 2, 3, 4)
         document.querySelectorAll('.batch-choice-btn').forEach(btn => {
           btn.addEventListener('click', () => {
-            state.batch = btn.dataset.batch;
+            state.entryBatch = btn.dataset.batch;
             document.querySelectorAll('.batch-choice-btn').forEach(b => {
-              b.classList.toggle('active', b.dataset.batch === state.batch);
+              b.classList.toggle('active', b.dataset.batch === state.entryBatch);
             });
-            renderMasterList();
+            initChecklistStatesForBatch(state.entryBatch, 'ok');
+            renderBatchChecklist();
           });
         });
 
-        document.getElementById('entryForm').addEventListener('submit', e => {
-          e.preventDefault();
-          const tanggal = document.getElementById('fTanggal').value || todayISO();
-          const blok = document.getElementById('fBlok').value;
-          const nbk = document.getElementById('fNbk').value.trim();
+        document.getElementById('btnSetAllOk').addEventListener('click', () => {
+          initChecklistStatesForBatch(state.entryBatch, 'ok');
+          renderBatchChecklist();
+        });
 
-          if (!nbk) {
-            showBanner('NBK wajib diisi.', 'err');
-            return;
-          }
-
-          const cfg = getBatchConfig(state.batch);
-          const allLabels = [...cfg.items, ...(cfg.hasKebersihan ? KEBERSIHAN_SUB : [])];
-          const checks = allLabels.map(label => ({
-            label,
-            status: state.itemStates[label] || 'centang'
-          }));
-
-          const jumlahCentang = checks.filter(c => c.status === 'centang').length;
-          const jumlahSilang = checks.filter(c => c.status === 'silang').length;
-
-          const record = {
-            id: 'VKP-' + Date.now(),
-            tanggal,
-            pengguna: state.pengguna,
-            blok,
-            nbk,
-            batch: state.batch,
-            checks,
-            jumlah_centang: jumlahCentang,
-            jumlah_silang: jumlahSilang,
-            cek_hasil: {
-              visual: document.getElementById('selVisual') ? document.getElementById('selVisual').value : state.skorHasil.visual,
-              dimensi: document.getElementById('selDimensi') ? document.getElementById('selDimensi').value : state.skorHasil.dimensi,
-              berat: document.getElementById('selBerat') ? document.getElementById('selBerat').value : state.skorHasil.berat
-            }
-          };
-
-          state.records.unshift(record);
-          saveRecords();
-          showBanner(`Tersimpan: Blok ${blok} · NBK ${nbk} · Batch ${state.batch} (✓ ${jumlahCentang} / ✕ ${jumlahSilang}).`, 'ok');
+        document.getElementById('btnSetAllX').addEventListener('click', () => {
+          initChecklistStatesForBatch(state.entryBatch, 'x');
+          renderBatchChecklist();
         });
 
         document.getElementById('btnResetEntry').addEventListener('click', () => {
-          document.getElementById('fTanggal').value = todayISO();
-          document.getElementById('fBlok').value = 'A01';
-          document.getElementById('fNbk').value = '';
-          state.itemStates = {};
-          state.skorHasil = { visual: '8', dimensi: '8', berat: '8' };
-          renderMasterList();
+          document.getElementById('entryNbk').value = '';
+          document.getElementById('entryCatatan').value = '';
+          state.scores = { visual: '8', dimensi: '8', berat: '8' };
+          initChecklistStatesForBatch(state.entryBatch, 'ok');
+          renderBatchChecklist();
         });
 
-        document.getElementById('btnRefreshAnalisa').addEventListener('click', renderAnalisa);
+        // Submit Entry Verifikasi + Auto-Sync ke Google Sheets
+        document.getElementById('entryForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const tanggal = document.getElementById('entryTanggal').value || todayISO();
+          const blok = document.getElementById('entryBlok').value || 'A01';
+          const nbk = String(document.getElementById('entryNbk').value || '').trim();
+          const catatan = String(document.getElementById('entryCatatan').value || '').trim();
 
-        document.querySelectorAll('.report-tab-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchOutputTab(btn.dataset.out));
+          if (!nbk) {
+            showToast('NBK wajib diisi (angka).', 'err');
+            return;
+          }
+
+          const silangItems = [];
+          getItemsForBatch(state.entryBatch).forEach(it => {
+            if (state.itemStates[it.key] === 'x') silangItems.push(it.label);
+          });
+          if (String(state.entryBatch) !== '1') {
+            KEBERSIHAN_ITEMS.forEach(k => {
+              if (state.kebersihanStates[k.key] === 'x') silangItems.push(k.label);
+            });
+          }
+
+          const newRec = normalizeRecord({
+            id: 'KP-' + Date.now(),
+            tanggal: tanggal,
+            blok: blok,
+            nbk: nbk,
+            batch: String(state.entryBatch),
+            jabatan: state.session.role,
+            pic_blok: state.session.blok,
+            pic_nama: state.session.nama,
+            pic_display: getPicDisplayString(),
+            visual: Number(state.scores.visual) || 8,
+            dimensi: Number(state.scores.dimensi) || 8,
+            berat: Number(state.scores.berat) || 8,
+            silang_items: silangItems,
+            jumlah_silang: silangItems.length,
+            catatan: catatan,
+            synced_sheets: false
+          });
+
+          state.records.unshift(newRec);
+          saveJSON(STORAGE_KEYS.RECORDS, state.records);
+          updateSheetsStatusUI();
+
+          document.getElementById('entryNbk').value = '';
+          document.getElementById('entryCatatan').value = '';
+          initChecklistStatesForBatch(state.entryBatch, 'ok');
+          renderBatchChecklist();
+
+          if (state.sheetsCfg.autoSync && String(state.sheetsCfg.webAppUrl || '').trim()) {
+            showToast(`Menyimpan & menyinkronkan Blok ${blok} NBK ${nbk}...`, 'info');
+            await pushRecordsToSheets([newRec], 'Auto-Sync Entry');
+          } else {
+            showToast(`Verifikasi Blok ${blok} NBK ${nbk} (Batch ${newRec.batch}) tersimpan di lokal.`, 'ok');
+          }
         });
 
-        document.getElementById('filterTanggalHarian').addEventListener('change', renderOutput);
+        // Submit Master Data Karyawan
+        document.getElementById('masterForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const jabatan = document.getElementById('masterJabatan').value;
+          const nama = String(document.getElementById('masterNama').value || '').trim();
+          const blok = document.getElementById('masterBlok').value;
+          const wilayah = document.getElementById('masterWilayah').value;
 
-        document.getElementById('btnClearAllData').addEventListener('click', () => {
-          state.records = [];
-          saveRecords();
-          renderOutput();
-          renderAnalisa();
-          showBanner('Semua data verifikasi telah dihapus.', 'ok');
+          if (!nama) {
+            showToast('Nama karyawan wajib diisi.', 'err');
+            return;
+          }
+
+          state.employees.push({
+            id: 'emp-' + Date.now(),
+            jabatan: jabatan,
+            nama: nama,
+            blok: blok,
+            wilayah: wilayah
+          });
+          saveJSON(STORAGE_KEYS.EMPLOYEES, state.employees);
+          document.getElementById('masterNama').value = '';
+          syncPicSelectorOptions();
+          renderMasterTable();
+          showToast(`Karyawan "${nama}" (${jabatan} · ${blok}) disimpan.`, 'ok');
+        });
+
+        // Pengaturan Google Sheets
+        document.getElementById('sheetsConfigForm').addEventListener('submit', e => {
+          e.preventDefault();
+          state.sheetsCfg.webAppUrl = String(document.getElementById('sheetsWebAppUrl').value || '').trim();
+          state.sheetsCfg.sheetName = String(document.getElementById('sheetsTabName').value || 'Verifikasi').trim() || 'Verifikasi';
+          state.sheetsCfg.autoSync = Boolean(document.getElementById('sheetsAutoSync').checked);
+          state.sheetsCfg.autoPullOnOpen = Boolean(document.getElementById('sheetsAutoPullOnOpen').checked);
+          saveJSON(STORAGE_KEYS.SHEETS_CFG, state.sheetsCfg);
+          updateSheetsStatusUI();
+          showToast('Pengaturan Google Sheets berhasil disimpan.', 'ok');
+        });
+
+        document.getElementById('btnSyncNowAll').addEventListener('click', () => {
+          pushRecordsToSheets(state.records, 'Kirim Semua Data');
+        });
+
+        document.getElementById('btnSyncPendingOnly').addEventListener('click', () => {
+          const pending = state.records.filter(r => !r.synced_sheets);
+          pushRecordsToSheets(pending, 'Kirim Antrean Pending');
+        });
+
+        document.getElementById('btnPullFromSheets').addEventListener('click', () => {
+          pullRecordsFromSheets(false);
+        });
+
+        document.getElementById('btnTestSheetsConn').addEventListener('click', testSheetsConnection);
+
+        document.getElementById('btnCopyAppsScript').addEventListener('click', () => {
+          const area = document.getElementById('appsScriptCodeArea');
+          if (!area) return;
+          area.select();
+          try {
+            navigator.clipboard.writeText(area.value);
+            showToast('Kode Google Apps Script disalin ke clipboard.', 'ok');
+          } catch (_) {
+            document.execCommand('copy');
+            showToast('Kode Google Apps Script disalin.', 'ok');
+          }
+        });
+
+        document.getElementById('btnClearSyncLog').addEventListener('click', () => {
+          state.syncLogs = [];
+          saveJSON(STORAGE_KEYS.SYNC_LOG, []);
+          renderSyncLogTable();
+          showToast('Log sinkronisasi dibersihkan.', 'info');
+        });
+
+        // Filter Dashboard
+        ['dashStartDate', 'dashEndDate', 'dashConcernBlok', 'dashChartScope'].forEach(id => {
+          document.getElementById(id).addEventListener('change', renderDashboard);
+        });
+
+        // Mode Laporan Harian / Mingguan / Bulanan
+        document.getElementById('btnLapHarian').addEventListener('click', () => {
+          state.reportMode = 'harian';
+          renderLaporan();
+        });
+        document.getElementById('btnLapMingguan').addEventListener('click', () => {
+          state.reportMode = 'mingguan';
+          renderLaporan();
+        });
+        document.getElementById('btnLapBulanan').addEventListener('click', () => {
+          state.reportMode = 'bulanan';
+          renderLaporan();
+        });
+
+        ['lapTanggalAcuan', 'lapBlokFilter'].forEach(id => {
+          document.getElementById(id).addEventListener('change', renderLaporan);
+        });
+
+        document.getElementById('btnExportLaporanCsv').addEventListener('click', () => {
+          const rows = getFilteredReportRows();
+          if (!rows.length) {
+            showToast('Tidak ada data laporan untuk diunduh.', 'info');
+            return;
+          }
+          const headers = ['tanggal', 'blok', 'nbk', 'batch', 'pic', 'jumlah_silang', 'visual', 'dimensi', 'berat', 'item_silang', 'catatan', 'synced_sheets'];
+          const csvLines = [
+            headers.join(','),
+            ...rows.map(r => [
+              r.tanggal, r.blok, r.nbk, r.batch, r.pic_display, r.jumlah_silang,
+              r.visual, r.dimensi, r.berat, r.silang_items.join('; '), r.catatan || '', r.synced_sheets ? 'YA' : 'PENDING'
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+          ];
+          const blob = new Blob([csvLines.join('
+')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `laporan-konsistensi-${state.reportMode}-${todayISO()}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('File CSV laporan berhasil diunduh.', 'ok');
         });
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-        const blokSel = document.getElementById('fBlok');
-        blokSel.innerHTML = BLOKS.map(b => `<option value="${b}">${b}</option>`).join('');
-        document.getElementById('fTanggal').value = todayISO();
-        document.getElementById('filterTanggalHarian').value = todayISO();
+        state.employees = loadJSON(STORAGE_KEYS.EMPLOYEES, DEFAULT_EMPLOYEES);
+        const rawRecords = loadJSON(STORAGE_KEYS.RECORDS, []);
+        state.records = Array.isArray(rawRecords) ? rawRecords.map(normalizeRecord) : [];
+        state.syncLogs = loadJSON(STORAGE_KEYS.SYNC_LOG, []);
 
-        state.records = loadRecords();
-        renderMasterList();
+        const savedSession = loadJSON(STORAGE_KEYS.SESSION, null);
+        if (savedSession && typeof savedSession === 'object') {
+          state.session = Object.assign(state.session, savedSession);
+        }
+
+        const savedCfg = loadJSON(STORAGE_KEYS.SHEETS_CFG, null);
+        if (savedCfg && typeof savedCfg === 'object') {
+          state.sheetsCfg = Object.assign(state.sheetsCfg, savedCfg);
+        }
+
+        populateBlockSelects();
+
+        const tglNow = todayISO();
+        document.getElementById('entryTanggal').value = tglNow;
+        document.getElementById('lapTanggalAcuan').value = tglNow;
+        document.getElementById('dashEndDate').value = tglNow;
+        document.getElementById('dashStartDate').value = shiftISO(tglNow, -29);
+        document.getElementById('userRoleSelect').value = state.session.role;
+
+        document.getElementById('sheetsWebAppUrl').value = state.sheetsCfg.webAppUrl || '';
+        document.getElementById('sheetsTabName').value = state.sheetsCfg.sheetName || 'Verifikasi';
+        document.getElementById('sheetsAutoSync').checked = state.sheetsCfg.autoSync !== false;
+        document.getElementById('sheetsAutoPullOnOpen').checked = Boolean(state.sheetsCfg.autoPullOnOpen);
+        document.getElementById('appsScriptCodeArea').value = APPS_SCRIPT_TEMPLATE;
+
+        syncPicSelectorOptions();
+        initChecklistStatesForBatch('1', 'ok');
         bindEvents();
-        switchPage('entry');
+        switchTab('dashboard');
+
+        if (state.sheetsCfg.autoPullOnOpen && String(state.sheetsCfg.webAppUrl || '').trim()) {
+          pullRecordsFromSheets(true);
+        }
       });
     })();
   </script>
