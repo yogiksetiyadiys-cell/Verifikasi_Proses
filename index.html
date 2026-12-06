@@ -269,7 +269,7 @@
         <div class="p-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm font-bold text-slate-800">Riwayat Verifikasi Terbaru</h3>
-            <p class="text-[11px] text-slate-500">Klik ikon mata untuk melihat rincian per item. Hapus data hanya tersedia untuk <strong>Kaur</strong> &amp; <strong>Kasi</strong>.</p>
+            <p class="text-[11px] text-slate-500">Klik ikon mata untuk melihat rincian per item. Hapus data hanya tersedia untuk <strong>Kaur</strong> &amp; <strong>Kasi</strong> (ikut menghapus baris di Google Sheets).</p>
           </div>
           <button type="button" id="btn-reset-demo" class="hidden text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition-colors cursor-pointer">
             Muat Ulang Data Contoh
@@ -979,9 +979,10 @@
       // 1. SAFE STORAGE HELPER & SINKRONISASI GOOGLE SHEETS
       // -----------------------------------------------------------------------
       const STORAGE_KEY = 'vkp_records_v3';
+      const DELETED_IDS_KEY = 'vkp_deleted_ids_v1';
       let memoryStore = {};
 
-      // Ganti link di bawah ini dengan Web App URL (/exec) dari Google Apps Script Anda
+      // Web App URL (/exec) dari Google Apps Script Anda
       const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxl7hqk1KSHsrctrRrXpJjbgVfFfnpNXt9awT5oaNwHOUz7PI3y_9R9Udh69cX4gbej/exec';
 
       function isSheetsConfigured() {
@@ -1073,6 +1074,32 @@
           }
         } catch (e) {
           // Tetap tersimpan di memoryStore meskipun localStorage diblokir
+        }
+      }
+
+      function getDeletedIdsSet() {
+        try {
+          const raw = safeGetItem(DELETED_IDS_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return new Set(arr.map(String));
+          }
+        } catch (e) {}
+        return new Set();
+      }
+
+      function addDeletedId(recId) {
+        if (!recId) return;
+        const set = getDeletedIdsSet();
+        set.add(String(recId));
+        safeSetItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set).slice(-300)));
+      }
+
+      function removeDeletedId(recId) {
+        if (!recId) return;
+        const set = getDeletedIdsSet();
+        if (set.delete(String(recId))) {
+          safeSetItem(DELETED_IDS_KEY, JSON.stringify(Array.from(set)));
         }
       }
 
@@ -1619,7 +1646,7 @@
       function normalizeSheetRow(row, idx) {
         const batchNum = Number(row.batch) || 1;
         let parsedChecks = [];
-        let parsedId = 'GS-' + (row.row_number || (idx + 2));
+        let parsedId = String(row.record_id || '').trim() || ('GS-' + (row.row_number || (idx + 2)));
 
         if (row.detail_json) {
           try {
@@ -1629,7 +1656,7 @@
             if (detailObj && Array.isArray(detailObj.checks)) {
               parsedChecks = detailObj.checks;
             }
-            if (detailObj && detailObj.id) {
+            if (detailObj && detailObj.id && !row.record_id) {
               parsedId = detailObj.id;
             }
           } catch (e) {
@@ -1679,6 +1706,7 @@
 
         return enrichRecord({
           id: parsedId,
+          row_number: row.row_number || null,
           tanggal: cleanTanggal || getTodayISO(),
           jam: extractedJam,
           blok: String(row.blok || 'A01').trim(),
@@ -1703,24 +1731,65 @@
           return false;
         }
 
-        if (remoteRows.length > 0) {
-          const normalized = remoteRows
-            .filter(r => r.blok || r.nbk)
-            .map((r, i) => normalizeSheetRow(r, i))
-            .reverse(); // Terbaru di paling atas
+        const deletedSet = getDeletedIdsSet();
+        const normalizedRemote = remoteRows
+          .filter(r => r.blok || r.nbk)
+          .map((r, i) => normalizeSheetRow(r, i))
+          .filter(r => !deletedSet.has(String(r.id)))
+          .reverse(); // Terbaru di paling atas
 
-          if (normalized.length > 0) {
-            records = normalized;
-            saveRecords();
-            renderDashboard();
-            renderAnalisa();
-            renderKarproProfile();
-            renderLaporan();
-          }
+        const remoteIds = new Set(normalizedRemote.map(r => String(r.id)));
+
+        // Pertahankan record lokal baru yang belum terkonfirmasi masuk ke Google Sheets (kecuali seed demo VKP-10x)
+        const pendingLocal = records.filter(r => {
+          const idStr = String(r.id || '');
+          if (deletedSet.has(idStr)) return false;
+          if (remoteIds.has(idStr)) return false;
+          if (/^VKP-10[1-7]/.test(idStr)) return false;
+          return true;
+        });
+
+        // Kirim ulang antrean lokal yang belum masuk ke sheet secara otomatis
+        for (const pendingRec of pendingLocal) {
+          const failedLabels = (pendingRec.checks || []).filter(c => !c.pass).map(c => c.label);
+          kirimKeGoogleSheets({
+            action: 'create',
+            record_id: pendingRec.id,
+            tanggal: pendingRec.tanggal,
+            jam: pendingRec.jam,
+            blok: pendingRec.blok,
+            nbk: pendingRec.nbk,
+            batch: pendingRec.batch,
+            jabatan: pendingRec.role,
+            status_konsistensi: pendingRec.failCount > 0 ? 'Ada Penyimpangan' : 'Konsisten',
+            jumlah_silang: pendingRec.failCount,
+            skor_visual: pendingRec.scores?.visual || 8,
+            skor_dimensi: pendingRec.scores?.dimensi || 8,
+            skor_berat: pendingRec.scores?.berat || 8,
+            item_menyimpang: failedLabels,
+            catatan: failedLabels.length > 0 ? failedLabels.join(', ') : 'Semua standar terpenuhi',
+            detail_json: {
+              id: pendingRec.id,
+              jam: pendingRec.jam,
+              checks: pendingRec.checks,
+              scores: pendingRec.scores
+            }
+          });
+        }
+
+        if (normalizedRemote.length > 0 || pendingLocal.length > 0) {
+          records = [...pendingLocal, ...normalizedRemote];
+          saveRecords();
+          renderDashboard();
+          renderAnalisa();
+          renderKarproProfile();
+          renderLaporan();
+          if (typeof renderTimeRecord === 'function') renderTimeRecord();
         }
 
         if (!silent) {
-          showToast(`Sinkronisasi selesai (${remoteRows.length} baris dari Google Sheets).`, 'success');
+          const extraMsg = pendingLocal.length > 0 ? ` + ${pendingLocal.length} data lokal dipertahankan` : '';
+          showToast(`Sinkronisasi selesai (${normalizedRemote.length} baris Sheets${extraMsg}).`, 'success');
         }
         return true;
       }
@@ -2256,7 +2325,7 @@
               : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">${rec.failCount} Silang (${rec.consistencyPct}%)</span>`;
 
             const delBtn = canDelete
-              ? `<button type="button" data-delete-id="${rec.id}" class="btn-delete-rec p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors cursor-pointer" title="Hapus Data">
+              ? `<button type="button" data-delete-id="${rec.id}" class="btn-delete-rec p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition-colors cursor-pointer" title="Hapus Data dari Perangkat & Google Sheets">
                   <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>`
               : '';
@@ -3326,7 +3395,8 @@
           ].join(',');
         });
 
-        const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+        const csvContent = '﻿' + [headers.join(','), ...rows].join('
+');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -3393,7 +3463,7 @@
           if (laporanStart) laporanStart.value = today;
           if (laporanEnd) laporanEnd.value = today;
 
-          // Load data lokal dulu agar cepat, lalu tarik data pusat dari Google Sheets
+          // Load data lokal dulu agar cepat, lalu tarik & gabungkan data pusat dari Google Sheets
           loadRecords();
           setRole('Mandor');
           renderChecklistForBatch(1);
@@ -3455,6 +3525,7 @@
 
           // Reset data contoh (Kasi/Kaur)
           document.getElementById('btn-reset-demo')?.addEventListener('click', () => {
+            safeSetItem(DELETED_IDS_KEY, '[]');
             records = generateSeedRecords();
             saveRecords();
             renderDashboard();
@@ -3562,12 +3633,15 @@
             });
 
             // 1. Simpan ke memori browser terlebih dahulu (aman saat offline/sandbox)
+            removeDeletedId(newRec.id);
             records.unshift(newRec);
             saveRecords();
 
             // 2. Susun payload & kirim ke Google Sheets
             const failedLabels = newRec.checks.filter(c => !c.pass).map(c => c.label);
             const sheetPayload = {
+              action: 'create',
+              record_id: newRec.id,
               tanggal: newRec.tanggal,
               jam: newRec.jam,
               blok: newRec.blok,
@@ -3616,7 +3690,7 @@
             }
           });
 
-          // Delegasi Tabel Riwayat (Lihat Detail & Hapus)
+          // Delegasi Tabel Riwayat (Lihat Detail & Hapus Lokal + Google Sheets)
           document.getElementById('dashboard-history-tbody')?.addEventListener('click', (e) => {
             const viewBtn = e.target.closest('.btn-view-rec');
             if (viewBtn) {
@@ -3626,10 +3700,32 @@
             const delBtn = e.target.closest('.btn-delete-rec');
             if (delBtn) {
               const idToDel = delBtn.getAttribute('data-delete-id');
+              const targetRec = records.find(r => r.id === idToDel);
+
+              addDeletedId(idToDel);
               records = records.filter(r => r.id !== idToDel);
               saveRecords();
               renderDashboard();
-              showToast('Rekaman verifikasi telah dihapus.', 'info');
+              renderAnalisa();
+              renderKarproProfile();
+              renderLaporan();
+
+              if (isSheetsConfigured()) {
+                kirimKeGoogleSheets({
+                  action: 'delete',
+                  record_id: idToDel,
+                  id: idToDel,
+                  row_number: targetRec ? targetRec.row_number : null
+                }).then((res) => {
+                  if (res && res.synced) {
+                    showToast('Rekaman dihapus dari perangkat & Google Sheets.', 'info');
+                  } else {
+                    showToast('Rekaman dihapus lokal (gagal sinkron hapus ke Sheets).', 'error');
+                  }
+                });
+              } else {
+                showToast('Rekaman verifikasi telah dihapus.', 'info');
+              }
             }
           });
 
