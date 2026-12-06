@@ -181,6 +181,12 @@
           <span>Laporan (Harian/Mingguan/Bulanan)</span>
         </button>
 
+        <button type="button" id="navKelolaDataBtn" data-nav="kelola" onclick="navigateTo('kelola')" class="nav-link hidden w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-amber-300 hover:bg-slate-800 hover:text-white border border-amber-500/30 bg-amber-500/10">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+          <span>Menu Kelola Data</span>
+          <span class="ml-auto text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-amber-400 text-slate-950">KASI</span>
+        </button>
+
         <button type="button" data-nav="settings" onclick="navigateTo('settings')" class="nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:bg-slate-800 hover:text-white">
           <i data-lucide="database-zap" class="w-4 h-4 shrink-0"></i>
           <span>Pengaturan &amp; Integrasi DB</span>
@@ -663,6 +669,143 @@
               </thead>
               <tbody id="reportTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VIEW KELOLA DATA (KHUSUS AKTIF UNTUK JABATAN KASI)               -->
+      <!-- ================================================================= -->
+      <section id="view-kelola" class="app-view hidden space-y-6">
+        <div id="kelolaAccessLockedBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-6 text-center space-y-2">
+          <div class="font-extrabold text-amber-950 text-base">Akses Terbatas — Khusus Jabatan Kasi</div>
+          <p class="text-xs sm:text-sm text-amber-800">Ubah peran pengguna pada panel <strong>Identitas PIC Aktif</strong> di sidebar menjadi <strong>Kasi</strong> untuk menggunakan Menu Kelola Data.</p>
+        </div>
+
+        <div id="kelolaDataContent" class="space-y-6">
+          <!-- Header & Bulk Actions -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">
+                <span>Role Aktif: Kasi</span>
+              </div>
+              <h3 class="text-base font-extrabold text-slate-900">Kelola Data Verifikasi (Edit &amp; Hapus Individual / Seluruhnya)</h3>
+              <p class="text-xs text-slate-500">Kelola seluruh catatan log verifikasi secara individual maupun hapus seluruh data (termasuk sinkronisasi ke Sheets)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input type="text" id="kelolaSearchInput" oninput="renderKelolaDataTable()" placeholder="Cari Blok, NBK, PIC, Item..." class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white focus:outline-none focus:border-emerald-500" />
+              <button type="button" id="btnHapusSeluruhData" onclick="handleDeleteAllRecordsAction()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-xs transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span>Hapus Seluruh Data</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Panel Konfirmasi Hapus Seluruh Data (Tanpa confirm()) -->
+          <div id="deleteAllConfirmPanel" class="hidden bg-red-50 border-2 border-red-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-sm font-extrabold text-red-900">Konfirmasi Hapus Seluruh Data Verifikasi</div>
+              <p class="text-xs text-red-700 mt-0.5">Tindakan ini akan menghapus seluruh <strong id="deleteAllCountLabel">0</strong> data verifikasi yang tersimpan. Lanjutkan?</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="cancelDeleteAllRecords()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">Batal</button>
+              <button type="button" onclick="confirmDeleteAllRecords()" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-extrabold">Ya, Hapus Semua</button>
+            </div>
+          </div>
+
+          <!-- Form Edit Data Verifikasi Terpilih -->
+          <div id="editRecordPanel" class="hidden bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-700 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold">Mode Edit Data Verifikasi</span>
+                <h4 id="editRecordTitle" class="text-sm sm:text-base font-extrabold text-white">Edit Catatan</h4>
+              </div>
+              <button type="button" onclick="closeEditRecordPanel()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white" aria-label="Tutup Edit Data">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <form id="editRecordForm" class="space-y-4">
+              <input type="hidden" id="editRecId" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label for="editRecTanggal" class="block text-[11px] font-bold text-slate-300 mb-1">Tanggal</label>
+                  <input type="date" id="editRecTanggal" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label for="editRecBlok" class="block text-[11px] font-bold text-slate-300 mb-1">Blok</label>
+                  <select id="editRecBlok" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-emerald-500"></select>
+                </div>
+                <div>
+                  <label for="editRecNbk" class="block text-[11px] font-bold text-slate-300 mb-1">NBK</label>
+                  <input type="text" id="editRecNbk" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-bold text-white focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div>
+                  <label for="editRecBatch" class="block text-[11px] font-bold text-slate-300 mb-1">Batch</label>
+                  <select id="editRecBatch" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-emerald-500">
+                    <option value="1">Batch 1</option>
+                    <option value="2">Batch 2</option>
+                    <option value="3">Batch 3</option>
+                    <option value="4">Batch 4</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="editRecVisual" class="block text-[11px] font-bold text-slate-300 mb-1">Skor Visual (1–10)</label>
+                  <input type="number" id="editRecVisual" min="1" max="10" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-bold text-white" />
+                </div>
+                <div>
+                  <label for="editRecDimensi" class="block text-[11px] font-bold text-slate-300 mb-1">Skor Dimensi (1–10)</label>
+                  <input type="number" id="editRecDimensi" min="1" max="10" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-bold text-white" />
+                </div>
+                <div>
+                  <label for="editRecBerat" class="block text-[11px] font-bold text-slate-300 mb-1">Skor Berat (1–10)</label>
+                  <input type="number" id="editRecBerat" min="1" max="10" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-bold text-white" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="editRecItemMenyimpang" class="block text-[11px] font-bold text-slate-300 mb-1">Item Menyimpang (pisahkan koma, kosongkan jika Konsisten)</label>
+                  <input type="text" id="editRecItemMenyimpang" placeholder="Contoh: Setting, Perataan" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white" />
+                </div>
+                <div>
+                  <label for="editRecCatatan" class="block text-[11px] font-bold text-slate-300 mb-1">Catatan</label>
+                  <input type="text" id="editRecCatatan" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white" />
+                </div>
+              </div>
+
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditRecordPanel()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Batal</button>
+                <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Simpan Perubahan</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tabel Data untuk Edit & Hapus Individual -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-600 uppercase">
+                    <th class="py-3 px-3">Tanggal</th>
+                    <th class="py-3 px-3">Blok</th>
+                    <th class="py-3 px-3">NBK</th>
+                    <th class="py-3 px-3">Batch</th>
+                    <th class="py-3 px-3">PIC</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 px-3 text-center">Silang</th>
+                    <th class="py-3 px-3 text-center">V/D/B</th>
+                    <th class="py-3 px-3">Item Menyimpang</th>
+                    <th class="py-3 px-3 text-right">Aksi Kasi</th>
+                  </tr>
+                </thead>
+                <tbody id="kelolaDataTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -1429,7 +1572,7 @@
     }
 
     function populateStaticDropdowns() {
-      const blokSelectIds = ['picBlokSelect', 'empBlok', 'filterEmpBlok', 'entryBlok', 'dashConcernBlokSelect', 'repBlokFilter'];
+      const blokSelectIds = ['picBlokSelect', 'empBlok', 'filterEmpBlok', 'entryBlok', 'dashConcernBlokSelect', 'repBlokFilter', 'editRecBlok'];
       blokSelectIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1599,6 +1742,26 @@
 
       savePicState();
       updatePicDisplayBadges();
+      updateKelolaMenuAccess();
+    }
+
+    function updateKelolaMenuAccess() {
+      const isKasi = state.pic.jabatan === 'Kasi';
+      const navBtn = document.getElementById('navKelolaDataBtn');
+      if (navBtn) {
+        navBtn.classList.toggle('hidden', !isKasi);
+      }
+
+      if (!isKasi && state.activeView === 'kelola') {
+        navigateTo('dashboard');
+      }
+
+      const lockedBanner = document.getElementById('kelolaAccessLockedBanner');
+      const contentBox = document.getElementById('kelolaDataContent');
+      if (lockedBanner && contentBox) {
+        lockedBanner.classList.toggle('hidden', isKasi);
+        contentBox.classList.toggle('hidden', !isKasi);
+      }
     }
 
     function updatePicDisplayBadges() {
@@ -1654,6 +1817,7 @@
         dashboard: ['Dashboard Interaktif', 'Monitoring Konsistensi Proses & Penyimpangan Teknis SKT'],
         master: ['Master Data Karyawan', 'Kelola Identitas PIC Mandor, Kaur, Kasi & Auditor (Blok A01–A13)'],
         laporan: ['Menu Laporan', 'Rekap Laporan Harian, Mingguan, dan Bulanan Verifikasi Proses'],
+        kelola: ['Menu Kelola Data (Kasi)', 'Edit dan Hapus Data Verifikasi Individual maupun Seluruhnya'],
         settings: ['Pengaturan & Integrasi DB', 'Konfigurasi Sinkronisasi Google Sheets (DB_VERIFIKASI) & Backup Data']
       };
       document.getElementById('topbarPageTitle').textContent = titles[viewName][0];
@@ -1662,6 +1826,10 @@
       if (viewName === 'dashboard') renderDashboard();
       if (viewName === 'master') renderEmployeeTable();
       if (viewName === 'laporan') renderReports();
+      if (viewName === 'kelola') {
+        updateKelolaMenuAccess();
+        if (state.pic.jabatan === 'Kasi') renderKelolaDataTable();
+      }
 
       toggleSidebar(false);
     }
@@ -2643,6 +2811,221 @@
     // =========================================================================
     // 10. GOOGLE SHEETS (DB_VERIFIKASI) INTEGRATION & BACKUP
     // =========================================================================
+    function renderKelolaDataTable() {
+      if (state.pic.jabatan !== 'Kasi') {
+        updateKelolaMenuAccess();
+        return;
+      }
+
+      const q = (document.getElementById('kelolaSearchInput')?.value || '').trim().toLowerCase();
+      const rows = state.records.filter(r => {
+        if (!q) return true;
+        const hay = `${r.tanggal} ${r.blok} ${r.nbk} ${r.batch} ${r.nama_pic} ${r.jabatan} ${r.item_menyimpang} ${r.status_konsistensi}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const tbody = document.getElementById('kelolaDataTableBody');
+      if (!tbody) return;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400 text-xs">Tidak ada data verifikasi untuk dikelola.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const isOk = Number(r.jumlah_silang || 0) === 0;
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3 font-mono text-xs whitespace-nowrap">${escapeHTML(r.tanggal)}</td>
+            <td class="py-2.5 px-3 font-mono font-extrabold text-slate-900 whitespace-nowrap">${escapeHTML(r.blok)}</td>
+            <td class="py-2.5 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">${escapeHTML(r.nbk)}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-slate-100 font-bold text-xs">B${escapeHTML(String(r.batch))}</span></td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <div class="font-bold text-slate-900 text-xs">${escapeHTML(r.nama_pic || '-')}</div>
+              <div class="text-[10px] text-slate-500">${escapeHTML(r.jabatan || '-')}</div>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isOk ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">${escapeHTML(r.status_konsistensi)}</span>
+            </td>
+            <td class="py-2.5 px-3 text-center font-mono font-extrabold ${isOk ? 'text-emerald-600' : 'text-red-600'}">${escapeHTML(String(r.jumlah_silang || 0))}</td>
+            <td class="py-2.5 px-3 text-center font-mono text-xs font-bold text-slate-700 whitespace-nowrap">${r.skor_visual}/${r.skor_dimensi}/${r.skor_berat}</td>
+            <td class="py-2.5 px-3 text-xs ${isOk ? 'text-slate-400' : 'text-red-700 font-semibold'} max-w-[200px] truncate" title="${escapeHTML(r.item_menyimpang || '')}">${escapeHTML(r.item_menyimpang || '-')}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1">
+              <button type="button" onclick="openEditRecordPanel('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">Edit</button>
+              <button type="button" onclick="deleteSingleRecord('${escapeHTML(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-bold">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEditRecordPanel(recId) {
+      if (state.pic.jabatan !== 'Kasi') {
+        showToast('Hanya Kasi yang dapat mengedit data.', 'error');
+        return;
+      }
+      const rec = state.records.find(r => r.id === recId);
+      if (!rec) return;
+
+      document.getElementById('editRecId').value = rec.id;
+      document.getElementById('editRecordTitle').textContent = `Edit Data ${rec.blok} · NBK ${rec.nbk} · Batch ${rec.batch} (${rec.tanggal})`;
+      document.getElementById('editRecTanggal').value = rec.tanggal || getTodayISO();
+      document.getElementById('editRecBlok').value = BLOCKS.includes(rec.blok) ? rec.blok : 'A01';
+      document.getElementById('editRecNbk').value = rec.nbk || '';
+      document.getElementById('editRecBatch').value = String(rec.batch || 1);
+      document.getElementById('editRecVisual').value = String(rec.skor_visual ?? 8);
+      document.getElementById('editRecDimensi').value = String(rec.skor_dimensi ?? 8);
+      document.getElementById('editRecBerat').value = String(rec.skor_berat ?? 8);
+      document.getElementById('editRecItemMenyimpang').value = rec.item_menyimpang || '';
+      document.getElementById('editRecCatatan').value = rec.catatan || '';
+
+      const panel = document.getElementById('editRecordPanel');
+      panel.classList.remove('hidden');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeEditRecordPanel() {
+      document.getElementById('editRecordPanel').classList.add('hidden');
+      document.getElementById('editRecId').value = '';
+    }
+
+    document.getElementById('editRecordForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (state.pic.jabatan !== 'Kasi') {
+        showToast('Akses ditolak. Hanya Kasi yang dapat menyimpan perubahan data.', 'error');
+        return;
+      }
+
+      const recId = document.getElementById('editRecId').value;
+      const idx = state.records.findIndex(r => r.id === recId);
+      if (idx === -1) return;
+
+      const tanggal = document.getElementById('editRecTanggal').value;
+      const blok = document.getElementById('editRecBlok').value;
+      const nbk = document.getElementById('editRecNbk').value.trim();
+      const batch = Number(document.getElementById('editRecBatch').value || 1);
+      const skorVisual = Math.min(10, Math.max(1, Number(document.getElementById('editRecVisual').value || 8)));
+      const skorDimensi = Math.min(10, Math.max(1, Number(document.getElementById('editRecDimensi').value || 8)));
+      const skorBerat = Math.min(10, Math.max(1, Number(document.getElementById('editRecBerat').value || 8)));
+      const rawItems = document.getElementById('editRecItemMenyimpang').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const jumlahSilang = rawItems.length;
+      const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
+      const itemMenyimpang = rawItems.join(', ');
+      const catatan = document.getElementById('editRecCatatan').value.trim() || (jumlahSilang === 0 ? 'Semua standar terpenuhi' : itemMenyimpang);
+
+      const updatedRecord = {
+        ...state.records[idx],
+        tanggal,
+        blok,
+        nbk,
+        batch,
+        skor_visual: skorVisual,
+        skor_dimensi: skorDimensi,
+        skor_berat: skorBerat,
+        jumlah_silang: jumlahSilang,
+        status_konsistensi: statusKonsistensi,
+        item_menyimpang: itemMenyimpang,
+        catatan
+      };
+
+      state.records[idx] = updatedRecord;
+      saveRecords();
+      closeEditRecordPanel();
+      renderKelolaDataTable();
+      renderDashboard();
+      renderReports();
+      showToast(`Data ${blok} NBK ${nbk} berhasil diperbarui oleh Kasi.`, 'success');
+
+      if (state.gasConfig.url) {
+        await pushSingleRecordToSheets(updatedRecord);
+      }
+    });
+
+    async function deleteSingleRecord(recId) {
+      if (state.pic.jabatan !== 'Kasi') {
+        showToast('Hanya Kasi yang dapat menghapus data.', 'error');
+        return;
+      }
+
+      const target = state.records.find(r => r.id === recId);
+      if (!target) return;
+
+      state.records = state.records.filter(r => r.id !== recId);
+      saveRecords();
+      if (document.getElementById('editRecId').value === recId) {
+        closeEditRecordPanel();
+      }
+      renderKelolaDataTable();
+      renderDashboard();
+      renderReports();
+      showToast(`Data ${target.blok} NBK ${target.nbk} (${target.tanggal}) dihapus.`, 'info');
+
+      if (state.gasConfig.url) {
+        try {
+          await fetch(state.gasConfig.url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sheet: state.gasConfig.sheet || 'Verifikasi',
+              action: 'delete',
+              id: recId
+            })
+          });
+        } catch (err) {}
+      }
+    }
+
+    function handleDeleteAllRecordsAction() {
+      if (state.pic.jabatan !== 'Kasi') {
+        showToast('Hanya Kasi yang dapat menghapus seluruh data.', 'error');
+        return;
+      }
+      if (state.records.length === 0) {
+        showToast('Tidak ada data untuk dihapus.', 'info');
+        return;
+      }
+      document.getElementById('deleteAllCountLabel').textContent = String(state.records.length);
+      document.getElementById('deleteAllConfirmPanel').classList.remove('hidden');
+    }
+
+    function cancelDeleteAllRecords() {
+      document.getElementById('deleteAllConfirmPanel').classList.add('hidden');
+    }
+
+    async function confirmDeleteAllRecords() {
+      if (state.pic.jabatan !== 'Kasi') {
+        showToast('Hanya Kasi yang dapat menghapus seluruh data.', 'error');
+        return;
+      }
+
+      state.records = [];
+      saveRecords();
+      closeEditRecordPanel();
+      cancelDeleteAllRecords();
+      renderKelolaDataTable();
+      renderDashboard();
+      renderReports();
+      showToast('Seluruh data verifikasi berhasil dihapus oleh Kasi.', 'info');
+
+      if (state.gasConfig.url) {
+        try {
+          await fetch(state.gasConfig.url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sheet: state.gasConfig.sheet || 'Verifikasi',
+              action: 'delete_all'
+            })
+          });
+        } catch (err) {}
+      }
+    }
+
     function saveGasSettings() {
       const url = document.getElementById('gasWebAppUrl').value.trim();
       const sheet = document.getElementById('gasTargetSheet').value.trim() || 'Verifikasi';
@@ -2960,6 +3343,7 @@
       setupPWAFeatures();
       populateStaticDropdowns();
       initPicControls();
+      updateKelolaMenuAccess();
       updateSidebarCounters();
       renderDashboard();
       renderEmployeeTable();
