@@ -856,8 +856,11 @@
             <button type="button" onclick="saveGasSettingsFromUI()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
               ✓ Simpan URL DB
             </button>
-            <button type="button" onclick="syncAllFromSheets()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">
-              ↻ Uji Koneksi &amp; Tarik Data DB
+            <button type="button" onclick="testDbConnectionDiagnostic()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold">
+              ◈ Tes &amp; Diagnosa Koneksi
+            </button>
+            <button type="button" onclick="syncAllFromSheets(false)" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">
+              ↻ Tarik Data DB
             </button>
             <button type="button" onclick="pushAllLocalToSheets()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
               ▲ Kirim Semua Data Lokal ke DB
@@ -865,10 +868,11 @@
             <button type="button" onclick="copyShareSyncLink()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
               ⎘ Salin Link Sync Device Lain
             </button>
-            <button type="button" onclick="resetToDefaultGasUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-extrabold">
-              ↺ Gunakan URL Default Tertanam
-            </button>
           </div>
+
+          <!-- Diagnostic Output Box -->
+          <div id="dbDiagnosticBox" class="hidden p-3.5 rounded-xl border text-xs space-y-1"></div>
+        </div>
         </div>
 
         <!-- PWA Installation & Cache Control Card -->
@@ -2919,6 +2923,79 @@
       return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/.test(clean) && !clean.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP');
     }
 
+    function updateSyncStatusUI(mode, customText) {
+      const dot = document.getElementById('headerSyncDot');
+      const label = document.getElementById('headerSyncLabel');
+      const badge = document.getElementById('settingsConnectionBadge');
+      const hasUrl = isValidGasUrl(getActiveGasUrl());
+
+      const statusMode = mode || (hasUrl ? 'ready' : 'local');
+      if (statusMode === 'syncing') {
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse';
+        if (label) label.textContent = customText || 'Sinkronisasi...';
+      } else if (statusMode === 'synced') {
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        if (label) label.textContent = customText || 'DB Tersinkron';
+        if (badge) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start';
+          badge.textContent = 'Terhubung & Tersinkron';
+        }
+      } else if (statusMode === 'error') {
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
+        if (label) label.textContent = customText || 'Gagal Sync DB';
+        if (badge) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800 self-start';
+          badge.textContent = 'Koneksi DB Bermasalah';
+        }
+      } else if (hasUrl) {
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+        if (label) label.textContent = customText || 'DB: Siap Sync';
+        if (badge) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start';
+          badge.textContent = 'URL Web App Aktif';
+        }
+      } else {
+        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        if (label) label.textContent = customText || 'DB: Mode Lokal';
+        if (badge) {
+          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start';
+          badge.textContent = 'Mode Lokal (Belum Diatur)';
+        }
+      }
+    }
+
+    function normalizeRemoteRecord(r) {
+      const rawItems = Array.isArray(r.itemMenyimpang)
+        ? r.itemMenyimpang.join(', ')
+        : String(r.itemMenyimpang ?? r.item_menyimpang ?? '').trim();
+      const silang = Number(r.jumlahSilang ?? r.jumlah_silang ?? (rawItems ? rawItems.split(',').filter(Boolean).length : 0));
+      const ts = String(r.timestamp ?? r.timestamp_server ?? '').trim();
+      const tgl = String(r.tanggal || (ts ? ts.slice(0, 10) : getTodayISO())).trim().slice(0, 10);
+      const jam = String(r.jam || (ts.length >= 16 ? ts.slice(11, 16) : '')).trim();
+
+      return {
+        id: String(r.id || '').trim() || `VKP-SH-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: ts || `${tgl} ${jam || '00:00'}:00`,
+        tanggal: tgl,
+        jam,
+        picId: String(r.picId || '').trim(),
+        picJabatan: String(r.picJabatan ?? r.jabatan ?? 'Mandor').trim(),
+        picNama: String(r.picNama ?? r.nama_pic ?? '').trim(),
+        blok: String(r.blok || 'A01').trim(),
+        wilayah: String(r.wilayah || '1').trim(),
+        nbk: String(r.nbk || '').trim(),
+        batch: Number(r.batch || 1),
+        skorVisual: Number(r.skorVisual ?? r.skor_visual ?? 8),
+        skorDimensi: Number(r.skorDimensi ?? r.skor_dimensi ?? 8),
+        skorBerat: Number(r.skorBerat ?? r.skor_berat ?? 8),
+        jumlahSilang: silang,
+        statusKonsistensi: String(r.statusKonsistensi ?? r.status_konsistensi ?? (silang === 0 ? 'Konsisten' : 'Ada Penyimpangan')).trim(),
+        itemMenyimpang: rawItems,
+        checklistState: typeof r.checklistState === 'object' && r.checklistState !== null ? r.checklistState : {},
+        catatan: String(r.catatan || (silang === 0 ? 'Semua standar terpenuhi' : rawItems)).trim()
+      };
+    }
+
     function fetchGasJsonp(urlWithParams) {
       return new Promise((resolve, reject) => {
         const cbName = '__kpGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
@@ -2935,9 +3012,9 @@
           if (!settled) {
             settled = true;
             cleanup();
-            reject(new Error('Timeout koneksi ke Google Apps Script'));
+            reject(new Error('Timeout (15 dtk). Pastikan Deployment Google Apps Script disetel "Who has access: Anyone (Siapa saja)" dan tidak diblokir login Google/VPN.'));
           }
-        }, 12000);
+        }, 15000);
 
         window[cbName] = (data) => {
           if (!settled) {
@@ -2953,7 +3030,7 @@
             settled = true;
             clearTimeout(timer);
             cleanup();
-            reject(new Error('Gagal memuat script JSONP dari Google Apps Script'));
+            reject(new Error('Browser gagal memuat respon dari Google Apps Script. Periksa apakah URL /exec benar dan akses "Anyone" aktif.'));
           }
         };
 
@@ -2962,64 +3039,61 @@
       });
     }
 
-    async function fetchGasData(urlWithParams) {
+    async function testDbConnectionDiagnostic() {
+      const box = document.getElementById('dbDiagnosticBox');
+      const url = getActiveGasUrl();
+      if (!box) return;
+      box.classList.remove('hidden');
+
+      if (!isValidGasUrl(url)) {
+        box.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs space-y-1';
+        box.innerHTML = `<strong>✕ URL Web App Belum Valid:</strong> URL yang tersimpan di device ini adalah <code class="font-mono">${escapeHTML(url || '(kosong)')}</code>. Tempel URL <code class="font-mono">https://script.google.com/macros/s/.../exec</code> lalu klik <strong>Simpan URL DB</strong>.`;
+        return;
+      }
+
+      box.className = 'p-3.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 text-xs space-y-1';
+      box.textContent = 'Menguji koneksi ke Google Apps Script & Google Sheets...';
+
       try {
+        const res = await fetchGasJsonp(`${url}?sheet=all&t=${Date.now()}`);
+        if (res && res.status === 'ok') {
+          const recCount = Array.isArray(res.records) ? res.records.length : (Array.isArray(res.data) ? res.data.length : 0);
+          const empCount = Array.isArray(res.karyawan) ? res.karyawan.length : 0;
+          box.className = 'p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs space-y-1';
+          box.innerHTML = `
+            <div><strong>✓ Koneksi Berhasil!</strong> Server merespon normal (${escapeHTML(res.serverTime || 'OK')}).</div>
+            <div>Data di Google Sheets saat ini: <strong>${recCount} baris Verifikasi</strong> &amp; <strong>${empCount} baris Master_Karyawan</strong>.</div>
+            ${recCount === 0 && empCount === 0 ? '<div class="text-amber-800 font-bold">Catatan: Tab Verifikasi &amp; Master_Karyawan di Sheets masih 0 baris. Buka HP utama yang berisi data, lalu klik tombol "Kirim Semua Data Lokal ke DB".</div>' : ''}
+          `;
+        } else {
+          box.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs space-y-1';
+          box.innerHTML = `<strong>✕ Server Mengembalikan Error:</strong> ${escapeHTML(res?.message || JSON.stringify(res))}`;
+        }
+      } catch (err) {
+        box.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs space-y-1';
+        box.innerHTML = `
+          <div><strong>✕ Gagal Terhubung dari Device Ini:</strong> ${escapeHTML(err.message)}</div>
+          <div>Pastikan di Apps Script &rarr; <strong>Deploy &rarr; Manage deployments</strong>:</div>
+          <ul class="list-disc list-inside">
+            <li><strong>Execute as:</strong> Me (Email Anda)</li>
+            <li><strong>Who has access:</strong> Anyone (Siapa saja) — <em>bukan "Only myself"</em></li>
+          </ul>
+        `;
+      }
+    }
+
+    async function fetchGasData(urlWithParams) {
+      // Gunakan JSONP terlebih dahulu karena Google Apps Script selalu melakukan HTTP 302 Redirect
+      // ke script.googleusercontent.com yang sering ditolak oleh fetch() di Chrome Android/Safari iOS
+      try {
+        return await fetchGasJsonp(urlWithParams);
+      } catch (jsonpErr) {
         const res = await fetch(urlWithParams, { method: 'GET', cache: 'no-store' });
         if (res.ok) {
           const text = await res.text();
           return JSON.parse(text);
         }
-      } catch (fetchErr) {
-        // Fallback ke JSONP jika CORS memblokir response fetch lintas perangkat/domain
-      }
-      return await fetchGasJsonp(urlWithParams);
-    }
-
-    function normalizeRemoteRecord(row) {
-      const rawDate = String(row.tanggal || getTodayISO()).trim();
-      const tanggal = rawDate.length >= 10 ? rawDate.slice(0, 10) : getTodayISO();
-      return {
-        id: String(row.id || ('VKP-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))).trim(),
-        timestamp: String(row.timestamp || (tanggal + ' 08:00:00')),
-        tanggal,
-        jam: String(row.jam || (String(row.timestamp || '').slice(11, 16)) || '08:00'),
-        picId: String(row.picId || ''),
-        picJabatan: String(row.picJabatan || row.jabatan || 'Mandor'),
-        picNama: String(row.picNama || row.nama_pic || ''),
-        blok: String(row.blok || 'A01').trim(),
-        wilayah: String(row.wilayah || '1').trim(),
-        nbk: String(row.nbk || '').trim(),
-        batch: Number(row.batch || 1),
-        skorVisual: Number(row.skorVisual ?? row.skor_visual ?? 8),
-        skorDimensi: Number(row.skorDimensi ?? row.skor_dimensi ?? 8),
-        skorBerat: Number(row.skorBerat ?? row.skor_berat ?? 8),
-        jumlahSilang: Number(row.jumlahSilang ?? row.jumlah_silang ?? 0),
-        statusKonsistensi: String(row.statusKonsistensi || row.status_konsistensi || (Number(row.jumlahSilang ?? row.jumlah_silang ?? 0) === 0 ? 'Konsisten' : 'Ada Penyimpangan')),
-        itemMenyimpang: Array.isArray(row.itemMenyimpang)
-          ? row.itemMenyimpang.join(', ')
-          : String(row.itemMenyimpang ?? row.item_menyimpang ?? ''),
-        catatan: String(row.catatan || '')
-      };
-    }
-
-    function updateSyncStatusUI(statusType = 'ready', labelText = '') {
-      const url = getActiveGasUrl();
-      const dot = document.getElementById('headerSyncDot');
-      const label = document.getElementById('headerSyncLabel');
-      const configured = isValidGasUrl(url);
-
-      if (statusType === 'syncing') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping';
-        label.textContent = labelText || 'Sinkronisasi...';
-      } else if (statusType === 'synced') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        label.textContent = labelText || 'DB Tersinkron';
-      } else if (statusType === 'error') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
-        label.textContent = labelText || 'Offline / Lokal';
-      } else {
-        dot.className = configured ? 'w-2.5 h-2.5 rounded-full bg-emerald-400' : 'w-2.5 h-2.5 rounded-full bg-amber-400';
-        label.textContent = configured ? 'DB: Siap Sync' : 'DB: Set URL';
+        throw jsonpErr;
       }
     }
 
