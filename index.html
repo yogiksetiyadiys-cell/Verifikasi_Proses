@@ -861,6 +861,9 @@
             <button type="button" onclick="pushAllLocalToSheets()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">
               ▲ Kirim Semua Data Lokal ke DB
             </button>
+            <button type="button" onclick="copyShareSyncLink()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
+              ⎘ Salin Link Sync Device Lain
+            </button>
             <button type="button" onclick="resetToDefaultGasUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-extrabold">
               ↺ Gunakan URL Default Tertanam
             </button>
@@ -1074,7 +1077,7 @@
     // =========================================================================
     // 1. DEFAULT DATABASE URL (TERTANAM UNTUK PWA HP) & MASTER DEFINITIONS
     // =========================================================================
-    const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxeO5DNLBWzOxW35drbGgoTyfIK45wCKMHxEY7KlUek9o4KHpe8e1rIlcHUdHkREIY9/exec';
+    const DEFAULT_GAS_WEB_APP_URL = '';
     const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
     const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
 
@@ -1279,24 +1282,20 @@
       }
 
       try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sharedDbUrl = (urlParams.get('db') || '').trim();
         const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-        if (rawSettings) {
-          const parsed = JSON.parse(rawSettings);
-          const savedUrl = (parsed.gasWebAppUrl || '').trim();
-          const cleanedUrl = savedUrl.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP') ? DEFAULT_GAS_WEB_APP_URL : savedUrl;
-          state.settings = {
-            gasWebAppUrl: cleanedUrl,
-            sheetVerifikasi: parsed.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-            sheetKaryawan: parsed.sheetKaryawan || DEFAULT_SHEET_KARYAWAN
-          };
-        } else {
-          state.settings = {
-            gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL,
-            sheetVerifikasi: DEFAULT_SHEET_VERIFIKASI,
-            sheetKaryawan: DEFAULT_SHEET_KARYAWAN
-          };
-          saveSettings();
-        }
+        const parsed = rawSettings ? JSON.parse(rawSettings) : {};
+        const savedUrl = (parsed.gasWebAppUrl || '').trim();
+        const cleanedSavedUrl = savedUrl.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP') ? DEFAULT_GAS_WEB_APP_URL : savedUrl;
+        const activeUrl = isValidGasUrl(sharedDbUrl) ? sharedDbUrl : (cleanedSavedUrl || DEFAULT_GAS_WEB_APP_URL);
+
+        state.settings = {
+          gasWebAppUrl: activeUrl,
+          sheetVerifikasi: parsed.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
+          sheetKaryawan: parsed.sheetKaryawan || DEFAULT_SHEET_KARYAWAN
+        };
+        saveSettings();
       } catch (e) {
         state.settings = {
           gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL,
@@ -2149,9 +2148,21 @@
         return false;
       }
       try {
-        updateSyncStatusUI('syncing', 'Mengirim...');
+        updateSyncStatusUI('syncing', 'Menyimpan ke DB...');
+        const serialized = JSON.stringify(payload);
+
+        // Gunakan GET + JSONP/fetch jika ukuran payload ringkas agar mendapat konfirmasi langsung dari server
+        if (serialized.length <= 4500) {
+          const res = await fetchGasData(`${url}?payload=${encodeURIComponent(serialized)}&t=${Date.now()}`);
+          if (res && res.status === 'ok') {
+            updateSyncStatusUI('synced', 'DB Tersinkron');
+            return true;
+          }
+        }
+
+        // Fallback POST form-encoded untuk payload massal berukuran besar
         const formBody = new URLSearchParams();
-        formBody.append('data', JSON.stringify(payload));
+        formBody.append('data', serialized);
         await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
@@ -2165,30 +2176,86 @@
       }
     }
 
-    async function pushSingleRecordToSheets(record) {
-      await postToGas({
-        sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-        action: 'upsert',
-        record
-      });
-    }
-
-    async function pushAllLocalToSheets() {
+    function copyShareSyncLink() {
       const url = getActiveGasUrl();
       if (!isValidGasUrl(url)) {
-        showToast('Isi URL /exec Apps Script di menu Pengaturan & Sync DB terlebih dahulu.', 'error');
-        navigateTo('settings');
+        showToast('Simpan URL /exec Google Apps Script terlebih dahulu sebelum menyalin link.', 'error');
         return;
       }
-      const ok = await postToGas({
-        sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-        action: 'bulk_upsert',
-        records: state.records
-      });
-      if (ok) {
-        showToast(`${state.records.length} data verifikasi dikirim ke DB.`, 'success');
-      } else {
-        showToast('Gagal mengirim data verifikasi ke DB.', 'error');
+      const shareUrl = `${window.location.origin}${window.location.pathname}?db=${encodeURIComponent(url)}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = shareUrl;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link Sync Device Lain disalin! Buka link ini di HP/device lain untuk langsung terhubung otomatis.', 'success');
+      } catch (e) {
+        showToast('Salin URL ini secara manual: ' + shareUrl, 'info');
+      }
+      document.body.removeChild(tempInput);
+    }
+    async function syncAllFromSheets(silent = false) {
+      const url = getActiveGasUrl();
+      if (!isValidGasUrl(url)) {
+        if (!silent) {
+          showToast('Isi URL /exec Google Apps Script Anda di menu Pengaturan & Sync DB.', 'info');
+          navigateTo('settings');
+        }
+        return;
+      }
+      try {
+        updateSyncStatusUI('syncing', 'Sinkron DB...');
+        const json = await fetchGasData(`${url}?sheet=all&t=${Date.now()}`);
+        if (json && json.status === 'ok') {
+          const incomingRecs = json.records || json.data;
+          if (Array.isArray(incomingRecs)) {
+            const map = new Map(state.records.map(r => [r.id, r]));
+            incomingRecs.forEach(r => {
+              const norm = normalizeRemoteRecord(r);
+              if (norm.id) map.set(norm.id, norm);
+            });
+            state.records = Array.from(map.values()).sort((a, b) => String(b.timestamp || b.tanggal).localeCompare(String(a.timestamp || a.tanggal)));
+            saveRecords();
+          }
+
+          const incomingEmps = json.karyawan || json.employees;
+          if (Array.isArray(incomingEmps) && incomingEmps.length > 0) {
+            const empMap = new Map(state.employees.map(e => [e.id, e]));
+            incomingEmps.forEach(e => {
+              if (!e.id) return;
+              const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
+                ? e.coverageBlok.join(', ')
+                : String(e.blok || 'A01');
+              empMap.set(String(e.id), {
+                id: String(e.id),
+                jabatan: String(e.jabatan || 'Mandor'),
+                nama: String(e.nama || ''),
+                blok: covStr,
+                wilayah: String(e.wilayah || '1')
+              });
+            });
+            state.employees = Array.from(empMap.values());
+            saveEmployees();
+            initHeaderPicSelectors();
+          }
+
+          updateSyncStatusUI('synced', 'DB Tersinkron');
+          renderDashboard();
+          renderEmployeeTable();
+          renderReports();
+          updateEntryNbkStatusBanner();
+          if (state.activeView === 'kelola') renderKelolaDataTable();
+          if (!silent) {
+            showToast('Sinkronisasi lintas device (Verifikasi & Master Karyawan) berhasil.', 'success');
+          }
+        } else {
+          updateSyncStatusUI('error', 'Gagal DB');
+          if (!silent) showToast(json?.message || 'Respon DB tidak valid.', 'error');
+        }
+      } catch (err) {
+        updateSyncStatusUI('error', 'Mode Lokal');
+        if (!silent) showToast('Tidak dapat menjangkau server DB: ' + err.message, 'error');
       }
     }
 
@@ -2344,8 +2411,21 @@
       renderEmployeeTable();
       renderReports();
       if (isValidGasUrl(getActiveGasUrl())) {
-        syncAllFromSheets();
+        syncAllFromSheets(true);
       }
+
+      // Auto-sync latar belakang setiap 20 detik & saat berpindah layar kembali ke aplikasi
+      setInterval(() => {
+        if (!document.hidden && isValidGasUrl(getActiveGasUrl())) {
+          syncAllFromSheets(true);
+        }
+      }, 20000);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isValidGasUrl(getActiveGasUrl())) {
+          syncAllFromSheets(true);
+        }
+      });
     });
   </script>
 </body>
