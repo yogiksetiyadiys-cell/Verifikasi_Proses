@@ -3161,40 +3161,38 @@
         if (json && json.status === 'ok') {
           const incomingRecs = json.records || json.data;
           if (Array.isArray(incomingRecs)) {
-            // Jadikan data dari Google Sheets sebagai sumber utama agar semua device 100% identik
+            // Jadikan data dari Google Sheets sebagai sumber tunggal kebenaran (tanpa data dummy bawaan)
             const remoteMap = new Map();
             incomingRecs.forEach(r => {
               const norm = normalizeRemoteRecord(r);
               if (norm.id) remoteMap.set(norm.id, norm);
-            });
-            // Pertahankan record lokal baru (VKP-...) yang belum sempat masuk ke sheet
-            state.records.forEach(localRec => {
-              if (localRec && localRec.id && !remoteMap.has(localRec.id) && !String(localRec.id).startsWith('VKP-2026120')) {
-                remoteMap.set(localRec.id, localRec);
-              }
             });
             state.records = Array.from(remoteMap.values()).sort((a, b) => String(b.timestamp || b.tanggal).localeCompare(String(a.timestamp || a.tanggal)));
             saveRecords();
           }
 
           const incomingEmps = json.karyawan || json.employees;
-          if (Array.isArray(incomingEmps) && incomingEmps.length > 0) {
-            state.employees = incomingEmps
-              .filter(e => e && e.id && e.nama)
-              .map(e => {
-                const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
-                  ? e.coverageBlok.join(', ')
-                  : String(e.blok || 'A01');
-                return {
-                  id: String(e.id),
-                  jabatan: String(e.jabatan || 'Mandor'),
-                  nama: String(e.nama || ''),
-                  blok: covStr,
-                  wilayah: String(e.wilayah || '1')
-                };
-              });
-            saveEmployees();
-            initHeaderPicSelectors();
+          if (Array.isArray(incomingEmps)) {
+            if (incomingEmps.length > 0) {
+              state.employees = incomingEmps
+                .filter(e => e && (e.id || e.nama))
+                .map((e, i) => {
+                  const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
+                    ? e.coverageBlok.join(', ')
+                    : String(e.blok || e.coverageBlok || 'A01');
+                  return {
+                    id: String(e.id || ('EMP-SH-' + i)),
+                    jabatan: String(e.jabatan || 'Mandor'),
+                    nama: String(e.nama || ''),
+                    blok: covStr,
+                    wilayah: String(e.wilayah || '1')
+                  };
+                });
+              saveEmployees();
+              initHeaderPicSelectors();
+            } else if (!silent) {
+              showToast('Tab Master_Karyawan di Google Sheets masih kosong. Klik "Sync Karyawan ke DB" di menu Master Data pada HP utama Anda.', 'info');
+            }
           }
 
           updateSyncStatusUI('synced', 'DB Tersinkron');
