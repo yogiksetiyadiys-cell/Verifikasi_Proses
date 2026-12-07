@@ -67,6 +67,11 @@
       color: #ffffff !important;
       box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
     }
+    .btn-check-neutral {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #64748b !important;
+    }
 
     @media print {
       .no-print {
@@ -242,26 +247,6 @@
       <!-- ================================================================= -->
       <section id="view-dashboard" class="app-view space-y-6">
 
-        <!-- Quick Daily NBK Verification Checker Card -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-sm font-extrabold text-slate-900">◈ Cek Status Verifikasi NBK Harian</h2>
-              <p class="text-xs text-slate-500">Periksa apakah nomor NBK sudah terverifikasi pada tanggal &amp; blok terpilih</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1 max-w-2xl">
-              <input type="date" id="quickCheckDate" onchange="renderQuickNbkStatus()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold bg-white focus:outline-none focus:border-teal-500" />
-              <select id="quickCheckBlok" onchange="renderQuickNbkStatus()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white focus:outline-none focus:border-teal-500">
-                <option value="ALL">Semua Blok</option>
-              </select>
-              <input type="text" id="quickCheckNbk" oninput="renderQuickNbkStatus()" inputmode="numeric" placeholder="Ketik Nomor NBK..." class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold bg-white focus:outline-none focus:border-teal-500" />
-            </div>
-          </div>
-          <div id="quickCheckResultBox" class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-            Masukkan nomor NBK untuk melihat status verifikasi pada tanggal tersebut.
-          </div>
-        </div>
-
         <!-- Filter Periode Tanggal & Trend Mode -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -339,6 +324,50 @@
               <span id="kpiTrendBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Stabil</span>
             </div>
             <p id="kpiTrendDetail" class="text-xs text-slate-500 mt-1">Periode ini: 0 vs Sebelumnya: 0</p>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- MONITORING TREND PENYIMPANGAN (HARIAN, MINGGUAN, BULANAN & JENIS) -->
+        <!-- =============================================================== -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">▲ Monitoring Trend Penyimpangan (Harian, Mingguan, Bulanan &amp; Jenis Penyimpangan)</h3>
+              <p class="text-xs text-slate-500">Pantau pergerakan jumlah item silang (✕) per periode waktu dan uraikan berdasarkan jenis penyimpangan</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                <button type="button" onclick="setTrendGranularity('daily')" data-trend-gran="daily" class="trend-gran-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-xs">Harian</button>
+                <button type="button" onclick="setTrendGranularity('weekly')" data-trend-gran="weekly" class="trend-gran-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900">Mingguan</button>
+                <button type="button" onclick="setTrendGranularity('monthly')" data-trend-gran="monthly" class="trend-gran-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900">Bulanan</button>
+              </div>
+
+              <select id="dashTrendJenisFilter" onchange="renderTrendMonitoringChart()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 text-slate-900 focus:outline-none focus:border-teal-500">
+                <option value="ALL">Semua Jenis Penyimpangan</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ringkasan Cepat Trend Terpilih -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-semibold text-slate-500">Total Titik Periode</div>
+              <div id="trendSummaryBuckets" class="text-lg font-black text-slate-900 mt-0.5">0 Periode</div>
+            </div>
+            <div class="p-3 rounded-xl bg-red-50/70 border border-red-200">
+              <div class="text-[11px] font-semibold text-red-700">Puncak Penyimpangan Tertinggi</div>
+              <div id="trendSummaryPeak" class="text-sm font-mono font-extrabold text-red-800 mt-1">-</div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="text-[11px] font-semibold text-indigo-800">Jenis Penyimpangan Dominan</div>
+              <div id="trendSummaryTopType" class="text-sm font-extrabold text-indigo-950 mt-1 truncate">-</div>
+            </div>
+          </div>
+
+          <div class="relative h-[300px]">
+            <canvas id="chartTrendPenyimpangan"></canvas>
           </div>
         </div>
 
@@ -869,12 +898,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- FLOATING ACTION BUTTON: MENU ENTRY (BAWAH TENGAH LAYAR SELALU MUNCUL) -->
+  <!-- FLOATING ACTION BUTTON: ENTRY VERIFIKASI (LINGKARAN PENA KANAN BAWAH) -->
   <!-- ===================================================================== -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 lg:left-[calc(50%+9rem)] z-40 no-print">
-    <button type="button" onclick="openEntryModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-95 text-white font-black text-sm shadow-xl shadow-slate-900/30 border-2 border-white transition">
-      <span class="text-base leading-none">＋</span>
-      <span>ENTRY VERIFIKASI</span>
+  <div class="fixed bottom-5 right-5 z-40 no-print">
+    <button type="button" onclick="openEntryModal()" title="Entry Verifikasi" aria-label="Entry Verifikasi" class="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-95 text-white flex items-center justify-center shadow-xl shadow-slate-900/35 border-2 border-white transition">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+      </svg>
     </button>
   </div>
 
@@ -882,23 +913,26 @@
   <!-- MODAL FORM ENTRY VERIFIKASI PROSES                                    -->
   <!-- ===================================================================== -->
   <div id="entryModal" class="fixed inset-0 z-[75] hidden bg-slate-900/75 backdrop-blur-xs overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
-    <div class="min-h-screen px-3 sm:px-4 py-6 flex items-center justify-center">
+    <div class="min-h-screen px-2.5 sm:px-4 py-4 sm:py-6 flex items-center justify-center">
       <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
         <!-- Modal Header -->
-        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white px-5 py-4 flex items-center justify-between">
-          <div>
-            <h3 id="entryModalTitle" class="font-black text-sm sm:text-base">
-              ＋ Entry Verifikasi Teknis Proses
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 id="entryModalTitle" class="font-black text-sm sm:text-base leading-snug">
+              ✎ Entry Verifikasi Teknis Proses
             </h3>
-            <p id="modalPicSummary" class="text-[11px] text-teal-200 font-semibold mt-0.5">Mandor — Budi Santoso (Coverage: Blok A01)</p>
+            <p id="modalPicSummary" class="text-[11px] text-teal-200 font-semibold mt-0.5 break-words">Mandor — Budi Santoso (Coverage: Blok A01)</p>
           </div>
-          <button type="button" onclick="closeEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs" aria-label="Tutup Form">
+          <button type="button" onclick="closeEntryModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs shrink-0" aria-label="Tutup Form">
             ✕
           </button>
         </div>
 
         <!-- Modal Body Form -->
-        <form id="entryVerificationForm" class="p-4 sm:p-6 space-y-5 max-h-[84vh] overflow-y-auto">
+        <form id="entryVerificationForm" class="p-4 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+          <!-- Save Feedback Banner inside Modal -->
+          <div id="entrySaveFeedbackBanner" class="hidden p-3 rounded-xl border text-xs font-extrabold"></div>
+
           <!-- Tanggal, Blok (Strictly filtered by PIC Coverage), & NBK -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
@@ -990,8 +1024,8 @@
 
           <!-- Form Action Buttons -->
           <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
-            <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold">Batal</button>
-            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow-sm">
+            <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold">Tutup</button>
+            <button type="submit" id="btnSubmitVerification" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow-sm">
               <span>✓</span><span>Simpan Verifikasi</span>
             </button>
           </div>
@@ -1040,7 +1074,6 @@
     // =========================================================================
     // 1. DEFAULT DATABASE URL (TERTANAM UNTUK PWA HP) & MASTER DEFINITIONS
     // =========================================================================
-    // Ganti URL di bawah ini dengan URL Web App (/exec) Google Apps Script Anda:
     const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP/exec';
     const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
     const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
@@ -1194,7 +1227,8 @@
       },
       dashboard: {
         preset: 'all',
-        chartMode: 'total'
+        chartMode: 'total',
+        trendGranularity: 'daily'
       },
       reportMode: 'daily',
       settings: {
@@ -1203,6 +1237,7 @@
         sheetKaryawan: DEFAULT_SHEET_KARYAWAN
       },
       charts: {
+        trendPenyimpangan: null,
         jenisGeneral: null,
         batchBlokTotal: null
       }
@@ -1378,11 +1413,11 @@
     // 5. STATIC DROPDOWNS & PWA SETUP
     // =========================================================================
     function populateStaticDropdowns() {
-      const blokIds = ['quickCheckBlok', 'dashConcernBlokSelect', 'empBlok', 'filterEmpBlok', 'repBlokFilter', 'editRecBlok'];
+      const blokIds = ['dashConcernBlokSelect', 'empBlok', 'filterEmpBlok', 'repBlokFilter', 'editRecBlok'];
       blokIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        const keepFirst = id === 'quickCheckBlok' || id === 'filterEmpBlok' || id === 'repBlokFilter';
+        const keepFirst = id === 'filterEmpBlok' || id === 'repBlokFilter';
         const firstOpt = keepFirst ? el.innerHTML : '';
         el.innerHTML = firstOpt;
         BLOCKS.forEach(b => {
@@ -1421,7 +1456,6 @@
       });
 
       const today = getTodayISO();
-      document.getElementById('quickCheckDate').value = today;
       document.getElementById('repDailyDate').value = today;
       document.getElementById('repWeekInput').value = getISOWeekString(today);
       document.getElementById('repMonthInput').value = today.slice(0, 7);
@@ -1493,6 +1527,59 @@
       if (btn) btn.classList.remove('hidden');
     });
 
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function navigateTo(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === viewName;
+        btn.className = isTarget
+          ? 'nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all bg-teal-600 text-white shadow-sm'
+          : 'nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-slate-300 hover:bg-slate-800 hover:text-white';
+      });
+
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      const subtitles = {
+        dashboard: 'Dashboard Interaktif & Monitoring Teknis Produksi SKT',
+        master: 'Master Data Karyawan & Pengaturan Coverage Blok PIC',
+        laporan: 'Laporan Harian, Mingguan, dan Bulanan Verifikasi Proses',
+        kelola: 'Menu Kelola Data Khusus Jabatan Kasi (Edit & Hapus)',
+        settings: 'Pengaturan Sinkronisasi Google Sheets & Instalasi PWA'
+      };
+      const subEl = document.getElementById('headerSubtitleText');
+      if (subEl) subEl.textContent = subtitles[viewName] || '';
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'master') renderEmployeeTable();
+      if (viewName === 'laporan') renderReports();
+      if (viewName === 'kelola') {
+        updateKelolaMenuAccess();
+        if (getActivePic()?.jabatan === 'Kasi') renderKelolaDataTable();
+      }
+      toggleSidebar(false);
+    }
+
+    function updateSidebarCounters() {
+      const totalEl = document.getElementById('sidebarTotalCount');
+      const empEl = document.getElementById('sidebarEmpCount');
+      if (totalEl) totalEl.textContent = String(state.records.length);
+      if (empEl) empEl.textContent = String(state.employees.length);
+    }
+
     async function triggerInstallApp() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
@@ -1525,87 +1612,9 @@
     }
 
     // =========================================================================
-    // 6. SIDEBAR & NAVIGATION
+    // 7. NBK DAILY STATUS CHECKER (Inside Entry Modal)
     // =========================================================================
-    function toggleSidebar(open) {
-      const sb = document.getElementById('appSidebar');
-      const bd = document.getElementById('sidebarBackdrop');
-      if (open) {
-        sb.classList.remove('-translate-x-full');
-        bd.classList.remove('hidden');
-      } else {
-        sb.classList.add('-translate-x-full');
-        bd.classList.add('hidden');
-      }
-    }
-
-    function navigateTo(viewName) {
-      state.activeView = viewName;
-      document.querySelectorAll('.nav-link').forEach(btn => {
-        const isTarget = btn.getAttribute('data-nav') === viewName;
-        btn.className = isTarget
-          ? 'nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all bg-teal-600 text-white shadow-sm'
-          : 'nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-slate-300 hover:bg-slate-800 hover:text-white';
-      });
-
-      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.remove('hidden');
-
-      const subtitles = {
-        dashboard: 'Dashboard Interaktif & Monitoring Teknis Produksi SKT',
-        master: 'Master Data Karyawan & Pengaturan Coverage Blok PIC',
-        laporan: 'Laporan Harian, Mingguan, dan Bulanan Verifikasi Proses',
-        kelola: 'Menu Kelola Data Khusus Jabatan Kasi (Edit & Hapus)',
-        settings: 'Pengaturan Sinkronisasi Google Sheets & Instalasi PWA'
-      };
-      document.getElementById('headerSubtitleText').textContent = subtitles[viewName] || '';
-
-      if (viewName === 'dashboard') renderDashboard();
-      if (viewName === 'master') renderEmployeeTable();
-      if (viewName === 'laporan') renderReports();
-      if (viewName === 'kelola') {
-        updateKelolaMenuAccess();
-        if (getActivePic()?.jabatan === 'Kasi') renderKelolaDataTable();
-      }
-      toggleSidebar(false);
-    }
-
-    function updateSidebarCounters() {
-      document.getElementById('sidebarTotalCount').textContent = String(state.records.length);
-      document.getElementById('sidebarEmpCount').textContent = String(state.employees.length);
-    }
-
-    // =========================================================================
-    // 7. NBK DAILY STATUS CHECKER (Dashboard & Entry Modal)
-    // =========================================================================
-    function renderQuickNbkStatus() {
-      const tanggal = document.getElementById('quickCheckDate').value || getTodayISO();
-      const blok = document.getElementById('quickCheckBlok').value;
-      const nbk = document.getElementById('quickCheckNbk').value.trim();
-      const box = document.getElementById('quickCheckResultBox');
-
-      if (!nbk) {
-        box.className = 'mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600';
-        box.textContent = 'Masukkan nomor NBK untuk melihat status verifikasi pada tanggal tersebut.';
-        return;
-      }
-
-      const matches = state.records.filter(r => {
-        if (r.tanggal !== tanggal) return false;
-        if (blok !== 'ALL' && r.blok !== blok) return false;
-        return String(r.nbk).trim() === nbk;
-      });
-
-      if (matches.length === 0) {
-        box.className = 'mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-semibold';
-        box.innerHTML = `● NBK <strong>${escapeHTML(nbk)}</strong> belum pernah diverifikasi pada tanggal <strong>${escapeHTML(tanggal)}</strong>${blok !== 'ALL' ? ` (Blok ${escapeHTML(blok)})` : ''}.`;
-      } else {
-        const batches = matches.map(m => `Batch ${m.batch} [${m.blok} · ${m.statusKonsistensi}]`).join(', ');
-        box.className = 'mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 font-semibold';
-        box.innerHTML = `✓ NBK <strong>${escapeHTML(nbk)}</strong> sudah terverifikasi <strong>${matches.length}x</strong> pada tanggal <strong>${escapeHTML(tanggal)}</strong>: ${escapeHTML(batches)}`;
-      }
-    }
+    function renderQuickNbkStatus() {}
 
     // =========================================================================
     // 8. MENU ENTRY VERIFIKASI (Coverage-Restricted Blok + Mandatory NBK)
@@ -1619,6 +1628,9 @@
 
       const modal = document.getElementById('entryModal');
       modal.classList.remove('hidden');
+      const feedbackBanner = document.getElementById('entrySaveFeedbackBanner');
+      if (feedbackBanner) feedbackBanner.classList.add('hidden');
+
       document.getElementById('entryTanggal').value = getTodayISO();
       document.getElementById('entryNbk').value = '';
       document.getElementById('entryCatatan').value = '';
@@ -1626,7 +1638,6 @@
         document.getElementById(id).value = '8';
       });
 
-      // Populate Blok strictly based on Active PIC's coverage
       const coveredBloks = getEmployeeCoveredBlocks(pic);
       const entryBlokEl = document.getElementById('entryBlok');
       entryBlokEl.innerHTML = '';
@@ -1652,6 +1663,10 @@
       handleEntryBlokChange();
       selectEntryBatch(1);
       syncBoundPicUI();
+      setTimeout(() => {
+        const nbkEl = document.getElementById('entryNbk');
+        if (nbkEl && entryBlokEl.value) nbkEl.focus();
+      }, 60);
     }
 
     function closeEntryModal() {
@@ -1726,9 +1741,10 @@
       const cfg = BATCH_CONFIG[state.entry.batch];
       document.getElementById('batchChecklistTitle').textContent = `Master List Verifikasi — ${cfg.title}`;
 
-      cfg.items.forEach(item => { state.entry.checks[item.id] = true; });
+      // Biarkan item verifikasi mulai dalam kondisi belum diisi (null) agar opsional saat simpan
+      cfg.items.forEach(item => { state.entry.checks[item.id] = null; });
       if (cfg.hasKebersihan) {
-        KEBERSIHAN_SUBITEMS.forEach(k => { state.entry.checks[k.id] = true; });
+        KEBERSIHAN_SUBITEMS.forEach(k => { state.entry.checks[k.id] = null; });
       }
       renderEntryChecklistUI();
     }
@@ -1739,8 +1755,8 @@
       container.innerHTML = '';
 
       cfg.items.forEach((item, idx) => {
-        const isPass = state.entry.checks[item.id] !== false;
-        container.appendChild(createTwoButtonRow(idx + 1, item.id, item.label, isPass));
+        const val = state.entry.checks[item.id] ?? null;
+        container.appendChild(createTwoButtonRow(idx + 1, item.id, item.label, val));
       });
 
       const kebSec = document.getElementById('kebersihanSection');
@@ -1750,8 +1766,8 @@
       if (cfg.hasKebersihan) {
         kebSec.classList.remove('hidden');
         KEBERSIHAN_SUBITEMS.forEach((sub, idx) => {
-          const isPass = state.entry.checks[sub.id] !== false;
-          kebList.appendChild(createTwoButtonRow(idx + 1, sub.id, sub.shortLabel, isPass));
+          const val = state.entry.checks[sub.id] ?? null;
+          kebList.appendChild(createTwoButtonRow(idx + 1, sub.id, sub.shortLabel, val));
         });
       } else {
         kebSec.classList.add('hidden');
@@ -1760,20 +1776,29 @@
       updateEntryLiveCalculation();
     }
 
-    function createTwoButtonRow(num, itemId, label, isPass) {
+    function createTwoButtonRow(num, itemId, label, checkVal) {
+      const isOk = checkVal === true;
+      const isFail = checkVal === false;
+      const isUnfilled = checkVal === null || checkVal === undefined;
+
       const row = document.createElement('div');
-      row.className = `flex items-center justify-between gap-3 p-3 rounded-xl border transition ${isPass ? 'bg-white border-slate-200' : 'bg-red-50/70 border-red-200'}`;
+      row.className = `flex items-center justify-between gap-2.5 p-3 rounded-xl border transition ${
+        isFail ? 'bg-red-50/70 border-red-200' : (isOk ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200')
+      }`;
       row.innerHTML = `
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono font-bold text-xs flex items-center justify-center shrink-0">${num}</span>
-          <span class="text-sm font-bold text-slate-800 truncate">${escapeHTML(label)}</span>
+        <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">${num}</span>
+          <div class="min-w-0">
+            <span class="text-xs sm:text-sm font-bold text-slate-800 leading-snug break-words block">${escapeHTML(label)}</span>
+            ${isUnfilled ? '<span class="text-[10px] font-semibold text-slate-400">Belum diisi (opsional)</span>' : ''}
+          </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button type="button" onclick="toggleChecklistItem('${itemId}', true)" class="btn-check-ok ${isPass ? 'active' : ''} min-w-[68px] sm:min-w-[84px] py-2 px-3 rounded-xl border border-slate-300 bg-white text-slate-600 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1 transition">
-            <span>✓</span><span class="hidden sm:inline">Sesuai</span>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" onclick="toggleChecklistItem('${itemId}', true)" class="btn-check-ok ${isOk ? 'active' : 'btn-check-neutral'} w-11 h-10 sm:w-12 sm:h-11 rounded-xl border font-extrabold text-base sm:text-lg inline-flex items-center justify-center transition" aria-label="Centang ${escapeHTML(label)}">
+            <span>✓</span>
           </button>
-          <button type="button" onclick="toggleChecklistItem('${itemId}', false)" class="btn-check-fail ${!isPass ? 'active' : ''} min-w-[68px] sm:min-w-[84px] py-2 px-3 rounded-xl border border-slate-300 bg-white text-slate-600 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-1 transition">
-            <span>✕</span><span class="hidden sm:inline">Silang</span>
+          <button type="button" onclick="toggleChecklistItem('${itemId}', false)" class="btn-check-fail ${isFail ? 'active' : 'btn-check-neutral'} w-11 h-10 sm:w-12 sm:h-11 rounded-xl border font-extrabold text-base sm:text-lg inline-flex items-center justify-center transition" aria-label="Silang ${escapeHTML(label)}">
+            <span>✕</span>
           </button>
         </div>
       `;
@@ -1781,7 +1806,12 @@
     }
 
     function toggleChecklistItem(itemId, passVal) {
-      state.entry.checks[itemId] = passVal;
+      // Klik tombol yang sudah aktif akan mengembalikannya ke kondisi belum diisi (null)
+      if (state.entry.checks[itemId] === passVal) {
+        state.entry.checks[itemId] = null;
+      } else {
+        state.entry.checks[itemId] = passVal;
+      }
       renderEntryChecklistUI();
     }
 
@@ -1792,6 +1822,7 @@
 
     function updateEntryLiveCalculation() {
       const silangCount = Object.values(state.entry.checks).filter(v => v === false).length;
+      const unfilledCount = Object.values(state.entry.checks).filter(v => v === null || v === undefined).length;
       const box = document.getElementById('entryLiveSummary');
       const dot = document.getElementById('liveStatusDot');
       const statusText = document.getElementById('liveStatusText');
@@ -1801,12 +1832,12 @@
         box.className = 'rounded-xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-emerald-50 border-emerald-200';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
         statusText.className = 'text-emerald-700';
-        statusText.textContent = 'Konsisten';
+        statusText.textContent = unfilledCount > 0 ? `Konsisten (${unfilledCount} item belum diisi)` : 'Konsisten';
       } else {
         box.className = 'rounded-xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-red-50 border-red-200';
         dot.className = 'w-2.5 h-2.5 rounded-full bg-red-600';
         statusText.className = 'text-red-700';
-        statusText.textContent = 'Ada Penyimpangan';
+        statusText.textContent = unfilledCount > 0 ? `Ada Penyimpangan (${unfilledCount} item belum diisi)` : 'Ada Penyimpangan';
       }
     }
 
@@ -1815,29 +1846,49 @@
       const pic = getActivePic();
       const tanggal = document.getElementById('entryTanggal').value || getTodayISO();
       const blok = document.getElementById('entryBlok').value;
-      const nbkRaw = document.getElementById('entryNbk').value.trim();
+      const nbkInput = document.getElementById('entryNbk');
+      const nbkRaw = nbkInput.value.trim();
+      const feedbackBanner = document.getElementById('entrySaveFeedbackBanner');
 
       if (!blok) {
-        showToast('Wajib memilih Blok sesuai coverage PIC terlebih dahulu.', 'error');
+        const msg = 'Gagal menyimpan: Wajib memilih Blok sesuai coverage PIC terlebih dahulu.';
+        showToast(msg, 'error');
+        if (feedbackBanner) {
+          feedbackBanner.className = 'p-3 rounded-xl border border-red-300 bg-red-50 text-xs font-extrabold text-red-800';
+          feedbackBanner.textContent = `✕ ${msg}`;
+          feedbackBanner.classList.remove('hidden');
+        }
         document.getElementById('entryBlok').focus();
         return;
       }
 
       if (!nbkRaw || !/^\d+$/.test(nbkRaw)) {
-        showToast('NBK / NKB wajib diisi angka numerik.', 'error');
-        document.getElementById('entryNbk').focus();
+        const msg = 'Gagal menyimpan: NBK / NKB wajib diisi angka numerik.';
+        showToast(msg, 'error');
+        if (feedbackBanner) {
+          feedbackBanner.className = 'p-3 rounded-xl border border-red-300 bg-red-50 text-xs font-extrabold text-red-800';
+          feedbackBanner.textContent = `✕ ${msg}`;
+          feedbackBanner.classList.remove('hidden');
+        }
+        nbkInput.focus();
         return;
       }
 
       const bNum = state.entry.batch;
       const cfg = BATCH_CONFIG[bNum];
       const failedLabels = [];
+      const unfilledLabels = [];
+
       cfg.items.forEach(item => {
-        if (state.entry.checks[item.id] === false) failedLabels.push(item.label);
+        const val = state.entry.checks[item.id];
+        if (val === false) failedLabels.push(item.label);
+        else if (val === null || val === undefined) unfilledLabels.push(item.label);
       });
       if (cfg.hasKebersihan) {
         KEBERSIHAN_SUBITEMS.forEach(sub => {
-          if (state.entry.checks[sub.id] === false) failedLabels.push(sub.label);
+          const val = state.entry.checks[sub.id];
+          if (val === false) failedLabels.push(sub.label);
+          else if (val === null || val === undefined) unfilledLabels.push(sub.label);
         });
       }
 
@@ -1847,14 +1898,15 @@
       const jumlahSilang = failedLabels.length;
       const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
       const userCatatan = document.getElementById('entryCatatan').value.trim();
-
+      const autoNote = [
+        failedLabels.length > 0 ? `Silang: ${failedLabels.join(', ')}` : '',
+        unfilledLabels.length > 0 ? `Belum diisi: ${unfilledLabels.join(', ')}` : ''
+      ].filter(Boolean).join(' | ');
       const now = new Date();
       const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const matchedBlokEmp = state.employees.find(emp => emp.jabatan === 'Mandor' && emp.blok === blok);
-      const wilayah = matchedBlokEmp ? matchedBlokEmp.wilayah : (pic.wilayah !== 'All Wilayah' ? pic.wilayah : '1');
-
+      const wilayah = pic.wilayah && pic.wilayah !== 'All Wilayah' ? pic.wilayah : '1';
       const newRecord = {
-        id: `VKP-${Date.now()}`,
+        id: 'VKP-' + Date.now(),
         timestamp: `${tanggal} ${jam}:00`,
         tanggal,
         jam,
@@ -1871,19 +1923,47 @@
         jumlahSilang,
         statusKonsistensi,
         itemMenyimpang: failedLabels.join(', '),
-        catatan: userCatatan || (jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', '))
+        catatan: userCatatan || autoNote || 'Semua standar terpenuhi'
       };
 
-      state.records.unshift(newRecord);
-      saveRecords();
-      closeEntryModal();
-      showToast(`Verifikasi Blok ${blok} NBK ${nbkRaw} (${statusKonsistensi}) tersimpan.`, 'success');
+      try {
+        state.records.unshift(newRecord);
+        saveRecords();
 
-      if (state.activeView === 'dashboard') renderDashboard();
-      if (state.activeView === 'laporan') renderReports();
-      if (state.activeView === 'kelola') renderKelolaDataTable();
+        if (state.activeView === 'dashboard') renderDashboard();
+        if (state.activeView === 'laporan') renderReports();
+        if (state.activeView === 'kelola') renderKelolaDataTable();
 
-      await pushSingleRecordToSheets(newRecord);
+        nbkInput.value = '';
+        document.getElementById('entryCatatan').value = '';
+        ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
+          document.getElementById(id).value = '8';
+        });
+        Object.keys(state.entry.checks).forEach(k => { state.entry.checks[k] = null; });
+        renderEntryChecklistUI();
+        handleEntryBlokChange();
+
+        const successMsg = `Berhasil menyimpan verifikasi Blok ${blok} · NBK ${nbkRaw} · Batch ${bNum} (${statusKonsistensi}). Silakan lanjut isi NBK berikutnya.`;
+        showToast(successMsg, 'success');
+        if (feedbackBanner) {
+          feedbackBanner.className = 'p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-extrabold text-emerald-900';
+          feedbackBanner.textContent = `✓ ${successMsg}`;
+          feedbackBanner.classList.remove('hidden');
+        }
+
+        nbkInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        nbkInput.focus();
+
+        await pushSingleRecordToSheets(newRecord);
+      } catch (err) {
+        const errMsg = 'Gagal menyimpan data verifikasi: ' + (err?.message || 'Kesalahan sistem');
+        showToast(errMsg, 'error');
+        if (feedbackBanner) {
+          feedbackBanner.className = 'p-3 rounded-xl border border-red-300 bg-red-50 text-xs font-extrabold text-red-800';
+          feedbackBanner.textContent = `✕ ${errMsg}`;
+          feedbackBanner.classList.remove('hidden');
+        }
+      }
     });
 
     // =========================================================================
@@ -2393,6 +2473,207 @@
       });
     }
 
+    function setTrendGranularity(gran) {
+      state.dashboard.trendGranularity = gran;
+      document.querySelectorAll('.trend-gran-btn').forEach(btn => {
+        const active = btn.getAttribute('data-trend-gran') === gran;
+        btn.className = active
+          ? 'trend-gran-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-xs'
+          : 'trend-gran-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900';
+      });
+      renderTrendMonitoringChart(getDashboardFilteredRecords());
+    }
+
+    function populateTrendJenisOptions(records) {
+      const selectEl = document.getElementById('dashTrendJenisFilter');
+      if (!selectEl) return;
+      const prevVal = selectEl.value || 'ALL';
+      const jenisSet = new Set();
+
+      records.forEach(r => {
+        if (!r.itemMenyimpang) return;
+        String(r.itemMenyimpang).split(',').map(s => s.trim()).filter(Boolean).forEach(it => jenisSet.add(it));
+      });
+
+      const sortedJenis = Array.from(jenisSet).sort((a, b) => a.localeCompare(b));
+      selectEl.innerHTML = `<option value="ALL">Semua Jenis Penyimpangan</option>` +
+        sortedJenis.map(j => `<option value="${escapeHTML(j)}">${escapeHTML(j)}</option>`).join('');
+
+      if (prevVal === 'ALL' || sortedJenis.includes(prevVal)) {
+        selectEl.value = prevVal;
+      } else {
+        selectEl.value = 'ALL';
+      }
+    }
+
+    function getTrendBucketKey(isoDate, gran) {
+      if (!isoDate) return '';
+      if (gran === 'monthly') {
+        return String(isoDate).slice(0, 7);
+      }
+      if (gran === 'weekly') {
+        return getISOWeekString(isoDate);
+      }
+      return String(isoDate).slice(0, 10);
+    }
+
+    function formatDdMmm(value) {
+      if (!value) return '';
+      const str = String(value).trim();
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+        const [y, m, d] = str.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return formatUtcDayMonth(dt);
+      }
+
+      if (/^\d{4}-\d{2}$/.test(str)) {
+        const [y, m] = str.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, 1));
+        return formatUtcDayMonth(dt);
+      }
+
+      const weekMatch = str.match(/^(\d{4})-W(\d{2})$/);
+      if (weekMatch) {
+        const year = Number(weekMatch[1]);
+        const week = Number(weekMatch[2]);
+        const jan4 = new Date(Date.UTC(year, 0, 4));
+        const jan4Day = jan4.getUTCDay() || 7;
+        const weekStart = new Date(jan4);
+        weekStart.setUTCDate(jan4.getUTCDate() - jan4Day + 1 + (week - 1) * 7);
+        return formatUtcDayMonth(weekStart);
+      }
+
+      return str;
+    }
+
+    function formatUtcDayMonth(dateObj) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const day = String(dateObj.getUTCDate()).padStart(2, '0');
+      const mon = months[dateObj.getUTCMonth()] || '';
+      return `${day}-${mon}`;
+    }
+
+    function renderTrendMonitoringChart(preFiltered) {
+      const records = preFiltered || getDashboardFilteredRecords();
+      populateTrendJenisOptions(records);
+
+      const gran = state.dashboard.trendGranularity || 'daily';
+      const selectedJenis = document.getElementById('dashTrendJenisFilter')?.value || 'ALL';
+
+      const bucketTotals = {};
+      const jenisTotals = {};
+
+      records.forEach(r => {
+        if (!r.tanggal) return;
+        const bucket = getTrendBucketKey(r.tanggal, gran);
+        if (!bucket) return;
+
+        const items = String(r.itemMenyimpang || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        items.forEach(it => {
+          jenisTotals[it] = (jenisTotals[it] || 0) + 1;
+        });
+
+        let countForBucket = 0;
+        if (selectedJenis === 'ALL') {
+          countForBucket = Number(r.jumlahSilang || 0);
+        } else {
+          countForBucket = items.filter(it => it === selectedJenis).length;
+        }
+
+        bucketTotals[bucket] = (bucketTotals[bucket] || 0) + countForBucket;
+      });
+
+      const buckets = Object.keys(bucketTotals).sort((a, b) => a.localeCompare(b));
+      const seriesValues = buckets.map(b => bucketTotals[b]);
+      const formattedLabels = buckets.map(b => formatDdMmm(b));
+
+      const bucketsEl = document.getElementById('trendSummaryBuckets');
+      const peakEl = document.getElementById('trendSummaryPeak');
+      const topTypeEl = document.getElementById('trendSummaryTopType');
+
+      if (bucketsEl) {
+        const granLabel = gran === 'daily' ? 'Hari' : (gran === 'weekly' ? 'Minggu' : 'Bulan');
+        bucketsEl.textContent = `${buckets.length} ${granLabel}`;
+      }
+
+      if (peakEl) {
+        if (buckets.length > 0) {
+          let maxIdx = 0;
+          for (let i = 1; i < seriesValues.length; i++) {
+            if (seriesValues[i] > seriesValues[maxIdx]) maxIdx = i;
+          }
+          peakEl.textContent = `${formattedLabels[maxIdx]} (${seriesValues[maxIdx]}✕)`;
+        } else {
+          peakEl.textContent = '-';
+        }
+      }
+
+      if (topTypeEl) {
+        const sortedTypes = Object.entries(jenisTotals).sort((a, b) => b[1] - a[1]);
+        topTypeEl.textContent = sortedTypes.length > 0 ? `${sortedTypes[0][0]} (${sortedTypes[0][1]}x)` : 'Tidak ada penyimpangan';
+      }
+
+      const canvasEl = document.getElementById('chartTrendPenyimpangan');
+      if (!canvasEl) return;
+      const ctx = canvasEl.getContext('2d');
+      if (state.charts.trendPenyimpangan) {
+        state.charts.trendPenyimpangan.destroy();
+      }
+
+      const seriesLabel = selectedJenis === 'ALL'
+        ? `Jumlah Penyimpangan (✕) — Semua Jenis`
+        : `Jumlah Penyimpangan (✕) — ${selectedJenis}`;
+
+      state.charts.trendPenyimpangan = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: formattedLabels.length ? formattedLabels : ['Belum Ada Data'],
+          datasets: [{
+            label: seriesLabel,
+            data: buckets.length ? seriesValues : [0],
+            borderColor: '#dc2626',
+            backgroundColor: 'rgba(220, 38, 38, 0.14)',
+            pointBackgroundColor: '#0f172a',
+            pointBorderColor: '#dc2626',
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11, weight: '700' } } },
+            tooltip: {
+              callbacks: {
+                title: (items) => (items && items[0] ? formatDdMmm(items[0].label) : '')
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { size: 11, weight: '600' },
+                callback: function(value) {
+                  const rawLabel = this.getLabelForValue ? this.getLabelForValue(value) : value;
+                  return formatDdMmm(rawLabel);
+                }
+              }
+            },
+            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 11 } }, grid: { color: '#f1f5f9' } }
+          }
+        }
+      });
+    }
+
     function renderDashboard() {
       const filtered = getDashboardFilteredRecords();
       const total = filtered.length;
@@ -2407,8 +2688,8 @@
       document.getElementById('kpiTotalDeviations').textContent = String(totalSilang);
       document.getElementById('kpiDeviationAvgSub').textContent = `Rata-rata ${avgSilang} silang / pemeriksaan`;
 
-      renderQuickNbkStatus();
       renderTrendCard();
+      renderTrendMonitoringChart(filtered);
       renderChartJenisGeneral(filtered, totalSilang);
       renderConcernPerBlok(filtered);
       renderChartBatchBlokTotal(filtered);
@@ -2713,11 +2994,15 @@
       return (state.settings.gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL).trim();
     }
 
+    function isValidGasUrl(url) {
+      return Boolean(url) && /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(url) && !url.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP');
+    }
+
     function updateSyncStatusUI(statusType = 'ready', labelText = '') {
       const url = getActiveGasUrl();
       const dot = document.getElementById('headerSyncDot');
       const label = document.getElementById('headerSyncLabel');
-      const isPlaceholder = url.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP');
+      const configured = isValidGasUrl(url);
 
       if (statusType === 'syncing') {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping';
@@ -2729,8 +3014,8 @@
         dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
         label.textContent = labelText || 'Offline / Lokal';
       } else {
-        dot.className = isPlaceholder ? 'w-2.5 h-2.5 rounded-full bg-amber-400' : 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        label.textContent = isPlaceholder ? 'DB: Siap (Set URL)' : 'DB: Terhubung';
+        dot.className = configured ? 'w-2.5 h-2.5 rounded-full bg-emerald-400' : 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        label.textContent = configured ? 'DB: Terhubung' : 'DB: Set URL';
       }
     }
 
@@ -2756,18 +3041,22 @@
 
     async function postToGas(payload) {
       const url = getActiveGasUrl();
-      if (!url || url.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP')) return;
+      if (!isValidGasUrl(url)) {
+        return false;
+      }
       try {
         updateSyncStatusUI('syncing', 'Mengirim...');
         await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
         updateSyncStatusUI('synced', 'DB Tersinkron');
+        return true;
       } catch (e) {
         updateSyncStatusUI('error', 'Mode Lokal');
+        return false;
       }
     }
 
@@ -2781,41 +3070,64 @@
 
     async function pushAllLocalToSheets() {
       const url = getActiveGasUrl();
-      if (!url || url.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP')) {
-        showToast('Ganti placeholder DEFAULT_GAS_WEB_APP_URL dengan URL /exec Apps Script Anda.', 'error');
+      if (!isValidGasUrl(url)) {
+        showToast('Isi URL /exec Apps Script di menu Pengaturan & Sync DB terlebih dahulu.', 'error');
+        navigateTo('settings');
         return;
       }
-      await postToGas({
+      const ok = await postToGas({
         sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
         action: 'bulk_upsert',
         records: state.records
       });
-      showToast(`${state.records.length} data verifikasi dikirim ke DB.`, 'success');
+      if (ok) {
+        showToast(`${state.records.length} data verifikasi dikirim ke DB.`, 'success');
+      } else {
+        showToast('Gagal mengirim data verifikasi ke DB.', 'error');
+      }
     }
 
     async function pushEmployeesToSheets(silent = false) {
       const url = getActiveGasUrl();
-      if (!url || url.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP')) {
-        if (!silent) showToast('Isi URL /exec Apps Script di menu Pengaturan terlebih dahulu.', 'error');
+      if (!isValidGasUrl(url)) {
+        if (!silent) {
+          showToast('Isi URL /exec Apps Script di menu Pengaturan & Sync DB terlebih dahulu.', 'error');
+          navigateTo('settings');
+        }
         return;
       }
-      await postToGas({
+      const mappedEmployees = state.employees.map(emp => ({
+        ...emp,
+        coverageBlok: getEmployeeCoveredBlocks(emp)
+      }));
+
+      const ok = await postToGas({
         sheet: DEFAULT_SHEET_KARYAWAN,
-        action: 'sync_employees',
-        employees: state.employees
+        action: 'upsert',
+        records: mappedEmployees
       });
-      if (!silent) showToast('Master Data Karyawan tersinkron ke DB.', 'success');
+
+      if (!silent) {
+        if (ok) {
+          showToast(`${mappedEmployees.length} data karyawan berhasil disinkronkan ke tab Master_Karyawan.`, 'success');
+        } else {
+          showToast('Gagal menyinkronkan data karyawan ke DB.', 'error');
+        }
+      }
     }
 
     async function syncAllFromSheets() {
       const url = getActiveGasUrl();
-      if (!url || url.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP')) {
-        showToast('Isi URL /exec Google Apps Script Anda di menu Pengaturan untuk tarik data DB.', 'info');
+      if (!isValidGasUrl(url)) {
+        showToast('Isi URL /exec Google Apps Script Anda di menu Pengaturan & Sync DB.', 'info');
+        navigateTo('settings');
         return;
       }
       try {
-        updateSyncStatusUI('syncing', 'Menarik DB...');
-        const res = await fetch(`${url}?sheet=all`);
+        updateSyncStatusUI('syncing', 'Sinkron DB...');
+        await pushEmployeesToSheets(true);
+
+        const res = await fetch(`${url}?sheet=all&t=${Date.now()}`);
         const json = await res.json();
         if (json && json.status === 'ok') {
           const incomingRecs = json.records || json.data;
@@ -2828,7 +3140,19 @@
           const incomingEmps = json.karyawan || json.employees;
           if (Array.isArray(incomingEmps) && incomingEmps.length > 0) {
             const empMap = new Map(state.employees.map(e => [e.id, e]));
-            incomingEmps.forEach(e => { if (e.id) empMap.set(e.id, e); });
+            incomingEmps.forEach(e => {
+              if (!e.id) return;
+              const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
+                ? e.coverageBlok.join(', ')
+                : String(e.blok || 'A01');
+              empMap.set(e.id, {
+                id: String(e.id),
+                jabatan: String(e.jabatan || 'Mandor'),
+                nama: String(e.nama || ''),
+                blok: covStr,
+                wilayah: String(e.wilayah || '1')
+              });
+            });
             state.employees = Array.from(empMap.values());
             saveEmployees();
             initHeaderPicSelectors();
@@ -2838,7 +3162,7 @@
           renderEmployeeTable();
           renderReports();
           if (state.activeView === 'kelola') renderKelolaDataTable();
-          showToast('Sinkronisasi data DB_VERIFIKASI berhasil.', 'success');
+          showToast('Sinkronisasi data Verifikasi & Master Karyawan berhasil.', 'success');
         } else {
           updateSyncStatusUI('error', 'Gagal DB');
           showToast('Respon DB tidak valid.', 'error');
