@@ -1075,6 +1075,795 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
+    // 1. CONSTANTS & MASTER DATA DEFINITIONS
+    // =========================================================================
+    const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP/exec';
+    const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
+    const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
+
+    const BLOCKS = ['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13'];
+
+    const STORAGE_KEYS = {
+      EMPLOYEES: 'kp_pwa_employees_v3',
+      RECORDS: 'kp_pwa_records_v3',
+      PIC_STATE: 'kp_pwa_pic_state_v3',
+      SETTINGS: 'kp_pwa_settings_v3'
+    };
+
+    const BATCH_CONFIG = {
+      1: {
+        title: 'Batch 1 (Awal Proses)',
+        hasKebersihan: false,
+        items: [
+          { id: 'cek_timbangan', label: 'Cek timbangan' },
+          { id: 'setting', label: 'Setting' },
+          { id: 'garis_bantu', label: 'Garis bantu' },
+          { id: 'm_jumputan', label: 'M. Jumputan' }
+        ]
+      },
+      2: {
+        title: 'Batch 2',
+        hasKebersihan: true,
+        items: [
+          { id: 'urap_jumputan', label: 'Urap & jumputan' },
+          { id: 'perataan', label: 'Perataan' },
+          { id: 'cocohan', label: 'Cocohan' },
+          { id: 'tarikan_stang', label: 'Tarikan stang' },
+          { id: 'peletakan_ambri', label: 'Peletakan ambri' },
+          { id: 'pesutan', label: 'Pesutan' },
+          { id: 'genggam_5btg', label: 'Genggam <5btg' },
+          { id: 'timbangan_rbt', label: 'Timbangan rbt' }
+        ]
+      },
+      3: {
+        title: 'Batch 3',
+        hasKebersihan: true,
+        items: [
+          { id: 'lorot_setting', label: 'Lorot dan Setting' },
+          { id: 'urap_jumputan', label: 'Urap & jumputan' },
+          { id: 'perataan', label: 'Perataan' },
+          { id: 'cocohan', label: 'Cocohan' },
+          { id: 'tarikan_stang', label: 'Tarikan stang' },
+          { id: 'peletakan_ambri', label: 'Peletakan ambri' },
+          { id: 'pesutan', label: 'Pesutan' },
+          { id: 'genggam_5btg', label: 'Genggam <5btg' },
+          { id: 'timbangan_rbt', label: 'Timbangan rbt' }
+        ]
+      },
+      4: {
+        title: 'Batch 4',
+        hasKebersihan: true,
+        items: [
+          { id: 'urap_jumputan', label: 'Urap & jumputan' },
+          { id: 'perataan', label: 'Perataan' },
+          { id: 'cocohan', label: 'Cocohan' },
+          { id: 'tarikan_stang', label: 'Tarikan stang' },
+          { id: 'peletakan_ambri', label: 'Peletakan ambri' },
+          { id: 'pesutan', label: 'Pesutan' },
+          { id: 'genggam_5btg', label: 'Genggam <5btg' },
+          { id: 'timbangan_rbt', label: 'Timbangan rbt' }
+        ]
+      }
+    };
+
+    const KEBERSIHAN_SUBITEMS = [
+      { id: 'kebersihan_lop', shortLabel: 'Lop', label: 'Kebersihan - Lop' },
+      { id: 'kebersihan_batukan', shortLabel: 'Batukan', label: 'Kebersihan - Batukan' },
+      { id: 'kebersihan_ban_giling', shortLabel: 'Ban Giling', label: 'Kebersihan - Ban Giling' }
+    ];
+
+    const INITIAL_EMPLOYEES = [
+      { id: 'EMP-01', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1' },
+      { id: 'EMP-02', jabatan: 'Mandor', nama: 'Slamet Riyadi', blok: 'A02', wilayah: '1' },
+      { id: 'EMP-03', jabatan: 'Kaur', nama: 'Dewi Sartika', blok: 'A01, A02, A03, A04', wilayah: '1' },
+      { id: 'EMP-04', jabatan: 'Mandor', nama: 'Agus Setiawan', blok: 'A03', wilayah: '1' },
+      { id: 'EMP-05', jabatan: 'Mandor', nama: 'Hendra Wijaya', blok: 'A04', wilayah: '1' },
+      { id: 'EMP-06', jabatan: 'Kaur', nama: 'Siti Aminah', blok: 'A05, A06, A07, A08', wilayah: '2' },
+      { id: 'EMP-07', jabatan: 'Mandor', nama: 'Dedi Kurniawan', blok: 'A06', wilayah: '2' },
+      { id: 'EMP-08', jabatan: 'Kaur', nama: 'Sri Wahyuni', blok: 'A06, A07', wilayah: '2' },
+      { id: 'EMP-09', jabatan: 'Mandor', nama: 'Rudi Hartono', blok: 'A07', wilayah: '2' },
+      { id: 'EMP-10', jabatan: 'Mandor', nama: 'Eko Prasetyo', blok: 'A08', wilayah: '2' },
+      { id: 'EMP-11', jabatan: 'Mandor', nama: 'Bambang Pamungkas', blok: 'A09', wilayah: '3' },
+      { id: 'EMP-12', jabatan: 'Kaur', nama: 'Nurul Hidayah', blok: 'A09, A10, A11, A12, A13', wilayah: '3' },
+      { id: 'EMP-13', jabatan: 'Mandor', nama: 'Andi Saputra', blok: 'A11', wilayah: '3' },
+      { id: 'EMP-14', jabatan: 'Mandor', nama: 'Yusuf Maulana', blok: 'A12', wilayah: '3' },
+      { id: 'EMP-15', jabatan: 'Mandor', nama: 'Wahyu Nugroho', blok: 'A13', wilayah: '3' },
+      { id: 'EMP-16', jabatan: 'Kasi', nama: 'Ir. Gunawan Wibisono', blok: 'All Blok', wilayah: 'All Wilayah' },
+      { id: 'EMP-17', jabatan: 'Auditor', nama: 'Rina Marlina, S.T.', blok: 'A01', wilayah: '1' }
+    ];
+
+    function buildSampleRecords() {
+      const makeRec = (id, tanggal, jam, blok, wilayah, nbk, bNum, picJabatan, picNama, visual, dimensi, berat, failedLabels) => {
+        const jumlahSilang = failedLabels.length;
+        const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
+        return {
+          id,
+          timestamp: `${tanggal} ${jam}:00`,
+          tanggal,
+          jam,
+          picId: '',
+          picJabatan,
+          picNama,
+          blok,
+          wilayah,
+          nbk: String(nbk),
+          batch: bNum,
+          skorVisual: visual,
+          skorDimensi: dimensi,
+          skorBerat: berat,
+          jumlahSilang,
+          statusKonsistensi,
+          itemMenyimpang: failedLabels.join(', '),
+          catatan: jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', ')
+        };
+      };
+
+      return [
+        makeRec('VKP-20261204-01', '2026-12-04', '07:45', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 8, 9, []),
+        makeRec('VKP-20261204-02', '2026-12-04', '08:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 4, 8, ['Setting']),
+        makeRec('VKP-20261204-03', '2026-12-04', '10:20', 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 3, 7, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop']),
+        makeRec('VKP-20261205-04', '2026-12-05', '07:50', 'A03', '1', 11, 1, 'Mandor', 'Agus Setiawan', 7, 7, 6, ['Cek timbangan', 'Garis bantu']),
+        makeRec('VKP-20261205-05', '2026-12-05', '09:30', 'A05', '2', 15, 2, 'Kaur', 'Siti Aminah', 8, 6, 7, ['Perataan', 'Cocohan']),
+        makeRec('VKP-20261205-06', '2026-12-05', '11:10', 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 6, 7, ['Lorot dan Setting', 'Tarikan stang']),
+        makeRec('VKP-20261206-07', '2026-12-06', '08:05', 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 8, 7, 6, ['Setting', 'M. Jumputan']),
+        makeRec('VKP-20261206-08', '2026-12-06', '10:00', 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 7, 7, ['Cek timbangan', 'Setting']),
+        makeRec('VKP-20261206-09', '2026-12-06', '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 6, 6, 5, ['Garis bantu', 'Genggam <5btg'])
+      ];
+    }
+
+    let state = {
+      activeView: 'dashboard',
+      employees: [],
+      records: [],
+      pic: {
+        jabatan: 'Mandor',
+        empId: 'EMP-01'
+      },
+      entry: {
+        batch: 1,
+        checks: {}
+      },
+      dashboard: {
+        preset: 'all',
+        chartMode: 'total',
+        trendGranularity: 'daily'
+      },
+      reportMode: 'daily',
+      settings: {
+        gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL,
+        sheetVerifikasi: DEFAULT_SHEET_VERIFIKASI
+      },
+      charts: {
+        trendPenyimpangan: null,
+        jenisGeneral: null,
+        batchBlokTotal: null
+      }
+    };
+
+    let deferredInstallPrompt = null;
+
+    // =========================================================================
+    // 2. PWA & CACHE SETUP
+    // =========================================================================
+    function generateAppIconDataUrl(size = 192) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, size, size);
+        ctx.strokeStyle = '#14b8a6';
+        ctx.lineWidth = Math.max(4, Math.round(size * 0.04));
+        ctx.strokeRect(size * 0.1, size * 0.1, size * 0.8, size * 0.8);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.round(size * 0.34)}px Inter, Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('KP', size * 0.5, size * 0.48);
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function setupPWAFeatures() {
+      const icon192 = generateAppIconDataUrl(192);
+      const preview = document.getElementById('settingsAppIconPreview');
+      if (preview && icon192) preview.src = icon192;
+      const appleLink = document.getElementById('appleTouchIconLink');
+      if (appleLink && icon192) appleLink.href = icon192;
+    }
+
+    async function forceRefreshAppCache() {
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.unregister()));
+        }
+      } catch (e) {}
+      window.location.replace(`${window.location.origin}${window.location.pathname}?v=${Date.now()}`);
+    }
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        openInstallGuideModal();
+      }
+    }
+
+    function openInstallGuideModal() {
+      document.getElementById('installGuideModal')?.classList.remove('hidden');
+    }
+
+    function closeInstallGuideModal() {
+      document.getElementById('installGuideModal')?.classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('btnHeaderInstallPwa')?.classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // 3. STORAGE & INITIALIZATION
+    // =========================================================================
+    function loadState() {
+      try {
+        const empRaw = localStorage.getItem(STORAGE_KEYS.EMPLOYEES);
+        state.employees = empRaw ? JSON.parse(empRaw) : [...INITIAL_EMPLOYEES];
+        if (!Array.isArray(state.employees) || state.employees.length === 0) {
+          state.employees = [...INITIAL_EMPLOYEES];
+        }
+      } catch (e) {
+        state.employees = [...INITIAL_EMPLOYEES];
+      }
+
+      try {
+        const recRaw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        state.records = recRaw ? JSON.parse(recRaw) : buildSampleRecords();
+        if (!Array.isArray(state.records)) state.records = buildSampleRecords();
+      } catch (e) {
+        state.records = buildSampleRecords();
+      }
+
+      try {
+        const picRaw = localStorage.getItem(STORAGE_KEYS.PIC_STATE);
+        if (picRaw) state.pic = { ...state.pic, ...JSON.parse(picRaw) };
+      } catch (e) {}
+
+      try {
+        const setRaw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (setRaw) state.settings = { ...state.settings, ...JSON.parse(setRaw) };
+      } catch (e) {}
+
+      // Jika URL membawa parameter ?db=https://script.google.com/.../exec, otomatis simpan ke pengaturan
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sharedDbUrl = (urlParams.get('db') || '').trim();
+        if (isValidGasUrl(sharedDbUrl)) {
+          state.settings.gasWebAppUrl = sharedDbUrl;
+          saveSettings();
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (e) {}
+    }
+
+    function saveEmployees() {
+      localStorage.setItem(STORAGE_KEYS.EMPLOYEES, JSON.stringify(state.employees));
+      updateSidebarCounters();
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(state.records));
+      updateSidebarCounters();
+    }
+
+    function savePicState() {
+      localStorage.setItem(STORAGE_KEYS.PIC_STATE, JSON.stringify(state.pic));
+    }
+
+    function saveSettings() {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+    }
+
+    function populateStaticDropdowns() {
+      ['empBlok', 'filterEmpBlok', 'dashConcernBlokSelect', 'repBlokFilter', 'editRecBlok'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const keepFirst = id === 'filterEmpBlok' || id === 'repBlokFilter';
+        const firstOpt = keepFirst ? el.innerHTML : '';
+        el.innerHTML = firstOpt;
+        BLOCKS.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b;
+          opt.textContent = b;
+          el.appendChild(opt);
+        });
+      });
+
+      const multiBox = document.getElementById('empMultiBlokCheckboxes');
+      if (multiBox) {
+        multiBox.innerHTML = BLOCKS.map(b => `
+          <label class="cursor-pointer select-none">
+            <input type="checkbox" name="empCoverageBlok" value="${b}" class="peer sr-only" />
+            <div class="py-2 px-2 rounded-lg border border-slate-300 bg-white text-center font-mono text-xs font-bold text-slate-700 peer-checked:bg-amber-600 peer-checked:border-amber-700 peer-checked:text-white transition">
+              ${b}
+            </div>
+          </label>
+        `).join('');
+      }
+
+      ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = '';
+        for (let n = 1; n <= 10; n++) {
+          const opt = document.createElement('option');
+          opt.value = String(n);
+          opt.textContent = String(n);
+          if (n === 8) opt.selected = true;
+          el.appendChild(opt);
+        }
+      });
+
+      const todayStr = getTodayISO();
+      const repDaily = document.getElementById('repDailyDate');
+      if (repDaily) repDaily.value = todayStr;
+      const repWeek = document.getElementById('repWeekInput');
+      if (repWeek) repWeek.value = getISOWeekString(todayStr);
+      const repMonth = document.getElementById('repMonthInput');
+      if (repMonth) repMonth.value = todayStr.slice(0, 7);
+      const entryTgl = document.getElementById('entryTanggal');
+      if (entryTgl) entryTgl.value = todayStr;
+
+      const urlInput = document.getElementById('settingsGasUrlInput');
+      if (urlInput) urlInput.value = isValidGasUrl(getActiveGasUrl()) ? getActiveGasUrl() : '';
+      const defPreview = document.getElementById('settingsDefaultUrlPreview');
+      if (defPreview) defPreview.textContent = getActiveGasUrl();
+      updateSyncStatusUI();
+    }
+
+    // =========================================================================
+    // 4. COVERAGE & HEADER PIC SELECTORS
+    // =========================================================================
+    function getEmployeeCoveredBlocks(emp) {
+      if (!emp || !emp.blok) return [...BLOCKS];
+      const raw = String(emp.blok).trim();
+      if (raw === 'All Blok' || raw === 'Semua Blok') return [...BLOCKS];
+      const list = raw.split(',').map(s => s.trim()).filter(b => BLOCKS.includes(b));
+      return list.length > 0 ? list : [...BLOCKS];
+    }
+
+    function employeeCoversBlok(emp, targetBlok) {
+      return getEmployeeCoveredBlocks(emp).includes(targetBlok);
+    }
+
+    function getActivePic() {
+      const emp = state.employees.find(e => e.id === state.pic.empId);
+      if (emp) return emp;
+      const byRole = state.employees.find(e => e.jabatan === state.pic.jabatan);
+      if (byRole) {
+        state.pic.empId = byRole.id;
+        return byRole;
+      }
+      return state.employees[0] || { id: 'EMP-01', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1' };
+    }
+
+    function initHeaderPicSelectors() {
+      const jabSel = document.getElementById('headerJabatanSelect');
+      const namaSel = document.getElementById('headerNamaPicSelect');
+      if (!jabSel || !namaSel) return;
+
+      jabSel.value = state.pic.jabatan || 'Mandor';
+      const filtered = state.employees.filter(e => e.jabatan === jabSel.value);
+      const pool = filtered.length > 0 ? filtered : state.employees;
+
+      namaSel.innerHTML = pool.map(e => `
+        <option value="${escapeHTML(e.id)}">${escapeHTML(e.nama)} (${escapeHTML(e.blok)})</option>
+      `).join('');
+
+      const matched = pool.find(e => e.id === state.pic.empId) || pool[0];
+      if (matched) {
+        namaSel.value = matched.id;
+        state.pic.empId = matched.id;
+        state.pic.jabatan = matched.jabatan;
+      }
+
+      savePicState();
+      syncHeaderPicDisplay();
+    }
+
+    function handleHeaderJabatanChange() {
+      const jabSel = document.getElementById('headerJabatanSelect');
+      state.pic.jabatan = jabSel.value;
+      const firstMatch = state.employees.find(e => e.jabatan === state.pic.jabatan);
+      if (firstMatch) state.pic.empId = firstMatch.id;
+      initHeaderPicSelectors();
+    }
+
+    function handleHeaderNamaPicChange() {
+      const namaSel = document.getElementById('headerNamaPicSelect');
+      state.pic.empId = namaSel.value;
+      const emp = getActivePic();
+      if (emp) state.pic.jabatan = emp.jabatan;
+      savePicState();
+      syncHeaderPicDisplay();
+    }
+
+    function syncHeaderPicDisplay() {
+      const pic = getActivePic();
+      const covText = pic.blok === 'All Blok' ? 'All Blok (All Wilayah)' : `${pic.blok} (Wil. ${pic.wilayah || '1'})`;
+
+      const hCov = document.getElementById('headerCoverageBadge');
+      if (hCov) hCov.textContent = covText;
+      const sRole = document.getElementById('sidebarRoleBadge');
+      if (sRole) sRole.textContent = pic.jabatan;
+      const sName = document.getElementById('sidebarPicNameDisplay');
+      if (sName) sName.textContent = pic.nama;
+      const sCov = document.getElementById('sidebarCoverageDisplay');
+      if (sCov) sCov.textContent = `Coverage: ${covText}`;
+      const mSum = document.getElementById('modalPicSummary');
+      if (mSum) mSum.textContent = `${pic.jabatan} — ${pic.nama} (Coverage: ${covText})`;
+
+      const isKasi = pic.jabatan === 'Kasi';
+      const navKelola = document.getElementById('navKelolaDataBtn');
+      if (navKelola) navKelola.classList.toggle('hidden', !isKasi);
+      if (!isKasi && state.activeView === 'kelola') {
+        navigateTo('dashboard');
+      }
+      updateKelolaMenuAccess();
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & SIDEBAR
+    // =========================================================================
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('appSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function navigateTo(viewName) {
+      state.activeView = viewName;
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === viewName;
+        btn.className = isTarget
+          ? 'nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all bg-teal-600 text-white shadow-sm'
+          : 'nav-link w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-bold transition-all text-slate-300 hover:bg-slate-800 hover:text-white';
+      });
+
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`)?.classList.remove('hidden');
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'master') renderEmployeeTable();
+      if (viewName === 'laporan') renderReports();
+      if (viewName === 'kelola') {
+        updateKelolaMenuAccess();
+        if (getActivePic()?.jabatan === 'Kasi') renderKelolaDataTable();
+      }
+      toggleSidebar(false);
+    }
+
+    function updateSidebarCounters() {
+      const tCount = document.getElementById('sidebarTotalCount');
+      if (tCount) tCount.textContent = String(state.records.length);
+      const eCount = document.getElementById('sidebarEmpCount');
+      if (eCount) eCount.textContent = String(state.employees.length);
+    }
+
+    // =========================================================================
+    // 6. ENTRY VERIFIKASI MODAL (MAX 4 BATCH/HARI, OPTIONAL CHECK ITEMS)
+    // =========================================================================
+    function openEntryModal() {
+      const modal = document.getElementById('entryModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+
+      const banner = document.getElementById('entrySaveFeedbackBanner');
+      if (banner) banner.classList.add('hidden');
+
+      document.getElementById('entryTanggal').value = getTodayISO();
+
+      const pic = getActivePic();
+      const allowedBloks = getEmployeeCoveredBlocks(pic);
+      const blokSel = document.getElementById('entryBlok');
+      blokSel.innerHTML = allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      document.getElementById('entryNbk').value = '';
+      document.getElementById('entryCatatan').value = '';
+      ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
+        document.getElementById(id).value = '8';
+      });
+
+      selectEntryBatch(1);
+      handleEntryBlokChange();
+      syncHeaderPicDisplay();
+    }
+
+    function closeEntryModal() {
+      document.getElementById('entryModal')?.classList.add('hidden');
+    }
+
+    function handleEntryBlokChange() {
+      renderEntryQuickNbkChips();
+      updateEntryNbkStatusBanner();
+    }
+
+    function renderEntryQuickNbkChips() {
+      const container = document.getElementById('entryQuickNbkChips');
+      if (!container) return;
+      const blok = document.getElementById('entryBlok')?.value || '';
+      const nbkSet = new Set();
+      state.records.filter(r => r.blok === blok).forEach(r => { if (r.nbk) nbkSet.add(String(r.nbk)); });
+      const list = Array.from(nbkSet).slice(0, 8);
+      if (list.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = `<span class="text-[11px] text-slate-500 font-semibold">NBK Blok ${escapeHTML(blok)}:</span>` +
+        list.map(n => `<button type="button" onclick="pickEntryNbk('${escapeHTML(n)}')" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-900 font-mono text-[11px] font-bold border border-slate-200">${escapeHTML(n)}</button>`).join('');
+    }
+
+    function pickEntryNbk(nbkVal) {
+      const input = document.getElementById('entryNbk');
+      if (input) {
+        input.value = nbkVal;
+        updateEntryNbkStatusBanner();
+      }
+    }
+
+    function updateEntryNbkStatusBanner() {
+      const banner = document.getElementById('entryNbkStatusBanner');
+      if (!banner) return;
+      const tanggal = document.getElementById('entryTanggal')?.value || getTodayISO();
+      const blok = document.getElementById('entryBlok')?.value || '';
+      const nbk = (document.getElementById('entryNbk')?.value || '').trim();
+
+      if (!nbk) {
+        banner.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600';
+        banner.textContent = 'Pilih Blok dan isi nomor NBK untuk mengecek batch yang sudah terverifikasi hari ini (maksimal 4 batch/hari).';
+        return;
+      }
+
+      const sameDayRecords = state.records.filter(
+        r => r.tanggal === tanggal && r.blok === blok && String(r.nbk).trim() === nbk
+      );
+
+      if (sameDayRecords.length === 0) {
+        banner.className = 'p-3 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-bold text-emerald-800';
+        banner.textContent = `NBK ${nbk} (Blok ${blok}) belum terverifikasi pada ${tanggal}.`;
+        return;
+      }
+
+      const verifiedBatches = Array.from(new Set(sameDayRecords.map(r => Number(r.batch || 1)))).sort((a, b) => a - b);
+      const isFull4 = verifiedBatches.length >= 4;
+      banner.className = isFull4
+        ? 'p-3 rounded-xl border border-red-300 bg-red-50 text-xs font-extrabold text-red-800'
+        : 'p-3 rounded-xl border border-amber-300 bg-amber-50 text-xs font-extrabold text-amber-900';
+      banner.textContent = `Terverifikasi di Batch ${verifiedBatches.join(', ')}${isFull4 ? ' (Maksimal 4x/hari tercapai)' : ''}`;
+    }
+
+    function selectEntryBatch(batchNum) {
+      state.entry.batch = Number(batchNum);
+      state.entry.checks = {};
+
+      document.querySelectorAll('.batch-choice-btn').forEach(btn => {
+        const b = Number(btn.getAttribute('data-batch-btn'));
+        btn.className = b === state.entry.batch
+          ? 'batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-teal-600 bg-teal-600 text-white font-extrabold text-xs sm:text-sm shadow-xs transition'
+          : 'batch-choice-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 font-extrabold text-xs sm:text-sm transition';
+      });
+
+      const cfg = BATCH_CONFIG[state.entry.batch];
+      document.getElementById('batchChecklistTitle').textContent = `Master List Verifikasi — ${cfg.title}`;
+
+      // Default null (belum diisi) agar item yang tidak diisi tetap bisa disimpan
+      cfg.items.forEach(item => { state.entry.checks[item.id] = null; });
+      if (cfg.hasKebersihan) {
+        KEBERSIHAN_SUBITEMS.forEach(k => { state.entry.checks[k.id] = null; });
+      }
+      renderEntryChecklistUI();
+    }
+
+    function renderEntryChecklistUI() {
+      const cfg = BATCH_CONFIG[state.entry.batch];
+      const container = document.getElementById('dynamicBatchChecklist');
+      container.innerHTML = '';
+
+      cfg.items.forEach((item, idx) => {
+        container.appendChild(createTwoButtonRow(idx + 1, item.id, item.label, state.entry.checks[item.id]));
+      });
+
+      const kebSec = document.getElementById('kebersihanSection');
+      const kebList = document.getElementById('kebersihanChecklist');
+      kebList.innerHTML = '';
+
+      if (cfg.hasKebersihan) {
+        kebSec.classList.remove('hidden');
+        KEBERSIHAN_SUBITEMS.forEach((sub, idx) => {
+          kebList.appendChild(createTwoButtonRow(idx + 1, sub.id, sub.shortLabel, state.entry.checks[sub.id]));
+        });
+      } else {
+        kebSec.classList.add('hidden');
+      }
+      updateEntryLiveCalculation();
+    }
+
+    function createTwoButtonRow(num, itemId, label, statusVal) {
+      const isPass = statusVal === true;
+      const isFail = statusVal === false;
+      const row = document.createElement('div');
+      row.className = `flex items-center justify-between gap-2.5 p-3 rounded-xl border transition ${
+        isFail ? 'bg-red-50/70 border-red-200' : (isPass ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200')
+      }`;
+
+      row.innerHTML = `
+        <div class="flex items-start gap-2.5 min-w-0 flex-1">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${num}</span>
+          <span class="text-xs sm:text-sm font-bold text-slate-800 leading-snug break-words">${escapeHTML(label)}</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="toggleChecklistItem('${itemId}', true)" class="btn-check-ok ${isPass ? 'active' : 'btn-check-neutral'} w-11 h-10 rounded-xl border font-black text-base inline-flex items-center justify-center transition" aria-label="Centang ${escapeHTML(label)}">✓</button>
+          <button type="button" onclick="toggleChecklistItem('${itemId}', false)" class="btn-check-fail ${isFail ? 'active' : 'btn-check-neutral'} w-11 h-10 rounded-xl border font-black text-base inline-flex items-center justify-center transition" aria-label="Silang ${escapeHTML(label)}">✕</button>
+        </div>
+      `;
+      return row;
+    }
+
+    function toggleChecklistItem(itemId, passVal) {
+      state.entry.checks[itemId] = state.entry.checks[itemId] === passVal ? null : passVal;
+      renderEntryChecklistUI();
+    }
+
+    function setAllCurrentBatchPass() {
+      Object.keys(state.entry.checks).forEach(k => { state.entry.checks[k] = true; });
+      renderEntryChecklistUI();
+    }
+
+    function updateEntryLiveCalculation() {
+      const silangCount = Object.values(state.entry.checks).filter(v => v === false).length;
+      const box = document.getElementById('entryLiveSummary');
+      const dot = document.getElementById('liveStatusDot');
+      const statusText = document.getElementById('liveStatusText');
+      const countEl = document.getElementById('liveSilangCount');
+
+      countEl.textContent = String(silangCount);
+      if (silangCount === 0) {
+        box.className = 'rounded-xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-emerald-50 border-emerald-200';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+        statusText.className = 'text-emerald-700';
+        statusText.textContent = 'Konsisten';
+      } else {
+        box.className = 'rounded-xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-red-50 border-red-200';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-red-600';
+        statusText.className = 'text-red-700';
+        statusText.textContent = 'Ada Penyimpangan';
+      }
+    }
+
+    document.getElementById('entryVerificationForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const tanggal = document.getElementById('entryTanggal').value || getTodayISO();
+      const blok = document.getElementById('entryBlok').value;
+      const nbkRaw = document.getElementById('entryNbk').value.trim();
+
+      if (!nbkRaw || !/^\d+$/.test(nbkRaw)) {
+        showToast('NBK harus diisi angka valid.', 'error');
+        document.getElementById('entryNbk').focus();
+        return;
+      }
+
+      const bNum = state.entry.batch;
+      const sameDayRecords = state.records.filter(
+        r => r.tanggal === tanggal && r.blok === blok && String(r.nbk).trim() === nbkRaw
+      );
+      const existingBatches = new Set(sameDayRecords.map(r => Number(r.batch || 1)));
+      if (!existingBatches.has(bNum) && existingBatches.size >= 4) {
+        showToast(`NBK ${nbkRaw} (Blok ${blok}) sudah terverifikasi 4 kali pada ${tanggal}.`, 'error');
+        return;
+      }
+
+      const cfg = BATCH_CONFIG[bNum];
+      const failedLabels = [];
+      cfg.items.forEach(item => {
+        if (state.entry.checks[item.id] === false) failedLabels.push(item.label);
+      });
+      if (cfg.hasKebersihan) {
+        KEBERSIHAN_SUBITEMS.forEach(sub => {
+          if (state.entry.checks[sub.id] === false) failedLabels.push(sub.label);
+        });
+      }
+
+      const pic = getActivePic();
+      const skorVisual = Number(document.getElementById('scoreVisual').value);
+      const skorDimensi = Number(document.getElementById('scoreDimensi').value);
+      const skorBerat = Number(document.getElementById('scoreBerat').value);
+      const jumlahSilang = failedLabels.length;
+      const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
+      const catatan = document.getElementById('entryCatatan').value.trim() || (jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', '));
+
+      const now = new Date();
+      const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const matchedEmp = state.employees.find(emp => employeeCoversBlok(emp, blok) && emp.wilayah && emp.wilayah !== 'All Wilayah');
+      const wilayah = matchedEmp ? matchedEmp.wilayah : (pic.wilayah && pic.wilayah !== 'All Wilayah' ? pic.wilayah : '1');
+
+      const newRecord = {
+        id: `VKP-${Date.now()}`,
+        timestamp: `${tanggal} ${jam}:00`,
+        tanggal,
+        jam,
+        picId: pic.id || '',
+        picJabatan: pic.jabatan,
+        picNama: pic.nama,
+        blok,
+        wilayah,
+        nbk: nbkRaw,
+        batch: bNum,
+        skorVisual,
+        skorDimensi,
+        skorBerat,
+        jumlahSilang,
+        statusKonsistensi,
+        itemMenyimpang: failedLabels.join(', '),
+        checklistState: { ...state.entry.checks },
+        catatan
+      };
+
+      state.records.unshift(newRecord);
+      saveRecords();
+
+      const fbBanner = document.getElementById('entrySaveFeedbackBanner');
+      if (fbBanner) {
+        fbBanner.className = 'p-3 rounded-xl border border-emerald-300 bg-emerald-50 text-xs font-extrabold text-emerald-900';
+        fbBanner.textContent = `✓ Berhasil menyimpan Blok ${blok} · NBK ${nbkRaw} · Batch ${bNum} (${statusKonsistensi}).`;
+        fbBanner.classList.remove('hidden');
+      }
+      showToast(`Berhasil menyimpan verifikasi NBK ${nbkRaw} (Batch ${bNum}).`, 'success');
+
+      // Reset kolom NBK & fokus kembali ke input NBK untuk input cepat berikutnya
+      const nbkInput = document.getElementById('entryNbk');
+      nbkInput.value = '';
+      document.getElementById('entryCatatan').value = '';
+      selectEntryBatch(bNum);
+      renderEntryQuickNbkChips();
+      updateEntryNbkStatusBanner();
+      nbkInput.focus();
+
+      if (state.activeView === 'dashboard') renderDashboard();
+      if (state.activeView === 'laporan') renderReports();
+
+      if (isValidGasUrl(getActiveGasUrl())) {
+        const synced = await postToGas({
+          sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
+          action: 'upsert',
+          record: newRecord
+        });
+        if (!synced) {
+          showToast('Tersimpan lokal, gagal sinkron ke server DB.', 'error');
+        }
+      }
+    });
+
+    // =========================================================================
     // 9. DASHBOARD INTERAKTIF & MONITORING TREND PENYIMPANGAN
     // =========================================================================
     function formatDdMmm(isoDateStr) {
