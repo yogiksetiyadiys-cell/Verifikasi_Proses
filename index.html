@@ -2472,12 +2472,26 @@
         showToast(`Karyawan ${nama} ditambahkan.`, 'success');
       }
 
+      const savedEmp = editId
+        ? state.employees.find(emp => emp.id === editId)
+        : state.employees[0];
+
       saveEmployees();
       resetEmployeeForm();
       renderEmployeeTable();
       initHeaderPicSelectors();
-      if (isValidGasUrl(getActiveGasUrl())) {
-        await pushEmployeesToSheets(true);
+      if (isValidGasUrl(getActiveGasUrl()) && savedEmp) {
+        const synced = await postToGas({
+          sheet: DEFAULT_SHEET_KARYAWAN,
+          action: 'upsert',
+          record: {
+            ...savedEmp,
+            coverageBlok: getEmployeeCoveredBlocks(savedEmp)
+          }
+        });
+        if (synced) {
+          showToast(`Data ${savedEmp.nama} tersimpan ke tab Master_Karyawan DB.`, 'success');
+        }
       }
     });
 
@@ -3041,11 +3055,16 @@
         const serialized = JSON.stringify(payload);
 
         // Gunakan GET + JSONP/fetch jika ukuran payload ringkas agar mendapat konfirmasi langsung dari server
-        if (serialized.length <= 4500) {
+        if (serialized.length <= 3500) {
           const res = await fetchGasData(`${url}?payload=${encodeURIComponent(serialized)}&t=${Date.now()}`);
           if (res && res.status === 'ok') {
             updateSyncStatusUI('synced', 'DB Tersinkron');
             return true;
+          }
+          if (res && res.status === 'error') {
+            updateSyncStatusUI('error', 'Error DB');
+            showToast('Respon DB: ' + (res.message || 'Gagal menulis ke sheet'), 'error');
+            return false;
           }
         }
 
@@ -3161,17 +3180,26 @@
         coverageBlok: getEmployeeCoveredBlocks(emp)
       }));
 
-      const ok = await postToGas({
-        sheet: DEFAULT_SHEET_KARYAWAN,
-        action: 'replace_all',
-        records: mappedEmployees
-      });
+      const chunkSize = 5;
+      let allOk = true;
+      for (let i = 0; i < mappedEmployees.length; i += chunkSize) {
+        const chunk = mappedEmployees.slice(i, i + chunkSize);
+        const ok = await postToGas({
+          sheet: DEFAULT_SHEET_KARYAWAN,
+          action: i === 0 ? 'replace_all' : 'upsert',
+          records: chunk
+        });
+        if (!ok) {
+          allOk = false;
+          break;
+        }
+      }
 
       if (!silent) {
-        if (ok) {
+        if (allOk) {
           showToast(`${mappedEmployees.length} data karyawan berhasil disinkronkan ke tab Master_Karyawan.`, 'success');
         } else {
-          showToast('Gagal menyinkronkan data karyawan ke DB.', 'error');
+          showToast('Gagal menyinkronkan data karyawan ke DB. Pastikan Code.gs sudah di-deploy New version.', 'error');
         }
       }
     }
