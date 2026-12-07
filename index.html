@@ -830,14 +830,15 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">⚙ Integrasi Database Google Sheets (DB_VERIFIKASI)</h2>
-              <p class="text-xs text-slate-500">URL Web App default sudah tertanam agar otomatis terbawa saat aplikasi dibuka atau diinstal di HP</p>
+              <p class="text-xs text-slate-500">Hubungkan ke URL Web App Google Apps Script (<code class="font-mono">/exec</code>) untuk sinkronisasi lintas device</p>
             </div>
             <span id="settingsConnectionBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start">URL Default Aktif</span>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <div class="text-slate-500 font-semibold">URL Web App Default (Tertanam di Kode Aplikasi):</div>
-            <div id="settingsDefaultUrlPreview" class="font-mono font-bold text-teal-700 break-all mt-0.5"></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+            <div class="text-slate-500 font-semibold">Status URL Web App Aktif:</div>
+            <div id="settingsDefaultUrlPreview" class="font-mono font-bold text-teal-700 break-all"></div>
+            <div class="text-[11px] text-slate-500">Tip: Untuk menghubungkan HP/device lain secara instan tanpa mengetik ulang URL, klik tombol <strong>Salin Link Sync Device Lain</strong> di bawah lalu buka link tersebut di HP lain.</div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1077,7 +1078,8 @@
     // =========================================================================
     // 1. CONSTANTS & MASTER DATA DEFINITIONS
     // =========================================================================
-    const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP/exec';
+    // Catatan: Ganti placeholder di bawah dengan URL /exec Anda jika ingin tertanam permanen di semua HP
+    const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyJvynKTcpYYYM58V5q1ubxQcFt2fVsHs7i9ednUbbxEExKIgUeGvSJCYj38rTrxpJD/exec';
     const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
     const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
 
@@ -1354,6 +1356,7 @@
           state.settings.gasWebAppUrl = sharedDbUrl;
           saveSettings();
           window.history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => showToast('URL Database berhasil terhubung otomatis dari Link Sync!', 'success'), 400);
         }
       } catch (e) {}
     }
@@ -1429,7 +1432,7 @@
       const urlInput = document.getElementById('settingsGasUrlInput');
       if (urlInput) urlInput.value = isValidGasUrl(getActiveGasUrl()) ? getActiveGasUrl() : '';
       const defPreview = document.getElementById('settingsDefaultUrlPreview');
-      if (defPreview) defPreview.textContent = getActiveGasUrl();
+      if (defPreview) defPreview.textContent = isValidGasUrl(getActiveGasUrl()) ? getActiveGasUrl() : 'Belum diatur (Isi URL /exec atau buka Link Sync)';
       updateSyncStatusUI();
     }
 
@@ -1675,7 +1678,6 @@
       const cfg = BATCH_CONFIG[state.entry.batch];
       document.getElementById('batchChecklistTitle').textContent = `Master List Verifikasi — ${cfg.title}`;
 
-      // Default null (belum diisi) agar item yang tidak diisi tetap bisa disimpan
       cfg.items.forEach(item => { state.entry.checks[item.id] = null; });
       if (cfg.hasKebersihan) {
         KEBERSIHAN_SUBITEMS.forEach(k => { state.entry.checks[k.id] = null; });
@@ -1839,7 +1841,6 @@
       }
       showToast(`Berhasil menyimpan verifikasi NBK ${nbkRaw} (Batch ${bNum}).`, 'success');
 
-      // Reset kolom NBK & fokus kembali ke input NBK untuk input cepat berikutnya
       const nbkInput = document.getElementById('entryNbk');
       nbkInput.value = '';
       document.getElementById('entryCatatan').value = '';
@@ -3032,15 +3033,20 @@
       state.settings.gasWebAppUrl = urlVal;
       state.settings.sheetVerifikasi = sheetVal;
       saveSettings();
+      const defPreview = document.getElementById('settingsDefaultUrlPreview');
+      if (defPreview) defPreview.textContent = isValidGasUrl(urlVal) ? urlVal : 'Belum diatur';
       updateSyncStatusUI();
       showToast('URL DB Google Apps Script tersimpan.', 'success');
+      if (isValidGasUrl(urlVal)) {
+        syncAllFromSheets(false);
+      }
     }
 
     function resetToDefaultGasUrl() {
       state.settings.gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
       state.settings.sheetVerifikasi = DEFAULT_SHEET_VERIFIKASI;
       saveSettings();
-      document.getElementById('settingsGasUrlInput').value = DEFAULT_GAS_WEB_APP_URL;
+      document.getElementById('settingsGasUrlInput').value = isValidGasUrl(DEFAULT_GAS_WEB_APP_URL) ? DEFAULT_GAS_WEB_APP_URL : '';
       updateSyncStatusUI();
       showToast('Konfigurasi URL direset.', 'info');
     }
@@ -3139,6 +3145,7 @@
       }
       document.body.removeChild(tempInput);
     }
+
     async function syncAllFromSheets(silent = false) {
       const url = getActiveGasUrl();
       if (!isValidGasUrl(url)) {
@@ -3154,12 +3161,19 @@
         if (json && json.status === 'ok') {
           const incomingRecs = json.records || json.data;
           if (Array.isArray(incomingRecs)) {
-            const map = new Map(state.records.map(r => [r.id, r]));
+            // Jadikan data dari Google Sheets sebagai sumber utama agar semua device 100% identik
+            const remoteMap = new Map();
             incomingRecs.forEach(r => {
               const norm = normalizeRemoteRecord(r);
-              if (norm.id) map.set(norm.id, norm);
+              if (norm.id) remoteMap.set(norm.id, norm);
             });
-            state.records = Array.from(map.values()).sort((a, b) => String(b.timestamp || b.tanggal).localeCompare(String(a.timestamp || a.tanggal)));
+            // Pertahankan record lokal baru (VKP-...) yang belum sempat masuk ke sheet
+            state.records.forEach(localRec => {
+              if (localRec && localRec.id && !remoteMap.has(localRec.id) && !String(localRec.id).startsWith('VKP-2026120')) {
+                remoteMap.set(localRec.id, localRec);
+              }
+            });
+            state.records = Array.from(remoteMap.values()).sort((a, b) => String(b.timestamp || b.tanggal).localeCompare(String(a.timestamp || a.tanggal)));
             saveRecords();
           }
 
@@ -3190,7 +3204,7 @@
           updateEntryNbkStatusBanner();
           if (state.activeView === 'kelola') renderKelolaDataTable();
           if (!silent) {
-            showToast('Sinkronisasi lintas device (Verifikasi & Master Karyawan) berhasil.', 'success');
+            showToast(`Sinkronisasi berhasil (${state.records.length} log & ${state.employees.length} karyawan).`, 'success');
           }
         } else {
           updateSyncStatusUI('error', 'Gagal DB');
