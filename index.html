@@ -3048,38 +3048,74 @@
     async function postToGas(payload) {
       const url = getActiveGasUrl();
       if (!isValidGasUrl(url)) {
+        showToast('URL Web App (/exec) belum diisi di Pengaturan & Sync DB!', 'error');
         return false;
       }
       try {
         updateSyncStatusUI('syncing', 'Menyimpan ke DB...');
         const serialized = JSON.stringify(payload);
 
-        // Gunakan GET + JSONP/fetch jika ukuran payload ringkas agar mendapat konfirmasi langsung dari server
+        // 1. Kirim via GET (?payload=...) + JSONP agar mendapat balasan langsung dari server
         if (serialized.length <= 3500) {
-          const res = await fetchGasData(`${url}?payload=${encodeURIComponent(serialized)}&t=${Date.now()}`);
-          if (res && res.status === 'ok') {
-            updateSyncStatusUI('synced', 'DB Tersinkron');
-            return true;
-          }
-          if (res && res.status === 'error') {
-            updateSyncStatusUI('error', 'Error DB');
-            showToast('Respon DB: ' + (res.message || 'Gagal menulis ke sheet'), 'error');
-            return false;
+          try {
+            const res = await fetchGasData(`${url}?payload=${encodeURIComponent(serialized)}&t=${Date.now()}`);
+            if (res && res.status === 'ok') {
+              updateSyncStatusUI('synced', 'DB Tersinkron');
+              return true;
+            }
+            if (res && res.status === 'error') {
+              updateSyncStatusUI('error', 'Error DB');
+              showToast('Server DB menolak: ' + (res.message || 'Unknown error'), 'error');
+              return false;
+            }
+          } catch (getErr) {
+            // Lanjut ke metode hidden form POST di bawah jika GET diblokir/timeout
           }
         }
 
-        // Fallback POST form-encoded untuk payload massal berukuran besar
-        const formBody = new URLSearchParams();
-        formBody.append('data', serialized);
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: formBody
+        // 2. Fallback Hidden HTML Form POST (kebal terhadap CORS & redirect Google Apps Script)
+        await new Promise((resolve) => {
+          const frameName = 'kpGasPostFrame_' + Date.now();
+          const iframe = document.createElement('iframe');
+          iframe.name = frameName;
+          iframe.style.display = 'none';
+
+          const form = document.createElement('form');
+          form.method = 'POST';
+          form.action = url;
+          form.target = frameName;
+          form.style.display = 'none';
+
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = 'data';
+          input.value = serialized;
+          form.appendChild(input);
+
+          document.body.appendChild(iframe);
+          document.body.appendChild(form);
+
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            setTimeout(() => {
+              iframe.remove();
+              form.remove();
+            }, 500);
+            resolve(true);
+          };
+
+          iframe.onload = finish;
+          setTimeout(finish, 3500);
+          form.submit();
         });
+
         updateSyncStatusUI('synced', 'DB Tersinkron');
         return true;
       } catch (e) {
         updateSyncStatusUI('error', 'Mode Lokal');
+        showToast('Gagal kirim ke DB: ' + e.message, 'error');
         return false;
       }
     }
