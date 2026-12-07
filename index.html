@@ -1074,7 +1074,7 @@
     // =========================================================================
     // 1. DEFAULT DATABASE URL (TERTANAM UNTUK PWA HP) & MASTER DEFINITIONS
     // =========================================================================
-    const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxeO5DNLBWzOxW35drbGgoTyfIK45wCKMHxEY7KlUek9o4KHpe8e1rIlcHUdHkREIY9/exec';
+    const DEFAULT_GAS_WEB_APP_URL = '';
     const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
     const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
 
@@ -2150,11 +2150,12 @@
       }
       try {
         updateSyncStatusUI('syncing', 'Mengirim...');
+        const formBody = new URLSearchParams();
+        formBody.append('data', JSON.stringify(payload));
         await fetch(url, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: formBody
         });
         updateSyncStatusUI('synced', 'DB Tersinkron');
         return true;
@@ -2230,7 +2231,7 @@
       try {
         updateSyncStatusUI('syncing', 'Sinkron DB...');
         await pushEmployeesToSheets(true);
-        await new Promise(r => setTimeout(r, 500));
+        await new Promise(r => setTimeout(r, 700));
 
         const json = await fetchGasData(`${url}?sheet=all&t=${Date.now()}`);
         if (json && json.status === 'ok') {
