@@ -3110,21 +3110,20 @@
 
           const incomingEmps = json.karyawan || json.employees;
           if (Array.isArray(incomingEmps) && incomingEmps.length > 0) {
-            const empMap = new Map(state.employees.map(e => [e.id, e]));
-            incomingEmps.forEach(e => {
-              if (!e.id) return;
-              const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
-                ? e.coverageBlok.join(', ')
-                : String(e.blok || 'A01');
-              empMap.set(String(e.id), {
-                id: String(e.id),
-                jabatan: String(e.jabatan || 'Mandor'),
-                nama: String(e.nama || ''),
-                blok: covStr,
-                wilayah: String(e.wilayah || '1')
+            state.employees = incomingEmps
+              .filter(e => e && e.id && e.nama)
+              .map(e => {
+                const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
+                  ? e.coverageBlok.join(', ')
+                  : String(e.blok || 'A01');
+                return {
+                  id: String(e.id),
+                  jabatan: String(e.jabatan || 'Mandor'),
+                  nama: String(e.nama || ''),
+                  blok: covStr,
+                  wilayah: String(e.wilayah || '1')
+                };
               });
-            });
-            state.employees = Array.from(empMap.values());
             saveEmployees();
             initHeaderPicSelectors();
           }
@@ -3164,7 +3163,7 @@
 
       const ok = await postToGas({
         sheet: DEFAULT_SHEET_KARYAWAN,
-        action: 'upsert',
+        action: 'replace_all',
         records: mappedEmployees
       });
 
