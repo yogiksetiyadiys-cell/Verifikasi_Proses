@@ -18,13 +18,6 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              900: '#0f172a',
-              800: '#1e293b',
-              700: '#334155',
-            }
           }
         }
       }
@@ -32,9 +25,166 @@
   </script>
 
   <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --bg-header-chip: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --accent-primary: #0f172a;
+      --accent-primary-hover: #1e293b;
+      --accent-text: #ffffff;
+      --accent-soft-bg: #f1f5f9;
+      --accent-soft-text: #0f172a;
+      --ring-accent: #334155;
+    }
+
+    body[data-theme="emerald"] {
+      --bg-app: #f0fdf4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f7fee7;
+      --bg-header: #064e3b;
+      --bg-header-chip: #065f46;
+      --text-main: #052e16;
+      --text-muted: #4d7c0f;
+      --border-soft: #bbf7d0;
+      --accent-primary: #047857;
+      --accent-primary-hover: #065f46;
+      --accent-text: #ffffff;
+      --accent-soft-bg: #dcfce7;
+      --accent-soft-text: #065f46;
+      --ring-accent: #10b981;
+    }
+
+    body[data-theme="indigo"] {
+      --bg-app: #eef2ff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8faff;
+      --bg-header: #1e1b4b;
+      --bg-header-chip: #312e81;
+      --text-main: #1e1b4b;
+      --text-muted: #4f46e5;
+      --border-soft: #c7d2fe;
+      --accent-primary: #4338ca;
+      --accent-primary-hover: #3730a3;
+      --accent-text: #ffffff;
+      --accent-soft-bg: #e0e7ff;
+      --accent-soft-text: #3730a3;
+      --ring-accent: #6366f1;
+    }
+
+    body[data-theme="midnight"] {
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-header: #030712;
+      --bg-header-chip: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: #1f2937;
+      --accent-primary: #38bdf8;
+      --accent-primary-hover: #0ea5e9;
+      --accent-text: #030712;
+      --accent-soft-bg: #1e293b;
+      --accent-soft-text: #7dd3fc;
+      --ring-accent: #38bdf8;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-header {
+      background-color: var(--bg-header);
+      border-color: var(--border-soft);
+    }
+
+    .theme-chip {
+      background-color: var(--bg-header-chip);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .theme-btn-primary {
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+    }
+
+    .theme-btn-primary:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .theme-nav-active {
+      background-color: var(--accent-primary);
+      color: var(--accent-text);
+    }
+
+    .theme-nav-idle {
+      color: var(--text-muted);
+    }
+
+    .theme-nav-idle:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    body[data-theme="midnight"] input,
+    body[data-theme="midnight"] select,
+    body[data-theme="midnight"] textarea {
+      background-color: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    body[data-theme="midnight"] .bg-white {
+      background-color: #111827 !important;
+      color: #f8fafc !important;
+      border-color: #1f2937 !important;
+    }
+
+    body[data-theme="midnight"] .bg-slate-50,
+    body[data-theme="midnight"] .bg-slate-50\/50,
+    body[data-theme="midnight"] .bg-slate-50\/70,
+    body[data-theme="midnight"] .bg-slate-100 {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+
+    body[data-theme="midnight"] .text-slate-900,
+    body[data-theme="midnight"] .text-slate-800 {
+      color: #f8fafc !important;
+    }
+
+    body[data-theme="midnight"] .text-slate-700,
+    body[data-theme="midnight"] .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+
+    body[data-theme="midnight"] .text-slate-500,
+    body[data-theme="midnight"] .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+
     @media print {
       .no-print { display: none !important; }
-      body { background: #ffffff !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
       .print-break-inside-avoid { break-inside: avoid; }
     }
     .table-sticky thead th {
@@ -44,26 +194,26 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased selection:bg-slate-900 selection:text-white">
+<body data-theme="slate" class="antialiased selection:bg-sky-500 selection:text-white">
 
-  <!-- TOP HEADER BAR (FINAL 2 STYLE) -->
-  <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-sm no-print">
+  <!-- TOP HEADER BAR -->
+  <header class="sticky top-0 z-30 theme-header text-white border-b shadow-sm no-print">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <button onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold" aria-label="Buka Menu">☰</button>
+        <button onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip hover:opacity-90 text-xs font-bold" aria-label="Buka Menu">☰</button>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold tracking-tight">Verifikasi Konsistensi Proses</span>
             <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Final 3</span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Monitoring Batch, Coverage Blok Karyawan, Riwayat &amp; Cek Ulang, Master Verifikasi</p>
+          <p class="text-[11px] text-slate-300 hidden sm:block">Monitoring Batch, Coverage Blok Karyawan, Riwayat &amp; Cek Ulang, Master Verifikasi</p>
         </div>
       </div>
 
-      <!-- IDENTITAS ROLE & PIC AKTIF -->
+      <!-- IDENTITAS ROLE, PIC & PEMILIH TEMA -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Jabatan:</span>
+        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
+          <span class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Jabatan:</span>
           <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer">
             <option value="Mandor" class="bg-slate-900">Mandor</option>
             <option value="Kaur" class="bg-slate-900">Kaur</option>
@@ -72,9 +222,19 @@
           </select>
         </div>
 
-        <div class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">PIC:</span>
-          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer max-w-[160px] sm:max-w-[220px]"></select>
+        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
+          <span class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">PIC:</span>
+          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer max-w-[150px] sm:max-w-[200px]"></select>
+        </div>
+
+        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
+          <span class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Tema:</span>
+          <select id="headerThemeSelect" onchange="applyTheme(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer">
+            <option value="slate" class="bg-slate-900">Slate Minimal</option>
+            <option value="emerald" class="bg-slate-900">Emerald Forest</option>
+            <option value="indigo" class="bg-slate-900">Royal Indigo</option>
+            <option value="midnight" class="bg-slate-900">Midnight Dark</option>
+          </select>
         </div>
 
         <button id="syncStatusPill" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold text-[11px] hover:bg-emerald-500/25 transition">
@@ -84,55 +244,55 @@
     </div>
   </header>
 
-  <!-- WORKSPACE SHELL: SIDEBAR MENU + MAIN CONTENT (FINAL 2 LAYOUT & COLORS) -->
+  <!-- WORKSPACE SHELL: SIDEBAR MENU + MAIN CONTENT -->
   <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 flex gap-4 items-start">
 
-    <!-- SIDEBAR NAVIGATION (FINAL 2 STYLE, COLORS & ICONS) -->
-    <aside id="appSidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 h-[calc(100vh-4rem)] lg:h-auto w-64 shrink-0 bg-white border border-slate-200 rounded-2xl p-3 shadow-xl lg:shadow-none transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto no-print">
-      <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-100 lg:hidden">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Menu Navigasi</span>
-        <button onclick="toggleSidebar(false)" class="text-slate-500 hover:text-slate-900 text-sm font-bold px-2 py-0.5 rounded-lg">✕</button>
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="appSidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 h-[calc(100vh-4rem)] lg:h-auto w-64 shrink-0 theme-card border rounded-2xl p-3 shadow-xl lg:shadow-none transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto no-print">
+      <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-200/70 lg:hidden">
+        <span class="text-xs font-extrabold uppercase tracking-wider opacity-75">Menu Navigasi</span>
+        <button onclick="toggleSidebar(false)" class="text-sm font-bold px-2 py-0.5 rounded-lg">✕</button>
       </div>
 
-      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Operasional &amp; Analitik</p>
+      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">Operasional &amp; Analitik</p>
       <nav class="space-y-1 mb-4">
-        <button id="nav-dashboard" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left bg-slate-900 text-white transition">
+        <button id="nav-dashboard" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-active transition">
           <span class="text-sm w-4 text-center">◈</span>
           <span>Dashboard Interaktif</span>
         </button>
 
-        <button id="nav-riwayat" onclick="navigateTo('riwayat')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left text-slate-600 hover:bg-slate-100 transition">
+        <button id="nav-riwayat" onclick="navigateTo('riwayat')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">◫</span>
           <span>Riwayat</span>
         </button>
 
-        <button id="nav-laporan" onclick="navigateTo('laporan')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left text-slate-600 hover:bg-slate-100 transition">
+        <button id="nav-laporan" onclick="navigateTo('laporan')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">▤</span>
           <span>Laporan &amp; Profil NBK</span>
         </button>
       </nav>
 
-      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Administrasi &amp; Master</p>
+      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">Administrasi &amp; Master</p>
       <nav class="space-y-1 mb-4">
-        <button id="nav-master-verifikasi" onclick="navigateTo('master-verifikasi')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left text-slate-600 hover:bg-slate-100 transition">
+        <button id="nav-master-verifikasi" onclick="navigateTo('master-verifikasi')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">❖</span>
           <span>Master Verifikasi</span>
         </button>
 
-        <button id="nav-kelola" onclick="navigateTo('kelola')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left text-slate-600 hover:bg-slate-100 transition">
+        <button id="nav-kelola" onclick="navigateTo('kelola')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">✎</span>
           <span>Kelola Data &amp; Master</span>
         </button>
 
-        <button id="nav-settings" onclick="navigateTo('settings')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left text-slate-600 hover:bg-slate-100 transition">
+        <button id="nav-settings" onclick="navigateTo('settings')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">⚙</span>
           <span>Pengaturan &amp; Sync DB</span>
         </button>
       </nav>
 
-      <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 text-[11px] text-slate-600 space-y-1.5">
-        <div class="font-extrabold text-slate-800 uppercase tracking-wider text-[10px]">Aksi Cepat</div>
-        <button onclick="openEntryModal()" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+      <div class="rounded-xl theme-subtle border p-3 text-[11px] space-y-1.5">
+        <div class="font-extrabold uppercase tracking-wider text-[10px] opacity-75">Aksi Cepat</div>
+        <button onclick="openEntryModal()" class="w-full py-2 px-3 rounded-xl theme-btn-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
           <span>+</span>
           <span>Entry Verifikasi</span>
         </button>
@@ -141,46 +301,42 @@
 
     <!-- MAIN CONTENT AREA -->
     <main class="flex-1 min-w-0 space-y-5">
-      <!-- Active Coverage & Role Banner (Enforced by Master Data Karyawan) -->
-      <div id="coverageBanner" class="bg-white border border-slate-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <!-- Active Coverage & Role Banner -->
+      <div id="coverageBanner" class="theme-card border rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white font-bold" id="activeRoleBadge">Mandor</span>
-          <span class="font-bold text-slate-800" id="activePicLabel">Budi Santoso</span>
-          <span class="text-slate-400">|</span>
-          <span class="text-slate-600">Coverage Blok (Master Karyawan): <strong id="activeCoverageText" class="text-slate-900">A01</strong></span>
+          <span class="px-2.5 py-0.5 rounded-full theme-btn-primary font-bold" id="activeRoleBadge">Mandor</span>
+          <span class="font-bold" id="activePicLabel">Budi Santoso</span>
+          <span class="opacity-40">|</span>
+          <span class="opacity-80">Coverage Blok (Master Karyawan): <strong id="activeCoverageText">A01</strong></span>
         </div>
-        <span id="activeWilayahText" class="font-semibold text-slate-500">Wilayah 1</span>
+        <span id="activeWilayahText" class="font-semibold opacity-70">Wilayah 1</span>
       </div>
 
-      <!-- ================================================================= -->
-      <!-- VIEW 1: DASHBOARD INTERAKTIF                                      -->
-      <!-- ================================================================= -->
+      <!-- VIEW 1: DASHBOARD INTERAKTIF -->
       <section id="view-dashboard" class="view-section space-y-5">
-        <!-- KPI Cards -->
         <div id="kpiGrid" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
 
-        <!-- Ranking per Kategori Coverage: 1 Chart Wilayah & 1 Chart Semua Blok -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">
+          <div class="theme-card border rounded-2xl p-4">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-extrabold text-slate-900">Ranking Kategori Coverage: Wilayah (3 Wilayah)</h2>
-                <p class="text-[11px] text-slate-500">Peringkat penyimpangan per Wilayah sesuai coverage PIC aktif</p>
+                <h2 class="text-sm font-extrabold">Ranking Kategori Coverage: Wilayah (3 Wilayah)</h2>
+                <p class="text-[11px] opacity-70">Peringkat penyimpangan per Wilayah sesuai coverage PIC aktif</p>
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Wilayah 1–3</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border">Wilayah 1–3</span>
             </div>
             <div class="h-64">
               <canvas id="chartRankingWilayah"></canvas>
             </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">
+          <div class="theme-card border rounded-2xl p-4">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-sm font-extrabold text-slate-900">Ranking Kategori Coverage: Semua Blok</h2>
-                <p class="text-[11px] text-slate-500">Peringkat penyimpangan per Blok dalam coverage PIC aktif</p>
+                <h2 class="text-sm font-extrabold">Ranking Kategori Coverage: Semua Blok</h2>
+                <p class="text-[11px] opacity-70">Peringkat penyimpangan per Blok dalam coverage PIC aktif</p>
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Blok Coverage</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border">Blok Coverage</span>
             </div>
             <div class="h-64">
               <canvas id="chartRankingSemuaBlok"></canvas>
@@ -188,19 +344,18 @@
           </div>
         </div>
 
-        <!-- Rekomendasi Concern Perbaikan (Blok -> Rekomendasi NBK) -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
             <div>
-              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Rekomendasi Concern Perbaikan per Blok &amp; Target NBK</h2>
-              <p class="text-xs text-slate-500">Prioritas pembinaan berdasarkan Total Nilai Skor (V+D+B) maupun Concern Teknis Tertentu pada coverage aktif</p>
+              <h2 class="text-sm sm:text-base font-extrabold">Rekomendasi Concern Perbaikan per Blok &amp; Target NBK</h2>
+              <p class="text-xs opacity-70">Prioritas pembinaan berdasarkan Total Nilai Skor (V+D+B) maupun Concern Teknis Tertentu pada coverage aktif</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="recBasisSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <select id="recBasisSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">
                 <option value="SCORE">Basis: Total Nilai Skor (V+D+B Terendah)</option>
                 <option value="CONCERN">Basis: Concern Teknis Tertentu</option>
               </select>
-              <select id="recConcernSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+              <select id="recConcernSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">
                 <option value="ALL">Semua Concern Teknis</option>
                 <option value="Cek timbangan">Cek timbangan</option>
                 <option value="Setting">Setting</option>
@@ -216,22 +371,21 @@
           <div id="recommendationGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
         </div>
 
-        <!-- Trend & Penyimpangan Charts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="theme-card border rounded-2xl p-4">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold text-slate-900">Trend Penyimpangan Harian</h2>
-              <span class="text-[11px] text-slate-500 font-semibold">Coverage Aktif</span>
+              <h2 class="text-sm font-extrabold">Trend Penyimpangan Harian</h2>
+              <span class="text-[11px] opacity-70 font-semibold">Coverage Aktif</span>
             </div>
             <div class="h-60">
               <canvas id="chartTrendDaily"></canvas>
             </div>
           </div>
 
-          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+          <div class="theme-card border rounded-2xl p-4">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold text-slate-900">Top Item Menyimpang</h2>
-              <span class="text-[11px] text-slate-500 font-semibold">Frekuensi Silang (✕)</span>
+              <h2 class="text-sm font-extrabold">Top Item Menyimpang</h2>
+              <span class="text-[11px] opacity-70 font-semibold">Frekuensi Silang (✕)</span>
             </div>
             <div class="h-60">
               <canvas id="chartTopIssues"></canvas>
@@ -240,15 +394,13 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW BARU FINAL 3: MENU RIWAYAT (THUMBNAIL NBK & CEK ULANG)       -->
-      <!-- ================================================================= -->
+      <!-- VIEW 2: MENU RIWAYAT -->
       <section id="view-riwayat" class="view-section hidden space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">Riwayat Verifikasi &amp; Status Cek Ulang</h2>
-              <p class="text-xs text-slate-500">Klik thumbnail NBK untuk membuka form Entry Verifikasi Teknis Proses beserta panel Cek Ulang di sebelah kanan</p>
+              <h2 class="text-base font-extrabold">Riwayat Verifikasi &amp; Status Cek Ulang</h2>
+              <p class="text-xs opacity-70">Klik thumbnail NBK untuk membuka form Entry Verifikasi Teknis Proses beserta panel Cek Ulang di sebelah kanan</p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
               <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">Hijau (Master)</span>
@@ -258,18 +410,18 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-200/60">
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
-              <input id="riwayatTanggalFilter" type="date" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal</label>
+              <input id="riwayatTanggalFilter" type="date" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Blok (Sesuai Coverage)</label>
-              <select id="riwayatBlokFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold"></select>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Blok (Sesuai Coverage)</label>
+              <select id="riwayatBlokFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter Status Cek Ulang</label>
-              <select id="riwayatCekUlangFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Filter Status Cek Ulang</label>
+              <select id="riwayatCekUlangFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold">
                 <option value="ALL">Semua Status</option>
                 <option value="PERLU_CEK_ULANG">Perlu Cek Ulang</option>
                 <option value="SUDAH_CEK_ULANG">Sudah Cek Ulang</option>
@@ -277,8 +429,8 @@
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Cari NBK</label>
-              <input id="riwayatSearchNbk" type="text" oninput="renderRiwayatThumbnails()" placeholder="Ketik nomor NBK..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Cari NBK</label>
+              <input id="riwayatSearchNbk" type="text" oninput="renderRiwayatThumbnails()" placeholder="Ketik nomor NBK..." class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
           </div>
         </div>
@@ -286,27 +438,25 @@
         <div id="riwayatThumbnailGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3"></div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW 2: LAPORAN & PROFIL NBK (HIERARKI AREA / WILAYAH / BLOK)     -->
-      <!-- ================================================================= -->
+      <!-- VIEW 3: LAPORAN & PROFIL NBK -->
       <section id="view-laporan" class="view-section hidden space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">Laporan Hierarki (Area · Wilayah · Blok) &amp; Profil NBK</h2>
-              <p class="text-xs text-slate-500">Filter otomatis menyesuaikan coverage blok pada Master Data Karyawan</p>
+              <h2 class="text-base font-extrabold">Laporan Hierarki (Area · Wilayah · Blok) &amp; Profil NBK</h2>
+              <p class="text-xs opacity-70">Filter otomatis menyesuaikan coverage blok pada Master Data Karyawan</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="openSelectedNbkProfile()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">◈ Profil NBK (Riwayat)</button>
               <button onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↓ Export CSV</button>
-              <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">⎙ Cetak</button>
+              <button onclick="window.print()" class="px-3 py-2 rounded-xl theme-btn-primary text-xs font-bold">⎙ Cetak</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-100">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-200/60">
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Level Hierarki</label>
-              <select id="reportScopeLevel" onchange="handleReportScopeChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Level Hierarki</label>
+              <select id="reportScopeLevel" onchange="handleReportScopeChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                 <option value="AREA">Area</option>
                 <option value="WILAYAH">Wilayah</option>
                 <option value="BLOK" selected>Blok (Otomatis Semua NBK)</option>
@@ -314,34 +464,34 @@
             </div>
 
             <div id="reportWilayahBox" class="hidden">
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Wilayah</label>
-              <select id="reportWilayahSelect" onchange="handleReportWilayahChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"></select>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Wilayah</label>
+              <select id="reportWilayahSelect" onchange="handleReportWilayahChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
 
             <div id="reportBlokBox">
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Blok</label>
-              <select id="reportBlokSelect" onchange="handleReportBlokChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"></select>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Blok</label>
+              <select id="reportBlokSelect" onchange="handleReportBlokChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
 
             <div id="reportNbkBox">
-              <label id="reportNbkLabel" class="block text-[11px] font-bold text-slate-600 mb-1">NBK (Semua NBK Blok)</label>
-              <select id="reportNbkSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"></select>
+              <label id="reportNbkLabel" class="block text-[11px] font-bold opacity-75 mb-1">NBK (Semua NBK Blok)</label>
+              <select id="reportNbkSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
 
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
-              <input id="reportDateFilter" type="date" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal</label>
+              <input id="reportDateFilter" type="date" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
           </div>
         </div>
 
         <div id="reportSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div id="nbkProfileCard" class="hidden bg-white border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-3"></div>
+        <div id="nbkProfileCard" class="hidden theme-card border border-indigo-300 rounded-2xl p-4 sm:p-5 space-y-3"></div>
 
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="theme-card border rounded-2xl overflow-hidden">
           <div class="overflow-x-auto table-sticky max-h-[460px]">
             <table class="w-full text-left border-collapse text-xs">
-              <thead class="bg-slate-900 text-white">
+              <thead class="theme-header text-white">
                 <tr>
                   <th class="py-2.5 px-3">Tanggal</th>
                   <th class="py-2.5 px-3">Wilayah</th>
@@ -356,34 +506,31 @@
                   <th class="py-2.5 px-3">PIC</th>
                 </tr>
               </thead>
-              <tbody id="reportTableBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="reportTableBody" class="divide-y divide-slate-200/60"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW BARU FINAL 3: MASTER VERIFIKASI & PREVIEW                   -->
-      <!-- ================================================================= -->
+      <!-- VIEW 4: MASTER VERIFIKASI & PREVIEW -->
       <section id="view-master-verifikasi" class="view-section hidden space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">Master Verifikasi &amp; Sub Menu Preview</h2>
-              <p class="text-xs text-slate-500">Menentukan jumlah batch, item verifikasi per batch, sample size (V, D, B), dan kategori warna yang terhubung ke menu Riwayat</p>
+              <h2 class="text-base font-extrabold">Master Verifikasi &amp; Sub Menu Preview</h2>
+              <p class="text-xs opacity-70">Menentukan jumlah batch, item verifikasi per batch, sample size (V, D, B), dan kategori warna yang terhubung ke menu Riwayat</p>
             </div>
-            <div class="inline-flex rounded-xl bg-slate-100 p-1">
-              <button id="tabMvEditor" onclick="switchMasterVerSubTab('editor')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">Konfigurasi Master</button>
-              <button id="tabMvPreview" onclick="switchMasterVerSubTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900">Sub Menu Preview Master Verifikasi</button>
+            <div class="inline-flex rounded-xl theme-subtle border p-1">
+              <button id="tabMvEditor" onclick="switchMasterVerSubTab('editor')" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary">Konfigurasi Master</button>
+              <button id="tabMvPreview" onclick="switchMasterVerSubTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-bold opacity-75">Sub Menu Preview Master Verifikasi</button>
             </div>
           </div>
 
           <div id="mvEditorPanel" class="space-y-5">
-            <!-- Induk: Jumlah Batch -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end theme-subtle border rounded-2xl p-4">
               <div>
-                <label class="block text-xs font-extrabold text-slate-800 mb-1">Induk: Jumlah Batch Ditentukan</label>
-                <select id="mvJumlahBatchSelect" onchange="handleMvJumlahBatchChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                <label class="block text-xs font-extrabold mb-1">Induk: Jumlah Batch Ditentukan</label>
+                <select id="mvJumlahBatchSelect" onchange="handleMvJumlahBatchChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                   <option value="1">1 Batch</option>
                   <option value="2">2 Batch</option>
                   <option value="3">3 Batch</option>
@@ -393,130 +540,127 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-extrabold text-slate-800 mb-1">Sub 1: Pilihan Batch untuk Item Verifikasi</label>
-                <select id="mvActiveBatchSelect" onchange="renderMasterVerifikasiBatchEditor()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold"></select>
+                <label class="block text-xs font-extrabold mb-1">Sub 1: Pilihan Batch untuk Item Verifikasi</label>
+                <select id="mvActiveBatchSelect" onchange="renderMasterVerifikasiBatchEditor()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
               </div>
-              <div class="text-xs text-slate-600">
+              <div class="text-xs opacity-75">
                 Jumlah batch aktif mengontrol paket verifikasi di <strong>Entry Verifikasi</strong> dan status harian di <strong>Riwayat</strong>.
               </div>
             </div>
 
-            <!-- Sub 2: Tambah Item & Daftar Item (dengan Edit) -->
-            <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 id="mvBatchSubTitle" class="text-sm font-extrabold text-slate-900">Sub 2: Daftar Verifikasi — Batch 1</h3>
+                <h3 id="mvBatchSubTitle" class="text-sm font-extrabold">Sub 2: Daftar Verifikasi — Batch 1</h3>
                 <span id="mvEditingBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Mode Edit Item</span>
               </div>
 
               <div class="flex flex-col sm:flex-row gap-2">
-                <input id="mvItemInput" type="text" placeholder="Tambah / edit nama item verifikasi per batch..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
-                <button onclick="saveMasterVerifikasiItem()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                <input id="mvItemInput" type="text" placeholder="Tambah / edit nama item verifikasi per batch..." class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold" />
+                <button onclick="saveMasterVerifikasiItem()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">
                   <span id="mvSaveItemBtnLabel">+ Tambah Item</span>
                 </button>
-                <button id="mvCancelEditItemBtn" onclick="cancelEditMvItem()" class="hidden px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">Batal</button>
+                <button id="mvCancelEditItemBtn" onclick="cancelEditMvItem()" class="hidden px-3 py-2 rounded-xl border text-xs font-bold">Batal</button>
               </div>
 
               <div id="mvItemsList" class="space-y-2"></div>
             </div>
 
-            <!-- Sub 2: Cek Hasil (Sample Size V, D, B Free Text Numeric) -->
-            <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
-              <h3 class="text-sm font-extrabold text-slate-900">Cek Hasil (Sample Size — Free Text Numeric)</h3>
+            <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-extrabold">Cek Hasil (Sample Size — Free Text Numeric)</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Sub 2.1 · V (Visual Sample Size)</label>
-                  <input id="mvSampleV" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 10" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold" />
+                  <label class="block text-xs font-bold opacity-80 mb-1">Sub 2.1 · V (Visual Sample Size)</label>
+                  <input id="mvSampleV" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 10" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Sub 2.2 · D (Dimensi Sample Size)</label>
-                  <input id="mvSampleD" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold" />
+                  <label class="block text-xs font-bold opacity-80 mb-1">Sub 2.2 · D (Dimensi Sample Size)</label>
+                  <input id="mvSampleD" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Sub 2.3 · B (Berat Sample Size)</label>
-                  <input id="mvSampleB" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold" />
+                  <label class="block text-xs font-bold opacity-80 mb-1">Sub 2.3 · B (Berat Sample Size)</label>
+                  <input id="mvSampleB" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
                 </div>
               </div>
             </div>
 
-            <!-- Kategori Warna Skor Terhubung ke Menu Riwayat -->
-            <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
               <div>
-                <h3 class="text-sm font-extrabold text-slate-900">Kategori Warna Skor (Terhubung ke Menu Riwayat)</h3>
-                <p class="text-[11px] text-slate-500">Atur rentang persentase skor (0–100%) dengan operator <code class="font-mono">&lt;</code>, <code class="font-mono">&gt;</code>, <code class="font-mono">≤</code>, <code class="font-mono">≥</code>, <code class="font-mono">=</code> untuk menentukan warna thumbnail Merah, Kuning, dan Hijau di menu Riwayat</p>
+                <h3 class="text-sm font-extrabold">Kategori Warna Skor (Terhubung ke Menu Riwayat)</h3>
+                <p class="text-[11px] opacity-70">Atur rentang persentase skor (0–100%) dengan operator <code class="font-mono">&lt;</code>, <code class="font-mono">&gt;</code>, <code class="font-mono">≤</code>, <code class="font-mono">≥</code>, <code class="font-mono">=</code> untuk menentukan warna thumbnail Merah, Kuning, dan Hijau di menu Riwayat</p>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
+                <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2 text-slate-900">
                   <div class="text-xs font-extrabold text-rose-900">a. Merah</div>
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                    <select id="mvRedOp1" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white font-mono font-bold">
+                    <select id="mvRedOp1" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
                       <option value=">">&gt;</option>
                       <option value="≤" selected>≤</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvRedVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-rose-300 bg-white font-mono font-bold text-center" />
+                    <input id="mvRedVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-rose-900">%</span>
                     <span class="text-rose-800 font-semibold">sampai</span>
-                    <select id="mvRedOp2" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white font-mono font-bold">
+                    <select id="mvRedOp2" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
                       <option value=">">&gt;</option>
                       <option value="≤" selected>≤</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvRedVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-rose-300 bg-white font-mono font-bold text-center" />
+                    <input id="mvRedVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-rose-900">%</span>
                   </div>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2 text-slate-900">
                   <div class="text-xs font-extrabold text-amber-900">b. Kuning</div>
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                    <select id="mvYellowOp1" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white font-mono font-bold">
+                    <select id="mvYellowOp1" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
                       <option value=">" selected>&gt;</option>
                       <option value="≤">≤</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvYellowVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white font-mono font-bold text-center" />
+                    <input id="mvYellowVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-amber-900">%</span>
                     <span class="text-amber-800 font-semibold">sampai</span>
-                    <select id="mvYellowOp2" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white font-mono font-bold">
+                    <select id="mvYellowOp2" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
                       <option value=">">&gt;</option>
                       <option value="≤" selected>≤</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvYellowVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white font-mono font-bold text-center" />
+                    <input id="mvYellowVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-amber-900">%</span>
                   </div>
                 </div>
 
-                <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2 text-slate-900">
                   <div class="text-xs font-extrabold text-emerald-900">c. Hijau</div>
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                    <select id="mvGreenOp1" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono font-bold">
+                    <select id="mvGreenOp1" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
                       <option value=">" selected>&gt;</option>
                       <option value="≤">≤</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvGreenVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono font-bold text-center" />
+                    <input id="mvGreenVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-emerald-900">%</span>
                     <span class="text-emerald-800 font-semibold">sampai</span>
-                    <select id="mvGreenOp2" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono font-bold">
+                    <select id="mvGreenOp2" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
                       <option value=">">&gt;</option>
                       <option value="≤" selected>≤</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvGreenVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white font-mono font-bold text-center" />
+                    <input id="mvGreenVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-emerald-900">%</span>
                   </div>
                 </div>
@@ -524,8 +668,8 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-end gap-2">
-              <button onclick="resetMasterVerifikasiToDefault()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold">Reset Default</button>
-              <button onclick="saveMasterVerifikasiConfig()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Simpan Master Verifikasi</button>
+              <button onclick="resetMasterVerifikasiToDefault()" class="px-4 py-2.5 rounded-xl border text-xs font-bold">Reset Default</button>
+              <button onclick="saveMasterVerifikasiConfig()" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-extrabold">Simpan Master Verifikasi</button>
             </div>
           </div>
 
@@ -533,9 +677,7 @@
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW 3: KELOLA DATA & MASTER KARYAWAN                              -->
-      <!-- ================================================================= -->
+      <!-- VIEW 5: KELOLA DATA & MASTER KARYAWAN -->
       <section id="view-kelola" class="view-section hidden space-y-5">
         <div id="kelolaLockedNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 text-xs text-amber-950 space-y-2">
           <div class="font-extrabold text-sm">Akses Terbatas — Khusus Kasi</div>
@@ -543,14 +685,13 @@
         </div>
 
         <div id="kelolaContentPanel" class="space-y-5">
-          <!-- Master Karyawan -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-            <h2 class="text-base font-extrabold text-slate-900">Master Data Karyawan &amp; Coverage Blok</h2>
+          <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
+            <h2 class="text-base font-extrabold">Master Data Karyawan &amp; Coverage Blok</h2>
             <form id="employeeForm" onsubmit="saveEmployee(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               <input id="empIdInput" type="hidden" />
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Jabatan</label>
-                <select id="empJabatanInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Jabatan</label>
+                <select id="empJabatanInput" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                   <option value="Mandor">Mandor</option>
                   <option value="Kaur">Kaur</option>
                   <option value="Kasi">Kasi</option>
@@ -558,12 +699,12 @@
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Karyawan</label>
-                <input id="empNamaInput" type="text" required placeholder="Nama lengkap" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Nama Karyawan</label>
+                <input id="empNamaInput" type="text" required placeholder="Nama lengkap" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Wilayah</label>
-                <select id="empWilayahInput" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Wilayah</label>
+                <select id="empWilayahInput" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                   <option value="1">Wilayah 1</option>
                   <option value="2">Wilayah 2</option>
                   <option value="3">Wilayah 3</option>
@@ -571,18 +712,18 @@
                 </select>
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Coverage Blok (pisahkan koma)</label>
-                <input id="empCoverageInput" type="text" required placeholder="Contoh: A01, A02 atau ALL" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold" />
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Coverage Blok (pisahkan koma)</label>
+                <input id="empCoverageInput" type="text" required placeholder="Contoh: A01, A02 atau ALL" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
               </div>
               <div class="flex items-end gap-2">
-                <button type="submit" class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Simpan</button>
-                <button type="button" onclick="resetEmployeeForm()" class="py-2 px-3 rounded-xl border border-slate-300 text-xs font-bold">Reset</button>
+                <button type="submit" class="flex-1 py-2 px-3 rounded-xl theme-btn-primary text-xs font-bold">Simpan</button>
+                <button type="button" onclick="resetEmployeeForm()" class="py-2 px-3 rounded-xl border text-xs font-bold">Reset</button>
               </div>
             </form>
 
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-slate-100 text-slate-700">
+                <thead class="theme-subtle">
                   <tr>
                     <th class="py-2 px-3">Jabatan</th>
                     <th class="py-2 px-3">Nama</th>
@@ -591,20 +732,19 @@
                     <th class="py-2 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="employeeTableBody" class="divide-y divide-slate-100"></tbody>
+                <tbody id="employeeTableBody" class="divide-y divide-slate-200/60"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Log Data Verifikasi -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-extrabold text-slate-900">Log Data Verifikasi (Sesuai Coverage)</h2>
+              <h2 class="text-base font-extrabold">Log Data Verifikasi (Sesuai Coverage)</h2>
               <button onclick="clearAllRecordsConfirm()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold">Hapus Data Coverage</button>
             </div>
             <div class="overflow-x-auto max-h-96">
               <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-slate-900 text-white">
+                <thead class="theme-header text-white">
                   <tr>
                     <th class="py-2 px-3">Tanggal</th>
                     <th class="py-2 px-3">Blok</th>
@@ -616,37 +756,73 @@
                     <th class="py-2 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="manageRecordsBody" class="divide-y divide-slate-100"></tbody>
+                <tbody id="manageRecordsBody" class="divide-y divide-slate-200/60"></tbody>
               </table>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================================================================= -->
-      <!-- VIEW 4: PENGATURAN & SYNC DB                                      -->
-      <!-- ================================================================= -->
+      <!-- VIEW 6: PENGATURAN & SYNC DB + PILIHAN TEMA -->
       <section id="view-settings" class="view-section hidden space-y-5">
-        <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-          <h2 class="text-base font-extrabold text-slate-900">Pengaturan Database Google Sheets &amp; Keamanan</h2>
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-base font-extrabold">Tema Tampilan Aplikasi</h2>
+          <p class="text-xs opacity-70">Pilih palet warna yang paling nyaman digunakan di ruang produksi maupun ruangan kantor.</p>
+          <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" onclick="applyTheme('slate')" data-theme-card="slate" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Slate Minimal</span>
+                <span class="w-4 h-4 rounded-full bg-slate-900 border border-slate-400"></span>
+              </div>
+              <p class="text-[11px] opacity-75">Netral, bersih, dan tajam untuk monitoring harian.</p>
+            </button>
+
+            <button type="button" onclick="applyTheme('emerald')" data-theme-card="emerald" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Emerald Forest</span>
+                <span class="w-4 h-4 rounded-full bg-emerald-700 border border-emerald-400"></span>
+              </div>
+              <p class="text-[11px] opacity-75">Nuansa hijau segar dengan kontras lembut di mata.</p>
+            </button>
+
+            <button type="button" onclick="applyTheme('indigo')" data-theme-card="indigo" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Royal Indigo</span>
+                <span class="w-4 h-4 rounded-full bg-indigo-700 border border-indigo-400"></span>
+              </div>
+              <p class="text-[11px] opacity-75">Modern, tegas, dan berkarakter analitik korporat.</p>
+            </button>
+
+            <button type="button" onclick="applyTheme('midnight')" data-theme-card="midnight" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Midnight Dark</span>
+                <span class="w-4 h-4 rounded-full bg-sky-400 border border-slate-700"></span>
+              </div>
+              <p class="text-[11px] opacity-75">Mode gelap nyaman untuk cahaya ruangan redup.</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-base font-extrabold">Pengaturan Database Google Sheets &amp; Keamanan</h2>
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">URL Web App Google Apps Script (/exec)</label>
-            <input id="gasUrlInput" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+            <label class="block text-xs font-bold opacity-80 mb-1">URL Web App Google Apps Script (/exec)</label>
+            <input id="gasUrlInput" type="url" class="w-full px-3 py-2 rounded-xl border text-xs font-mono" />
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="saveGasUrlSetting()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">✓ Simpan URL DB</button>
+            <button onclick="saveGasUrlSetting()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">✓ Simpan URL DB</button>
             <button onclick="testGasConnection()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">◈ Tes &amp; Diagnosa Koneksi</button>
             <button onclick="pullFromSheets(true)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">↻ Tarik Data DB</button>
             <button onclick="pushAllLocalToSheets()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">▲ Kirim Semua Data Lokal ke DB</button>
           </div>
           <div id="dbDiagnosticBox" class="hidden rounded-xl border p-3 text-xs"></div>
 
-          <div class="pt-4 border-t border-slate-100 flex flex-wrap items-end gap-3">
+          <div class="pt-4 border-t border-slate-200/60 flex flex-wrap items-end gap-3">
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">PIN Role Kasi</label>
-              <input id="kasiPinInput" type="password" maxlength="8" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold" />
+              <label class="block text-xs font-bold opacity-80 mb-1">PIN Role Kasi</label>
+              <input id="kasiPinInput" type="password" maxlength="8" class="px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
             </div>
-            <button onclick="saveKasiPin()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">Simpan PIN Kasi</button>
+            <button onclick="saveKasiPin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">Simpan PIN Kasi</button>
           </div>
         </div>
       </section>
@@ -655,7 +831,7 @@
 
   <!-- FLOATING ACTION BUTTONS: RIWAYAT (KERTAS CATATAN) & ENTRY VERIFIKASI -->
   <div class="fixed bottom-5 right-5 z-30 flex flex-col items-center gap-3 no-print">
-    <button onclick="navigateTo('riwayat')" title="Riwayat &amp; Cek Ulang" aria-label="Riwayat &amp; Cek Ulang" class="w-12 h-12 rounded-full bg-white hover:bg-slate-100 text-slate-900 shadow-lg border border-slate-300 flex items-center justify-center transition active:scale-95">
+    <button onclick="navigateTo('riwayat')" title="Riwayat &amp; Cek Ulang" aria-label="Riwayat &amp; Cek Ulang" class="w-12 h-12 rounded-full theme-card hover:opacity-95 shadow-lg border flex items-center justify-center transition active:scale-95">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
         <polyline points="14 2 14 8 20 8"></polyline>
@@ -664,90 +840,86 @@
       </svg>
     </button>
 
-    <button onclick="openEntryModal()" title="Entry Verifikasi" aria-label="Entry Verifikasi" class="w-14 h-14 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-xl flex items-center justify-center text-2xl font-bold transition active:scale-95">
+    <button onclick="openEntryModal()" title="Entry Verifikasi" aria-label="Entry Verifikasi" class="w-14 h-14 rounded-full theme-btn-primary shadow-xl flex items-center justify-center text-2xl font-bold transition active:scale-95">
       +
     </button>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL ENTRY VERIFIKASI TEKNIS PROSES (+ PANEL CEK ULANG DI KANAN)     -->
-  <!-- ===================================================================== -->
+  <!-- MODAL ENTRY VERIFIKASI TEKNIS PROSES (+ PANEL CEK ULANG DI KANAN) -->
   <div id="entryModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
-    <div id="entryModalCard" class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto transition-all">
-      <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+    <div id="entryModalCard" class="theme-card border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto transition-all">
+      <div class="theme-header text-white px-5 py-3.5 flex items-center justify-between">
         <div>
           <h3 id="entryModalTitle" class="text-sm sm:text-base font-extrabold">Entry Verifikasi Teknis Proses</h3>
           <p id="entryModalPicInfo" class="text-[11px] text-slate-300">PIC: -</p>
         </div>
-        <button onclick="closeEntryModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg hover:bg-slate-800">✕</button>
+        <button onclick="closeEntryModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
       </div>
 
       <div id="entryModalSplitBody" class="p-4 sm:p-5 grid grid-cols-1 gap-5 max-h-[82vh] overflow-y-auto">
-        <!-- Kolom Kiri: Form Entry Verifikasi -->
         <form id="entryForm" onsubmit="submitVerificationEntry(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Tanggal</label>
-              <input id="entryTanggal" type="date" required onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
+              <label class="block text-[11px] font-bold opacity-80 mb-1">Tanggal</label>
+              <input id="entryTanggal" type="date" required onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Blok (Coverage PIC)</label>
-              <select id="entryBlok" onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold"></select>
+              <label class="block text-[11px] font-bold opacity-80 mb-1">Blok (Coverage PIC)</label>
+              <select id="entryBlok" onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">NBK (Angka)</label>
-              <input id="entryNbk" type="text" inputmode="numeric" required oninput="this.value=this.value.replace(/[^0-9]/g,'');updateEntryNbkStatusBanner()" placeholder="Contoh: 4" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono font-bold" />
+              <label class="block text-[11px] font-bold opacity-80 mb-1">NBK (Angka)</label>
+              <input id="entryNbk" type="text" inputmode="numeric" required oninput="this.value=this.value.replace(/[^0-9]/g,'');updateEntryNbkStatusBanner()" placeholder="Contoh: 4" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
             </div>
           </div>
 
-          <div id="entryNbkStatusBox" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-700"></div>
+          <div id="entryNbkStatusBox" class="rounded-xl theme-subtle border px-3 py-2 text-[11px]"></div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1.5">Pilih Batch</label>
+            <label class="block text-[11px] font-bold opacity-80 mb-1.5">Pilih Batch</label>
             <div id="entryBatchButtonsContainer" class="grid grid-cols-4 gap-2"></div>
           </div>
 
-          <div id="entryChecklistContainer" class="border border-slate-200 rounded-2xl p-3.5 space-y-2"></div>
+          <div id="entryChecklistContainer" class="border border-slate-200/80 rounded-2xl p-3.5 space-y-2"></div>
 
           <div class="grid grid-cols-3 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Skor Visual (1–10)</label>
-              <input id="scoreVisual" type="number" min="1" max="10" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+              <label class="block text-[11px] font-bold opacity-80 mb-1">Skor Visual (1–10)</label>
+              <input id="scoreVisual" type="number" min="1" max="10" required class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Skor Dimensi (1–10)</label>
-              <input id="scoreDimensi" type="number" min="1" max="10" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+              <label class="block text-[11px] font-bold opacity-80 mb-1">Skor Dimensi (1–10)</label>
+              <input id="scoreDimensi" type="number" min="1" max="10" required class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">Skor Berat (1–10)</label>
-              <input id="scoreBerat" type="number" min="1" max="10" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+              <label class="block text-[11px] font-bold opacity-80 mb-1">Skor Berat (1–10)</label>
+              <input id="scoreBerat" type="number" min="1" max="10" required class="w-full px-3 py-2 rounded-xl border text-xs font-bold" />
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Catatan</label>
-            <input id="entryCatatan" type="text" placeholder="Catatan pemeriksaan..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <label class="block text-[11px] font-bold opacity-80 mb-1">Catatan</label>
+            <input id="entryCatatan" type="text" placeholder="Catatan pemeriksaan..." class="w-full px-3 py-2 rounded-xl border text-xs" />
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">Batal</button>
-            <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Simpan Verifikasi</button>
+            <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
+            <button type="submit" class="px-5 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">Simpan Verifikasi</button>
           </div>
         </form>
 
-        <!-- Kolom Kanan (Muncul Saat Dibuka dari Thumbnail Riwayat): Informasi Cek Ulang -->
-        <aside id="recheckSidePanel" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3 h-fit">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Informasi Cek Ulang</h4>
+        <aside id="recheckSidePanel" class="hidden theme-subtle border rounded-2xl p-4 space-y-3 h-fit">
+          <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider">Informasi Cek Ulang</h4>
             <span id="recheckBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Cek Ulang</span>
           </div>
-          <p class="text-[11px] text-slate-600 leading-relaxed">
+          <p class="text-[11px] opacity-80 leading-relaxed">
             Menyimpan form ini akan <strong>menggantikan data sebelumnya</strong> sesuai <strong>Tanggal</strong>, <strong>Batch</strong>, dan <strong>NBK</strong> yang dipilih, serta menandai status <strong>Cek Ulang</strong>.
           </p>
-          <div id="recheckPreviousInfo" class="text-xs space-y-1.5 bg-white border border-slate-200 rounded-xl p-3"></div>
+          <div id="recheckPreviousInfo" class="text-xs space-y-1.5 theme-card border rounded-xl p-3"></div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 mb-1">Catatan Cek Ulang</label>
-            <textarea id="recheckNotesInput" rows="3" placeholder="Tuliskan hasil pemeriksaan ulang &amp; tindakan perbaikan..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+            <label class="block text-[11px] font-bold opacity-80 mb-1">Catatan Cek Ulang</label>
+            <textarea id="recheckNotesInput" rows="3" placeholder="Tuliskan hasil pemeriksaan ulang &amp; tindakan perbaikan..." class="w-full px-3 py-2 rounded-xl border text-xs"></textarea>
           </div>
         </aside>
       </div>
@@ -756,16 +928,16 @@
 
   <!-- MODAL PIN KASI -->
   <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
+    <div class="theme-card border rounded-2xl w-full max-w-sm p-5 shadow-2xl space-y-4">
       <div>
-        <h3 class="text-base font-extrabold text-slate-900">Verifikasi PIN Kasi</h3>
-        <p class="text-xs text-slate-500 mt-0.5">Masukkan PIN untuk mengaktifkan role Kasi &amp; akses Kelola Data.</p>
+        <h3 class="text-base font-extrabold">Verifikasi PIN Kasi</h3>
+        <p class="text-xs opacity-70 mt-0.5">Masukkan PIN untuk mengaktifkan role Kasi &amp; akses Kelola Data.</p>
       </div>
-      <input id="pinModalInput" type="password" maxlength="8" placeholder="Masukkan PIN (default: 1234)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-mono font-bold" />
+      <input id="pinModalInput" type="password" maxlength="8" placeholder="Masukkan PIN (default: 1234)" class="w-full px-3 py-2.5 rounded-xl border text-sm font-mono font-bold" />
       <p id="pinModalError" class="hidden text-xs font-bold text-rose-600">PIN salah. Silakan coba lagi.</p>
       <div class="flex justify-end gap-2">
-        <button onclick="cancelKasiPinModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold">Batal</button>
-        <button onclick="verifyKasiPin()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Konfirmasi</button>
+        <button onclick="cancelKasiPinModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
+        <button onclick="verifyKasiPin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">Konfirmasi</button>
       </div>
     </div>
   </div>
@@ -877,7 +1049,8 @@
       records: [],
       settings: {
         gasUrl: DEFAULT_GAS_WEB_APP_URL,
-        kasiPin: '1234'
+        kasiPin: '1234',
+        theme: 'slate'
       }
     };
 
@@ -911,6 +1084,26 @@
       el.textContent = msg;
       container.appendChild(el);
       setTimeout(() => el.remove(), 3200);
+    }
+
+    function applyTheme(themeKey) {
+      const valid = ['slate', 'emerald', 'indigo', 'midnight'];
+      const chosen = valid.includes(themeKey) ? themeKey : 'slate';
+      state.settings.theme = chosen;
+      document.body.setAttribute('data-theme', chosen);
+
+      const hdrSel = document.getElementById('headerThemeSelect');
+      if (hdrSel) hdrSel.value = chosen;
+
+      document.querySelectorAll('.theme-option-card').forEach(card => {
+        const isCurrent = card.dataset.themeCard === chosen;
+        card.classList.toggle('border-sky-500', isCurrent);
+        card.classList.toggle('ring-2', isCurrent);
+        card.classList.toggle('ring-sky-500/40', isCurrent);
+        card.classList.toggle('border-slate-200', !isCurrent);
+      });
+
+      saveSettingsLocal();
     }
 
     function getWilayahByBlok(blok) {
@@ -1055,6 +1248,7 @@
         const rawSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
         state.settings.gasUrl = rawSettings.gasUrl || DEFAULT_GAS_WEB_APP_URL;
         state.settings.kasiPin = rawSettings.kasiPin || '1234';
+        state.settings.theme = rawSettings.theme || 'slate';
       } catch (e) {}
 
       try {
@@ -1086,6 +1280,7 @@
       } catch (e) {}
 
       ensureValidPicSelection();
+      applyTheme(state.settings.theme);
     }
 
     function getEmployeesByRole(role) {
@@ -1132,11 +1327,11 @@
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left text-slate-600 hover:bg-slate-100 transition';
+        btn.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition';
       });
       const activeBtn = document.getElementById(`nav-${viewName}`);
       if (activeBtn) {
-        activeBtn.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left bg-slate-900 text-white transition';
+        activeBtn.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-active transition';
       }
 
       if (window.innerWidth < 1024) toggleSidebar(false);
@@ -1220,25 +1415,25 @@
         : '0.0';
 
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-[11px] font-bold text-slate-500">Total Verifikasi (Coverage)</div>
-          <div class="text-2xl font-black text-slate-900 mt-1">${totalLog}</div>
-          <div class="text-[11px] text-slate-400 mt-1">${allowedBloks.length} Blok aktif</div>
+        <div class="theme-card border rounded-2xl p-4">
+          <div class="text-[11px] font-bold opacity-70">Total Verifikasi (Coverage)</div>
+          <div class="text-2xl font-black mt-1">${totalLog}</div>
+          <div class="text-[11px] opacity-60 mt-1">${allowedBloks.length} Blok aktif</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-[11px] font-bold text-slate-500">Total Item Silang (✕)</div>
+        <div class="theme-card border rounded-2xl p-4">
+          <div class="text-[11px] font-bold opacity-70">Total Item Silang (✕)</div>
           <div class="text-2xl font-black text-rose-600 mt-1">${totalSilang}</div>
-          <div class="text-[11px] text-slate-400 mt-1">Akumulasi penyimpangan</div>
+          <div class="text-[11px] opacity-60 mt-1">Akumulasi penyimpangan</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-[11px] font-bold text-slate-500">Rata-rata Skor V/D/B</div>
-          <div class="text-2xl font-black text-emerald-700 mt-1">${avgScore} <span class="text-xs font-semibold text-slate-400">/ 10</span></div>
-          <div class="text-[11px] text-slate-400 mt-1">Kualitas proses</div>
+        <div class="theme-card border rounded-2xl p-4">
+          <div class="text-[11px] font-bold opacity-70">Rata-rata Skor V/D/B</div>
+          <div class="text-2xl font-black text-emerald-600 mt-1">${avgScore} <span class="text-xs font-semibold opacity-60">/ 10</span></div>
+          <div class="text-[11px] opacity-60 mt-1">Kualitas proses</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-4">
-          <div class="text-[11px] font-bold text-slate-500">Sudah Cek Ulang</div>
-          <div class="text-2xl font-black text-indigo-700 mt-1">${cekUlangCount}</div>
-          <div class="text-[11px] text-slate-400 mt-1">Dari ${totalLog} pemeriksaan</div>
+        <div class="theme-card border rounded-2xl p-4">
+          <div class="text-[11px] font-bold opacity-70">Sudah Cek Ulang</div>
+          <div class="text-2xl font-black text-indigo-600 mt-1">${cekUlangCount}</div>
+          <div class="text-[11px] opacity-60 mt-1">Dari ${totalLog} pemeriksaan</div>
         </div>
       `;
 
@@ -1327,15 +1522,12 @@
         blokRecs.forEach(r => {
           const nbkKey = String(r.nbk || '-');
           if (!nbkStats.has(nbkKey)) {
-            nbkStats.set(nbkKey, { nbk: nbkKey, scoreSum: 0, count: 0, silangSum: 0, concerns: new Set() });
+            nbkStats.set(nbkKey, { nbk: nbkKey, scoreSum: 0, count: 0, silangSum: 0 });
           }
           const st = nbkStats.get(nbkKey);
           st.scoreSum += Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0);
           st.count += 1;
           st.silangSum += Number(r.jumlahSilang || 0);
-          if (r.itemMenyimpang) {
-            String(r.itemMenyimpang).split(',').map(s => s.trim()).filter(Boolean).forEach(c => st.concerns.add(c));
-          }
         });
 
         const sortedNbks = Array.from(nbkStats.values()).sort((a, b) => {
@@ -1351,20 +1543,20 @@
       grid.innerHTML = cards.map(c => {
         const nbkListHtml = c.sortedNbks.length
           ? c.sortedNbks.slice(0, 4).map(n => `
-              <li class="flex items-center justify-between text-xs py-1 border-b border-slate-100 last:border-0">
-                <span class="font-bold text-slate-800">NBK ${escapeHTML(n.nbk)}</span>
-                <span class="text-[11px] text-slate-600">Skor: <strong>${n.scoreSum}</strong> · Silang: <strong class="text-rose-600">${n.silangSum}</strong></span>
+              <li class="flex items-center justify-between text-xs py-1 border-b border-slate-200/60 last:border-0">
+                <span class="font-bold">NBK ${escapeHTML(n.nbk)}</span>
+                <span class="text-[11px] opacity-80">Skor: <strong>${n.scoreSum}</strong> · Silang: <strong class="text-rose-600">${n.silangSum}</strong></span>
               </li>
             `).join('')
-          : `<li class="text-xs text-slate-400 py-2">Belum ada catatan pada filter ini.</li>`;
+          : `<li class="text-xs opacity-60 py-2">Belum ada catatan pada filter ini.</li>`;
 
         return `
-          <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/50 space-y-2">
+          <div class="border border-slate-200/80 rounded-2xl p-3.5 theme-subtle space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-sm font-black text-slate-900">Blok ${escapeHTML(c.blok)}</span>
+              <span class="text-sm font-black">Blok ${escapeHTML(c.blok)}</span>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">${c.totalSilang} Silang</span>
             </div>
-            <ul class="bg-white border border-slate-200/80 rounded-xl px-3 py-1">${nbkListHtml}</ul>
+            <ul class="theme-card border rounded-xl px-3 py-1">${nbkListHtml}</ul>
           </div>
         `;
       }).join('');
@@ -1424,9 +1616,6 @@
       });
     }
 
-    // =========================================================================
-    // MENU RIWAYAT: THUMBNAIL NBK & CEK ULANG
-    // =========================================================================
     function evaluateColorRule(scorePct, rule) {
       if (!rule) return false;
       const v1 = Number(rule.val1 ?? 0);
@@ -1451,8 +1640,7 @@
       const totalItems = Math.max(1, (BATCH_CONFIG[Number(rec.batch || 1)]?.items?.length || 4));
       const silang = Number(rec.jumlahSilang || 0);
       const checkPct = Math.max(0, ((totalItems - silang) / totalItems) * 100);
-      const scorePct = (avg10 * 10) * 0.5 + checkPct * 0.5;
-      return Number(scorePct.toFixed(1));
+      return Number(((avg10 * 10) * 0.5 + checkPct * 0.5).toFixed(1));
     }
 
     function getRiwayatThumbnailTheme(latestRec) {
@@ -1574,7 +1762,7 @@
         .sort((a, b) => a.blok.localeCompare(b.blok) || Number(a.nbk) - Number(b.nbk));
 
       if (cards.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">Tidak ada thumbnail NBK pada filter tanggal/blok ini.</div>`;
+        grid.innerHTML = `<div class="col-span-full theme-card border rounded-2xl p-8 text-center text-xs opacity-70">Tidak ada thumbnail NBK pada filter tanggal/blok ini.</div>`;
         return;
       }
 
@@ -1628,9 +1816,6 @@
       });
     }
 
-    // =========================================================================
-    // LAPORAN HIERARKI (AREA / WILAYAH / BLOK) & PROFIL NBK
-    // =========================================================================
     function handleReportScopeChange() {
       const scope = document.getElementById('reportScopeLevel').value;
       const wBox = document.getElementById('reportWilayahBox');
@@ -1728,41 +1913,41 @@
       const totalSilang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
 
       document.getElementById('reportSummaryCards').innerHTML = `
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold text-slate-500">Cakupan Wilayah &amp; Blok</div>
-          <div class="text-sm font-black text-slate-900 mt-1">${Array.from(uniqueWilayah).map(w => 'Wil ' + w).join(', ')} · ${scopedBloks.length} Blok</div>
+        <div class="theme-card border rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold opacity-70">Cakupan Wilayah &amp; Blok</div>
+          <div class="text-sm font-black mt-1">${Array.from(uniqueWilayah).map(w => 'Wil ' + w).join(', ')} · ${scopedBloks.length} Blok</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold text-slate-500">Jumlah NBK Terdata</div>
-          <div class="text-lg font-black text-slate-900 mt-0.5">${uniqueNbks.size} NBK</div>
+        <div class="theme-card border rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold opacity-70">Jumlah NBK Terdata</div>
+          <div class="text-lg font-black mt-0.5">${uniqueNbks.size} NBK</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold text-slate-500">Total Baris Log</div>
-          <div class="text-lg font-black text-slate-900 mt-0.5">${rows.length}</div>
+        <div class="theme-card border rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold opacity-70">Total Baris Log</div>
+          <div class="text-lg font-black mt-0.5">${rows.length}</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold text-slate-500">Total Silang (✕)</div>
+        <div class="theme-card border rounded-2xl p-3.5">
+          <div class="text-[11px] font-bold opacity-70">Total Silang (✕)</div>
           <div class="text-lg font-black text-rose-600 mt-0.5">${totalSilang}</div>
         </div>
       `;
 
       document.getElementById('reportTableBody').innerHTML = rows.length
         ? rows.map(r => `
-            <tr class="hover:bg-slate-50">
+            <tr class="hover:opacity-90">
               <td class="py-2 px-3 font-mono">${escapeHTML(r.tanggal)}</td>
               <td class="py-2 px-3">Wil ${escapeHTML(String(r.wilayah || getWilayahByBlok(r.blok)))}</td>
               <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
-              <td class="py-2 px-3"><button type="button" onclick="showNbkProfile('${escapeHTML(String(r.nbk))}')" class="font-extrabold text-indigo-700 underline">NBK ${escapeHTML(String(r.nbk))}</button></td>
+              <td class="py-2 px-3"><button type="button" onclick="showNbkProfile('${escapeHTML(String(r.nbk))}')" class="font-extrabold text-indigo-600 underline">NBK ${escapeHTML(String(r.nbk))}</button></td>
               <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
               <td class="py-2 px-3 font-mono">${r.skorVisual}/${r.skorDimensi}/${r.skorBerat}</td>
-              <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-700'}">${r.jumlahSilang}</td>
+              <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahSilang}</td>
               <td class="py-2 px-3">${escapeHTML(r.statusKonsistensi)}</td>
               <td class="py-2 px-3 font-semibold">${escapeHTML(r.statusCekUlang || 'Belum Cek Ulang')}</td>
               <td class="py-2 px-3">${escapeHTML(r.itemMenyimpang || '-')}</td>
               <td class="py-2 px-3">${escapeHTML(r.picNama || '-')}</td>
             </tr>
           `).join('')
-        : `<tr><td colspan="11" class="py-6 text-center text-slate-400">Tidak ada data laporan untuk filter ini.</td></tr>`;
+        : `<tr><td colspan="11" class="py-6 text-center opacity-60">Tidak ada data laporan untuk filter ini.</td></tr>`;
     }
 
     function openSelectedNbkProfile() {
@@ -1790,19 +1975,19 @@
       card.classList.remove('hidden');
       const totalSilang = history.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
       card.innerHTML = `
-        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
           <div>
-            <h3 class="text-sm font-black text-slate-900">Profil Riwayat NBK ${escapeHTML(String(nbk))}</h3>
-            <p class="text-[11px] text-slate-500">Total ${history.length} pemeriksaan · Total Silang: ${totalSilang}</p>
+            <h3 class="text-sm font-black">Profil Riwayat NBK ${escapeHTML(String(nbk))}</h3>
+            <p class="text-[11px] opacity-70">Total ${history.length} pemeriksaan · Total Silang: ${totalSilang}</p>
           </div>
-          <button onclick="document.getElementById('nbkProfileCard').classList.add('hidden')" class="text-xs font-bold text-slate-500 hover:text-slate-900">Tutup ✕</button>
+          <button onclick="document.getElementById('nbkProfileCard').classList.add('hidden')" class="text-xs font-bold opacity-75">Tutup ✕</button>
         </div>
         <div class="space-y-1.5 text-xs">
           ${history.map(h => `
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border">
               <span><strong>${escapeHTML(h.tanggal)}</strong> · Blok ${escapeHTML(h.blok)} · Batch ${escapeHTML(String(h.batch))}</span>
               <span class="font-mono">V:${h.skorVisual} D:${h.skorDimensi} B:${h.skorBerat} · Silang: <strong>${h.jumlahSilang}</strong></span>
-              <span class="font-bold text-slate-700">${escapeHTML(h.statusCekUlang || 'Belum Cek Ulang')}</span>
+              <span class="font-bold">${escapeHTML(h.statusCekUlang || 'Belum Cek Ulang')}</span>
             </div>
           `).join('')}
         </div>
@@ -1824,9 +2009,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // =========================================================================
-    // MODAL ENTRY VERIFIKASI & CEK ULANG
-    // =========================================================================
     function openEntryModal(options = {}) {
       const pic = getActivePic();
       const allowedBloks = getActiveCoverageBlocks();
@@ -1853,12 +2035,12 @@
         const prev = options.previousRecord;
         document.getElementById('recheckPreviousInfo').innerHTML = prev
           ? `
-            <div><span class="text-slate-500">Data Sebelumnya:</span> <strong>${escapeHTML(prev.tanggal)} · Batch ${escapeHTML(String(prev.batch))} · NBK ${escapeHTML(String(prev.nbk))}</strong></div>
-            <div><span class="text-slate-500">Status Lama:</span> <strong>${escapeHTML(prev.statusKonsistensi)}</strong> (${escapeHTML(String(prev.jumlahSilang))} silang)</div>
-            <div><span class="text-slate-500">Skor V/D/B:</span> <span class="font-mono font-bold">${prev.skorVisual}/${prev.skorDimensi}/${prev.skorBerat}</span></div>
-            <div><span class="text-slate-500">Item Menyimpang:</span> <span class="text-rose-700 font-semibold">${escapeHTML(prev.itemMenyimpang || '-')}</span></div>
+            <div><span class="opacity-70">Data Sebelumnya:</span> <strong>${escapeHTML(prev.tanggal)} · Batch ${escapeHTML(String(prev.batch))} · NBK ${escapeHTML(String(prev.nbk))}</strong></div>
+            <div><span class="opacity-70">Status Lama:</span> <strong>${escapeHTML(prev.statusKonsistensi)}</strong> (${escapeHTML(String(prev.jumlahSilang))} silang)</div>
+            <div><span class="opacity-70">Skor V/D/B:</span> <span class="font-mono font-bold">${prev.skorVisual}/${prev.skorDimensi}/${prev.skorBerat}</span></div>
+            <div><span class="opacity-70">Item Menyimpang:</span> <span class="text-rose-600 font-semibold">${escapeHTML(prev.itemMenyimpang || '-')}</span></div>
           `
-          : `<div class="text-slate-500">Belum ada data sebelumnya untuk <strong>${escapeHTML(options.blok)} · NBK ${escapeHTML(options.nbk)}</strong> pada tanggal ini. Penyimpanan akan mencatat sebagai pemeriksaan &amp; cek ulang.</div>`;
+          : `<div class="opacity-70">Belum ada data sebelumnya untuk <strong>${escapeHTML(options.blok)} · NBK ${escapeHTML(options.nbk)}</strong> pada tanggal ini. Penyimpanan akan mencatat sebagai pemeriksaan &amp; cek ulang.</div>`;
         document.getElementById('recheckNotesInput').value = prev?.catatan || '';
       } else {
         modalCard.classList.remove('max-w-4xl');
@@ -1903,7 +2085,7 @@
       const totalB = Number(masterVerifikasi.totalBatch || 4);
       container.className = `grid gap-2 ${totalB <= 4 ? 'grid-cols-4' : 'grid-cols-3 sm:grid-cols-6'}`;
       container.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1)
-        .map(b => `<button type="button" data-batch="${b}" onclick="selectEntryBatch(${b})" class="batch-btn py-2 rounded-xl border text-xs font-extrabold transition ${b === 1 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">Batch ${b}</button>`)
+        .map(b => `<button type="button" data-batch="${b}" onclick="selectEntryBatch(${b})" class="batch-btn py-2 rounded-xl border text-xs font-extrabold transition ${b === 1 ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}">Batch ${b}</button>`)
         .join('');
     }
 
@@ -1911,7 +2093,7 @@
       currentEntryBatch = Number(batchNum || 1);
       document.querySelectorAll('.batch-btn').forEach(btn => {
         const isActive = Number(btn.dataset.batch) === currentEntryBatch;
-        btn.className = `batch-btn py-2 rounded-xl border text-xs font-extrabold transition ${isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`;
+        btn.className = `batch-btn py-2 rounded-xl border text-xs font-extrabold transition ${isActive ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}`;
       });
       renderEntryChecklist(currentEntryBatch);
       updateEntryNbkStatusBanner();
@@ -1926,24 +2108,24 @@
       }
 
       const itemsHtml = cfg.items.map(it => `
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-0 text-xs">
-          <span class="font-semibold text-slate-800">${escapeHTML(it.label)}</span>
+        <div class="flex items-center justify-between py-1.5 border-b border-slate-200/60 last:border-0 text-xs">
+          <span class="font-semibold">${escapeHTML(it.label)}</span>
           <div class="flex gap-1.5">
             <button type="button" id="chk-ok-${it.id}" onclick="setChecklistVal('${it.id}', true)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">✓</button>
-            <button type="button" id="chk-no-${it.id}" onclick="setChecklistVal('${it.id}', false)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">✕</button>
+            <button type="button" id="chk-no-${it.id}" onclick="setChecklistVal('${it.id}', false)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✕</button>
           </div>
         </div>
       `).join('');
 
       const kebHtml = cfg.hasKebersihan
-        ? `<div class="pt-2 mt-2 border-t border-slate-200 space-y-1.5">
-            <div class="text-[11px] font-extrabold text-slate-700">Kebersihan</div>
+        ? `<div class="pt-2 mt-2 border-t border-slate-200/80 space-y-1.5">
+            <div class="text-[11px] font-extrabold opacity-75">Kebersihan</div>
             ${KEBERSIHAN_ITEMS.map(sub => `
               <div class="flex items-center justify-between py-1 text-xs">
-                <span class="font-semibold text-slate-800">${escapeHTML(sub.label)}</span>
+                <span class="font-semibold">${escapeHTML(sub.label)}</span>
                 <div class="flex gap-1.5">
                   <button type="button" id="chk-ok-${sub.id}" onclick="setChecklistVal('${sub.id}', true)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">✓</button>
-                  <button type="button" id="chk-no-${sub.id}" onclick="setChecklistVal('${sub.id}', false)" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">✕</button>
+                  <button type="button" id="chk-no-${sub.id}" onclick="setChecklistVal('${sub.id}', false)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✕</button>
                 </div>
               </div>
             `).join('')}
@@ -1960,10 +2142,10 @@
       if (okBtn && noBtn) {
         okBtn.className = isOk
           ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold'
-          : 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold';
+          : 'px-2.5 py-1 rounded-lg theme-subtle border font-bold';
         noBtn.className = !isOk
           ? 'px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold'
-          : 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold';
+          : 'px-2.5 py-1 rounded-lg theme-subtle border font-bold';
       }
     }
 
@@ -1982,7 +2164,7 @@
         r => r.tanggal === tgl && r.blok === blok && String(r.nbk).trim() === nbk && Number(r.batch) === Number(currentEntryBatch)
       );
       if (existingBatch) {
-        box.innerHTML = `<span class="text-amber-800 font-bold">Catatan:</span> Data <strong>${tgl} · Batch ${currentEntryBatch} · NBK ${nbk}</strong> sudah tercatat. Buka dari menu <strong>Riwayat</strong> untuk melakukan <strong>Cek Ulang</strong> dan menggantikan data.`;
+        box.innerHTML = `<span class="text-amber-600 font-bold">Catatan:</span> Data <strong>${tgl} · Batch ${currentEntryBatch} · NBK ${nbk}</strong> sudah tercatat. Buka dari menu <strong>Riwayat</strong> untuk melakukan <strong>Cek Ulang</strong> dan menggantikan data.`;
       } else {
         box.textContent = `Siap mencatat verifikasi baru untuk ${tgl} · Blok ${blok} · NBK ${nbk} · Batch ${currentEntryBatch}.`;
       }
@@ -2084,19 +2266,16 @@
       await pushRecordToSheets(recordObj);
     }
 
-    // =========================================================================
-    // MASTER VERIFIKASI EDITOR & SUB MENU PREVIEW
-    // =========================================================================
     function switchMasterVerSubTab(subTab) {
       const isEditor = subTab === 'editor';
       document.getElementById('mvEditorPanel').classList.toggle('hidden', !isEditor);
       document.getElementById('mvPreviewPanel').classList.toggle('hidden', isEditor);
       document.getElementById('tabMvEditor').className = isEditor
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75';
       document.getElementById('tabMvPreview').className = !isEditor
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900';
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75';
       if (!isEditor) renderMasterVerifikasiPreview();
     }
 
@@ -2153,14 +2332,14 @@
       const listEl = document.getElementById('mvItemsList');
       if (!listEl) return;
       if (!cfg.items.length) {
-        listEl.innerHTML = `<div class="text-xs text-slate-400 py-3">Belum ada item verifikasi pada Batch ${bNum}.</div>`;
+        listEl.innerHTML = `<div class="text-xs opacity-60 py-3">Belum ada item verifikasi pada Batch ${bNum}.</div>`;
         return;
       }
       listEl.innerHTML = cfg.items.map((it, idx) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-          <div class="font-semibold text-slate-800"><span class="font-mono text-slate-400 mr-2">${idx + 1}.</span>${escapeHTML(it.label)}</div>
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border text-xs">
+          <div class="font-semibold"><span class="font-mono opacity-60 mr-2">${idx + 1}.</span>${escapeHTML(it.label)}</div>
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="startEditMvItem(${bNum}, '${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-700">Edit</button>
+            <button type="button" onclick="startEditMvItem(${bNum}, '${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg theme-card border font-bold">Edit</button>
             <button type="button" onclick="deleteMvItem(${bNum}, '${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 font-bold text-rose-700">Hapus</button>
           </div>
         </div>
@@ -2285,9 +2464,9 @@
         const bNum = idx + 1;
         const bCfg = BATCH_CONFIG[bNum];
         return `
-          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 space-y-2">
-            <div class="font-extrabold text-xs text-slate-900">${escapeHTML(bCfg?.title || 'Batch ' + bNum)}</div>
-            <ul class="list-disc list-inside text-xs text-slate-700 space-y-0.5">
+          <div class="border border-slate-200/80 rounded-xl p-3.5 theme-subtle space-y-2">
+            <div class="font-extrabold text-xs">${escapeHTML(bCfg?.title || 'Batch ' + bNum)}</div>
+            <ul class="list-disc list-inside text-xs opacity-85 space-y-0.5">
               ${(bCfg?.items || []).map(it => `<li>${escapeHTML(it.label)}</li>`).join('')}
             </ul>
           </div>
@@ -2296,28 +2475,25 @@
 
       panel.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <div class="text-slate-500 font-bold">Total Batch Induk</div>
-            <div class="text-base font-black text-slate-900 mt-0.5">${masterVerifikasi.totalBatch} Batch</div>
+          <div class="p-3.5 rounded-xl theme-subtle border text-xs">
+            <div class="opacity-70 font-bold">Total Batch Induk</div>
+            <div class="text-base font-black mt-0.5">${masterVerifikasi.totalBatch} Batch</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-            <div class="text-slate-500 font-bold">Sample Size Cek Hasil (V / D / B)</div>
-            <div class="text-sm font-mono font-black text-slate-900 mt-1">V: ${escapeHTML(ss.v || '-')} · D: ${escapeHTML(ss.d || '-')} · B: ${escapeHTML(ss.b || '-')}</div>
+          <div class="p-3.5 rounded-xl theme-subtle border text-xs">
+            <div class="opacity-70 font-bold">Sample Size Cek Hasil (V / D / B)</div>
+            <div class="text-sm font-mono font-black mt-1">V: ${escapeHTML(ss.v || '-')} · D: ${escapeHTML(ss.d || '-')} · B: ${escapeHTML(ss.b || '-')}</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-            <div class="text-slate-500 font-bold">Aturan Warna Riwayat</div>
-            <div class="font-mono text-[11px] font-bold text-rose-700">Merah: ${cr.red.op1}${cr.red.val1}% s/d ${cr.red.op2}${cr.red.val2}%</div>
-            <div class="font-mono text-[11px] font-bold text-amber-700">Kuning: ${cr.yellow.op1}${cr.yellow.val1}% s/d ${cr.yellow.op2}${cr.yellow.val2}%</div>
-            <div class="font-mono text-[11px] font-bold text-emerald-700">Hijau: ${cr.green.op1}${cr.green.val1}% s/d ${cr.green.op2}${cr.green.val2}%</div>
+          <div class="p-3.5 rounded-xl theme-subtle border text-xs space-y-1">
+            <div class="opacity-70 font-bold">Aturan Warna Riwayat</div>
+            <div class="font-mono text-[11px] font-bold text-rose-600">Merah: ${cr.red.op1}${cr.red.val1}% s/d ${cr.red.op2}${cr.red.val2}%</div>
+            <div class="font-mono text-[11px] font-bold text-amber-600">Kuning: ${cr.yellow.op1}${cr.yellow.val1}% s/d ${cr.yellow.op2}${cr.yellow.val2}%</div>
+            <div class="font-mono text-[11px] font-bold text-emerald-600">Hijau: ${cr.green.op1}${cr.green.val1}% s/d ${cr.green.op2}${cr.green.val2}%</div>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${batchCards}</div>
       `;
     }
 
-    // =========================================================================
-    // KELOLA DATA & MASTER KARYAWAN
-    // =========================================================================
     function renderKelolaView() {
       const isKasi = state.role === 'Kasi' && state.kasiUnlocked;
       document.getElementById('kelolaLockedNotice').classList.toggle('hidden', isKasi);
@@ -2333,7 +2509,7 @@
             <td class="py-2 px-3">${escapeHTML(emp.wilayah)}</td>
             <td class="py-2 px-3 font-mono font-bold">${escapeHTML(covList.join(', '))}</td>
             <td class="py-2 px-3 text-right space-x-1">
-              <button onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg border border-slate-300 font-bold">Edit</button>
+              <button onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg border font-bold">Edit</button>
               <button onclick="deleteEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Hapus</button>
             </td>
           </tr>
@@ -2424,9 +2600,6 @@
       showToast('Data verifikasi pada coverage aktif telah dibersihkan.', 'info');
     }
 
-    // =========================================================================
-    // PENGATURAN & SYNC GOOGLE SHEETS
-    // =========================================================================
     function isValidGasUrl(url) {
       return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/i.test(String(url || '').trim());
     }
@@ -2438,6 +2611,7 @@
     function renderSettingsView() {
       document.getElementById('gasUrlInput').value = getActiveGasUrl();
       document.getElementById('kasiPinInput').value = state.settings.kasiPin || '1234';
+      applyTheme(state.settings.theme);
     }
 
     function saveGasUrlSetting() {
