@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Verifikasi Proses" />
   <link id="dynamicAppManifest" rel="manifest" />
   <link id="appleTouchIconLink" rel="apple-touch-icon" />
-  <title>Verifikasi Konsistensi Proses — Final 3</title>
+  <title>Verifikasi Konsistensi Proses — V1.0</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -46,7 +46,7 @@
       --grad-mid: #7c3aed;
       --grad-end: #a855f7;
       --accent-gradient: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 55%, var(--grad-end) 100%);
-      --accent-gradient-hover: linear-gradient(135deg, #240b52 0%, #6d28d9 55%, #9333ea) 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #240b52 0%, #6d28d9 55%, #9333ea 100%);
       --accent-primary: #7c3aed;
       --accent-text: #ffffff;
       --accent-soft-bg: #f3e8ff;
@@ -1091,7 +1091,7 @@
             </button>
           </div>
           <p id="pwaInstallHint" class="text-[11px] opacity-75">
-            Jika tombol otomatis tidak muncul: di <strong>Android (Chrome)</strong> ketuk menu <strong>⋮ → Tambahkan ke layar utama / Install app</strong>; di <strong>iPhone (Safari)</strong> ketuk ikon <strong>Bagikan (Share) → Tambah ke Layar Utama</strong>.
+            Jika tombol otomatis tidak muncul: di <strong>Android (Chrome)</strong> ketuk menu <strong>⋮ → Tambahkan ke layar utama / Install app</strong>; di <strong>iPhone (Safari)</strong> ketuk ikon <strong>Bagikan (Share ⍗) → Tambah ke Layar Utama</strong>.
           </p>
         </div>
       </section>
@@ -1437,41 +1437,76 @@
           title: 'Batch 1',
           hasKebersihan: false,
           items: [
-            { id: 'b1_1', label: 'Cek timbangan' },
-            { id: 'b1_2', label: 'Setting' },
-            { id: 'b1_3', label: 'Perataan' },
-            { id: 'b1_4', label: 'Tarikan stang' }
+            { id: 'b1_1', label: 'Cek timbangan', active: true },
+            { id: 'b1_2', label: 'Setting', active: true },
+            { id: 'b1_3', label: 'Garis bantu', active: true },
+            { id: 'b1_4', label: 'M. Jumputan', active: true },
+            { id: 'b1_5', label: 'Urap & jumputan', active: true },
+            { id: 'b1_6', label: 'Perataan', active: true },
+            { id: 'b1_7', label: 'Cocohan', active: true },
+            { id: 'b1_8', label: 'Tarikan stang', active: true },
+            { id: 'b1_9', label: 'Peletakan ambri', active: true },
+            { id: 'b1_10', label: 'Pesutan', active: true },
+            { id: 'b1_11', label: 'Genggam <5btg', active: true },
+            { id: 'b1_12', label: 'Timbangan rbt', active: true },
+            { id: 'b1_13', label: 'Lorot dan Setting', active: true }
           ]
         },
         2: {
           title: 'Batch 2',
           hasKebersihan: true,
           items: [
-            { id: 'b2_1', label: 'Cek timbangan' },
-            { id: 'b2_2', label: 'Setting' },
-            { id: 'b2_3', label: 'Perataan' },
-            { id: 'b2_4', label: 'Cocohan' },
-            { id: 'b2_5', label: 'Genggam <5btg' }
+            { id: 'b2_1', label: 'Cek timbangan', active: true },
+            { id: 'b2_2', label: 'Setting', active: true },
+            { id: 'b2_3', label: 'Garis bantu', active: true },
+            { id: 'b2_4', label: 'M. Jumputan', active: true },
+            { id: 'b2_5', label: 'Urap & jumputan', active: true },
+            { id: 'b2_6', label: 'Perataan', active: true },
+            { id: 'b2_7', label: 'Cocohan', active: true },
+            { id: 'b2_8', label: 'Tarikan stang', active: true },
+            { id: 'b2_9', label: 'Peletakan ambri', active: true },
+            { id: 'b2_10', label: 'Pesutan', active: true },
+            { id: 'b2_11', label: 'Genggam <5btg', active: true },
+            { id: 'b2_12', label: 'Timbangan rbt', active: true },
+            { id: 'b2_13', label: 'Lorot dan Setting', active: true }
           ]
         },
         3: {
           title: 'Batch 3',
           hasKebersihan: true,
           items: [
-            { id: 'b3_1', label: 'Setting' },
-            { id: 'b3_2', label: 'Tarikan stang' },
-            { id: 'b3_3', label: 'Peletakan ambri' },
-            { id: 'b3_4', label: 'Lorot dan Setting' }
+            { id: 'b3_1', label: 'Cek timbangan', active: true },
+            { id: 'b3_2', label: 'Setting', active: true },
+            { id: 'b3_3', label: 'Garis bantu', active: true },
+            { id: 'b3_4', label: 'M. Jumputan', active: true },
+            { id: 'b3_5', label: 'Urap & jumputan', active: true },
+            { id: 'b3_6', label: 'Perataan', active: true },
+            { id: 'b3_7', label: 'Cocohan', active: true },
+            { id: 'b3_8', label: 'Tarikan stang', active: true },
+            { id: 'b3_9', label: 'Peletakan ambri', active: true },
+            { id: 'b3_10', label: 'Pesutan', active: true },
+            { id: 'b3_11', label: 'Genggam <5btg', active: true },
+            { id: 'b3_12', label: 'Timbangan rbt', active: true },
+            { id: 'b3_13', label: 'Lorot dan Setting', active: true }
           ]
         },
         4: {
           title: 'Batch 4',
           hasKebersihan: true,
           items: [
-            { id: 'b4_1', label: 'Cek timbangan' },
-            { id: 'b4_2', label: 'Perataan' },
-            { id: 'b4_3', label: 'Genggam <5btg' },
-            { id: 'b4_4', label: 'Peletakan ambri' }
+            { id: 'b4_1', label: 'Cek timbangan', active: true },
+            { id: 'b4_2', label: 'Setting', active: true },
+            { id: 'b4_3', label: 'Garis bantu', active: true },
+            { id: 'b4_4', label: 'M. Jumputan', active: true },
+            { id: 'b4_5', label: 'Urap & jumputan', active: true },
+            { id: 'b4_6', label: 'Perataan', active: true },
+            { id: 'b4_7', label: 'Cocohan', active: true },
+            { id: 'b4_8', label: 'Tarikan stang', active: true },
+            { id: 'b4_9', label: 'Peletakan ambri', active: true },
+            { id: 'b4_10', label: 'Pesutan', active: true },
+            { id: 'b4_11', label: 'Genggam <5btg', active: true },
+            { id: 'b4_12', label: 'Timbangan rbt', active: true },
+            { id: 'b4_13', label: 'Lorot dan Setting', active: true }
           ]
         }
       }
@@ -2106,10 +2141,15 @@
         };
         if (cfg.batches && typeof cfg.batches === 'object') {
           Object.keys(cfg.batches).forEach(k => {
+            const rawItems = Array.isArray(cfg.batches[k].items) ? cfg.batches[k].items : [];
             merged.batches[k] = {
               title: cfg.batches[k].title || `Batch ${k}`,
               hasKebersihan: cfg.batches[k].hasKebersihan !== undefined ? Boolean(cfg.batches[k].hasKebersihan) : Number(k) >= 2,
-              items: Array.isArray(cfg.batches[k].items) ? cfg.batches[k].items : []
+              items: rawItems.map((it, idx) => ({
+                id: it.id || `item_b${k}_${idx + 1}`,
+                label: it.label || '',
+                active: it.active !== undefined ? Boolean(it.active) : true
+              }))
             };
           });
         }
@@ -2119,16 +2159,21 @@
           merged.batches[b] = {
             title: `Batch ${b}`,
             hasKebersihan: b >= 2,
-            items: [
-              { id: `item_b${b}_1`, label: 'Cek timbangan' },
-              { id: `item_b${b}_2`, label: 'Setting' },
-              { id: `item_b${b}_3`, label: 'Perataan' }
-            ]
+            items: DEFAULT_MASTER_VERIFIKASI.batches[1].items.map((it, idx) => ({
+              id: `b${b}_${idx + 1}`,
+              label: it.label,
+              active: true
+            }))
           };
         }
       }
       masterVerifikasi = merged;
       BATCH_CONFIG = merged.batches;
+    }
+
+    function getActiveBatchChecklistItems(bNum) {
+      const cfg = BATCH_CONFIG[Number(bNum)] || BATCH_CONFIG[1] || { items: [] };
+      return (cfg.items || []).filter(it => it && it.active !== false);
     }
 
     function saveMasterVerifikasiLocal() {
@@ -2321,7 +2366,10 @@
       };
 
       let html = `<div class="text-xs font-extrabold mb-1">Checklist ${escapeHTML(cfg.title)}</div>`;
-      html += (cfg.items || []).map(it => renderRow(it.id, it.label)).join('');
+      const activeItems = getActiveBatchChecklistItems(bNum);
+      html += activeItems.length
+        ? activeItems.map(it => renderRow(it.id, it.label)).join('')
+        : `<div class="text-xs opacity-65 py-2">Tidak ada item checklist yang diaktifkan pada Batch ${bNum}.</div>`;
 
       if (cfg.hasKebersihan) {
         html += `<div class="text-[11px] font-extrabold opacity-80 pt-2 mt-1 border-t border-slate-200/70">Kebersihan</div>`;
@@ -2375,7 +2423,7 @@
       const failedLabels = [];
       const kebersihanFailed = [];
 
-      (cfg.items || []).forEach(it => {
+      getActiveBatchChecklistItems(bNum).forEach(it => {
         if (entryChecks[it.id] === false) {
           failedLabels.push(it.label);
         }
@@ -2800,11 +2848,11 @@
           masterVerifikasi.batches[b] = {
             title: `Batch ${b}`,
             hasKebersihan: b >= 2,
-            items: [
-              { id: `item_b${b}_1`, label: 'Cek timbangan' },
-              { id: `item_b${b}_2`, label: 'Setting' },
-              { id: `item_b${b}_3`, label: 'Perataan' }
-            ]
+            items: DEFAULT_MASTER_VERIFIKASI.batches[1].items.map((it, idx) => ({
+              id: `b${b}_${idx + 1}`,
+              label: it.label,
+              active: true
+            }))
           };
         }
       }
@@ -2839,18 +2887,28 @@
 
       const items = Array.isArray(batchObj.items) ? batchObj.items : [];
       let html = items.length
-        ? items.map((it, idx) => `
-            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border text-xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="px-2 py-0.5 rounded-md theme-grad-badge text-white font-mono text-[10px] font-bold">#${idx + 1}</span>
-                <span class="font-bold truncate">${escapeHTML(it.label)}</span>
+        ? items.map((it, idx) => {
+            const isActive = it.active !== false;
+            return `
+              <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition ${isActive ? 'theme-subtle' : 'bg-slate-100/70 border-slate-200 opacity-75'}">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <div class="flex flex-col gap-0.5 shrink-0">
+                    <button type="button" onclick="moveMasterVerifikasiItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Geser ke Atas" class="px-1.5 py-0.5 rounded bg-slate-200/90 hover:bg-slate-300 text-slate-800 text-[9px] font-black leading-none disabled:opacity-30">▲</button>
+                    <button type="button" onclick="moveMasterVerifikasiItem(${idx}, 1)" ${idx === items.length - 1 ? 'disabled' : ''} title="Geser ke Bawah" class="px-1.5 py-0.5 rounded bg-slate-200/90 hover:bg-slate-300 text-slate-800 text-[9px] font-black leading-none disabled:opacity-30">▼</button>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md theme-grad-badge text-white font-mono text-[10px] font-bold shrink-0">#${idx + 1}</span>
+                  <span class="font-bold truncate ${isActive ? '' : 'line-through opacity-70'}">${escapeHTML(it.label)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+                  <button type="button" onclick="toggleMasterVerifikasiItemActive('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg font-extrabold text-[11px] border transition ${isActive ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-200 text-slate-700 border-slate-300'}">
+                    ${isActive ? '✓ Aktif' : 'Nonaktif'}
+                  </button>
+                  <button type="button" onclick="startEditMvItem('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px]">Edit</button>
+                  <button type="button" onclick="deleteMasterVerifikasiItem('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold text-[11px]">Hapus</button>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="startEditMvItem('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px]">Edit</button>
-                <button type="button" onclick="deleteMasterVerifikasiItem('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold text-[11px]">Hapus</button>
-              </div>
-            </div>
-          `).join('')
+            `;
+          }).join('')
         : `<div class="text-xs opacity-65 py-3 text-center border border-dashed rounded-xl">Belum ada item verifikasi pada Batch ${bNum}. Tambahkan item di atas.</div>`;
 
       html += `
@@ -2879,6 +2937,31 @@
       renderMasterVerifikasiPreview();
     }
 
+    function toggleMasterVerifikasiItemActive(itemId) {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      const items = masterVerifikasi.batches[bNum]?.items || [];
+      const target = items.find(x => x.id === itemId);
+      if (!target) return;
+      target.active = target.active === false ? true : false;
+      BATCH_CONFIG = masterVerifikasi.batches;
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function moveMasterVerifikasiItem(index, direction) {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      const items = masterVerifikasi.batches[bNum]?.items;
+      if (!Array.isArray(items)) return;
+      const targetIdx = index + direction;
+      if (targetIdx < 0 || targetIdx >= items.length) return;
+      const temp = items[index];
+      items[index] = items[targetIdx];
+      items[targetIdx] = temp;
+      BATCH_CONFIG = masterVerifikasi.batches;
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
     function saveMasterVerifikasiItem() {
       const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
       const inp = document.getElementById('mvItemInput');
@@ -2899,7 +2982,7 @@
         cancelEditMvItem();
         showToast(`Item Batch ${bNum} diperbarui.`, 'success');
       } else {
-        items.push({ id: `item_b${bNum}_${Date.now()}`, label });
+        items.push({ id: `item_b${bNum}_${Date.now()}`, label, active: true });
         if (inp) inp.value = '';
         showToast(`Item ditambahkan ke Batch ${bNum}.`, 'success');
       }
@@ -2958,12 +3041,13 @@
 
       const batchCardsHtml = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
         const cfg = masterVerifikasi.batches[b] || { title: `Batch ${b}`, hasKebersihan: b >= 2, items: [] };
-        const itemsList = (cfg.items || []).map((it, idx) => `
+        const activeItems = getActiveBatchChecklistItems(b);
+        const itemsList = activeItems.map((it, idx) => `
           <li class="flex items-center justify-between py-1 border-b border-slate-200/60 last:border-0 text-xs">
             <span>${idx + 1}. ${escapeHTML(it.label)}</span>
             <span class="font-mono text-[11px] font-bold opacity-70">[ ✓ / ✕ ]</span>
           </li>
-        `).join('') || `<li class="text-xs opacity-60 py-1">Tidak ada item teknis</li>`;
+        `).join('') || `<li class="text-xs opacity-60 py-1">Tidak ada item aktif</li>`;
 
         const kebBadge = cfg.hasKebersihan
           ? `<div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] font-bold text-violet-700">+ Kebersihan: Lop, Batukan, Ban Giling</div>`
@@ -2974,7 +3058,7 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <span class="px-2.5 py-0.5 rounded-full theme-grad-badge text-white text-xs font-extrabold">Batch ${b}</span>
-                <span class="text-[11px] font-bold opacity-70">${(cfg.items || []).length} Item</span>
+                <span class="text-[11px] font-bold opacity-70">${activeItems.length}/${(cfg.items || []).length} Aktif</span>
               </div>
               <ul class="theme-card border rounded-xl px-3 py-1.5">${itemsList}</ul>
             </div>
@@ -3334,7 +3418,7 @@
       const totalChecklistChecked = recs.reduce((s, r) => {
         const bNum = Number(r.batch || 1);
         const cfg = BATCH_CONFIG[bNum] || { items: [], hasKebersihan: false };
-        const itemCount = (cfg.items?.length || 4) + (cfg.hasKebersihan ? KEBERSIHAN_ITEMS.length : 0);
+        const itemCount = getActiveBatchChecklistItems(bNum).length + (cfg.hasKebersihan ? KEBERSIHAN_ITEMS.length : 0);
         return s + Math.max(1, itemCount);
       }, 0);
       const penyimpanganPct = totalChecklistChecked > 0
@@ -3686,7 +3770,7 @@
     function getRecordScorePct(rec) {
       if (!rec) return null;
       const hasilPct = getRecordCekHasilPct(rec);
-      const totalItems = Math.max(1, (BATCH_CONFIG[Number(rec.batch || 1)]?.items?.length || 4));
+      const totalItems = Math.max(1, getActiveBatchChecklistItems(Number(rec.batch || 1)).length);
       const silang = Number(rec.jumlahSilang || 0);
       const checkPct = Math.max(0, ((totalItems - silang) / totalItems) * 100);
       return Number((hasilPct * 0.5 + checkPct * 0.5).toFixed(1));
