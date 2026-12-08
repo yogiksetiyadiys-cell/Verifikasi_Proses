@@ -192,6 +192,7 @@
       body { background: #ffffff !important; color: #0f172a !important; }
       .print-break-inside-avoid { break-inside: avoid; }
     }
+
     .table-sticky thead th {
       position: sticky;
       top: 0;
@@ -203,19 +204,20 @@
       -webkit-appearance: none;
       margin: 0;
     }
+
     input.no-spinner {
       -moz-appearance: textfield;
       appearance: textfield;
     }
   </style>
 </head>
-<body data-theme="slate" class="antialiased selection:bg-sky-500 selection:text-white">
+<body data-theme="light" class="antialiased selection:bg-violet-500 selection:text-white">
 
   <!-- TOP HEADER BAR -->
   <header class="sticky top-0 z-30 theme-header border-b shadow-2xs no-print">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <button onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold" aria-label="Buka Menu">☰</button>
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold" aria-label="Buka Menu">☰</button>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold tracking-tight">Verifikasi Konsistensi Proses</span>
@@ -225,8 +227,6 @@
         </div>
       </div>
 
-      <!-- IDENTITAS ROLE, PIC & PEMILIH TEMA (PUTIH GRADASI UNGU & MODE DARK) -->
-      <div class="flex flex-wrap items-center gap-2 text-xs">
       <!-- IDENTITAS ROLE, PIC & TOMBOL IKON GANTI MODE TEMA DI KANAN ATAS -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
@@ -250,7 +250,7 @@
           </svg>
         </button>
 
-        <button id="syncStatusPill" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[11px] hover:bg-violet-200 transition">
+        <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[11px] hover:bg-violet-200 transition">
           ● DB: Siap Sync
         </button>
       </div>
@@ -264,22 +264,22 @@
     <aside id="appSidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 h-[calc(100vh-4rem)] lg:h-auto w-64 shrink-0 theme-card border rounded-2xl p-3 shadow-xl lg:shadow-none transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto no-print">
       <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-200/70 lg:hidden">
         <span class="text-xs font-extrabold uppercase tracking-wider opacity-75">Menu Navigasi</span>
-        <button onclick="toggleSidebar(false)" class="text-sm font-bold px-2 py-0.5 rounded-lg">✕</button>
+        <button type="button" onclick="toggleSidebar(false)" class="text-sm font-bold px-2 py-0.5 rounded-lg">✕</button>
       </div>
 
       <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">Operasional &amp; Analitik</p>
       <nav class="space-y-1 mb-4">
-        <button id="nav-dashboard" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-active transition">
+        <button id="nav-dashboard" type="button" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-active transition">
           <span class="text-sm w-4 text-center">◈</span>
           <span>Dashboard Interaktif</span>
         </button>
 
-        <button id="nav-riwayat" onclick="navigateTo('riwayat')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
+        <button id="nav-riwayat" type="button" onclick="navigateTo('riwayat')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">◫</span>
           <span>Riwayat</span>
         </button>
 
-        <button id="nav-laporan" onclick="navigateTo('laporan')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
+        <button id="nav-laporan" type="button" onclick="navigateTo('laporan')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">▤</span>
           <span>Laporan &amp; Profil NBK</span>
         </button>
@@ -287,17 +287,17 @@
 
       <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">Administrasi &amp; Master</p>
       <nav class="space-y-1 mb-4">
-        <button id="nav-master-verifikasi" onclick="navigateTo('master-verifikasi')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
+        <button id="nav-master-verifikasi" type="button" onclick="navigateTo('master-verifikasi')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">❖</span>
           <span>Master Verifikasi</span>
         </button>
 
-        <button id="nav-kelola" onclick="navigateTo('kelola')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
+        <button id="nav-kelola" type="button" onclick="navigateTo('kelola')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">✎</span>
           <span>Kelola Data</span>
         </button>
 
-        <button id="nav-settings" onclick="navigateTo('settings')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
+        <button id="nav-settings" type="button" onclick="navigateTo('settings')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">⚙</span>
           <span>Pengaturan &amp; Sync DB</span>
         </button>
@@ -305,7 +305,7 @@
 
       <div class="rounded-xl theme-subtle border p-3 text-[11px] space-y-1.5">
         <div class="font-extrabold uppercase tracking-wider text-[10px] opacity-75">Aksi Cepat</div>
-        <button onclick="openEntryModal()" class="w-full py-2 px-3 rounded-xl theme-btn-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
+        <button type="button" onclick="openEntryModal()" class="w-full py-2 px-3 rounded-xl theme-btn-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
           <span>+</span>
           <span>Entry Verifikasi</span>
         </button>
@@ -325,6 +325,58 @@
 
       <!-- VIEW 1: DASHBOARD INTERAKTIF -->
       <section id="view-dashboard" class="view-section space-y-5">
+        <div class="theme-card border rounded-2xl p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-end gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold opacity-75 mb-1">Periode Dashboard</label>
+              <select id="dashPeriodMode" onchange="handlePeriodModeChange('dash')" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold">
+                <option value="DAILY" selected>Harian</option>
+                <option value="WEEKLY">Mingguan</option>
+                <option value="MONTHLY">Bulanan</option>
+              </select>
+            </div>
+            <div id="dashDailyBox" class="flex flex-wrap items-end gap-1.5">
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tanggal Awal (<span id="dashDateStartFmt" class="font-mono"></span>)</label>
+                <input id="dashDateStart" type="date" onchange="syncFormattedDateLabel('dashDateStart','dashDateStartFmt');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tanggal Akhir (<span id="dashDateEndFmt" class="font-mono"></span>)</label>
+                <input id="dashDateEnd" type="date" onchange="syncFormattedDateLabel('dashDateEnd','dashDateEndFmt');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-semibold" />
+              </div>
+            </div>
+            <div id="dashWeeklyBox" class="hidden flex flex-wrap items-end gap-1.5">
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tahun</label>
+                <select id="dashWeekYear" onchange="populatePeriodYearAndWeekControls();renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Minggu Awal</label>
+                <select id="dashWeekStart" onchange="syncWeekRangeBounds('dash','start');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Minggu Akhir</label>
+                <select id="dashWeekEnd" onchange="syncWeekRangeBounds('dash','end');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="dashMonthlyBox" class="hidden flex flex-wrap items-end gap-1.5">
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tahun</label>
+                <select id="dashMonthYear" onchange="populatePeriodYearAndWeekControls();renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Bulan Awal</label>
+                <select id="dashMonthStart" onchange="syncMonthRangeBounds('dash','start');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Bulan Akhir</label>
+                <select id="dashMonthEnd" onchange="syncMonthRangeBounds('dash','end');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+          </div>
+          <div id="dashPeriodProgressCard" class="theme-subtle border rounded-xl p-3 text-xs space-y-2"></div>
+        </div>
+
         <div id="kpiGrid" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -423,8 +475,8 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-200/60">
             <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal</label>
-              <input id="riwayatTanggalFilter" type="date" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal (<span id="riwayatTglFmt" class="font-mono"></span>)</label>
+              <input id="riwayatTanggalFilter" type="date" onchange="syncFormattedDateLabel('riwayatTanggalFilter','riwayatTglFmt');syncRiwayatDateToDaily()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
             <div>
               <label class="block text-[11px] font-bold opacity-75 mb-1">Blok (Sesuai Coverage)</label>
@@ -444,6 +496,56 @@
               <input id="riwayatSearchNbk" type="text" oninput="renderRiwayatThumbnails()" placeholder="Ketik nomor NBK..." class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
           </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-200/60 items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Periode Riwayat</label>
+              <select id="riwayatPeriodMode" onchange="handlePeriodModeChange('riwayat')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                <option value="DAILY" selected>Harian</option>
+                <option value="WEEKLY">Mingguan</option>
+                <option value="MONTHLY">Bulanan</option>
+              </select>
+            </div>
+            <div id="riwayatDailyBox" class="lg:col-span-5 grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Awal (<span id="riwayatDateStartFmt" class="font-mono"></span>)</label>
+                <input id="riwayatDateStart" type="date" onchange="syncFormattedDateLabel('riwayatDateStart','riwayatDateStartFmt');renderRiwayatThumbnails()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Akhir (<span id="riwayatDateEndFmt" class="font-mono"></span>)</label>
+                <input id="riwayatDateEnd" type="date" onchange="syncFormattedDateLabel('riwayatDateEnd','riwayatDateEndFmt');renderRiwayatThumbnails()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+            </div>
+            <div id="riwayatWeeklyBox" class="hidden lg:col-span-5 grid grid-cols-3 gap-1.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="riwayatWeekYear" onchange="populatePeriodYearAndWeekControls();renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Awal</label>
+                <select id="riwayatWeekStart" onchange="syncWeekRangeBounds('riwayat','start');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Akhir</label>
+                <select id="riwayatWeekEnd" onchange="syncWeekRangeBounds('riwayat','end');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="riwayatMonthlyBox" class="hidden lg:col-span-5 grid grid-cols-3 gap-1.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="riwayatMonthYear" onchange="populatePeriodYearAndWeekControls();renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Awal</label>
+                <select id="riwayatMonthStart" onchange="syncMonthRangeBounds('riwayat','start');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Akhir</label>
+                <select id="riwayatMonthEnd" onchange="syncMonthRangeBounds('riwayat','end');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="riwayatPeriodProgressBanner" class="lg:col-span-4 theme-subtle border rounded-xl px-3 py-2 text-xs"></div>
+          </div>
         </div>
 
         <div id="riwayatThumbnailGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3"></div>
@@ -458,13 +560,13 @@
               <p class="text-xs opacity-70">Filter otomatis menyesuaikan coverage blok pada Master Data Karyawan</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="openSelectedNbkProfile()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">◈ Profil NBK (Riwayat)</button>
-              <button onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↓ Export CSV</button>
-              <button onclick="window.print()" class="px-3 py-2 rounded-xl theme-btn-primary text-xs font-bold">⎙ Cetak</button>
+              <button type="button" onclick="openSelectedNbkProfile()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">◈ Profil NBK (Riwayat)</button>
+              <button type="button" onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↓ Export CSV</button>
+              <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl theme-btn-primary text-xs font-bold">⎙ Cetak</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-slate-200/60">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-200/60">
             <div>
               <label class="block text-[11px] font-bold opacity-75 mb-1">Level Hierarki</label>
               <select id="reportScopeLevel" onchange="handleReportScopeChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
@@ -488,11 +590,56 @@
               <label id="reportNbkLabel" class="block text-[11px] font-bold opacity-75 mb-1">NBK (Semua NBK Blok)</label>
               <select id="reportNbkSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
+          </div>
 
-            <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal</label>
-              <input id="reportDateFilter" type="date" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-200/60 items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Periode Laporan</label>
+              <select id="reportPeriodMode" onchange="handlePeriodModeChange('report')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                <option value="DAILY" selected>Harian</option>
+                <option value="WEEKLY">Mingguan</option>
+                <option value="MONTHLY">Bulanan</option>
+              </select>
             </div>
+            <div id="reportDailyBox" class="lg:col-span-4 grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Awal (<span id="reportDateStartFmt" class="font-mono"></span>)</label>
+                <input id="reportDateStart" type="date" onchange="syncFormattedDateLabel('reportDateStart','reportDateStartFmt');renderReportView()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Akhir (<span id="reportDateEndFmt" class="font-mono"></span>)</label>
+                <input id="reportDateEnd" type="date" onchange="syncFormattedDateLabel('reportDateEnd','reportDateEndFmt');renderReportView()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+            </div>
+            <div id="reportWeeklyBox" class="hidden lg:col-span-4 grid grid-cols-3 gap-1.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="reportWeekYear" onchange="populatePeriodYearAndWeekControls();renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Awal</label>
+                <select id="reportWeekStart" onchange="syncWeekRangeBounds('report','start');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Akhir</label>
+                <select id="reportWeekEnd" onchange="syncWeekRangeBounds('report','end');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="reportMonthlyBox" class="hidden lg:col-span-4 grid grid-cols-3 gap-1.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="reportMonthYear" onchange="populatePeriodYearAndWeekControls();renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Awal</label>
+                <select id="reportMonthStart" onchange="syncMonthRangeBounds('report','start');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Akhir</label>
+                <select id="reportMonthEnd" onchange="syncMonthRangeBounds('report','end');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="reportPeriodProgressCard" class="lg:col-span-5 theme-subtle border rounded-xl p-2.5 text-xs space-y-1.5"></div>
           </div>
         </div>
 
@@ -532,8 +679,8 @@
               <p class="text-xs opacity-70">Menentukan jumlah batch, item verifikasi per batch, sample size (V, D, B), dan kategori warna yang terhubung ke menu Riwayat</p>
             </div>
             <div class="inline-flex rounded-xl theme-subtle border p-1">
-              <button id="tabMvEditor" onclick="switchMasterVerSubTab('editor')" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary">Konfigurasi Master</button>
-              <button id="tabMvPreview" onclick="switchMasterVerSubTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-bold opacity-75">Sub Menu Preview Master Verifikasi</button>
+              <button id="tabMvEditor" type="button" onclick="switchMasterVerSubTab('editor')" class="px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary">Konfigurasi Master</button>
+              <button id="tabMvPreview" type="button" onclick="switchMasterVerSubTab('preview')" class="px-3 py-1.5 rounded-lg text-xs font-bold opacity-75">Sub Menu Preview Master Verifikasi</button>
             </div>
           </div>
 
@@ -567,10 +714,10 @@
 
               <div class="flex flex-col sm:flex-row gap-2">
                 <input id="mvItemInput" type="text" placeholder="Tambah / edit nama item verifikasi per batch..." class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold" />
-                <button onclick="saveMasterVerifikasiItem()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">
+                <button type="button" onclick="saveMasterVerifikasiItem()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">
                   <span id="mvSaveItemBtnLabel">+ Tambah Item</span>
                 </button>
-                <button id="mvCancelEditItemBtn" onclick="cancelEditMvItem()" class="hidden px-3 py-2 rounded-xl border text-xs font-bold">Batal</button>
+                <button id="mvCancelEditItemBtn" type="button" onclick="cancelEditMvItem()" class="hidden px-3 py-2 rounded-xl border text-xs font-bold">Batal</button>
               </div>
 
               <div id="mvItemsList" class="space-y-2"></div>
@@ -791,7 +938,6 @@
               <input id="kelolaLogSearchInput" type="text" oninput="renderKelolaLogTable()" placeholder="Cari NBK / PIC / Status..." class="px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
 
-            <!-- MODAL/PANEL EDIT DATA VERIFIKASI (SINGLE & MASAL) -->
             <div id="kelolaEditRecordPanel" class="hidden theme-subtle border border-indigo-300 rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 id="kelolaEditPanelTitle" class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Edit Data Verifikasi</h3>
@@ -854,30 +1000,6 @@
         </div>
       </section>
 
-      <!-- VIEW 6: PENGATURAN & SYNC DB + PILIHAN TEMA -->
-      <section id="view-settings" class="view-section hidden space-y-5">
-        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
-          <h2 class="text-base font-extrabold">Tema Tampilan Aplikasi</h2>
-          <p class="text-xs opacity-70">Pilih palet warna yang paling nyaman digunakan di ruang produksi maupun ruangan kantor.</p>
-          <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <button type="button" onclick="applyTheme('warmstone')" data-theme-card="warmstone" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold">Warm Stone</span>
-                <span class="w-4 h-4 rounded-full bg-orange-600 border border-stone-300"></span>
-              </div>
-              <p class="text-[11px] opacity-75">Krem hangat, kartu lembut, dan aksen oranye seperti gambar contoh.</p>
-            </button>
-
-            <button type="button" onclick="applyTheme('slate')" data-theme-card="slate" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold">Slate Minimal</span>
-                <span class="w-4 h-4 rounded-full bg-slate-900 border border-slate-400"></span>
-              </div>
-              <p class="text-[11px] opacity-75">Netral, bersih, dan tajam untuk monitoring harian.</p>
-            </button>
-
-            <button type="button" onclick="applyTheme('emerald')" data-theme-card="emerald" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
-              <div class="flex items-center justify-between">
       <!-- VIEW 6: PENGATURAN & SYNC DB + PILIHAN TEMA (PUTIH GRADASI UNGU & MODE DARK) -->
       <section id="view-settings" class="view-section hidden space-y-5">
         <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
@@ -909,10 +1031,10 @@
             <input id="gasUrlInput" type="url" class="w-full px-3 py-2 rounded-xl border text-xs font-mono" />
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="saveGasUrlSetting()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">✓ Simpan URL DB</button>
-            <button onclick="testGasConnection()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">◈ Tes &amp; Diagnosa Koneksi</button>
-            <button onclick="pullFromSheets(true)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">↻ Tarik Data DB</button>
-            <button onclick="pushAllLocalToSheets()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">▲ Kirim Semua Data Lokal ke DB</button>
+            <button type="button" onclick="saveGasUrlSetting()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">✓ Simpan URL DB</button>
+            <button type="button" onclick="testGasConnection()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">◈ Tes &amp; Diagnosa Koneksi</button>
+            <button type="button" onclick="pullFromSheets(true)" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">↻ Tarik Data DB</button>
+            <button type="button" onclick="pushAllLocalToSheets()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">▲ Kirim Semua Data Lokal ke DB</button>
           </div>
           <div id="dbDiagnosticBox" class="hidden rounded-xl border p-3 text-xs"></div>
 
@@ -921,7 +1043,7 @@
               <label class="block text-xs font-bold opacity-80 mb-1">PIN Role Kasi</label>
               <input id="kasiPinInput" type="password" maxlength="8" class="px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
             </div>
-            <button onclick="saveKasiPin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">Simpan PIN Kasi</button>
+            <button type="button" onclick="saveKasiPin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">Simpan PIN Kasi</button>
           </div>
         </div>
 
@@ -945,7 +1067,7 @@
 
   <!-- FLOATING ACTION BUTTONS: RIWAYAT (KERTAS CATATAN) & ENTRY VERIFIKASI -->
   <div class="fixed bottom-5 right-5 z-30 flex flex-col items-center gap-3 no-print">
-    <button onclick="navigateTo('riwayat')" title="Riwayat &amp; Cek Ulang" aria-label="Riwayat &amp; Cek Ulang" class="w-12 h-12 rounded-full theme-card hover:opacity-95 shadow-lg border flex items-center justify-center transition active:scale-95">
+    <button type="button" onclick="navigateTo('riwayat')" title="Riwayat &amp; Cek Ulang" aria-label="Riwayat &amp; Cek Ulang" class="w-12 h-12 rounded-full theme-card hover:opacity-95 shadow-lg border flex items-center justify-center transition active:scale-95">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
         <polyline points="14 2 14 8 20 8"></polyline>
@@ -954,7 +1076,7 @@
       </svg>
     </button>
 
-    <button onclick="openEntryModal()" title="Entry Verifikasi" aria-label="Entry Verifikasi" class="w-14 h-14 rounded-full theme-btn-primary shadow-xl flex items-center justify-center text-2xl font-bold transition active:scale-95">
+    <button type="button" onclick="openEntryModal()" title="Entry Verifikasi" aria-label="Entry Verifikasi" class="w-14 h-14 rounded-full theme-btn-primary shadow-xl flex items-center justify-center text-2xl font-bold transition active:scale-95">
       +
     </button>
   </div>
@@ -1066,8 +1188,8 @@
       <input id="pinModalInput" type="password" maxlength="8" placeholder="Masukkan PIN (default: 1234)" class="w-full px-3 py-2.5 rounded-xl border text-sm font-mono font-bold" />
       <p id="pinModalError" class="hidden text-xs font-bold text-rose-600">PIN salah. Silakan coba lagi.</p>
       <div class="flex justify-end gap-2">
-        <button onclick="cancelKasiPinModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
-        <button onclick="verifyKasiPin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">Konfirmasi</button>
+        <button type="button" onclick="cancelKasiPinModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
+        <button type="button" onclick="verifyKasiPin()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">Konfirmasi</button>
       </div>
     </div>
   </div>
@@ -1090,6 +1212,12 @@
       { id: 'keb_batukan', label: 'Kebersihan - Batukan', shortLabel: 'Batukan' },
       { id: 'keb_ban_giling', label: 'Kebersihan - Ban Giling', shortLabel: 'Ban Giling' }
     ];
+
+    const MONTH_NAMES_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const MONTH_SHORT_MMM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     const DEFAULT_MASTER_VERIFIKASI = {
       id: 'MV-DEFAULT',
@@ -1180,7 +1308,7 @@
       settings: {
         gasUrl: DEFAULT_GAS_WEB_APP_URL,
         kasiPin: '1234',
-        theme: 'slate'
+        theme: 'light'
       }
     };
 
@@ -1190,6 +1318,439 @@
     let kelolaActiveSubTab = 'karyawan';
     let selectedKelolaRecordIds = new Set();
     let deferredPwaPrompt = null;
+
+    function getTodayISO() {
+      const now = new Date();
+      const tzOffset = now.getTimezoneOffset() * 60000;
+      return new Date(now.getTime() - tzOffset).toISOString().slice(0, 10);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const tone = type === 'error'
+        ? 'bg-rose-700 text-white'
+        : (type === 'success' ? 'bg-emerald-700 text-white' : 'bg-slate-900 text-white');
+      const el = document.createElement('div');
+      el.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold ${tone}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function parseIsoDateUTC(dateStr) {
+      const m = String(dateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    }
+
+    function toIsoDateUTC(dt) {
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function formatDdMmmYyyy(dateStr) {
+      const dt = parseIsoDateUTC(dateStr);
+      if (!dt) return '-';
+      const dd = String(dt.getUTCDate()).padStart(2, '0');
+      const mmm = MONTH_SHORT_MMM[dt.getUTCMonth()] || 'Jan';
+      const yyyy = dt.getUTCFullYear();
+      return `${dd}-${mmm}-${yyyy}`;
+    }
+
+    function addDaysIso(dateStr, deltaDays) {
+      const dt = parseIsoDateUTC(dateStr);
+      if (!dt) return getTodayISO();
+      return toIsoDateUTC(new Date(dt.getTime() + Number(deltaDays || 0) * 86400000));
+    }
+
+    function syncFormattedDateLabel(inputId, labelId) {
+      const inp = document.getElementById(inputId);
+      const lbl = document.getElementById(labelId);
+      if (inp && lbl) {
+        lbl.textContent = formatDdMmmYyyy(inp.value);
+      }
+    }
+
+    function getWeek1To52Range(year, weekNum) {
+      const y = Number(year || getTodayISO().slice(0, 4));
+      const w = Math.min(52, Math.max(1, Number(weekNum || 1)));
+      const jan1 = new Date(Date.UTC(y, 0, 1));
+      const dayOfWeek = jan1.getUTCDay();
+      const offsetToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const week1Monday = new Date(Date.UTC(y, 0, 1 + offsetToMonday));
+      const startDt = new Date(week1Monday.getTime() + (w - 1) * 7 * 86400000);
+      const endDt = new Date(startDt.getTime() + 6 * 86400000);
+      return { year: y, week: w, start: toIsoDateUTC(startDt), end: toIsoDateUTC(endDt) };
+    }
+
+    function getCurrentWeek1To52(dateStr) {
+      const dt = parseIsoDateUTC(dateStr || getTodayISO()) || new Date();
+      const y = dt.getUTCFullYear();
+      const jan1 = new Date(Date.UTC(y, 0, 1));
+      const dayOfWeek = jan1.getUTCDay();
+      const offsetToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const week1Monday = new Date(Date.UTC(y, 0, 1 + offsetToMonday));
+      const diffDays = Math.floor((dt.getTime() - week1Monday.getTime()) / 86400000);
+      return Math.min(52, Math.max(1, Math.floor(diffDays / 7) + 1));
+    }
+
+    function getWeeklyBasisMonthRange(year, month1To12) {
+      const y = Number(year || getTodayISO().slice(0, 4));
+      const mIdx = Math.min(11, Math.max(0, Number(month1To12 || 1) - 1));
+      const firstDay = new Date(Date.UTC(y, mIdx, 1));
+      const lastDay = new Date(Date.UTC(y, mIdx + 1, 0));
+      const weeks = [];
+      let minStart = null;
+      let maxEnd = null;
+
+      for (let w = 1; w <= 52; w++) {
+        const rng = getWeek1To52Range(y, w);
+        const wStart = parseIsoDateUTC(rng.start);
+        const wEnd = parseIsoDateUTC(rng.end);
+        const midDt = new Date(wStart.getTime() + 3 * 86400000);
+        const overlapsMonth = wStart <= lastDay && wEnd >= firstDay;
+        if (overlapsMonth && midDt >= firstDay && midDt <= lastDay) {
+          weeks.push(w);
+          if (!minStart || rng.start < minStart) minStart = rng.start;
+          if (!maxEnd || rng.end > maxEnd) maxEnd = rng.end;
+        }
+      }
+
+      if (!minStart || !maxEnd) {
+        return { year: y, month: mIdx + 1, weeks: [], start: toIsoDateUTC(firstDay), end: toIsoDateUTC(lastDay) };
+      }
+      return { year: y, month: mIdx + 1, weeks, start: minStart, end: maxEnd };
+    }
+
+    function getWeeklyBasisMonthRangeSpan(year, startMonth1To12, endMonth1To12) {
+      const y = Number(year || getTodayISO().slice(0, 4));
+      const m1 = Math.min(12, Math.max(1, Number(startMonth1To12 || 1)));
+      const m2 = Math.min(12, Math.max(1, Number(endMonth1To12 || m1)));
+      const [lowM, highM] = m1 <= m2 ? [m1, m2] : [m2, m1];
+      const firstRng = getWeeklyBasisMonthRange(y, lowM);
+      const lastRng = getWeeklyBasisMonthRange(y, highM);
+      const allWeeks = Array.from(new Set([...firstRng.weeks, ...lastRng.weeks]));
+      return {
+        year: y,
+        startMonth: lowM,
+        endMonth: highM,
+        spanMonths: highM - lowM + 1,
+        weeks: allWeeks,
+        start: firstRng.start,
+        end: lastRng.end
+      };
+    }
+
+    function syncWeekRangeBounds(prefix, changedSide) {
+      const ws = document.getElementById(`${prefix}WeekStart`);
+      const we = document.getElementById(`${prefix}WeekEnd`);
+      if (!ws || !we) return;
+      let v1 = Number(ws.value || 1);
+      let v2 = Number(we.value || v1);
+      if (v1 > v2) {
+        if (changedSide === 'start') {
+          we.value = String(v1);
+        } else {
+          ws.value = String(v2);
+        }
+      }
+    }
+
+    function syncMonthRangeBounds(prefix, changedSide) {
+      const ms = document.getElementById(`${prefix}MonthStart`);
+      const me = document.getElementById(`${prefix}MonthEnd`);
+      if (!ms || !me) return;
+      let m1 = Number(ms.value || 1);
+      let m2 = Number(me.value || m1);
+      if (m1 > m2) {
+        if (changedSide === 'start') {
+          me.value = String(m1);
+        } else {
+          ms.value = String(m2);
+        }
+      }
+    }
+
+    function populatePeriodYearAndWeekControls() {
+      const today = getTodayISO();
+      const nowYear = Number(today.slice(0, 4));
+      const currentWeek = getCurrentWeek1To52(today);
+      const currentMonth = Number(today.slice(5, 7)) || 1;
+      const years = [nowYear - 2, nowYear - 1, nowYear, nowYear + 1];
+
+      ['dash', 'riwayat', 'report'].forEach(prefix => {
+        const wy = document.getElementById(`${prefix}WeekYear`);
+        const ws = document.getElementById(`${prefix}WeekStart`);
+        const we = document.getElementById(`${prefix}WeekEnd`);
+        const my = document.getElementById(`${prefix}MonthYear`);
+        const ms = document.getElementById(`${prefix}MonthStart`);
+        const me = document.getElementById(`${prefix}MonthEnd`);
+
+        if (wy && !wy.options.length) {
+          wy.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+          wy.value = String(nowYear);
+        }
+        if (ws && !ws.options.length) {
+          ws.innerHTML = Array.from({ length: 52 }, (_, i) => `<option value="${i + 1}">Week ${i + 1}</option>`).join('');
+          ws.value = String(currentWeek);
+        }
+        if (we && !we.options.length) {
+          we.innerHTML = Array.from({ length: 52 }, (_, i) => `<option value="${i + 1}">Week ${i + 1}</option>`).join('');
+          we.value = String(currentWeek);
+        }
+        if (my && !my.options.length) {
+          my.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+          my.value = String(nowYear);
+        }
+        if (ms && !ms.options.length) {
+          ms.innerHTML = MONTH_NAMES_ID.map((name, idx) => `<option value="${idx + 1}">${name}</option>`).join('');
+          ms.value = String(currentMonth);
+        }
+        if (me && !me.options.length) {
+          me.innerHTML = MONTH_NAMES_ID.map((name, idx) => `<option value="${idx + 1}">${name}</option>`).join('');
+          me.value = String(currentMonth);
+        }
+      });
+    }
+
+    function initPeriodFilterDefaults() {
+      const today = getTodayISO();
+      populatePeriodYearAndWeekControls();
+      ['dash', 'riwayat', 'report'].forEach(prefix => {
+        const ds = document.getElementById(`${prefix}DateStart`);
+        const de = document.getElementById(`${prefix}DateEnd`);
+        if (ds && !ds.value) ds.value = today;
+        if (de && !de.value) de.value = today;
+        syncFormattedDateLabel(`${prefix}DateStart`, `${prefix}DateStartFmt`);
+        syncFormattedDateLabel(`${prefix}DateEnd`, `${prefix}DateEndFmt`);
+        const mode = document.getElementById(`${prefix}PeriodMode`)?.value || 'DAILY';
+        document.getElementById(`${prefix}DailyBox`)?.classList.toggle('hidden', mode !== 'DAILY');
+        document.getElementById(`${prefix}WeeklyBox`)?.classList.toggle('hidden', mode !== 'WEEKLY');
+        document.getElementById(`${prefix}MonthlyBox`)?.classList.toggle('hidden', mode !== 'MONTHLY');
+      });
+      const rTgl = document.getElementById('riwayatTanggalFilter');
+      if (rTgl && !rTgl.value) rTgl.value = today;
+      syncFormattedDateLabel('riwayatTanggalFilter', 'riwayatTglFmt');
+    }
+
+    function handlePeriodModeChange(prefix) {
+      populatePeriodYearAndWeekControls();
+      syncFormattedDateLabel(`${prefix}DateStart`, `${prefix}DateStartFmt`);
+      syncFormattedDateLabel(`${prefix}DateEnd`, `${prefix}DateEndFmt`);
+      const mode = document.getElementById(`${prefix}PeriodMode`)?.value || 'DAILY';
+      document.getElementById(`${prefix}DailyBox`)?.classList.toggle('hidden', mode !== 'DAILY');
+      document.getElementById(`${prefix}WeeklyBox`)?.classList.toggle('hidden', mode !== 'WEEKLY');
+      document.getElementById(`${prefix}MonthlyBox`)?.classList.toggle('hidden', mode !== 'MONTHLY');
+
+      if (prefix === 'dash') renderDashboard();
+      else if (prefix === 'riwayat') renderRiwayatThumbnails();
+      else if (prefix === 'report') renderReportView();
+    }
+
+    function syncRiwayatDateToDaily() {
+      const tgl = document.getElementById('riwayatTanggalFilter')?.value || getTodayISO();
+      syncFormattedDateLabel('riwayatTanggalFilter', 'riwayatTglFmt');
+      const modeSel = document.getElementById('riwayatPeriodMode');
+      if (modeSel) modeSel.value = 'DAILY';
+      handlePeriodModeChange('riwayat');
+      const ds = document.getElementById('riwayatDateStart');
+      const de = document.getElementById('riwayatDateEnd');
+      if (ds) ds.value = tgl;
+      if (de) de.value = tgl;
+      syncFormattedDateLabel('riwayatDateStart', 'riwayatDateStartFmt');
+      syncFormattedDateLabel('riwayatDateEnd', 'riwayatDateEndFmt');
+      renderRiwayatThumbnails();
+    }
+
+    function getActivePeriodWindow(prefix) {
+      const mode = document.getElementById(`${prefix}PeriodMode`)?.value || 'DAILY';
+      const today = getTodayISO();
+
+      if (mode === 'DAILY') {
+        const rawStart = document.getElementById(`${prefix}DateStart`)?.value || today;
+        const rawEnd = document.getElementById(`${prefix}DateEnd`)?.value || rawStart;
+        const [start, end] = rawStart <= rawEnd ? [rawStart, rawEnd] : [rawEnd, rawStart];
+        const sDt = parseIsoDateUTC(start);
+        const eDt = parseIsoDateUTC(end);
+        const spanDays = Math.max(1, Math.round((eDt.getTime() - sDt.getTime()) / 86400000) + 1);
+        const prevEnd = addDaysIso(start, -1);
+        const prevStart = addDaysIso(prevEnd, -(spanDays - 1));
+        return {
+          mode: 'DAILY',
+          label: `${formatDdMmmYyyy(start)} s/d ${formatDdMmmYyyy(end)}`,
+          prevLabel: `${formatDdMmmYyyy(prevStart)} s/d ${formatDdMmmYyyy(prevEnd)}`,
+          start,
+          end,
+          prevStart,
+          prevEnd
+        };
+      }
+
+      if (mode === 'WEEKLY') {
+        const y = Number(document.getElementById(`${prefix}WeekYear`)?.value || today.slice(0, 4));
+        const rawW1 = Number(document.getElementById(`${prefix}WeekStart`)?.value || 1);
+        const rawW2 = Number(document.getElementById(`${prefix}WeekEnd`)?.value || rawW1);
+        const [w1, w2] = rawW1 <= rawW2 ? [rawW1, rawW2] : [rawW2, rawW1];
+        const spanWeeks = w2 - w1 + 1;
+        const startRng = getWeek1To52Range(y, w1);
+        const endRng = getWeek1To52Range(y, w2);
+
+        let prevStart;
+        let prevEnd;
+        let prevLabel;
+        if (w1 > spanWeeks) {
+          const pw1 = w1 - spanWeeks;
+          const pw2 = w1 - 1;
+          prevStart = getWeek1To52Range(y, pw1).start;
+          prevEnd = getWeek1To52Range(y, pw2).end;
+          prevLabel = pw1 === pw2 ? `Week ${pw1} (${y})` : `Week ${pw1} - Week ${pw2} (${y})`;
+        } else {
+          prevEnd = addDaysIso(startRng.start, -1);
+          prevStart = addDaysIso(prevEnd, -(spanWeeks * 7 - 1));
+          prevLabel = `${formatDdMmmYyyy(prevStart)} s/d ${formatDdMmmYyyy(prevEnd)}`;
+        }
+
+        return {
+          mode: 'WEEKLY',
+          label: w1 === w2 ? `Week ${w1} (${y})` : `Week ${w1} - Week ${w2} (${y})`,
+          prevLabel,
+          start: startRng.start,
+          end: endRng.end,
+          prevStart,
+          prevEnd
+        };
+      }
+
+      const y = Number(document.getElementById(`${prefix}MonthYear`)?.value || today.slice(0, 4));
+      const rawM1 = Number(document.getElementById(`${prefix}MonthStart`)?.value || 1);
+      const rawM2 = Number(document.getElementById(`${prefix}MonthEnd`)?.value || rawM1);
+      const [m1, m2] = rawM1 <= rawM2 ? [rawM1, rawM2] : [rawM2, rawM1];
+      const curSpan = getWeeklyBasisMonthRangeSpan(y, m1, m2);
+      const spanMonths = curSpan.spanMonths;
+
+      let prevStart;
+      let prevEnd;
+      let prevLabel;
+      if (m1 > spanMonths) {
+        const pm1 = m1 - spanMonths;
+        const pm2 = m1 - 1;
+        const prevSpan = getWeeklyBasisMonthRangeSpan(y, pm1, pm2);
+        prevStart = prevSpan.start;
+        prevEnd = prevSpan.end;
+        prevLabel = pm1 === pm2
+          ? `${MONTH_NAMES_ID[pm1 - 1]} ${y}`
+          : `${MONTH_NAMES_ID[pm1 - 1]} - ${MONTH_NAMES_ID[pm2 - 1]} ${y}`;
+      } else {
+        const totalDays = Math.max(7, Math.round((parseIsoDateUTC(curSpan.end).getTime() - parseIsoDateUTC(curSpan.start).getTime()) / 86400000) + 1);
+        prevEnd = addDaysIso(curSpan.start, -1);
+        prevStart = addDaysIso(prevEnd, -(totalDays - 1));
+        prevLabel = `${formatDdMmmYyyy(prevStart)} s/d ${formatDdMmmYyyy(prevEnd)}`;
+      }
+
+      return {
+        mode: 'MONTHLY',
+        label: m1 === m2 ? `${MONTH_NAMES_ID[m1 - 1]} ${y}` : `${MONTH_NAMES_ID[m1 - 1]} - ${MONTH_NAMES_ID[m2 - 1]} ${y}`,
+        prevLabel,
+        start: curSpan.start,
+        end: curSpan.end,
+        prevStart,
+        prevEnd
+      };
+    }
+
+    function isDateInRange(dateStr, startStr, endStr) {
+      if (!startStr || !endStr) return true;
+      const tgl = String(dateStr || '').slice(0, 10);
+      if (!tgl) return false;
+      return tgl >= startStr && tgl <= endStr;
+    }
+
+    function matchesPeriodFilter(dateStr, prefix) {
+      const win = getActivePeriodWindow(prefix);
+      if (win.mode === 'ALL' || !win.start || !win.end) return true;
+      return isDateInRange(dateStr, win.start, win.end);
+    }
+
+    function computePeriodMetrics(recordList) {
+      const totalLog = recordList.length;
+      const totalSilang = recordList.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+      const avgScore = totalLog
+        ? recordList.reduce((s, r) => s + ((Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0)) / 3), 0) / totalLog
+        : 0;
+      const consistencyRate = totalLog
+        ? (recordList.filter(r => Number(r.jumlahSilang || 0) === 0).length / totalLog) * 100
+        : 0;
+      return { totalLog, totalSilang, avgScore, consistencyRate };
+    }
+
+    function formatDeltaBadge(currentVal, prevVal, lowerIsBetter = false) {
+      const diff = Number((currentVal - prevVal).toFixed(1));
+      const pct = prevVal !== 0 ? ((diff / Math.abs(prevVal)) * 100).toFixed(1) : (currentVal !== 0 ? '100.0' : '0.0');
+      if (Math.abs(diff) < 0.05) {
+        return `<span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800 text-[10px] font-extrabold">0.0 (0%)</span>`;
+      }
+      const improved = lowerIsBetter ? diff < 0 : diff > 0;
+      const tone = improved ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900';
+      const sign = diff > 0 ? '+' : '';
+      return `<span class="px-2 py-0.5 rounded-full ${tone} text-[10px] font-extrabold">${sign}${diff} (${sign}${pct}%)</span>`;
+    }
+
+    function renderPeriodComparisonHtml(prefix, baseRecords) {
+      const win = getActivePeriodWindow(prefix);
+      if (win.mode === 'ALL' || !win.start || !win.end) {
+        return `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold">Progress Periode:</span><span class="opacity-75">Menampilkan <strong>Semua Periode</strong>. Pilih Harian, Mingguan (Week 1–52), atau Bulanan (Jan–Des · Weekly Basis) untuk membandingkan dengan periode sebelumnya.</span></div>`;
+      }
+      const curRows = baseRecords.filter(r => isDateInRange(r.tanggal, win.start, win.end));
+      const prevRows = baseRecords.filter(r => isDateInRange(r.tanggal, win.prevStart, win.prevEnd));
+      const curM = computePeriodMetrics(curRows);
+      const prevM = computePeriodMetrics(prevRows);
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-1">
+          <span class="font-extrabold text-[11px]">Progress vs Periode Sebelumnya</span>
+          <span class="text-[10px] opacity-75">Aktif: <strong>${escapeHTML(win.label)}</strong> · Lalu: <strong>${escapeHTML(win.prevLabel)}</strong></span>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-1 text-[11px]">
+          <div class="theme-card border rounded-xl p-2 space-y-0.5">
+            <div class="text-[10px] opacity-70 font-bold">Jumlah Verifikasi</div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black">${curM.totalLog} <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.totalLog})</span></span>
+              ${formatDeltaBadge(curM.totalLog, prevM.totalLog, false)}
+            </div>
+          </div>
+          <div class="theme-card border rounded-xl p-2 space-y-0.5">
+            <div class="text-[10px] opacity-70 font-bold">Total Silang (✕)</div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black text-rose-600">${curM.totalSilang} <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.totalSilang})</span></span>
+              ${formatDeltaBadge(curM.totalSilang, prevM.totalSilang, true)}
+            </div>
+          </div>
+          <div class="theme-card border rounded-xl p-2 space-y-0.5">
+            <div class="text-[10px] opacity-70 font-bold">Rata Skor V/D/B</div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black">${curM.avgScore.toFixed(1)} <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.avgScore.toFixed(1)})</span></span>
+              ${formatDeltaBadge(curM.avgScore, prevM.avgScore, false)}
+            </div>
+          </div>
+          <div class="theme-card border rounded-xl p-2 space-y-0.5">
+            <div class="text-[10px] opacity-70 font-bold">Konsistensi (%)</div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black text-emerald-600">${curM.consistencyRate.toFixed(1)}% <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.consistencyRate.toFixed(1)}%)</span></span>
+              ${formatDeltaBadge(curM.consistencyRate, prevM.consistencyRate, false)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     function initPwaInstallSupport() {
       try {
@@ -1265,34 +1826,6 @@
       showToast('Gunakan menu browser: Android (⋮ → Install app) atau iPhone Safari (Share → Add to Home Screen).', 'info');
     }
 
-    function getTodayISO() {
-      const now = new Date();
-      const tzOffset = now.getTimezoneOffset() * 60000;
-      return new Date(now.getTime() - tzOffset).toISOString().slice(0, 10);
-    }
-
-    function escapeHTML(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      if (!container) return;
-      const tone = type === 'error'
-        ? 'bg-rose-700 text-white'
-        : (type === 'success' ? 'bg-emerald-700 text-white' : 'bg-slate-900 text-white');
-      const el = document.createElement('div');
-      el.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold ${tone}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-
     function applyTheme(themeKey) {
       const chosen = themeKey === 'dark' ? 'dark' : 'light';
       state.settings.theme = chosen;
@@ -1340,6 +1873,10 @@
     }
 
     function parseCoverageBloks(rawCoverage, fallbackBlok) {
+      if (Array.isArray(rawCoverage)) {
+        const validArr = rawCoverage.map(t => String(t || '').trim().toUpperCase()).filter(t => ALL_BLOKS.includes(t));
+        if (validArr.length) return [...new Set(validArr)];
+      }
       const text = String(rawCoverage || fallbackBlok || '').trim();
       if (!text) return ['A01'];
       if (text.toUpperCase() === 'ALL') return [...ALL_BLOKS];
@@ -1395,6 +1932,7 @@
       };
 
       const today = getTodayISO();
+      const prevDay = addDaysIso(today, -1);
       return [
         makeRec('VKP-SIM-01', today, '07:45', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 9, 9, [], 'Sudah Cek Ulang'),
         makeRec('VKP-SIM-02', today, '08:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 4, 8, ['Setting'], 'Perlu Cek Ulang'),
@@ -1404,7 +1942,9 @@
         makeRec('VKP-SIM-06', today, '11:10', 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 6, 7, ['Lorot dan Setting', 'Tarikan stang'], 'Belum Cek Ulang'),
         makeRec('VKP-SIM-07', today, '08:05', 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 9, 9, 9, [], 'Sudah Cek Ulang'),
         makeRec('VKP-SIM-08', today, '10:00', 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 7, 7, ['Cek timbangan', 'Setting'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-09', today, '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 9, 9, [], 'Sudah Cek Ulang')
+        makeRec('VKP-SIM-09', today, '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 9, 9, [], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-10', prevDay, '08:30', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 8, 7, 8, ['Setting'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-11', prevDay, '09:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 7, 5, 7, ['Setting', 'Cek timbangan'], 'Perlu Cek Ulang')
       ];
     }
 
@@ -1552,9 +2092,13 @@
       return parseCoverageBloks(pic.coverageBlok, pic.blok);
     }
 
-    function getFilteredRecordsByCoverage() {
+    function getFilteredRecordsByCoverage(periodPrefix = null) {
       const allowed = new Set(getActiveCoverageBlocks());
-      return state.records.filter(r => allowed.has(r.blok));
+      return state.records.filter(r => {
+        if (!allowed.has(r.blok)) return false;
+        if (periodPrefix && !matchesPeriodFilter(r.tanggal, periodPrefix)) return false;
+        return true;
+      });
     }
 
     function toggleSidebar(force) {
@@ -1625,7 +2169,6 @@
 
     function updateHeaderAndBanner() {
       const pic = getActivePic();
-      const allowedBloks = getActiveCoverageBlocks();
       const formattedPic = formatPicDisplayName(pic);
 
       document.getElementById('headerRoleSelect').value = state.role;
@@ -1650,7 +2193,8 @@
     }
 
     function renderDashboard() {
-      const recs = getFilteredRecordsByCoverage();
+      const allCoverageRecs = getFilteredRecordsByCoverage(null);
+      const recs = getFilteredRecordsByCoverage('dash');
       const allowedBloks = getActiveCoverageBlocks();
       const totalLog = recs.length;
       const totalSilang = recs.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
@@ -1658,6 +2202,11 @@
       const avgScore = totalLog
         ? (recs.reduce((s, r) => s + ((Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0)) / 3), 0) / totalLog).toFixed(1)
         : '0.0';
+
+      const progCard = document.getElementById('dashPeriodProgressCard');
+      if (progCard) {
+        progCard.innerHTML = renderPeriodComparisonHtml('dash', allCoverageRecs);
+      }
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="theme-card border rounded-2xl p-4">
@@ -1751,7 +2300,7 @@
       const grid = document.getElementById('recommendationGrid');
       if (!grid) return;
 
-      const recs = recsInput || getFilteredRecordsByCoverage();
+      const recs = recsInput || getFilteredRecordsByCoverage('dash');
       const allowedBloks = allowedBloksInput || getActiveCoverageBlocks();
       const basis = document.getElementById('recBasisSelect')?.value || 'SCORE';
       const concernFilter = document.getElementById('recConcernSelect')?.value || 'ALL';
@@ -1824,7 +2373,7 @@
       chartInstances['trend'] = new Chart(ctxTrend, {
         type: 'line',
         data: {
-          labels: dates.length ? dates : [getTodayISO()],
+          labels: dates.length ? dates.map(formatDdMmmYyyy) : [formatDdMmmYyyy(getTodayISO())],
           datasets: [{
             label: 'Jumlah Silang',
             data: dates.length ? dates.map(d => byDate.get(d)) : [0],
@@ -1949,8 +2498,14 @@
       const grid = document.getElementById('riwayatThumbnailGrid');
       if (!grid) return;
 
+      const progBanner = document.getElementById('riwayatPeriodProgressBanner');
+      if (progBanner) {
+        progBanner.innerHTML = renderPeriodComparisonHtml('riwayat', getFilteredRecordsByCoverage(null));
+      }
+
       const tglInput = document.getElementById('riwayatTanggalFilter');
       if (tglInput && !tglInput.value) tglInput.value = getTodayISO();
+      syncFormattedDateLabel('riwayatTanggalFilter', 'riwayatTglFmt');
       const tgl = tglInput?.value || getTodayISO();
 
       const allowedBloks = getActiveCoverageBlocks();
@@ -1984,10 +2539,10 @@
       const cards = Array.from(nbkMap.values())
         .filter(entry => !searchQ || entry.nbk.toLowerCase().includes(searchQ) || entry.blok.toLowerCase().includes(searchQ))
         .map(entry => {
-          const sameDay = entry.records
-            .filter(r => r.tanggal === tgl)
-            .sort((a, b) => Number(b.batch || 0) - Number(a.batch || 0) || String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
-          const latestRec = sameDay[0] || null;
+          const periodRows = entry.records
+            .filter(r => matchesPeriodFilter(r.tanggal, 'riwayat'))
+            .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')) || Number(b.batch || 0) - Number(a.batch || 0) || String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
+          const latestRec = periodRows[0] || null;
           const theme = getRiwayatThumbnailTheme(latestRec);
 
           const isAlreadyRechecked = Boolean(latestRec && latestRec.statusCekUlang === 'Sudah Cek Ulang');
@@ -2011,14 +2566,15 @@
         .sort((a, b) => a.blok.localeCompare(b.blok) || Number(a.nbk) - Number(b.nbk));
 
       if (cards.length === 0) {
-        grid.innerHTML = `<div class="col-span-full theme-card border rounded-2xl p-8 text-center text-xs opacity-70">Tidak ada thumbnail NBK pada filter tanggal/blok ini.</div>`;
+        grid.innerHTML = `<div class="col-span-full theme-card border rounded-2xl p-8 text-center text-xs opacity-70">Tidak ada thumbnail NBK pada filter periode/blok ini.</div>`;
         return;
       }
 
       grid.innerHTML = cards.map(item => {
         const rec = item.latestRec;
+        const recTgl = rec?.tanggal || tgl;
         const batchNum = rec ? Number(rec.batch || 1) : 1;
-        const openCall = `openRecheckFromThumbnail('${escapeHTML(item.blok)}','${escapeHTML(item.nbk)}','${escapeHTML(tgl)}',${batchNum},'${rec ? escapeHTML(rec.id) : ''}')`;
+        const openCall = `openRecheckFromThumbnail('${escapeHTML(item.blok)}','${escapeHTML(item.nbk)}','${escapeHTML(recTgl)}',${batchNum},'${rec ? escapeHTML(rec.id) : ''}')`;
 
         let actionBtnHtml = '';
         if (item.needsRecheckAction) {
@@ -2042,7 +2598,7 @@
             </div>
 
             <div class="text-[11px] font-bold">
-              ${rec ? `Batch ${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}` : 'Belum diperiksa'}
+              ${rec ? `${escapeHTML(formatDdMmmYyyy(rec.tanggal))} · Batch ${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}` : 'Belum diperiksa'}
             </div>
 
             ${actionBtnHtml}
@@ -2158,14 +2714,19 @@
       }
 
       const nbkFilter = document.getElementById('reportNbkSelect').value;
-      const dateFilter = document.getElementById('reportDateFilter').value;
 
-      const rows = state.records.filter(r => {
+      const baseScopeRows = state.records.filter(r => {
         if (!scopedBloks.includes(r.blok)) return false;
         if (nbkFilter !== 'ALL' && String(r.nbk) !== String(nbkFilter)) return false;
-        if (dateFilter && r.tanggal !== dateFilter) return false;
         return true;
       });
+
+      const progCard = document.getElementById('reportPeriodProgressCard');
+      if (progCard) {
+        progCard.innerHTML = renderPeriodComparisonHtml('report', baseScopeRows);
+      }
+
+      const rows = baseScopeRows.filter(r => matchesPeriodFilter(r.tanggal, 'report'));
 
       const uniqueWilayah = new Set(scopedBloks.map(b => getWilayahByBlok(b)));
       const uniqueNbks = new Set(rows.map(r => String(r.nbk)).filter(Boolean));
@@ -2193,7 +2754,7 @@
       document.getElementById('reportTableBody').innerHTML = rows.length
         ? rows.map(r => `
             <tr class="hover:opacity-90">
-              <td class="py-2 px-3 font-mono">${escapeHTML(r.tanggal)}</td>
+              <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
               <td class="py-2 px-3">Wil ${escapeHTML(String(r.wilayah || getWilayahByBlok(r.blok)))}</td>
               <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
               <td class="py-2 px-3"><button type="button" onclick="showNbkProfile('${escapeHTML(String(r.nbk))}')" class="font-extrabold text-indigo-600 underline">NBK ${escapeHTML(String(r.nbk))}</button></td>
@@ -2239,12 +2800,12 @@
             <h3 class="text-sm font-black">Profil Riwayat NBK ${escapeHTML(String(nbk))}</h3>
             <p class="text-[11px] opacity-70">Total ${history.length} pemeriksaan · Total Silang: ${totalSilang}</p>
           </div>
-          <button onclick="document.getElementById('nbkProfileCard').classList.add('hidden')" class="text-xs font-bold opacity-75">Tutup ✕</button>
+          <button type="button" onclick="document.getElementById('nbkProfileCard').classList.add('hidden')" class="text-xs font-bold opacity-75">Tutup ✕</button>
         </div>
         <div class="space-y-1.5 text-xs">
           ${history.map(h => `
             <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border">
-              <span><strong>${escapeHTML(h.tanggal)}</strong> · Blok ${escapeHTML(h.blok)} · Batch ${escapeHTML(String(h.batch))}</span>
+              <span><strong>${escapeHTML(formatDdMmmYyyy(h.tanggal))}</strong> · Blok ${escapeHTML(h.blok)} · Batch ${escapeHTML(String(h.batch))}</span>
               <span class="font-mono">V:${h.skorVisual} D:${h.skorDimensi} B:${h.skorBerat} · Silang: <strong>${h.jumlahSilang}</strong></span>
               <span class="font-bold">${escapeHTML(h.statusCekUlang || 'Belum Cek Ulang')}</span>
             </div>
@@ -2299,7 +2860,7 @@
         const prev = options.previousRecord;
         document.getElementById('recheckPreviousInfo').innerHTML = prev
           ? `
-            <div><span class="opacity-70">Data Sebelumnya:</span> <strong>${escapeHTML(prev.tanggal)} · Batch ${escapeHTML(String(prev.batch))} · NBK ${escapeHTML(String(prev.nbk))}</strong></div>
+            <div><span class="opacity-70">Data Sebelumnya:</span> <strong>${escapeHTML(formatDdMmmYyyy(prev.tanggal))} · Batch ${escapeHTML(String(prev.batch))} · NBK ${escapeHTML(String(prev.nbk))}</strong></div>
             <div><span class="opacity-70">Status Lama:</span> <strong>${escapeHTML(prev.statusKonsistensi)}</strong> (${escapeHTML(String(prev.jumlahSilang))} silang)</div>
             <div><span class="opacity-70">V / D / B:</span> <span class="font-mono font-bold">${prev.skorVisual}/${prev.skorDimensi}/${prev.skorBerat}</span></div>
             <div><span class="opacity-70">Item Menyimpang:</span> <span class="text-rose-600 font-semibold">${escapeHTML(prev.itemMenyimpang || '-')}</span></div>
@@ -2390,16 +2951,16 @@
     function renderEntryChecklist(batchNum) {
       const cfg = BATCH_CONFIG[batchNum] || BATCH_CONFIG[1] || { items: [], hasKebersihan: false };
       entryChecks = {};
-      cfg.items.forEach(it => { entryChecks[it.id] = true; });
+      cfg.items.forEach(it => { entryChecks[it.id] = false; });
       if (cfg.hasKebersihan) {
-        KEBERSIHAN_ITEMS.forEach(sub => { entryChecks[sub.id] = true; });
+        KEBERSIHAN_ITEMS.forEach(sub => { entryChecks[sub.id] = false; });
       }
 
       const itemsHtml = cfg.items.map(it => `
         <div class="flex items-center justify-between py-1.5 border-b border-slate-200/60 last:border-0 text-xs">
           <span class="font-semibold">${escapeHTML(it.label)}</span>
           <div class="flex gap-1.5">
-            <button type="button" id="chk-ok-${it.id}" onclick="setChecklistVal('${it.id}', true)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">✓</button>
+            <button type="button" id="chk-ok-${it.id}" onclick="setChecklistVal('${it.id}', true)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✓</button>
             <button type="button" id="chk-no-${it.id}" onclick="setChecklistVal('${it.id}', false)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✕</button>
           </div>
         </div>
@@ -2412,7 +2973,7 @@
               <div class="flex items-center justify-between py-1 text-xs">
                 <span class="font-semibold">${escapeHTML(sub.label)}</span>
                 <div class="flex gap-1.5">
-                  <button type="button" id="chk-ok-${sub.id}" onclick="setChecklistVal('${sub.id}', true)" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">✓</button>
+                  <button type="button" id="chk-ok-${sub.id}" onclick="setChecklistVal('${sub.id}', true)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✓</button>
                   <button type="button" id="chk-no-${sub.id}" onclick="setChecklistVal('${sub.id}', false)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✕</button>
                 </div>
               </div>
@@ -2445,16 +3006,16 @@
       if (!box) return;
 
       if (!nbk) {
-        box.textContent = `Tanggal ${tgl} · Blok ${blok} — Masukkan nomor NBK.`;
+        box.textContent = `Tanggal ${formatDdMmmYyyy(tgl)} · Blok ${blok} — Masukkan nomor NBK.`;
         return;
       }
       const existingBatch = state.records.find(
         r => r.tanggal === tgl && r.blok === blok && String(r.nbk).trim() === nbk && Number(r.batch) === Number(currentEntryBatch)
       );
       if (existingBatch) {
-        box.innerHTML = `<span class="text-amber-600 font-bold">Catatan:</span> Data <strong>${tgl} · Batch ${currentEntryBatch} · NBK ${nbk}</strong> sudah tercatat. Buka dari menu <strong>Riwayat</strong> untuk melakukan <strong>Cek Ulang</strong> dan menggantikan data.`;
+        box.innerHTML = `<span class="text-amber-600 font-bold">Catatan:</span> Data <strong>${escapeHTML(formatDdMmmYyyy(tgl))} · Batch ${currentEntryBatch} · NBK ${escapeHTML(nbk)}</strong> sudah tercatat. Buka dari menu <strong>Riwayat</strong> untuk melakukan <strong>Cek Ulang</strong> dan menggantikan data.`;
       } else {
-        box.textContent = `Siap mencatat verifikasi baru untuk ${tgl} · Blok ${blok} · NBK ${nbk} · Batch ${currentEntryBatch}.`;
+        box.textContent = `Siap mencatat verifikasi baru untuk ${formatDdMmmYyyy(tgl)} · Blok ${blok} · NBK ${nbk} · Batch ${currentEntryBatch}.`;
       }
     }
 
@@ -2483,7 +3044,7 @@
       );
 
       if (!isRecheckMode && matchingIndex !== -1) {
-        showToast(`Data ${tanggal} · Batch ${bNum} · NBK ${nbk} sudah ada. Gunakan menu Riwayat untuk Cek Ulang.`, 'error');
+        showToast(`Data ${formatDdMmmYyyy(tanggal)} · Batch ${bNum} · NBK ${nbk} sudah ada. Gunakan menu Riwayat untuk Cek Ulang.`, 'error');
         return;
       }
 
@@ -2547,7 +3108,7 @@
       refreshAllViews();
       showToast(
         matchingIndex !== -1
-          ? `Data ${tanggal} · Batch ${bNum} · NBK ${nbk} digantikan dengan hasil Cek Ulang.`
+          ? `Data ${formatDdMmmYyyy(tanggal)} · Batch ${bNum} · NBK ${nbk} digantikan dengan hasil Cek Ulang.`
           : `Verifikasi ${blok} · NBK ${nbk} · Batch ${bNum} berhasil disimpan.`,
         'success'
       );
@@ -2846,8 +3407,8 @@
             <td class="py-2 px-3">${escapeHTML(emp.wilayah)}</td>
             <td class="py-2 px-3 font-mono font-bold">${escapeHTML(covList.join(', '))}</td>
             <td class="py-2 px-3 text-right space-x-1">
-              <button onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg border font-bold">Edit</button>
-              <button onclick="deleteEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Hapus</button>
+              <button type="button" onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg border font-bold">Edit</button>
+              <button type="button" onclick="deleteEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Hapus</button>
             </td>
           </tr>
         `;
@@ -2889,7 +3450,7 @@
       const blokVal = document.getElementById('kelolaLogBlokFilter')?.value || 'ALL';
       const searchVal = (document.getElementById('kelolaLogSearchInput')?.value || '').trim().toLowerCase();
 
-      return getFilteredRecordsByCoverage().filter(r => {
+      return getFilteredRecordsByCoverage(null).filter(r => {
         if (dateVal && r.tanggal !== dateVal) return false;
         if (blokVal !== 'ALL' && r.blok !== blokVal) return false;
         if (searchVal) {
@@ -2915,7 +3476,7 @@
             return `
               <tr class="hover:opacity-95">
                 <td class="py-2 px-3"><input type="checkbox" ${checked} onchange="toggleKelolaRecordSelection('${escapeHTML(r.id)}', this.checked)" class="rounded cursor-pointer" /></td>
-                <td class="py-2 px-3 font-mono">${escapeHTML(r.tanggal)}</td>
+                <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
                 <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
                 <td class="py-2 px-3 font-bold">NBK ${escapeHTML(String(r.nbk))}</td>
                 <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
@@ -2963,7 +3524,7 @@
       const rec = state.records.find(r => r.id === id);
       if (!rec) return;
       document.getElementById('kelolaEditTargetIds').value = id;
-      document.getElementById('kelolaEditPanelTitle').textContent = `Edit Data: ${rec.tanggal} · Blok ${rec.blok} · NBK ${rec.nbk} · Batch ${rec.batch}`;
+      document.getElementById('kelolaEditPanelTitle').textContent = `Edit Data: ${formatDdMmmYyyy(rec.tanggal)} · Blok ${rec.blok} · NBK ${rec.nbk} · Batch ${rec.batch}`;
       document.getElementById('kelolaEditVisual').value = rec.skorVisual ?? '';
       document.getElementById('kelolaEditDimensi').value = rec.skorDimensi ?? '';
       document.getElementById('kelolaEditBerat').value = rec.skorBerat ?? '';
@@ -3151,7 +3712,7 @@
 
     function exportReportCSV() {
       const allowedBloks = getActiveCoverageBlocks();
-      const rows = state.records.filter(r => allowedBloks.includes(r.blok));
+      const rows = state.records.filter(r => allowedBloks.includes(r.blok) && matchesPeriodFilter(r.tanggal, 'report'));
       if (!rows.length) {
         showToast('Tidak ada data untuk diexport.', 'info');
         return;
@@ -3160,7 +3721,7 @@
       const csvLines = [
         headers.join(','),
         ...rows.map(r => [
-          r.tanggal,
+          formatDdMmmYyyy(r.tanggal),
           r.wilayah || getWilayahByBlok(r.blok),
           r.blok,
           r.nbk,
@@ -3178,7 +3739,7 @@
       const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `Laporan_Verifikasi_${getTodayISO()}.csv`;
+      a.download = `Laporan_Verifikasi_${formatDdMmmYyyy(getTodayISO())}.csv`;
       a.click();
     }
 
@@ -3381,7 +3942,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initPwaInstallSupport();
       loadInitialState();
-      document.getElementById('reportDateFilter').value = getTodayISO();
+      initPeriodFilterDefaults();
       handleReportScopeChange();
       refreshAllViews();
       pullFromSheets(false);
