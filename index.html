@@ -26,71 +26,45 @@
 
   <style>
     :root {
-      --bg-app: #f1f5f9;
+      --bg-app: #ffffff;
       --bg-surface: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-header: #0f172a;
-      --bg-header-chip: #1e293b;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border-soft: #e2e8f0;
-      --accent-primary: #0f172a;
-      --accent-primary-hover: #1e293b;
+      --bg-subtle: #faf7ff;
+      --bg-header: #ffffff;
+      --bg-header-chip: #f5efff;
+      --text-main: #1e1035;
+      --text-muted: #5b21b6;
+      --border-soft: #e9d5ff;
+      --grad-start: #2e1065;
+      --grad-mid: #7c3aed;
+      --grad-end: #a855f7;
+      --accent-gradient: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 55%, var(--grad-end) 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #240b52 0%, #6d28d9 55%, #9333ea 100%);
+      --accent-primary: #7c3aed;
       --accent-text: #ffffff;
-      --accent-soft-bg: #f1f5f9;
-      --accent-soft-text: #0f172a;
-      --ring-accent: #334155;
+      --accent-soft-bg: #f3e8ff;
+      --accent-soft-text: #5b21b6;
+      --ring-accent: #8b5cf6;
     }
 
-    body[data-theme="emerald"] {
-      --bg-app: #f0fdf4;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f7fee7;
-      --bg-header: #064e3b;
-      --bg-header-chip: #065f46;
-      --text-main: #052e16;
-      --text-muted: #4d7c0f;
-      --border-soft: #bbf7d0;
-      --accent-primary: #047857;
-      --accent-primary-hover: #065f46;
+    body[data-theme="dark"] {
+      --bg-app: #0d0718;
+      --bg-surface: #160d29;
+      --bg-subtle: #1f1339;
+      --bg-header: #120922;
+      --bg-header-chip: #251645;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --border-soft: #321e5e;
+      --grad-start: #3b0764;
+      --grad-mid: #7e22ce;
+      --grad-end: #c084fc;
+      --accent-gradient: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 55%, var(--grad-end) 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #2e0550 0%, #6b21a8 55%, #a855f7 100%);
+      --accent-primary: #a855f7;
       --accent-text: #ffffff;
-      --accent-soft-bg: #dcfce7;
-      --accent-soft-text: #065f46;
-      --ring-accent: #10b981;
-    }
-
-    body[data-theme="indigo"] {
-      --bg-app: #eef2ff;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f8faff;
-      --bg-header: #1e1b4b;
-      --bg-header-chip: #312e81;
-      --text-main: #1e1b4b;
-      --text-muted: #4f46e5;
-      --border-soft: #c7d2fe;
-      --accent-primary: #4338ca;
-      --accent-primary-hover: #3730a3;
-      --accent-text: #ffffff;
-      --accent-soft-bg: #e0e7ff;
-      --accent-soft-text: #3730a3;
-      --ring-accent: #6366f1;
-    }
-
-    body[data-theme="midnight"] {
-      --bg-app: #090d16;
-      --bg-surface: #111827;
-      --bg-subtle: #1e293b;
-      --bg-header: #030712;
-      --bg-header-chip: #1e293b;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-soft: #1f2937;
-      --accent-primary: #38bdf8;
-      --accent-primary-hover: #0ea5e9;
-      --accent-text: #030712;
-      --accent-soft-bg: #1e293b;
-      --accent-soft-text: #7dd3fc;
-      --ring-accent: #38bdf8;
+      --accent-soft-bg: #251645;
+      --accent-soft-text: #e9d5ff;
+      --ring-accent: #c084fc;
     }
 
     body {
@@ -102,11 +76,21 @@
     .theme-header {
       background-color: var(--bg-header);
       border-color: var(--border-soft);
+      color: var(--text-main);
     }
 
     .theme-chip {
       background-color: var(--bg-header-chip);
-      border-color: rgba(255, 255, 255, 0.14);
+      border-color: var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .theme-chip select {
+      color: var(--text-main) !important;
+    }
+
+    .theme-chip span {
+      color: var(--text-muted) !important;
     }
 
     .theme-card {
@@ -122,64 +106,82 @@
     }
 
     .theme-btn-primary {
-      background-color: var(--accent-primary);
+      background-image: var(--accent-gradient);
       color: var(--accent-text);
+      border: 0;
     }
 
     .theme-btn-primary:hover {
-      background-color: var(--accent-primary-hover);
+      background-image: var(--accent-gradient-hover);
     }
 
     .theme-nav-active {
-      background-color: var(--accent-primary);
+      background-image: var(--accent-gradient);
+      color: var(--accent-text);
+    }
+
+    .theme-nav-active span {
       color: var(--accent-text);
     }
 
     .theme-nav-idle {
-      color: var(--text-muted);
-    }
-
-    .theme-nav-idle:hover {
-      background-color: var(--bg-subtle);
       color: var(--text-main);
     }
 
-    body[data-theme="midnight"] input,
-    body[data-theme="midnight"] select,
-    body[data-theme="midnight"] textarea {
-      background-color: #1e293b;
-      color: #f8fafc;
-      border-color: #334155;
+    .theme-nav-idle span:first-child {
+      color: var(--accent-primary);
     }
 
-    body[data-theme="midnight"] .bg-white {
-      background-color: #111827 !important;
-      color: #f8fafc !important;
-      border-color: #1f2937 !important;
+    .theme-nav-idle:hover {
+      background-color: var(--accent-soft-bg);
+      color: var(--accent-soft-text);
     }
 
-    body[data-theme="midnight"] .bg-slate-50,
-    body[data-theme="midnight"] .bg-slate-50\/50,
-    body[data-theme="midnight"] .bg-slate-50\/70,
-    body[data-theme="midnight"] .bg-slate-100 {
-      background-color: #1e293b !important;
-      color: #e2e8f0 !important;
-      border-color: #334155 !important;
+    .theme-grad-badge {
+      background-image: var(--accent-gradient);
+      color: var(--accent-text);
     }
 
-    body[data-theme="midnight"] .text-slate-900,
-    body[data-theme="midnight"] .text-slate-800 {
-      color: #f8fafc !important;
+    body:not([data-theme="dark"]) svg:not([data-no-theme-tint]) {
+      color: var(--accent-primary);
     }
 
-    body[data-theme="midnight"] .text-slate-700,
-    body[data-theme="midnight"] .text-slate-600 {
-      color: #cbd5e1 !important;
+    body[data-theme="dark"] input,
+    body[data-theme="dark"] select,
+    body[data-theme="dark"] textarea {
+      background-color: #1f1339;
+      color: #f5f3ff;
+      border-color: #3f2873;
     }
 
-    body[data-theme="midnight"] .text-slate-500,
-    body[data-theme="midnight"] .text-slate-400 {
-      color: #94a3b8 !important;
+    body[data-theme="dark"] .bg-white {
+      background-color: #160d29 !important;
+      color: #f5f3ff !important;
+      border-color: #321e5e !important;
+    }
+
+    body[data-theme="dark"] .bg-slate-50,
+    body[data-theme="dark"] .bg-slate-50\/50,
+    body[data-theme="dark"] .bg-slate-50\/70,
+    body[data-theme="dark"] .bg-slate-100 {
+      background-color: #1f1339 !important;
+      color: #ede9fe !important;
+      border-color: #3f2873 !important;
+    }
+
+    body[data-theme="dark"] .text-slate-900,
+    body[data-theme="dark"] .text-slate-800 {
+      color: #f5f3ff !important;
+    }
+
+    body[data-theme="dark"] .text-slate-700,
+    body[data-theme="dark"] .text-slate-600 {
+      color: #ddd6fe !important;
+    }
+
+    body[data-theme="dark"] .text-slate-500,
+    body[data-theme="dark"] .text-slate-400 {
+      color: #c4b5fd !important;
     }
 
     @media print {
@@ -197,47 +199,45 @@
 <body data-theme="slate" class="antialiased selection:bg-sky-500 selection:text-white">
 
   <!-- TOP HEADER BAR -->
-  <header class="sticky top-0 z-30 theme-header text-white border-b shadow-sm no-print">
+  <header class="sticky top-0 z-30 theme-header border-b shadow-2xs no-print">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <button onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip hover:opacity-90 text-xs font-bold" aria-label="Buka Menu">☰</button>
+        <button onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold" aria-label="Buka Menu">☰</button>
         <div>
           <div class="flex items-center gap-2">
             <span class="text-sm sm:text-base font-extrabold tracking-tight">Verifikasi Konsistensi Proses</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Final 3</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold theme-grad-badge">Final 3</span>
           </div>
-          <p class="text-[11px] text-slate-300 hidden sm:block">Monitoring Batch, Coverage Blok Karyawan, Riwayat &amp; Cek Ulang, Master Verifikasi</p>
+          <p class="text-[11px] opacity-70 hidden sm:block">Monitoring Batch, Coverage Blok Karyawan, Riwayat &amp; Cek Ulang, Master Verifikasi</p>
         </div>
       </div>
 
-      <!-- IDENTITAS ROLE, PIC & PEMILIH TEMA -->
+      <!-- IDENTITAS ROLE, PIC & PEMILIH TEMA (PUTIH GRADASI UNGU & MODE DARK) -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+      <!-- IDENTITAS ROLE, PIC & TOMBOL IKON GANTI MODE TEMA DI KANAN ATAS -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Jabatan:</span>
-          <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer">
-            <option value="Mandor" class="bg-slate-900">Mandor</option>
-            <option value="Kaur" class="bg-slate-900">Kaur</option>
-            <option value="Kasi" class="bg-slate-900">Kasi</option>
-            <option value="Auditor" class="bg-slate-900">Auditor</option>
+          <span class="text-[10px] uppercase tracking-wider font-bold">Jabatan:</span>
+          <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="bg-transparent font-bold focus:outline-none cursor-pointer">
+            <option value="Mandor">Mandor</option>
+            <option value="Kaur">Kaur</option>
+            <option value="Kasi">Kasi</option>
+            <option value="Auditor">Auditor</option>
           </select>
         </div>
 
         <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">PIC:</span>
-          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer max-w-[150px] sm:max-w-[200px]"></select>
+          <span class="text-[10px] uppercase tracking-wider font-bold">PIC:</span>
+          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="bg-transparent font-bold focus:outline-none cursor-pointer max-w-[150px] sm:max-w-[200px]"></select>
         </div>
 
-        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider text-slate-300 font-bold">Tema:</span>
-          <select id="headerThemeSelect" onchange="applyTheme(this.value)" class="bg-transparent text-white font-bold focus:outline-none cursor-pointer">
-            <option value="slate" class="bg-slate-900">Slate Minimal</option>
-            <option value="emerald" class="bg-slate-900">Emerald Forest</option>
-            <option value="indigo" class="bg-slate-900">Royal Indigo</option>
-            <option value="midnight" class="bg-slate-900">Midnight Dark</option>
-          </select>
-        </div>
+        <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-8 h-8 rounded-full theme-grad-badge flex items-center justify-center shadow-xs hover:opacity-95 transition active:scale-95">
+          <svg id="themeModeIcon" data-no-theme-tint="true" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-        <button id="syncStatusPill" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold text-[11px] hover:bg-emerald-500/25 transition">
+        <button id="syncStatusPill" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[11px] hover:bg-violet-200 transition">
           ● DB: Siap Sync
         </button>
       </div>
@@ -491,7 +491,7 @@
         <div class="theme-card border rounded-2xl overflow-hidden">
           <div class="overflow-x-auto table-sticky max-h-[460px]">
             <table class="w-full text-left border-collapse text-xs">
-              <thead class="theme-header text-white">
+              <thead class="theme-grad-badge text-white">
                 <tr>
                   <th class="py-2.5 px-3">Tanggal</th>
                   <th class="py-2.5 px-3">Wilayah</th>
@@ -744,7 +744,7 @@
             </div>
             <div class="overflow-x-auto max-h-96">
               <table class="w-full text-left border-collapse text-xs">
-                <thead class="theme-header text-white">
+                <thead class="theme-grad-badge text-white">
                   <tr>
                     <th class="py-2 px-3">Tanggal</th>
                     <th class="py-2 px-3">Blok</th>
@@ -768,7 +768,15 @@
         <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
           <h2 class="text-base font-extrabold">Tema Tampilan Aplikasi</h2>
           <p class="text-xs opacity-70">Pilih palet warna yang paling nyaman digunakan di ruang produksi maupun ruangan kantor.</p>
-          <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <button type="button" onclick="applyTheme('warmstone')" data-theme-card="warmstone" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Warm Stone</span>
+                <span class="w-4 h-4 rounded-full bg-orange-600 border border-stone-300"></span>
+              </div>
+              <p class="text-[11px] opacity-75">Krem hangat, kartu lembut, dan aksen oranye seperti gambar contoh.</p>
+            </button>
+
             <button type="button" onclick="applyTheme('slate')" data-theme-card="slate" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold">Slate Minimal</span>
@@ -779,26 +787,26 @@
 
             <button type="button" onclick="applyTheme('emerald')" data-theme-card="emerald" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold">Emerald Forest</span>
-                <span class="w-4 h-4 rounded-full bg-emerald-700 border border-emerald-400"></span>
+      <!-- VIEW 6: PENGATURAN & SYNC DB + PILIHAN TEMA (PUTIH GRADASI UNGU & MODE DARK) -->
+      <section id="view-settings" class="view-section hidden space-y-5">
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-base font-extrabold">Tema Tampilan Aplikasi</h2>
+          <p class="text-xs opacity-70">Background utama tetap putih dengan gradasi ungu gelap ke terang pada header, menu, fitur, dan ikon, atau beralih ke Mode Dark menggunakan tombol ikon di kanan atas.</p>
+          <div id="themeCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="applyTheme('light')" data-theme-card="light" class="theme-option-card text-left rounded-2xl border-2 p-4 transition space-y-2 bg-white text-violet-950">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold">Putih &amp; Gradasi Ungu</span>
+                <span class="w-5 h-5 rounded-full border border-violet-300" style="background: linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #c084fc 100%);"></span>
               </div>
-              <p class="text-[11px] opacity-75">Nuansa hijau segar dengan kontras lembut di mata.</p>
+              <p class="text-[11px] opacity-75">Latar putih bersih dengan gradasi ungu gelap ke terang pada menu, fitur, dan ikon.</p>
             </button>
 
-            <button type="button" onclick="applyTheme('indigo')" data-theme-card="indigo" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
+            <button type="button" onclick="applyTheme('dark')" data-theme-card="dark" class="theme-option-card text-left rounded-2xl border-2 p-4 transition space-y-2 bg-violet-950 text-violet-50">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold">Royal Indigo</span>
-                <span class="w-4 h-4 rounded-full bg-indigo-700 border border-indigo-400"></span>
+                <span class="text-xs font-extrabold">Mode Dark</span>
+                <span class="w-5 h-5 rounded-full border border-violet-200" style="background: linear-gradient(135deg, #3b0764 0%, #7e22ce 55%, #d8b4fe 100%);"></span>
               </div>
-              <p class="text-[11px] opacity-75">Modern, tegas, dan berkarakter analitik korporat.</p>
-            </button>
-
-            <button type="button" onclick="applyTheme('midnight')" data-theme-card="midnight" class="theme-option-card text-left rounded-2xl border-2 p-3.5 transition space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold">Midnight Dark</span>
-                <span class="w-4 h-4 rounded-full bg-sky-400 border border-slate-700"></span>
-              </div>
-              <p class="text-[11px] opacity-75">Mode gelap nyaman untuk cahaya ruangan redup.</p>
+              <p class="text-[11px] opacity-80">Mode gelap bernuansa ungu untuk kenyamanan mata saat pencahayaan rendah.</p>
             </button>
           </div>
         </div>
@@ -848,12 +856,12 @@
   <!-- MODAL ENTRY VERIFIKASI TEKNIS PROSES (+ PANEL CEK ULANG DI KANAN) -->
   <div id="entryModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
     <div id="entryModalCard" class="theme-card border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto transition-all">
-      <div class="theme-header text-white px-5 py-3.5 flex items-center justify-between">
+      <div class="theme-grad-badge text-white px-5 py-3.5 flex items-center justify-between">
         <div>
           <h3 id="entryModalTitle" class="text-sm sm:text-base font-extrabold">Entry Verifikasi Teknis Proses</h3>
-          <p id="entryModalPicInfo" class="text-[11px] text-slate-300">PIC: -</p>
+          <p id="entryModalPicInfo" class="text-[11px] text-violet-100">PIC: -</p>
         </div>
-        <button onclick="closeEntryModal()" class="text-slate-300 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
+        <button onclick="closeEntryModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
       </div>
 
       <div id="entryModalSplitBody" class="p-4 sm:p-5 grid grid-cols-1 gap-5 max-h-[82vh] overflow-y-auto">
@@ -1087,23 +1095,42 @@
     }
 
     function applyTheme(themeKey) {
-      const valid = ['slate', 'emerald', 'indigo', 'midnight'];
-      const chosen = valid.includes(themeKey) ? themeKey : 'slate';
+      const chosen = themeKey === 'dark' ? 'dark' : 'light';
       state.settings.theme = chosen;
       document.body.setAttribute('data-theme', chosen);
 
-      const hdrSel = document.getElementById('headerThemeSelect');
-      if (hdrSel) hdrSel.value = chosen;
+      const iconEl = document.getElementById('themeModeIcon');
+      const toggleBtn = document.getElementById('headerThemeToggleBtn');
+      if (iconEl) {
+        if (chosen === 'dark') {
+          iconEl.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        } else {
+          iconEl.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      }
+      if (toggleBtn) {
+        toggleBtn.title = chosen === 'dark'
+          ? 'Mode Dark aktif — Klik untuk ke Putih Gradasi Ungu'
+          : 'Mode Putih Gradasi Ungu aktif — Klik untuk Mode Dark';
+      }
 
       document.querySelectorAll('.theme-option-card').forEach(card => {
         const isCurrent = card.dataset.themeCard === chosen;
-        card.classList.toggle('border-sky-500', isCurrent);
+        card.classList.toggle('border-violet-600', isCurrent);
         card.classList.toggle('ring-2', isCurrent);
-        card.classList.toggle('ring-sky-500/40', isCurrent);
-        card.classList.toggle('border-slate-200', !isCurrent);
+        card.classList.toggle('ring-violet-500/40', isCurrent);
+        card.classList.toggle('border-violet-200', !isCurrent);
       });
 
       saveSettingsLocal();
+      if (state.activeView === 'dashboard') {
+        renderDashboard();
+      }
+    }
+
+    function toggleThemeMode() {
+      const nextTheme = state.settings.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
     }
 
     function getWilayahByBlok(blok) {
@@ -1248,7 +1275,7 @@
         const rawSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
         state.settings.gasUrl = rawSettings.gasUrl || DEFAULT_GAS_WEB_APP_URL;
         state.settings.kasiPin = rawSettings.kasiPin || '1234';
-        state.settings.theme = rawSettings.theme || 'slate';
+        state.settings.theme = rawSettings.theme === 'dark' ? 'dark' : 'light';
       } catch (e) {}
 
       try {
@@ -1468,7 +1495,7 @@
           datasets: [{
             label: 'Total Silang (✕)',
             data: wScores.map(x => x.silang),
-            backgroundColor: ['#0f172a', '#475569', '#94a3b8'],
+            backgroundColor: ['#2e1065', '#7c3aed', '#a855f7'],
             borderRadius: 8
           }]
         },
@@ -1494,7 +1521,7 @@
           datasets: [{
             label: 'Total Silang (✕)',
             data: bScores.map(x => x.silang),
-            backgroundColor: '#e11d48',
+            backgroundColor: '#7c3aed',
             borderRadius: 8
           }]
         },
@@ -1583,8 +1610,8 @@
           datasets: [{
             label: 'Jumlah Silang',
             data: dates.length ? dates.map(d => byDate.get(d)) : [0],
-            borderColor: '#0f172a',
-            backgroundColor: 'rgba(15,23,42,0.1)',
+            borderColor: '#5b21b6',
+            backgroundColor: 'rgba(124,58,237,0.14)',
             tension: 0.3,
             fill: true
           }]
@@ -1608,7 +1635,7 @@
           datasets: [{
             label: 'Frekuensi',
             data: topIssues.length ? topIssues.map(x => x[1]) : [0],
-            backgroundColor: '#0284c7',
+            backgroundColor: '#9333ea',
             borderRadius: 8
           }]
         },
@@ -2737,10 +2764,15 @@
           }
           if (Array.isArray(data.masterVerifikasi) && data.masterVerifikasi.length) {
             const latestMv = data.masterVerifikasi[data.masterVerifikasi.length - 1];
-            const parsedCfg = typeof latestMv.batchConfigJson === 'string'
-              ? JSON.parse(latestMv.batchConfigJson)
-              : latestMv.batchConfigJson;
-            if (parsedCfg) {
+            let parsedCfg = latestMv.batchConfigJson;
+            if (typeof parsedCfg === 'string') {
+              try {
+                parsedCfg = JSON.parse(parsedCfg);
+              } catch (parseErr) {
+                parsedCfg = null;
+              }
+            }
+            if (parsedCfg && typeof parsedCfg === 'object') {
               applyMasterVerifikasiConfig(parsedCfg);
               saveMasterVerifikasiLocal();
             }
