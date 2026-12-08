@@ -775,82 +775,94 @@
 
             <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
               <div>
-                <h3 class="text-sm font-extrabold">Kategori Warna Skor (Terhubung ke Menu Riwayat)</h3>
-                <p class="text-[11px] opacity-70">Atur rentang persentase skor (0–100%) dengan operator <code class="font-mono">&lt;</code>, <code class="font-mono">&gt;</code>, <code class="font-mono">≤</code>, <code class="font-mono">≥</code>, <code class="font-mono">=</code> untuk menentukan warna thumbnail Merah, Kuning, dan Hijau di menu Riwayat</p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-extrabold">Kategori Warna Skor (Berlaku Global untuk Semua Batch)</h3>
+                  <span class="px-2.5 py-0.5 rounded-full theme-grad-badge text-white text-[10px] font-extrabold">Global · Semua Batch</span>
+                </div>
+                <p class="text-[11px] opacity-70 mt-0.5">Parameter rentang skor (0–100%) ini <strong>berlaku sama untuk seluruh batch pemeriksaan</strong> dan menentukan warna thumbnail Merah, Kuning, serta Hijau di menu Riwayat.</p>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2 text-slate-900">
-                  <div class="text-xs font-extrabold text-rose-900">a. Merah</div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-rose-900">a. Merah</span>
+                    <span class="text-[10px] font-bold text-rose-700">Batas Bawah – Atas</span>
+                  </div>
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
                     <select id="mvRedOp1" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold">
-                      <option value="<">&lt;</option>
+                      <option value="≥" selected>≥</option>
                       <option value=">">&gt;</option>
-                      <option value="≤" selected>≤</option>
-                      <option value="≥">≥</option>
+                      <option value="≤">≤</option>
+                      <option value="<">&lt;</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvRedVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold text-center" />
+                    <input id="mvRedVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-14 px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-rose-900">%</span>
-                    <span class="text-rose-800 font-semibold">sampai</span>
+                    <span class="text-rose-800 font-semibold">s/d</span>
                     <select id="mvRedOp2" class="px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold">
-                      <option value="<">&lt;</option>
-                      <option value=">">&gt;</option>
                       <option value="≤" selected>≤</option>
+                      <option value="<">&lt;</option>
                       <option value="≥">≥</option>
+                      <option value=">">&gt;</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvRedVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold text-center" />
+                    <input id="mvRedVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-14 px-2 py-1.5 rounded-lg border border-rose-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-rose-900">%</span>
                   </div>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2 text-slate-900">
-                  <div class="text-xs font-extrabold text-amber-900">b. Kuning</div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-amber-900">b. Kuning</span>
+                    <span class="text-[10px] font-bold text-amber-700">Batas Bawah – Atas</span>
+                  </div>
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
                     <select id="mvYellowOp1" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold">
-                      <option value="<">&lt;</option>
                       <option value=">" selected>&gt;</option>
-                      <option value="≤">≤</option>
                       <option value="≥">≥</option>
+                      <option value="<">&lt;</option>
+                      <option value="≤">≤</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvYellowVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold text-center" />
+                    <input id="mvYellowVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-14 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-amber-900">%</span>
-                    <span class="text-amber-800 font-semibold">sampai</span>
+                    <span class="text-amber-800 font-semibold">s/d</span>
                     <select id="mvYellowOp2" class="px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<" selected>&lt;</option>
-                      <option value=">">&gt;</option>
                       <option value="≤">≤</option>
+                      <option value=">">&gt;</option>
                       <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvYellowVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold text-center" />
+                    <input id="mvYellowVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-14 px-2 py-1.5 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-amber-900">%</span>
                   </div>
                 </div>
 
                 <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2 text-slate-900">
-                  <div class="text-xs font-extrabold text-emerald-900">c. Hijau</div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-emerald-900">c. Hijau</span>
+                    <span class="text-[10px] font-bold text-emerald-700">Batas Bawah – Atas</span>
+                  </div>
                   <div class="flex flex-wrap items-center gap-1.5 text-xs">
                     <select id="mvGreenOp1" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold">
-                      <option value="<">&lt;</option>
+                      <option value="≥" selected>≥</option>
                       <option value=">">&gt;</option>
                       <option value="≤">≤</option>
-                      <option value="≥" selected>≥</option>
-                      <option value="=">=</option>
-                    </select>
-                    <input id="mvGreenVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold text-center" />
-                    <span class="font-bold text-emerald-900">%</span>
-                    <span class="text-emerald-800 font-semibold">sampai</span>
-                    <select id="mvGreenOp2" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold">
                       <option value="<">&lt;</option>
-                      <option value=">">&gt;</option>
-                      <option value="≤" selected>≤</option>
-                      <option value="≥">≥</option>
                       <option value="=">=</option>
                     </select>
-                    <input id="mvGreenVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-16 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold text-center" />
+                    <input id="mvGreenVal1" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-14 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold text-center" />
+                    <span class="font-bold text-emerald-900">%</span>
+                    <span class="text-emerald-800 font-semibold">s/d</span>
+                    <select id="mvGreenOp2" class="px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold">
+                      <option value="≤" selected>≤</option>
+                      <option value="<">&lt;</option>
+                      <option value="≥">≥</option>
+                      <option value=">">&gt;</option>
+                      <option value="=">=</option>
+                    </select>
+                    <input id="mvGreenVal2" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')" class="w-14 px-2 py-1.5 rounded-lg border border-emerald-300 bg-white text-slate-900 font-mono font-bold text-center" />
                     <span class="font-bold text-emerald-900">%</span>
                   </div>
                 </div>
@@ -1428,7 +1440,7 @@
       totalBatch: 4,
       sampleSize: { v: '10', d: '5', b: '5' },
       colorRules: {
-        red: { op1: '≤', val1: 70, op2: '≤', val2: 100 },
+        red: { op1: '≥', val1: 0, op2: '≤', val2: 70 },
         yellow: { op1: '>', val1: 70, op2: '<', val2: 90 },
         green: { op1: '≥', val1: 90, op2: '≤', val2: 100 }
       },
@@ -2139,6 +2151,9 @@
           yellow: { ...merged.colorRules.yellow, ...((cfg.colorRules && cfg.colorRules.yellow) || {}) },
           green: { ...merged.colorRules.green, ...((cfg.colorRules && cfg.colorRules.green) || {}) }
         };
+        if (merged.colorRules.red.op1 === '≤' && Number(merged.colorRules.red.val1) === 70 && Number(merged.colorRules.red.val2) === 100) {
+          merged.colorRules.red = { op1: '≥', val1: 0, op2: '≤', val2: 70 };
+        }
         if (cfg.batches && typeof cfg.batches === 'object') {
           Object.keys(cfg.batches).forEach(k => {
             const rawItems = Array.isArray(cfg.batches[k].items) ? cfg.batches[k].items : [];
@@ -4621,7 +4636,8 @@
             state.employees = data.karyawan;
             saveEmployeesLocal();
           }
-          if (Array.isArray(data.masterVerifikasi) && data.masterVerifikasi.length) {
+          const isEditingMasterVer = !showFeedback && state.activeView === 'master-verifikasi';
+          if (!isEditingMasterVer && Array.isArray(data.masterVerifikasi) && data.masterVerifikasi.length) {
             const latestMv = data.masterVerifikasi[data.masterVerifikasi.length - 1];
             let parsedCfg = latestMv.batchConfigJson;
             if (typeof parsedCfg === 'string') {
@@ -4637,7 +4653,9 @@
             }
           }
           ensureValidPicSelection();
-          refreshAllViews();
+          if (!isEditingMasterVer) {
+            refreshAllViews();
+          }
           if (showFeedback) showToast('Data berhasil ditarik dari Google Sheets.', 'success');
         }
       } catch (err) {
