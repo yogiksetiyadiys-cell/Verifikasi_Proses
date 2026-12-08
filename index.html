@@ -215,23 +215,35 @@
 
   <!-- TOP HEADER BAR -->
   <header class="sticky top-0 z-30 theme-header border-b shadow-2xs no-print">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <button type="button" onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold" aria-label="Buka Menu">☰</button>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-sm sm:text-base font-extrabold tracking-tight">Verifikasi Konsistensi Proses</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold theme-grad-badge">Final 3</span>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+      <!-- BARIS PERTAMA: TOMBOL MENU + JUDUL + V1.0 + IKON TEMA & DB STATUS -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold shrink-0" aria-label="Buka Menu">☰</button>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">Verifikasi Konsistensi Proses</span>
+            <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold theme-grad-badge shrink-0">V1.0</span>
           </div>
-          <p class="text-[11px] opacity-70 hidden sm:block">Monitoring Batch, Coverage Blok Karyawan, Riwayat &amp; Cek Ulang, Master Verifikasi</p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-8 h-8 rounded-full theme-grad-badge flex items-center justify-center shadow-xs hover:opacity-95 transition active:scale-95">
+            <svg id="themeModeIcon" data-no-theme-tint="true" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[11px] hover:bg-violet-200 transition">
+            ● DB: Siap Sync
+          </button>
         </div>
       </div>
 
-      <!-- IDENTITAS ROLE, PIC & TOMBOL IKON GANTI MODE TEMA DI KANAN ATAS -->
-      <div class="flex flex-wrap items-center gap-2 text-xs">
-        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider font-bold">Jabatan:</span>
-          <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="bg-transparent font-bold focus:outline-none cursor-pointer">
+      <!-- BARIS KEDUA: 3 SHAPES PERSEGI PANJANG ROUND BERISI JABATAN, NAMA, BLOK -->
+      <div class="grid grid-cols-3 gap-2 text-xs">
+        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1.5 min-w-0">
+          <span class="text-[10px] uppercase tracking-wider font-bold shrink-0">Jabatan:</span>
+          <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="w-full bg-transparent font-bold focus:outline-none cursor-pointer truncate">
             <option value="Mandor">Mandor</option>
             <option value="Kaur">Kaur</option>
             <option value="Kasi">Kasi</option>
@@ -239,20 +251,15 @@
           </select>
         </div>
 
-        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1">
-          <span class="text-[10px] uppercase tracking-wider font-bold">PIC:</span>
-          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="bg-transparent font-bold focus:outline-none cursor-pointer max-w-[160px] sm:max-w-[220px]"></select>
+        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1.5 min-w-0">
+          <span class="text-[10px] uppercase tracking-wider font-bold shrink-0">Nama:</span>
+          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="w-full bg-transparent font-bold focus:outline-none cursor-pointer truncate"></select>
         </div>
 
-        <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-8 h-8 rounded-full theme-grad-badge flex items-center justify-center shadow-xs hover:opacity-95 transition active:scale-95">
-          <svg id="themeModeIcon" data-no-theme-tint="true" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[11px] hover:bg-violet-200 transition">
-          ● DB: Siap Sync
-        </button>
+        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1.5 min-w-0">
+          <span class="text-[10px] uppercase tracking-wider font-bold shrink-0">Blok:</span>
+          <span id="headerBlokLabel" class="font-bold truncate">-</span>
+        </div>
       </div>
     </div>
   </header>
@@ -263,51 +270,51 @@
     <!-- SIDEBAR NAVIGATION -->
     <aside id="appSidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 h-[calc(100vh-4rem)] lg:h-auto w-64 shrink-0 theme-card border rounded-2xl p-3 shadow-xl lg:shadow-none transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto no-print">
       <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-slate-200/70 lg:hidden">
-        <span class="text-xs font-extrabold uppercase tracking-wider opacity-75">Menu Navigasi</span>
+        <span class="text-xs font-extrabold uppercase tracking-wider opacity-75">MENU NAVIGASI</span>
         <button type="button" onclick="toggleSidebar(false)" class="text-sm font-bold px-2 py-0.5 rounded-lg">✕</button>
       </div>
 
-      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">Operasional &amp; Analitik</p>
+      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">OPERASIONAL &amp; ANALITIK</p>
       <nav class="space-y-1 mb-4">
         <button id="nav-dashboard" type="button" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-active transition">
           <span class="text-sm w-4 text-center">◈</span>
-          <span>Dashboard Interaktif</span>
+          <span>DASHBOARD INTERAKTIF</span>
         </button>
 
         <button id="nav-riwayat" type="button" onclick="navigateTo('riwayat')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">◫</span>
-          <span>Riwayat</span>
+          <span>RIWAYAT</span>
         </button>
 
         <button id="nav-laporan" type="button" onclick="navigateTo('laporan')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">▤</span>
-          <span>Laporan &amp; Profil NBK</span>
+          <span>LAPORAN &amp; PROGRESS</span>
         </button>
       </nav>
 
-      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">Administrasi &amp; Master</p>
+      <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">ADMINISTRASI &amp; MASTER</p>
       <nav class="space-y-1 mb-4">
         <button id="nav-master-verifikasi" type="button" onclick="navigateTo('master-verifikasi')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">❖</span>
-          <span>Master Verifikasi</span>
+          <span>MASTER VERIFIKASI</span>
         </button>
 
         <button id="nav-kelola" type="button" onclick="navigateTo('kelola')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">✎</span>
-          <span>Kelola Data</span>
+          <span>KELOLA DATA</span>
         </button>
 
         <button id="nav-settings" type="button" onclick="navigateTo('settings')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
           <span class="text-sm w-4 text-center">⚙</span>
-          <span>Pengaturan &amp; Sync DB</span>
+          <span>PENGATURAN &amp; SYNC DB</span>
         </button>
       </nav>
 
       <div class="rounded-xl theme-subtle border p-3 text-[11px] space-y-1.5">
-        <div class="font-extrabold uppercase tracking-wider text-[10px] opacity-75">Aksi Cepat</div>
+        <div class="font-extrabold uppercase tracking-wider text-[10px] opacity-75">AKSI CEPAT</div>
         <button type="button" onclick="openEntryModal()" class="w-full py-2 px-3 rounded-xl theme-btn-primary font-bold text-xs transition flex items-center justify-center gap-1.5">
           <span>+</span>
-          <span>Entry Verifikasi</span>
+          <span>ENTRY VERIFIKASI</span>
         </button>
       </div>
     </aside>
@@ -374,7 +381,6 @@
               </div>
             </div>
           </div>
-          <div id="dashPeriodProgressCard" class="theme-subtle border rounded-xl p-3 text-xs space-y-2"></div>
         </div>
 
         <div id="kpiGrid" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
@@ -546,56 +552,29 @@
                 </div>
               </div>
             </div>
-            <div id="riwayatPeriodProgressBanner" class="w-full theme-subtle border rounded-xl p-3 text-xs space-y-2"></div>
           </div>
         </div>
 
         <div id="riwayatThumbnailGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3"></div>
       </section>
 
-      <!-- VIEW 3: LAPORAN & PROFIL NBK -->
+      <!-- VIEW 3: LAPORAN & PROGRESS -->
       <section id="view-laporan" class="view-section hidden space-y-4">
         <div class="theme-card border rounded-2xl p-4 space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-extrabold">Laporan Hierarki (Area · Wilayah · Blok) &amp; Profil NBK</h2>
-              <p class="text-xs opacity-70">Filter otomatis menyesuaikan coverage blok pada Master Data Karyawan</p>
+              <h2 class="text-base font-extrabold">LAPORAN &amp; PROGRESS</h2>
+              <p class="text-xs opacity-70">Monitoring rentang periode, coverage, trend line chart, penyimpangan teknis &amp; data</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openSelectedNbkProfile()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">◈ Profil NBK</button>
               <button type="button" onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↓ CSV</button>
               <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl theme-btn-primary text-xs font-bold">⎙ Cetak</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2.5 border-t border-slate-200/60">
-            <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Level Hierarki</label>
-              <select id="reportScopeLevel" onchange="handleReportScopeChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
-                <option value="AREA">Area</option>
-                <option value="WILAYAH">Wilayah</option>
-                <option value="BLOK" selected>Blok</option>
-              </select>
-            </div>
-
-            <div id="reportWilayahBox" class="hidden">
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Wilayah</label>
-              <select id="reportWilayahSelect" onchange="handleReportWilayahChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-            </div>
-
-            <div id="reportBlokBox">
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Blok</label>
-              <select id="reportBlokSelect" onchange="handleReportBlokChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-            </div>
-
-            <div id="reportNbkBox">
-              <label id="reportNbkLabel" class="block text-[11px] font-bold opacity-75 mb-1">NBK</label>
-              <select id="reportNbkSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-            </div>
-          </div>
-
-          <div class="space-y-2.5 pt-2.5 border-t border-slate-200/70">
-            <div class="flex flex-wrap items-end gap-2.5">
+          <!-- BARIS PERTAMA: PILIHAN PERIODE + PILIH COVERAGE + TOMBOL PROFILE NBK DI SEBELAH KANAN PILIHAN PERIODE -->
+          <div class="pt-2.5 border-t border-slate-200/60 flex flex-wrap items-end justify-between gap-3">
+            <div class="flex flex-wrap items-end gap-2.5 flex-1 min-w-0">
               <div class="w-full sm:w-36">
                 <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
                 <select id="reportPeriodMode" onchange="handlePeriodModeChange('report')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
@@ -642,15 +621,59 @@
                   <select id="reportMonthEnd" onchange="syncMonthRangeBounds('report','end');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
                 </div>
               </div>
+
+              <div class="w-full sm:w-44">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
+                <select id="reportCoverageSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
             </div>
-            <div id="reportPeriodProgressCard" class="w-full theme-subtle border rounded-xl p-3 text-xs space-y-2"></div>
+
+            <div class="shrink-0">
+              <button type="button" onclick="openNbkProfilePopup()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-extrabold shadow-xs">
+                Profile NBK
+              </button>
+            </div>
           </div>
         </div>
 
-        <div id="reportSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-        <div id="nbkProfileCard" class="hidden theme-card border border-indigo-300 rounded-2xl p-4 sm:p-5 space-y-3"></div>
+        <!-- BARIS KEDUA: LINE CHART DALAM RENTANG PERIODE + PILIHAN PENYIMPANGAN TEKNIS + DATA -->
+        <div class="theme-card border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div>
+              <h3 class="text-sm font-extrabold">Line Chart Dalam Rentang Periode</h3>
+              <p id="reportChartRangeCaption" class="text-[11px] opacity-70">-</p>
+            </div>
+            <div class="w-full sm:w-64">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Pilihan Penyimpangan Teknis</label>
+              <select id="reportPenyimpanganSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                <option value="ALL">Semua Penyimpangan Teknis</option>
+                <option value="Cek timbangan">Cek timbangan</option>
+                <option value="Setting">Setting</option>
+                <option value="Garis bantu">Garis bantu</option>
+                <option value="M. Jumputan">M. Jumputan</option>
+                <option value="Urap & jumputan">Urap &amp; jumputan</option>
+                <option value="Perataan">Perataan</option>
+                <option value="Cocohan">Cocohan</option>
+                <option value="Tarikan stang">Tarikan stang</option>
+                <option value="Peletakan ambri">Peletakan ambri</option>
+                <option value="Pesutan">Pesutan</option>
+                <option value="Genggam <5btg">Genggam &lt;5btg</option>
+                <option value="Timbangan rbt">Timbangan rbt</option>
+                <option value="Lorot dan Setting">Lorot dan Setting</option>
+                <option value="Kebersihan">Kebersihan (Lop/Batukan/Ban Giling)</option>
+              </select>
+            </div>
+          </div>
+          <div class="h-64">
+            <canvas id="chartReportPeriodLine"></canvas>
+          </div>
+        </div>
 
         <div class="theme-card border rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200/70 flex items-center justify-between">
+            <h3 class="text-sm font-extrabold">Data</h3>
+            <span id="reportDataCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-subtle border">0 baris</span>
+          </div>
           <div class="overflow-x-auto table-sticky max-h-[460px]">
             <table class="w-full text-left border-collapse text-xs">
               <thead class="theme-grad-badge text-white">
@@ -1092,99 +1115,218 @@
     </button>
   </div>
 
-  <!-- MODAL ENTRY VERIFIKASI TEKNIS PROSES (+ PANEL CEK ULANG DI KANAN) -->
+  <!-- MODAL ENTRY VERIFIKASI PROSES -->
   <div id="entryModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
-    <div id="entryModalCard" class="theme-card border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto transition-all">
+    <div class="theme-card border rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto">
       <div class="theme-grad-badge text-white px-5 py-3.5 flex items-center justify-between gap-2">
         <div>
           <h3 id="entryModalTitle" class="text-sm sm:text-base font-extrabold">Entry Verifikasi Teknis Proses</h3>
-          <p id="entryModalPicInfo" class="text-[11px] text-violet-100">PIC: -</p>
+          <p id="entryModalSubtitle" class="text-[11px] text-violet-100">Pencatatan checklist proses per batch, skor V/D/B &amp; status cek ulang</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="cleanEntryVerificationForm()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">
-            ↺ Clean Form
-          </button>
-          <button type="button" onclick="closeEntryModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
-        </div>
+        <button type="button" onclick="closeEntryModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
       </div>
 
-      <div id="entryModalSplitBody" class="p-4 sm:p-5 grid grid-cols-1 gap-5 max-h-[82vh] overflow-y-auto">
-        <form id="entryForm" onsubmit="submitVerificationEntry(event)" class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold opacity-80 mb-1">Tanggal</label>
-              <input id="entryTanggal" type="date" required onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold opacity-80 mb-1">Blok (Coverage PIC)</label>
-              <select id="entryBlok" onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold opacity-80 mb-1">NBK (Angka)</label>
-              <input id="entryNbk" type="text" inputmode="numeric" required oninput="this.value=this.value.replace(/[^0-9]/g,'');updateEntryNbkStatusBanner()" placeholder="Contoh: 4" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
-            </div>
-          </div>
-
-          <div id="entryNbkStatusBox" class="rounded-xl theme-subtle border px-3 py-2 text-[11px]"></div>
-
-          <div>
-            <label class="block text-[11px] font-bold opacity-80 mb-1.5">Pilih Batch</label>
-            <div id="entryBatchButtonsContainer" class="grid grid-cols-4 gap-2"></div>
-          </div>
-
-          <div id="entryChecklistContainer" class="border border-slate-200/80 rounded-2xl p-3.5 space-y-2"></div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="rounded-2xl border border-slate-200/80 p-3 theme-subtle space-y-2">
-              <div id="labelScoreVisual" class="text-[11px] font-extrabold opacity-85 text-center">VISUAL (smp : 10)</div>
-              <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="adjustScoreCounter('scoreVisual', -1)" class="w-9 h-9 rounded-xl border font-black text-base flex items-center justify-center active:scale-95">-</button>
-                <input id="scoreVisual" type="number" min="0" max="100" value="0" required class="no-spinner w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
-                <button type="button" onclick="adjustScoreCounter('scoreVisual', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center active:scale-95">+</button>
+      <form id="verificationForm" onsubmit="submitVerificationEntry(event)" class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal (<span id="entryTglFmt" class="font-mono"></span>)</label>
+                <input id="entryTanggal" type="date" required onchange="syncFormattedDateLabel('entryTanggal','entryTglFmt');updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Blok (Coverage)</label>
+                <select id="entryBlok" onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Nomor NBK</label>
+                <input id="entryNbk" type="text" inputmode="numeric" required oninput="this.value=this.value.replace(/[^0-9]/g,'');updateEntryNbkStatusBanner()" placeholder="Contoh: 4" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200/80 p-3 theme-subtle space-y-2">
-              <div id="labelScoreDimensi" class="text-[11px] font-extrabold opacity-85 text-center">DIMENSI (smp : 5)</div>
-              <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="adjustScoreCounter('scoreDimensi', -1)" class="w-9 h-9 rounded-xl border font-black text-base flex items-center justify-center active:scale-95">-</button>
-                <input id="scoreDimensi" type="number" min="0" max="100" value="0" required class="no-spinner w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
-                <button type="button" onclick="adjustScoreCounter('scoreDimensi', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center active:scale-95">+</button>
+            <div id="entryNbkStatusBox" class="theme-subtle border rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
+
+            <div>
+              <label class="block text-[11px] font-bold opacity-75 mb-1.5">Pilihan Batch</label>
+              <div id="entryBatchButtonsGrid" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div id="entryChecklistContainer" class="border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5"></div>
+
+            <div class="border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
+              <div class="text-xs font-extrabold">Penilaian Hasil (Skor 0 – 10)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label id="labelScoreVisual" class="block text-[11px] font-bold opacity-80 mb-1">Visual (V)</label>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="adjustScoreStepper('scoreVisual', -1)" class="w-9 h-9 rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">−</button>
+                    <input id="scoreVisual" type="number" min="0" max="10" value="0" required class="w-full px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
+                    <button type="button" onclick="adjustScoreStepper('scoreVisual', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">+</button>
+                  </div>
+                </div>
+                <div>
+                  <label id="labelScoreDimensi" class="block text-[11px] font-bold opacity-80 mb-1">Dimensi (D)</label>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="adjustScoreStepper('scoreDimensi', -1)" class="w-9 h-9 rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">−</button>
+                    <input id="scoreDimensi" type="number" min="0" max="10" value="0" required class="w-full px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
+                    <button type="button" onclick="adjustScoreStepper('scoreDimensi', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">+</button>
+                  </div>
+                </div>
+                <div>
+                  <label id="labelScoreBerat" class="block text-[11px] font-bold opacity-80 mb-1">Berat (B)</label>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="adjustScoreStepper('scoreBerat', -1)" class="w-9 h-9 rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">−</button>
+                    <input id="scoreBerat" type="number" min="0" max="10" value="0" required class="w-full px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
+                    <button type="button" onclick="adjustScoreStepper('scoreBerat', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">+</button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200/80 p-3 theme-subtle space-y-2">
-              <div id="labelScoreBerat" class="text-[11px] font-extrabold opacity-85 text-center">BERAT (smp : 5)</div>
-              <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="adjustScoreCounter('scoreBerat', -1)" class="w-9 h-9 rounded-xl border font-black text-base flex items-center justify-center active:scale-95">-</button>
-                <input id="scoreBerat" type="number" min="0" max="100" value="0" required class="no-spinner w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
-                <button type="button" onclick="adjustScoreCounter('scoreBerat', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center active:scale-95">+</button>
-              </div>
+            <div>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Catatan Verifikasi</label>
+              <input id="entryCatatan" type="text" placeholder="Catatan tambahan (opsional)..." class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold opacity-80 mb-1">Catatan</label>
-            <input id="entryCatatan" type="text" placeholder="Catatan pemeriksaan..." class="w-full px-3 py-2 rounded-xl border text-xs" />
+          <div id="recheckInfoPanel" class="hidden theme-subtle border border-amber-300 rounded-2xl p-3.5 space-y-3 h-fit">
+            <div class="text-xs font-extrabold text-amber-900">Panel Informasi Cek Ulang</div>
+            <div id="recheckPreviousSummary" class="text-xs space-y-1.5 opacity-90"></div>
+            <div>
+              <label class="block text-[11px] font-bold opacity-80 mb-1">Catatan Hasil Cek Ulang</label>
+              <textarea id="recheckNotesInput" rows="3" placeholder="Tuliskan temuan/perbaikan saat cek ulang..." class="w-full px-3 py-2 rounded-xl border text-xs"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-200/70">
+          <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">✓ Simpan Verifikasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL POPUP PROFILE NBK -->
+  <div id="nbkProfilePopupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="theme-card border rounded-2xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto">
+      <div class="theme-grad-badge text-white px-5 py-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">Profile NBK</h3>
+          <p class="text-[11px] text-violet-100">Periode, Data &amp; Rekomendasi 3 Penyimpangan Terbanyak</p>
+        </div>
+        <button type="button" onclick="closeNbkProfilePopup()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="theme-subtle border rounded-2xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-end gap-2.5">
+            <div class="w-full sm:w-36">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
+              <select id="nbkPopupPeriodMode" onchange="handlePeriodModeChange('nbkPopup')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                <option value="DAILY" selected>Harian</option>
+                <option value="WEEKLY">Mingguan</option>
+                <option value="MONTHLY">Bulanan</option>
+              </select>
+            </div>
+            <div id="nbkPopupDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="nbkPopupDateStartFmt" class="font-mono"></span>)</label>
+                <input id="nbkPopupDateStart" type="date" onchange="syncFormattedDateLabel('nbkPopupDateStart','nbkPopupDateStartFmt');renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="nbkPopupDateEndFmt" class="font-mono"></span>)</label>
+                <input id="nbkPopupDateEnd" type="date" onchange="syncFormattedDateLabel('nbkPopupDateEnd','nbkPopupDateEndFmt');renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+              </div>
+            </div>
+            <div id="nbkPopupWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="nbkPopupWeekYear" onchange="populatePeriodYearAndWeekControls();renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                <select id="nbkPopupWeekStart" onchange="syncWeekRangeBounds('nbkPopup','start');renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                <select id="nbkPopupWeekEnd" onchange="syncWeekRangeBounds('nbkPopup','end');renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="nbkPopupMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="nbkPopupMonthYear" onchange="populatePeriodYearAndWeekControls();renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                <select id="nbkPopupMonthStart" onchange="syncMonthRangeBounds('nbkPopup','start');renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                <select id="nbkPopupMonthEnd" onchange="syncMonthRangeBounds('nbkPopup','end');renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+
+            <div class="w-full sm:w-44">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih NBK</label>
+              <select id="nbkPopupSelect" onchange="renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+            </div>
           </div>
 
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeEntryModal()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
-            <button type="submit" class="px-5 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">Simpan Verifikasi</button>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2.5 border-t border-slate-200/70">
+            <div>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Filter Blok</label>
+              <select id="nbkPopupBlokSelect" onchange="renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Filter Batch</label>
+              <select id="nbkPopupBatchSelect" onchange="renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Filter Penyimpangan / Cari</label>
+              <input id="nbkPopupSearchInput" type="text" oninput="renderNbkProfilePopupContent()" placeholder="Ketik item / PIC..." class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+            </div>
           </div>
-        </form>
+        </div>
 
-        <aside id="recheckSidePanel" class="hidden theme-subtle border rounded-2xl p-4 space-y-3 h-fit">
-          <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider">Informasi Cek Ulang</h4>
-            <span id="recheckBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">Cek Ulang</span>
+        <!-- REKOMENDASI 3 PENYIMPANGAN TERBANYAK -->
+        <div class="theme-card border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold">Rekomendasi 3 Penyimpangan Terbanyak</h4>
+              <p id="nbkPopupPeriodCaption" class="text-[11px] opacity-70">-</p>
+            </div>
+            <span id="nbkPopupSummaryBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-subtle border">0 log · 0 silang</span>
           </div>
-          <div id="recheckPreviousInfo" class="text-xs space-y-1.5 theme-card border rounded-xl p-3"></div>
-          <div>
-            <label class="block text-[11px] font-bold opacity-80 mb-1">Catatan Cek Ulang</label>
-            <textarea id="recheckNotesInput" rows="3" placeholder="Tuliskan hasil pemeriksaan ulang &amp; tindakan perbaikan..." class="w-full px-3 py-2 rounded-xl border text-xs"></textarea>
+          <div id="nbkPopupTop3Container" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- DATA PROFILE NBK -->
+        <div class="theme-card border rounded-2xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200/70 flex items-center justify-between">
+            <h4 class="text-sm font-extrabold">Data</h4>
+            <span id="nbkPopupDataCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-subtle border">0 baris</span>
           </div>
-        </aside>
+          <div class="overflow-x-auto table-sticky max-h-72">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="theme-grad-badge text-white">
+                <tr>
+                  <th class="py-2 px-3">Tanggal</th>
+                  <th class="py-2 px-3">Blok</th>
+                  <th class="py-2 px-3">NBK</th>
+                  <th class="py-2 px-3">Batch</th>
+                  <th class="py-2 px-3">Skor V/D/B</th>
+                  <th class="py-2 px-3">Silang</th>
+                  <th class="py-2 px-3">Cek Ulang</th>
+                  <th class="py-2 px-3">Penyimpangan Teknis</th>
+                  <th class="py-2 px-3">PIC</th>
+                </tr>
+              </thead>
+              <tbody id="nbkPopupTableBody" class="divide-y divide-slate-200/60"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1224,11 +1366,11 @@
       { id: 'keb_ban_giling', label: 'Kebersihan - Ban Giling', shortLabel: 'Ban Giling' }
     ];
 
+    const MONTH_SHORT_MMM = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
     const MONTH_NAMES_ID = [
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
-    const MONTH_SHORT_MMM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     const DEFAULT_MASTER_VERIFIKASI = {
       id: 'MV-DEFAULT',
@@ -1241,87 +1383,75 @@
       },
       batches: {
         1: {
-          title: 'Batch 1 (Awal Proses)',
+          title: 'Batch 1',
           hasKebersihan: false,
           items: [
-            { id: 'cek_timbangan', label: 'Cek timbangan' },
-            { id: 'setting', label: 'Setting' },
-            { id: 'garis_bantu', label: 'Garis bantu' },
-            { id: 'm_jumputan', label: 'M. Jumputan' }
+            { id: 'b1_1', label: 'Cek timbangan' },
+            { id: 'b1_2', label: 'Setting' },
+            { id: 'b1_3', label: 'Perataan' },
+            { id: 'b1_4', label: 'Tarikan stang' }
           ]
         },
         2: {
           title: 'Batch 2',
           hasKebersihan: true,
           items: [
-            { id: 'urap_jumputan', label: 'Urap & jumputan' },
-            { id: 'perataan', label: 'Perataan' },
-            { id: 'cocohan', label: 'Cocohan' },
-            { id: 'tarikan_stang', label: 'Tarikan stang' },
-            { id: 'peletakan_ambri', label: 'Peletakan ambri' },
-            { id: 'pesutan', label: 'Pesutan' },
-            { id: 'genggam_5btg', label: 'Genggam <5btg' },
-            { id: 'timbangan_rbt', label: 'Timbangan rbt' }
+            { id: 'b2_1', label: 'Cek timbangan' },
+            { id: 'b2_2', label: 'Setting' },
+            { id: 'b2_3', label: 'Perataan' },
+            { id: 'b2_4', label: 'Cocohan' },
+            { id: 'b2_5', label: 'Genggam <5btg' }
           ]
         },
         3: {
           title: 'Batch 3',
           hasKebersihan: true,
           items: [
-            { id: 'lorot_setting', label: 'Lorot dan Setting' },
-            { id: 'urap_jumputan', label: 'Urap & jumputan' },
-            { id: 'perataan', label: 'Perataan' },
-            { id: 'cocohan', label: 'Cocohan' },
-            { id: 'tarikan_stang', label: 'Tarikan stang' },
-            { id: 'peletakan_ambri', label: 'Peletakan ambri' },
-            { id: 'pesutan', label: 'Pesutan' },
-            { id: 'genggam_5btg', label: 'Genggam <5btg' },
-            { id: 'timbangan_rbt', label: 'Timbangan rbt' }
+            { id: 'b3_1', label: 'Setting' },
+            { id: 'b3_2', label: 'Tarikan stang' },
+            { id: 'b3_3', label: 'Peletakan ambri' },
+            { id: 'b3_4', label: 'Lorot dan Setting' }
           ]
         },
         4: {
           title: 'Batch 4',
           hasKebersihan: true,
           items: [
-            { id: 'urap_jumputan', label: 'Urap & jumputan' },
-            { id: 'perataan', label: 'Perataan' },
-            { id: 'cocohan', label: 'Cocohan' },
-            { id: 'tarikan_stang', label: 'Tarikan stang' },
-            { id: 'peletakan_ambri', label: 'Peletakan ambri' },
-            { id: 'pesutan', label: 'Pesutan' },
-            { id: 'genggam_5btg', label: 'Genggam <5btg' },
-            { id: 'timbangan_rbt', label: 'Timbangan rbt' }
+            { id: 'b4_1', label: 'Cek timbangan' },
+            { id: 'b4_2', label: 'Perataan' },
+            { id: 'b4_3', label: 'Genggam <5btg' },
+            { id: 'b4_4', label: 'Peletakan ambri' }
           ]
         }
       }
     };
 
     const STORAGE_KEYS = {
-      EMPLOYEES: 'kp_pwa_employees_v3',
-      RECORDS: 'kp_pwa_records_v3',
-      MASTER_VERIFIKASI: 'kp_pwa_master_verifikasi_v3',
-      PIC_STATE: 'kp_pwa_pic_state_v3',
-      SETTINGS: 'kp_pwa_settings_v3'
+      RECORDS: 'vkp_records_v3',
+      EMPLOYEES: 'vkp_employees_v3',
+      PIC_STATE: 'vkp_pic_state_v3',
+      SETTINGS: 'vkp_settings_v3',
+      MASTER_VERIFIKASI: 'vkp_master_verifikasi_v3'
     };
 
-    let BATCH_CONFIG = JSON.parse(JSON.stringify(DEFAULT_MASTER_VERIFIKASI.batches));
-    let masterVerifikasi = JSON.parse(JSON.stringify(DEFAULT_MASTER_VERIFIKASI));
-    let mvEditingItemId = null;
-    let activeRecheckContext = null;
-
-    let state = {
+    const state = {
       activeView: 'dashboard',
       role: 'Mandor',
-      selectedPicId: '',
+      selectedPicId: 'EMP-01',
       kasiUnlocked: false,
-      employees: [],
       records: [],
+      employees: [],
       settings: {
         gasUrl: DEFAULT_GAS_WEB_APP_URL,
         kasiPin: '1234',
         theme: 'light'
       }
     };
+
+    let masterVerifikasi = JSON.parse(JSON.stringify(DEFAULT_MASTER_VERIFIKASI));
+    let BATCH_CONFIG = masterVerifikasi.batches;
+    let mvEditingItemId = null;
+    let activeRecheckContext = null;
 
     let currentEntryBatch = 1;
     let entryChecks = {};
@@ -1499,7 +1629,7 @@
       const currentMonth = Number(today.slice(5, 7)) || 1;
       const years = [nowYear - 2, nowYear - 1, nowYear, nowYear + 1];
 
-      ['dash', 'riwayat', 'report'].forEach(prefix => {
+      ['dash', 'riwayat', 'report', 'nbkPopup'].forEach(prefix => {
         const wy = document.getElementById(`${prefix}WeekYear`);
         const ws = document.getElementById(`${prefix}WeekStart`);
         const we = document.getElementById(`${prefix}WeekEnd`);
@@ -1537,7 +1667,7 @@
     function initPeriodFilterDefaults() {
       const today = getTodayISO();
       populatePeriodYearAndWeekControls();
-      ['dash', 'riwayat', 'report'].forEach(prefix => {
+      ['dash', 'riwayat', 'report', 'nbkPopup'].forEach(prefix => {
         const ds = document.getElementById(`${prefix}DateStart`);
         const de = document.getElementById(`${prefix}DateEnd`);
         if (ds && !ds.value) ds.value = today;
@@ -1566,6 +1696,7 @@
       if (prefix === 'dash') renderDashboard();
       else if (prefix === 'riwayat') renderRiwayatThumbnails();
       else if (prefix === 'report') renderReportView();
+      else if (prefix === 'nbkPopup') renderNbkProfilePopupContent();
     }
 
     function syncRiwayatDateToDaily() {
@@ -1790,24 +1921,37 @@
         const appleLink = document.getElementById('appleTouchIconLink');
         if (appleLink) appleLink.href = iconDataUrl;
 
+        const baseAppUrl = window.location.origin + window.location.pathname;
         const manifestObj = {
+          id: baseAppUrl,
           name: 'Verifikasi Konsistensi Proses',
           short_name: 'Verifikasi SKT',
           description: 'Aplikasi Verifikasi Konsistensi Proses SKT',
-          start_url: window.location.href.split('#')[0],
-          scope: './',
+          start_url: baseAppUrl,
+          scope: window.location.origin + '/',
           display: 'standalone',
           orientation: 'portrait',
           background_color: '#ffffff',
           theme_color: '#5b21b6',
           icons: [
-            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '192x192', type: 'image/png', purpose: 'any' },
             { src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
           ]
         };
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestDataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
         const manifestEl = document.getElementById('dynamicAppManifest');
-        if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+        if (manifestEl) manifestEl.href = manifestDataUri;
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          const swCode = `
+            self.addEventListener('install', (e) => { self.skipWaiting(); });
+            self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+            self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
       } catch (e) {}
 
       window.addEventListener('beforeinstallprompt', (e) => {
@@ -2121,6 +2265,270 @@
       sb.classList.toggle('-translate-x-full', !shouldShow);
     }
 
+    function updateSampleSizeLabels() {
+      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      const vLbl = document.getElementById('labelScoreVisual');
+      const dLbl = document.getElementById('labelScoreDimensi');
+      const bLbl = document.getElementById('labelScoreBerat');
+      if (vLbl) vLbl.textContent = `Visual (V)${ss.v ? ` · Sample ${ss.v}` : ''}`;
+      if (dLbl) dLbl.textContent = `Dimensi (D)${ss.d ? ` · Sample ${ss.d}` : ''}`;
+      if (bLbl) bLbl.textContent = `Berat (B)${ss.b ? ` · Sample ${ss.b}` : ''}`;
+    }
+
+    function renderBatchChoiceButtons() {
+      const grid = document.getElementById('entryBatchButtonsGrid');
+      if (!grid) return;
+      const totalB = Number(masterVerifikasi.totalBatch || 4);
+      if (currentEntryBatch > totalB) currentEntryBatch = 1;
+
+      grid.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
+        const active = Number(currentEntryBatch) === b;
+        return `
+          <button type="button" onclick="selectEntryBatch(${b})" class="px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition ${active ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}">
+            Batch ${b}
+          </button>
+        `;
+      }).join('');
+
+      renderEntryChecklistForBatch(currentEntryBatch);
+      updateEntryNbkStatusBanner();
+    }
+
+    function selectEntryBatch(bNum) {
+      currentEntryBatch = Number(bNum || 1);
+      renderBatchChoiceButtons();
+    }
+
+    function renderEntryChecklistForBatch(bNum) {
+      const container = document.getElementById('entryChecklistContainer');
+      if (!container) return;
+      const cfg = BATCH_CONFIG[Number(bNum)] || BATCH_CONFIG[1] || { title: `Batch ${bNum}`, hasKebersihan: false, items: [] };
+
+      const renderRow = (itemId, labelText) => {
+        const curState = entryChecks[itemId];
+        const isOk = curState === true;
+        const isFail = curState === false;
+        return `
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200/60 last:border-0 text-xs">
+            <span class="font-semibold">${escapeHTML(labelText)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="setEntryCheckItem('${escapeHTML(itemId)}', true)" class="px-2.5 py-1 rounded-lg border font-extrabold transition ${isOk ? 'bg-emerald-600 text-white border-emerald-600' : 'theme-card hover:opacity-90'}">✓</button>
+              <button type="button" onclick="setEntryCheckItem('${escapeHTML(itemId)}', false)" class="px-2.5 py-1 rounded-lg border font-extrabold transition ${isFail ? 'bg-rose-600 text-white border-rose-600' : 'theme-card hover:opacity-90'}">✕</button>
+            </div>
+          </div>
+        `;
+      };
+
+      let html = `<div class="text-xs font-extrabold mb-1">Checklist ${escapeHTML(cfg.title)}</div>`;
+      html += (cfg.items || []).map(it => renderRow(it.id, it.label)).join('');
+
+      if (cfg.hasKebersihan) {
+        html += `<div class="text-[11px] font-extrabold opacity-80 pt-2 mt-1 border-t border-slate-200/70">Kebersihan</div>`;
+        html += KEBERSIHAN_ITEMS.map(k => renderRow(k.id, k.label)).join('');
+      }
+
+      container.innerHTML = html;
+    }
+
+    function setEntryCheckItem(itemId, passed) {
+      entryChecks[itemId] = entryChecks[itemId] === passed ? undefined : passed;
+      renderEntryChecklistForBatch(currentEntryBatch);
+    }
+
+    function updateEntryNbkStatusBanner() {
+      const box = document.getElementById('entryNbkStatusBox');
+      if (!box) return;
+      const tgl = document.getElementById('entryTanggal')?.value || getTodayISO();
+      const blok = document.getElementById('entryBlok')?.value || getActiveCoverageBlocks()[0] || 'A01';
+      const nbk = (document.getElementById('entryNbk')?.value || '').trim();
+      const totalB = Number(masterVerifikasi.totalBatch || 4);
+
+      if (!nbk) {
+        box.textContent = `Blok ${blok} · Tanggal ${formatDdMmmYyyy(tgl)} — Masukkan Nomor NBK untuk melihat status verifikasi batch harian.`;
+        return;
+      }
+
+      const sameDayRows = state.records.filter(r => r.tanggal === tgl && r.blok === blok && String(r.nbk) === nbk);
+      const doneBatches = Array.from(new Set(sameDayRows.map(r => Number(r.batch)))).sort((a, b) => a - b);
+      const currentDone = doneBatches.includes(Number(currentEntryBatch));
+
+      if (!doneBatches.length) {
+        box.innerHTML = `<span class="text-emerald-700 font-bold">NBK ${escapeHTML(nbk)} (${escapeHTML(blok)}):</span> Belum ada batch terverifikasi pada ${escapeHTML(formatDdMmmYyyy(tgl))} (0/${totalB} batch).`;
+      } else {
+        box.innerHTML = `<span class="text-indigo-700 font-bold">NBK ${escapeHTML(nbk)} (${escapeHTML(blok)}):</span> Terverifikasi ${doneBatches.length}/${totalB} batch (Batch ${doneBatches.join(', ')}).${currentDone ? ' <span class="text-amber-700">Batch ' + currentEntryBatch + ' sudah ada & akan diperbarui saat disimpan.</span>' : ''}`;
+      }
+    }
+
+    async function submitVerificationEntry(e) {
+      e.preventDefault();
+      const tanggal = document.getElementById('entryTanggal')?.value || getTodayISO();
+      const blok = document.getElementById('entryBlok')?.value || getActiveCoverageBlocks()[0] || 'A01';
+      const nbk = (document.getElementById('entryNbk')?.value || '').trim();
+      if (!nbk) {
+        showToast('Nomor NBK wajib diisi.', 'error');
+        return;
+      }
+
+      const bNum = Number(currentEntryBatch || 1);
+      const cfg = BATCH_CONFIG[bNum] || { items: [], hasKebersihan: false };
+      const failedLabels = [];
+      const kebersihanFailed = [];
+
+      (cfg.items || []).forEach(it => {
+        if (entryChecks[it.id] === false) {
+          failedLabels.push(it.label);
+        }
+      });
+
+      if (cfg.hasKebersihan) {
+        KEBERSIHAN_ITEMS.forEach(k => {
+          if (entryChecks[k.id] === false) {
+            failedLabels.push(k.label);
+            kebersihanFailed.push(k.shortLabel);
+          }
+        });
+      }
+
+      const skorVisual = Number(document.getElementById('scoreVisual')?.value || 0);
+      const skorDimensi = Number(document.getElementById('scoreDimensi')?.value || 0);
+      const skorBerat = Number(document.getElementById('scoreBerat')?.value || 0);
+      const catatanBase = (document.getElementById('entryCatatan')?.value || '').trim();
+      const recheckNote = (document.getElementById('recheckNotesInput')?.value || '').trim();
+      const isRecheck = Boolean(activeRecheckContext && activeRecheckContext.isRecheck);
+
+      const pic = getActivePic();
+      const now = new Date();
+      const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const jumlahSilang = failedLabels.length;
+      const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
+
+      const existingIdx = state.records.findIndex(
+        r => r.tanggal === tanggal && r.blok === blok && String(r.nbk) === nbk && Number(r.batch) === bNum
+      );
+
+      const statusCekUlang = isRecheck
+        ? 'Sudah Cek Ulang'
+        : (jumlahSilang > 0 ? 'Perlu Cek Ulang' : 'Belum Cek Ulang');
+
+      const combinedCatatan = [catatanBase, isRecheck && recheckNote ? `[Cek Ulang] ${recheckNote}` : '']
+        .filter(Boolean)
+        .join(' · ') || (jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', '));
+
+      const newRecord = {
+        id: existingIdx !== -1 ? state.records[existingIdx].id : `VKP-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        timestamp: `${tanggal} ${jam}:00`,
+        tanggal,
+        jam,
+        picId: pic.id || '',
+        picJabatan: pic.jabatan || state.role,
+        picNama: pic.nama || '-',
+        blok,
+        wilayah: getWilayahByBlok(blok),
+        nbk,
+        batch: bNum,
+        skorVisual,
+        skorDimensi,
+        skorBerat,
+        jumlahSilang,
+        statusKonsistensi,
+        statusCekUlang,
+        itemMenyimpang: failedLabels.join(', '),
+        kebersihanDetail: cfg.hasKebersihan ? (kebersihanFailed.length ? kebersihanFailed.join(', ') : 'Bersih') : '-',
+        checklistState: entryChecks,
+        catatan: combinedCatatan
+      };
+
+      if (existingIdx !== -1) {
+        state.records[existingIdx] = newRecord;
+      } else {
+        state.records.unshift(newRecord);
+      }
+
+      saveRecordsLocal();
+      closeEntryModal();
+      refreshAllViews();
+      showToast(isRecheck ? `Cek ulang NBK ${nbk} (Batch ${bNum}) tersimpan.` : `Verifikasi NBK ${nbk} (Batch ${bNum}) tersimpan.`, 'success');
+      await pushRecordToSheets(newRecord);
+    }
+
+    function adjustScoreStepper(inputId, delta) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const minVal = Number(inp.min !== '' ? inp.min : 0);
+      const maxVal = Number(inp.max !== '' ? inp.max : 10);
+      const curVal = Number(inp.value || 0);
+      const nextVal = Math.min(maxVal, Math.max(minVal, curVal + Number(delta || 0)));
+      inp.value = String(nextVal);
+    }
+
+    function openEntryModal(opts = {}) {
+      const modal = document.getElementById('entryModal');
+      if (!modal) return;
+
+      const allowedBloks = getActiveCoverageBlocks();
+      const blokSel = document.getElementById('entryBlok');
+      if (blokSel) {
+        blokSel.innerHTML = allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
+        blokSel.value = (opts.blok && allowedBloks.includes(opts.blok)) ? opts.blok : allowedBloks[0];
+      }
+
+      const tglInput = document.getElementById('entryTanggal');
+      if (tglInput) {
+        tglInput.value = opts.tanggal || getTodayISO();
+        syncFormattedDateLabel('entryTanggal', 'entryTglFmt');
+      }
+
+      const nbkInput = document.getElementById('entryNbk');
+      if (nbkInput) nbkInput.value = opts.nbk ? String(opts.nbk) : '';
+
+      currentEntryBatch = Number(opts.batch || 1);
+      entryChecks = {};
+
+      document.getElementById('scoreVisual').value = 0;
+      document.getElementById('scoreDimensi').value = 0;
+      document.getElementById('scoreBerat').value = 0;
+      document.getElementById('entryCatatan').value = opts.previousRecord?.catatan || '';
+
+      const recheckPanel = document.getElementById('recheckInfoPanel');
+      const recheckSummary = document.getElementById('recheckPreviousSummary');
+      const recheckNotes = document.getElementById('recheckNotesInput');
+      if (opts.recheckMode) {
+        activeRecheckContext = {
+          isRecheck: true,
+          tanggal: opts.tanggal || getTodayISO(),
+          blok: opts.blok || allowedBloks[0],
+          nbk: String(opts.nbk || ''),
+          batch: currentEntryBatch,
+          previousRecord: opts.previousRecord || null
+        };
+        recheckPanel?.classList.remove('hidden');
+        if (recheckNotes) recheckNotes.value = '';
+        if (recheckSummary) {
+          const prev = opts.previousRecord;
+          recheckSummary.innerHTML = prev
+            ? `
+                <div><strong>Tanggal:</strong> ${escapeHTML(formatDdMmmYyyy(prev.tanggal))}</div>
+                <div><strong>Blok / NBK / Batch:</strong> ${escapeHTML(prev.blok)} / NBK ${escapeHTML(String(prev.nbk))} / Batch ${escapeHTML(String(prev.batch))}</div>
+                <div><strong>Skor V/D/B Lama:</strong> ${escapeHTML(String(prev.skorVisual))}/${escapeHTML(String(prev.skorDimensi))}/${escapeHTML(String(prev.skorBerat))}</div>
+                <div><strong>Silang Lama:</strong> ${escapeHTML(String(prev.jumlahSilang))} (${escapeHTML(prev.itemMenyimpang || '-')})</div>
+              `
+            : `<div>Belum ada data verifikasi sebelumnya untuk NBK ini.</div>`;
+        }
+      } else {
+        activeRecheckContext = null;
+        recheckPanel?.classList.add('hidden');
+      }
+
+      updateSampleSizeLabels();
+      renderBatchChoiceButtons();
+      modal.classList.remove('hidden');
+    }
+
+    function closeEntryModal() {
+      activeRecheckContext = null;
+      document.getElementById('entryModal')?.classList.add('hidden');
+    }
+
     function navigateTo(viewName) {
       if ((viewName === 'master-verifikasi' || viewName === 'kelola') && !hasKasiPinAccess()) {
         promptKasiPinAccess(viewName);
@@ -2213,12 +2621,19 @@
     function updateHeaderAndBanner() {
       const pic = getActivePic();
       const formattedPic = formatPicDisplayName(pic);
+      const covList = parseCoverageBloks(pic.coverageBlok, pic.blok);
+      const blokSummary = covList.length === ALL_BLOKS.length
+        ? 'Semua Blok (A01–A13)'
+        : covList.join(', ');
 
       document.getElementById('headerRoleSelect').value = state.role;
       const picSel = document.getElementById('headerPicSelect');
       const candidates = getEmployeesByRole(state.role);
-      picSel.innerHTML = candidates.map(e => `<option value="${e.id}">${escapeHTML(formatPicDisplayName(e))}</option>`).join('');
+      picSel.innerHTML = candidates.map(e => `<option value="${e.id}">${escapeHTML(e.nama || formatPicDisplayName(e))}</option>`).join('');
       picSel.value = pic.id;
+
+      const headerBlokEl = document.getElementById('headerBlokLabel');
+      if (headerBlokEl) headerBlokEl.textContent = blokSummary;
 
       document.getElementById('activeRoleBadge').textContent = state.role;
       document.getElementById('activePicLabel').textContent = formattedPic;
@@ -2236,7 +2651,6 @@
     }
 
     function renderDashboard() {
-      const allCoverageRecs = getFilteredRecordsByCoverage(null);
       const recs = getFilteredRecordsByCoverage('dash');
       const allowedBloks = getActiveCoverageBlocks();
       const totalLog = recs.length;
@@ -2245,11 +2659,6 @@
       const avgScore = totalLog
         ? (recs.reduce((s, r) => s + ((Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0)) / 3), 0) / totalLog).toFixed(1)
         : '0.0';
-
-      const progCard = document.getElementById('dashPeriodProgressCard');
-      if (progCard) {
-        progCard.innerHTML = renderPeriodComparisonHtml('dash', allCoverageRecs);
-      }
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="theme-card border rounded-2xl p-4">
@@ -2541,11 +2950,6 @@
       const grid = document.getElementById('riwayatThumbnailGrid');
       if (!grid) return;
 
-      const progBanner = document.getElementById('riwayatPeriodProgressBanner');
-      if (progBanner) {
-        progBanner.innerHTML = renderPeriodComparisonHtml('riwayat', getFilteredRecordsByCoverage(null));
-      }
-
       const tglInput = document.getElementById('riwayatTanggalFilter');
       if (tglInput && !tglInput.value) tglInput.value = getTodayISO();
       syncFormattedDateLabel('riwayatTanggalFilter', 'riwayatTglFmt');
@@ -2674,125 +3078,100 @@
       });
     }
 
-    function handleReportScopeChange() {
-      const scope = document.getElementById('reportScopeLevel').value;
-      const wBox = document.getElementById('reportWilayahBox');
-      const bBox = document.getElementById('reportBlokBox');
-      const nBox = document.getElementById('reportNbkBox');
-      const nLabel = document.getElementById('reportNbkLabel');
+    function populateReportCoverageOptions() {
+      const allowedBloks = getActiveCoverageBlocks();
+      const sel = document.getElementById('reportCoverageSelect');
+      if (!sel) return;
+      const prevVal = sel.value;
+      const optionsHtml = [
+        `<option value="ALL_COVERAGE">Semua Coverage (${allowedBloks.length} Blok)</option>`,
+        ...['1', '2', '3'].filter(w => allowedBloks.some(b => getWilayahByBlok(b) === w)).map(w => `<option value="WIL_${w}">Wilayah ${w}</option>`),
+        ...allowedBloks.map(b => `<option value="BLOK_${b}">Blok ${b}</option>`)
+      ];
+      sel.innerHTML = optionsHtml.join('');
+      const validValues = new Set(Array.from(sel.options).map(o => o.value));
+      sel.value = validValues.has(prevVal) ? prevVal : 'ALL_COVERAGE';
+    }
 
-      wBox.classList.toggle('hidden', scope !== 'WILAYAH');
-      bBox.classList.toggle('hidden', scope !== 'BLOK');
-      nBox.classList.remove('hidden');
-
-      if (scope === 'AREA') {
-        nLabel.textContent = 'NBK (Opsional)';
-      } else if (scope === 'WILAYAH') {
-        nLabel.textContent = 'NBK (Opsional)';
-        populateReportWilayahOptions();
-      } else {
-        nLabel.textContent = 'NBK (Semua NBK Blok)';
-        populateReportBlokOptions();
+    function getReportSelectedBloks() {
+      const allowedBloks = getActiveCoverageBlocks();
+      const covVal = document.getElementById('reportCoverageSelect')?.value || 'ALL_COVERAGE';
+      if (covVal.startsWith('WIL_')) {
+        const w = covVal.replace('WIL_', '');
+        return allowedBloks.filter(b => getWilayahByBlok(b) === w);
       }
-      populateReportNbkOptions();
-      renderReportView();
+      if (covVal.startsWith('BLOK_')) {
+        const b = covVal.replace('BLOK_', '');
+        return allowedBloks.includes(b) ? [b] : allowedBloks;
+      }
+      return allowedBloks;
     }
 
-    function populateReportWilayahOptions() {
-      const allowedBloks = getActiveCoverageBlocks();
-      const wilSet = new Set(allowedBloks.map(b => getWilayahByBlok(b)));
-      const sel = document.getElementById('reportWilayahSelect');
-      sel.innerHTML = Array.from(wilSet).sort().map(w => `<option value="${w}">Wilayah ${w}</option>`).join('');
+    function matchesPenyimpanganTeknis(rec, penyimpanganFilter) {
+      if (!penyimpanganFilter || penyimpanganFilter === 'ALL') return true;
+      const rawItems = String(rec.itemMenyimpang || '').toLowerCase();
+      if (penyimpanganFilter === 'Kebersihan') {
+        return rawItems.includes('kebersihan') || rawItems.includes('lop') || rawItems.includes('batukan') || rawItems.includes('ban giling');
+      }
+      return rawItems.includes(penyimpanganFilter.toLowerCase());
     }
 
-    function handleReportWilayahChange() {
-      populateReportNbkOptions();
-      renderReportView();
-    }
+    function renderReportPeriodLineChart(rows, win, penyimpanganFilter) {
+      const ctx = document.getElementById('chartReportPeriodLine');
+      if (!ctx) return;
+      destroyChart('reportPeriodLine');
 
-    function populateReportBlokOptions() {
-      const allowedBloks = getActiveCoverageBlocks();
-      const sel = document.getElementById('reportBlokSelect');
-      sel.innerHTML = allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
-    }
-
-    function handleReportBlokChange() {
-      populateReportNbkOptions();
-      renderReportView();
-    }
-
-    function populateReportNbkOptions() {
-      const scope = document.getElementById('reportScopeLevel').value;
-      const allowedBloks = getActiveCoverageBlocks();
-      let scopedBloks = allowedBloks;
-      if (scope === 'WILAYAH') {
-        const w = document.getElementById('reportWilayahSelect').value;
-        scopedBloks = allowedBloks.filter(b => getWilayahByBlok(b) === w);
-      } else if (scope === 'BLOK') {
-        const b = document.getElementById('reportBlokSelect').value;
-        scopedBloks = [b];
+      const caption = document.getElementById('reportChartRangeCaption');
+      if (caption) {
+        const penyLabel = penyimpanganFilter === 'ALL' ? 'Semua Penyimpangan Teknis' : penyimpanganFilter;
+        caption.textContent = `Rentang: ${win.label} · Filter: ${penyLabel}`;
       }
 
-      const nbks = Array.from(new Set(
-        state.records
-          .filter(r => scopedBloks.includes(r.blok) && String(r.nbk || '').trim() !== '')
-          .map(r => String(r.nbk).trim())
-      )).sort((a, b) => Number(a) - Number(b));
+      const byDate = new Map();
+      rows.forEach(r => {
+        const d = r.tanggal || getTodayISO();
+        byDate.set(d, (byDate.get(d) || 0) + Number(r.jumlahSilang || 0));
+      });
+      const sortedDates = Array.from(byDate.keys()).sort();
 
-      const sel = document.getElementById('reportNbkSelect');
-      const firstLabel = scope === 'BLOK' ? `Semua NBK (${nbks.length} NBK)` : 'Semua NBK (Opsional)';
-      sel.innerHTML = `<option value="ALL">${firstLabel}</option>` + nbks.map(n => `<option value="${escapeHTML(n)}">NBK ${escapeHTML(n)}</option>`).join('');
+      chartInstances['reportPeriodLine'] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sortedDates.length ? sortedDates.map(formatDdMmmYyyy) : [formatDdMmmYyyy(win.start || getTodayISO())],
+          datasets: [{
+            label: 'Jumlah Penyimpangan (✕)',
+            data: sortedDates.length ? sortedDates.map(d => byDate.get(d)) : [0],
+            borderColor: '#5b21b6',
+            backgroundColor: 'rgba(124,58,237,0.15)',
+            tension: 0.3,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: true } }
+        }
+      });
     }
 
     function renderReportView() {
-      const scope = document.getElementById('reportScopeLevel').value;
-      const allowedBloks = getActiveCoverageBlocks();
-      let scopedBloks = allowedBloks;
-      if (scope === 'WILAYAH') {
-        const w = document.getElementById('reportWilayahSelect').value;
-        scopedBloks = allowedBloks.filter(b => getWilayahByBlok(b) === w);
-      } else if (scope === 'BLOK') {
-        const b = document.getElementById('reportBlokSelect').value;
-        scopedBloks = [b];
-      }
+      populateReportCoverageOptions();
+      const scopedBloks = getReportSelectedBloks();
+      const win = getActivePeriodWindow('report');
+      const penyimpanganFilter = document.getElementById('reportPenyimpanganSelect')?.value || 'ALL';
 
-      const nbkFilter = document.getElementById('reportNbkSelect').value;
-
-      const baseScopeRows = state.records.filter(r => {
+      const rows = state.records.filter(r => {
         if (!scopedBloks.includes(r.blok)) return false;
-        if (nbkFilter !== 'ALL' && String(r.nbk) !== String(nbkFilter)) return false;
+        if (!matchesPeriodFilter(r.tanggal, 'report')) return false;
+        if (!matchesPenyimpanganTeknis(r, penyimpanganFilter)) return false;
         return true;
       });
 
-      const progCard = document.getElementById('reportPeriodProgressCard');
-      if (progCard) {
-        progCard.innerHTML = renderPeriodComparisonHtml('report', baseScopeRows);
-      }
+      renderReportPeriodLineChart(rows, win, penyimpanganFilter);
 
-      const rows = baseScopeRows.filter(r => matchesPeriodFilter(r.tanggal, 'report'));
-
-      const uniqueWilayah = new Set(scopedBloks.map(b => getWilayahByBlok(b)));
-      const uniqueNbks = new Set(rows.map(r => String(r.nbk)).filter(Boolean));
-      const totalSilang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
-
-      document.getElementById('reportSummaryCards').innerHTML = `
-        <div class="theme-card border rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold opacity-70">Cakupan Wilayah &amp; Blok</div>
-          <div class="text-sm font-black mt-1">${Array.from(uniqueWilayah).map(w => 'Wil ' + w).join(', ')} · ${scopedBloks.length} Blok</div>
-        </div>
-        <div class="theme-card border rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold opacity-70">Jumlah NBK Terdata</div>
-          <div class="text-lg font-black mt-0.5">${uniqueNbks.size} NBK</div>
-        </div>
-        <div class="theme-card border rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold opacity-70">Total Baris Log</div>
-          <div class="text-lg font-black mt-0.5">${rows.length}</div>
-        </div>
-        <div class="theme-card border rounded-2xl p-3.5">
-          <div class="text-[11px] font-bold opacity-70">Total Silang (✕)</div>
-          <div class="text-lg font-black text-rose-600 mt-0.5">${totalSilang}</div>
-        </div>
-      `;
+      const countBadge = document.getElementById('reportDataCountBadge');
+      if (countBadge) countBadge.textContent = `${rows.length} baris`;
 
       document.getElementById('reportTableBody').innerHTML = rows.length
         ? rows.map(r => `
@@ -2800,7 +3179,7 @@
               <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
               <td class="py-2 px-3">Wil ${escapeHTML(String(r.wilayah || getWilayahByBlok(r.blok)))}</td>
               <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
-              <td class="py-2 px-3"><button type="button" onclick="showNbkProfile('${escapeHTML(String(r.nbk))}')" class="font-extrabold text-indigo-600 underline">NBK ${escapeHTML(String(r.nbk))}</button></td>
+              <td class="py-2 px-3"><button type="button" onclick="openNbkProfilePopup('${escapeHTML(String(r.nbk))}')" class="font-extrabold text-indigo-600 underline">NBK ${escapeHTML(String(r.nbk))}</button></td>
               <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
               <td class="py-2 px-3 font-mono">${r.skorVisual}/${r.skorDimensi}/${r.skorBerat}</td>
               <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahSilang}</td>
@@ -2810,766 +3189,152 @@
               <td class="py-2 px-3">${escapeHTML(r.picNama || '-')}</td>
             </tr>
           `).join('')
-        : `<tr><td colspan="11" class="py-6 text-center opacity-60">Tidak ada data laporan untuk filter ini.</td></tr>`;
+        : `<tr><td colspan="11" class="py-6 text-center opacity-60">Tidak ada data pada filter ini.</td></tr>`;
     }
 
-    function openSelectedNbkProfile() {
-      const nbkVal = document.getElementById('reportNbkSelect').value;
-      if (!nbkVal || nbkVal === 'ALL') {
-        const allowedBloks = getActiveCoverageBlocks();
-        const firstRec = state.records.find(r => allowedBloks.includes(r.blok));
-        if (!firstRec) {
-          showToast('Belum ada data NBK pada coverage aktif.', 'info');
-          return;
+    function openNbkProfilePopup(preferredNbk = '') {
+      populatePeriodYearAndWeekControls();
+      const mode = document.getElementById('reportPeriodMode')?.value || 'DAILY';
+      const popupModeSel = document.getElementById('nbkPopupPeriodMode');
+      if (popupModeSel) popupModeSel.value = mode;
+
+      ['DateStart', 'DateEnd', 'WeekYear', 'WeekStart', 'WeekEnd', 'MonthYear', 'MonthStart', 'MonthEnd'].forEach(suffix => {
+        const src = document.getElementById(`report${suffix}`);
+        const dst = document.getElementById(`nbkPopup${suffix}`);
+        if (src && dst) dst.value = src.value;
+      });
+      syncFormattedDateLabel('nbkPopupDateStart', 'nbkPopupDateStartFmt');
+      syncFormattedDateLabel('nbkPopupDateEnd', 'nbkPopupDateEndFmt');
+      document.getElementById('nbkPopupDailyBox')?.classList.toggle('hidden', mode !== 'DAILY');
+      document.getElementById('nbkPopupWeeklyBox')?.classList.toggle('hidden', mode !== 'WEEKLY');
+      document.getElementById('nbkPopupMonthlyBox')?.classList.toggle('hidden', mode !== 'MONTHLY');
+
+      const scopedBloks = getReportSelectedBloks();
+      const nbkList = Array.from(new Set(
+        state.records
+          .filter(r => scopedBloks.includes(r.blok) && String(r.nbk || '').trim() !== '')
+          .map(r => String(r.nbk).trim())
+      )).sort((a, b) => Number(a) - Number(b));
+
+      const nbkSel = document.getElementById('nbkPopupSelect');
+      if (nbkSel) {
+        nbkSel.innerHTML = `<option value="ALL">Semua NBK (${nbkList.length})</option>` +
+          nbkList.map(n => `<option value="${escapeHTML(n)}">NBK ${escapeHTML(n)}</option>`).join('');
+        if (preferredNbk && nbkList.includes(String(preferredNbk))) {
+          nbkSel.value = String(preferredNbk);
+        } else {
+          nbkSel.value = 'ALL';
         }
-        showNbkProfile(String(firstRec.nbk));
-        return;
-      }
-      showNbkProfile(nbkVal);
-    }
-
-    function showNbkProfile(nbk) {
-      const allowedBloks = getActiveCoverageBlocks();
-      const history = state.records
-        .filter(r => allowedBloks.includes(r.blok) && String(r.nbk) === String(nbk))
-        .sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal)) || Number(b.batch) - Number(a.batch));
-
-      const card = document.getElementById('nbkProfileCard');
-      card.classList.remove('hidden');
-      const totalSilang = history.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
-      card.innerHTML = `
-        <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
-          <div>
-            <h3 class="text-sm font-black">Profil Riwayat NBK ${escapeHTML(String(nbk))}</h3>
-            <p class="text-[11px] opacity-70">Total ${history.length} pemeriksaan · Total Silang: ${totalSilang}</p>
-          </div>
-          <button type="button" onclick="document.getElementById('nbkProfileCard').classList.add('hidden')" class="text-xs font-bold opacity-75">Tutup ✕</button>
-        </div>
-        <div class="space-y-1.5 text-xs">
-          ${history.map(h => `
-            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border">
-              <span><strong>${escapeHTML(formatDdMmmYyyy(h.tanggal))}</strong> · Blok ${escapeHTML(h.blok)} · Batch ${escapeHTML(String(h.batch))}</span>
-              <span class="font-mono">V:${h.skorVisual} D:${h.skorDimensi} B:${h.skorBerat} · Silang: <strong>${h.jumlahSilang}</strong></span>
-              <span class="font-bold">${escapeHTML(h.statusCekUlang || 'Belum Cek Ulang')}</span>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function adjustScoreCounter(inputId, delta) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const current = Number(inp.value || 0);
-      const next = Math.max(0, Math.min(100, current + Number(delta || 0)));
-      inp.value = String(next);
-    }
-
-    function updateSampleSizeLabels() {
-      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
-      const vLbl = document.getElementById('labelScoreVisual');
-      const dLbl = document.getElementById('labelScoreDimensi');
-      const bLbl = document.getElementById('labelScoreBerat');
-      if (vLbl) vLbl.textContent = `VISUAL (smp : ${ss.v || '...'})`;
-      if (dLbl) dLbl.textContent = `DIMENSI (smp : ${ss.d || '...'})`;
-      if (bLbl) bLbl.textContent = `BERAT (smp : ${ss.b || '...'})`;
-    }
-
-    function openEntryModal(options = {}) {
-      const pic = getActivePic();
-      const allowedBloks = getActiveCoverageBlocks();
-      const blokSelect = document.getElementById('entryBlok');
-      blokSelect.innerHTML = allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
-
-      updateSampleSizeLabels();
-
-      const isRecheck = Boolean(options.recheckMode);
-      if (!isRecheck) {
-        activeRecheckContext = null;
       }
 
-      const modalCard = document.getElementById('entryModalCard');
-      const splitBody = document.getElementById('entryModalSplitBody');
-      const sidePanel = document.getElementById('recheckSidePanel');
-
-      if (isRecheck) {
-        modalCard.classList.remove('max-w-2xl');
-        modalCard.classList.add('max-w-4xl');
-        splitBody.classList.remove('grid-cols-1');
-        splitBody.classList.add('lg:grid-cols-3');
-        document.getElementById('entryForm').classList.add('lg:col-span-2');
-        sidePanel.classList.remove('hidden');
-
-        const prev = options.previousRecord;
-        document.getElementById('recheckPreviousInfo').innerHTML = prev
-          ? `
-            <div><span class="opacity-70">Data Sebelumnya:</span> <strong>${escapeHTML(formatDdMmmYyyy(prev.tanggal))} · Batch ${escapeHTML(String(prev.batch))} · NBK ${escapeHTML(String(prev.nbk))}</strong></div>
-            <div><span class="opacity-70">Status Lama:</span> <strong>${escapeHTML(prev.statusKonsistensi)}</strong> (${escapeHTML(String(prev.jumlahSilang))} silang)</div>
-            <div><span class="opacity-70">V / D / B:</span> <span class="font-mono font-bold">${prev.skorVisual}/${prev.skorDimensi}/${prev.skorBerat}</span></div>
-            <div><span class="opacity-70">Item Menyimpang:</span> <span class="text-rose-600 font-semibold">${escapeHTML(prev.itemMenyimpang || '-')}</span></div>
-          `
-          : `<div class="opacity-70">Belum ada data sebelumnya untuk <strong>${escapeHTML(options.blok)} · NBK ${escapeHTML(options.nbk)}</strong> pada tanggal ini.</div>`;
-        document.getElementById('recheckNotesInput').value = prev?.catatan || '';
-      } else {
-        modalCard.classList.remove('max-w-4xl');
-        modalCard.classList.add('max-w-2xl');
-        splitBody.classList.remove('lg:grid-cols-3');
-        splitBody.classList.add('grid-cols-1');
-        document.getElementById('entryForm').classList.remove('lg:col-span-2');
-        sidePanel.classList.add('hidden');
+      const blokSel = document.getElementById('nbkPopupBlokSelect');
+      if (blokSel) {
+        blokSel.innerHTML = `<option value="ALL">Semua Blok (${scopedBloks.length})</option>` +
+          scopedBloks.map(b => `<option value="${escapeHTML(b)}">Blok ${escapeHTML(b)}</option>`).join('');
+        blokSel.value = 'ALL';
       }
 
-      document.getElementById('entryTanggal').value = options.tanggal || getTodayISO();
-      blokSelect.value = (options.blok && allowedBloks.includes(options.blok)) ? options.blok : allowedBloks[0];
-      document.getElementById('entryNbk').value = options.nbk || '';
-      document.getElementById('entryCatatan').value = options.previousRecord?.catatan || '';
-
-      renderBatchChoiceButtons();
-      selectEntryBatch(options.batch || 1);
-
-      if (options.previousRecord) {
-        document.getElementById('scoreVisual').value = String(options.previousRecord.skorVisual ?? 0);
-        document.getElementById('scoreDimensi').value = String(options.previousRecord.skorDimensi ?? 0);
-        document.getElementById('scoreBerat').value = String(options.previousRecord.skorBerat ?? 0);
-      } else {
-        ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
-          document.getElementById(id).value = '0';
-        });
+      const batchSel = document.getElementById('nbkPopupBatchSelect');
+      if (batchSel) {
+        const totalB = Number(masterVerifikasi.totalBatch || 4);
+        batchSel.innerHTML = `<option value="ALL">Semua Batch</option>` +
+          Array.from({ length: totalB }, (_, i) => i + 1).map(b => `<option value="${b}">Batch ${b}</option>`).join('');
+        batchSel.value = 'ALL';
       }
 
-      document.getElementById('entryModalPicInfo').textContent = `PIC: ${formatPicDisplayName(pic)}`;
-      updateEntryNbkStatusBanner();
-      document.getElementById('entryModal').classList.remove('hidden');
+      const searchInp = document.getElementById('nbkPopupSearchInput');
+      if (searchInp) searchInp.value = '';
+
+      document.getElementById('nbkProfilePopupModal')?.classList.remove('hidden');
+      renderNbkProfilePopupContent();
     }
 
-    function cleanEntryVerificationForm() {
-      const isRecheck = Boolean(activeRecheckContext && activeRecheckContext.isRecheck);
-      if (!isRecheck) {
-        const allowedBloks = getActiveCoverageBlocks();
-        document.getElementById('entryTanggal').value = getTodayISO();
-        const blokSel = document.getElementById('entryBlok');
-        if (blokSel && allowedBloks.length) blokSel.value = allowedBloks[0];
-        document.getElementById('entryNbk').value = '';
-        selectEntryBatch(1);
-      } else {
-        renderEntryChecklist(currentEntryBatch);
-        const recheckNotes = document.getElementById('recheckNotesInput');
-        if (recheckNotes) recheckNotes.value = '';
-      }
-
-      ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '0';
-      });
-      document.getElementById('entryCatatan').value = '';
-      updateEntryNbkStatusBanner();
-      showToast('Form verifikasi dibersihkan.', 'info');
+    function closeNbkProfilePopup() {
+      document.getElementById('nbkProfilePopupModal')?.classList.add('hidden');
     }
 
-    function closeEntryModal() {
-      activeRecheckContext = null;
-      document.getElementById('entryModal').classList.add('hidden');
-    }
+    function renderNbkProfilePopupContent() {
+      const scopedBloks = getReportSelectedBloks();
+      const win = getActivePeriodWindow('nbkPopup');
+      const selectedNbk = document.getElementById('nbkPopupSelect')?.value || 'ALL';
+      const selectedBlok = document.getElementById('nbkPopupBlokSelect')?.value || 'ALL';
+      const selectedBatch = document.getElementById('nbkPopupBatchSelect')?.value || 'ALL';
+      const searchQ = (document.getElementById('nbkPopupSearchInput')?.value || '').trim().toLowerCase();
 
-    function renderBatchChoiceButtons() {
-      const container = document.getElementById('entryBatchButtonsContainer');
-      if (!container) return;
-      const totalB = Number(masterVerifikasi.totalBatch || 4);
-      container.className = `grid gap-2 ${totalB <= 4 ? 'grid-cols-4' : 'grid-cols-3 sm:grid-cols-6'}`;
-      container.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1)
-        .map(b => `<button type="button" data-batch="${b}" onclick="selectEntryBatch(${b})" class="batch-btn py-2 rounded-xl border text-xs font-extrabold transition ${b === 1 ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}">Batch ${b}</button>`)
-        .join('');
-    }
-
-    function selectEntryBatch(batchNum) {
-      currentEntryBatch = Number(batchNum || 1);
-      document.querySelectorAll('.batch-btn').forEach(btn => {
-        const isActive = Number(btn.dataset.batch) === currentEntryBatch;
-        btn.className = `batch-btn py-2 rounded-xl border text-xs font-extrabold transition ${isActive ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}`;
-      });
-      renderEntryChecklist(currentEntryBatch);
-      updateEntryNbkStatusBanner();
-    }
-
-    function renderEntryChecklist(batchNum) {
-      const cfg = BATCH_CONFIG[batchNum] || BATCH_CONFIG[1] || { items: [], hasKebersihan: false };
-      entryChecks = {};
-      cfg.items.forEach(it => { entryChecks[it.id] = false; });
-      if (cfg.hasKebersihan) {
-        KEBERSIHAN_ITEMS.forEach(sub => { entryChecks[sub.id] = false; });
-      }
-
-      const itemsHtml = cfg.items.map(it => `
-        <div class="flex items-center justify-between py-1.5 border-b border-slate-200/60 last:border-0 text-xs">
-          <span class="font-semibold">${escapeHTML(it.label)}</span>
-          <div class="flex gap-1.5">
-            <button type="button" id="chk-ok-${it.id}" onclick="setChecklistVal('${it.id}', true)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✓</button>
-            <button type="button" id="chk-no-${it.id}" onclick="setChecklistVal('${it.id}', false)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✕</button>
-          </div>
-        </div>
-      `).join('');
-
-      const kebHtml = cfg.hasKebersihan
-        ? `<div class="pt-2 mt-2 border-t border-slate-200/80 space-y-1.5">
-            <div class="text-[11px] font-extrabold opacity-75">Kebersihan</div>
-            ${KEBERSIHAN_ITEMS.map(sub => `
-              <div class="flex items-center justify-between py-1 text-xs">
-                <span class="font-semibold">${escapeHTML(sub.label)}</span>
-                <div class="flex gap-1.5">
-                  <button type="button" id="chk-ok-${sub.id}" onclick="setChecklistVal('${sub.id}', true)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✓</button>
-                  <button type="button" id="chk-no-${sub.id}" onclick="setChecklistVal('${sub.id}', false)" class="px-2.5 py-1 rounded-lg theme-subtle border font-bold">✕</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>`
-        : '';
-
-      document.getElementById('entryChecklistContainer').innerHTML = itemsHtml + kebHtml;
-    }
-
-    function setChecklistVal(id, isOk) {
-      entryChecks[id] = isOk;
-      const okBtn = document.getElementById(`chk-ok-${id}`);
-      const noBtn = document.getElementById(`chk-no-${id}`);
-      if (okBtn && noBtn) {
-        okBtn.className = isOk
-          ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold'
-          : 'px-2.5 py-1 rounded-lg theme-subtle border font-bold';
-        noBtn.className = !isOk
-          ? 'px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold'
-          : 'px-2.5 py-1 rounded-lg theme-subtle border font-bold';
-      }
-    }
-
-    function updateEntryNbkStatusBanner() {
-      const tgl = document.getElementById('entryTanggal')?.value || getTodayISO();
-      const blok = document.getElementById('entryBlok')?.value || '';
-      const nbk = (document.getElementById('entryNbk')?.value || '').trim();
-      const box = document.getElementById('entryNbkStatusBox');
-      if (!box) return;
-
-      if (!nbk) {
-        box.textContent = `Tanggal ${formatDdMmmYyyy(tgl)} · Blok ${blok} — Masukkan nomor NBK.`;
-        return;
-      }
-      const existingBatch = state.records.find(
-        r => r.tanggal === tgl && r.blok === blok && String(r.nbk).trim() === nbk && Number(r.batch) === Number(currentEntryBatch)
-      );
-      if (existingBatch) {
-        box.innerHTML = `<span class="text-amber-600 font-bold">Catatan:</span> Data <strong>${escapeHTML(formatDdMmmYyyy(tgl))} · Batch ${currentEntryBatch} · NBK ${escapeHTML(nbk)}</strong> sudah tercatat. Buka dari menu <strong>Riwayat</strong> untuk melakukan <strong>Cek Ulang</strong> dan menggantikan data.`;
-      } else {
-        box.textContent = `Siap mencatat verifikasi baru untuk ${formatDdMmmYyyy(tgl)} · Blok ${blok} · NBK ${nbk} · Batch ${currentEntryBatch}.`;
-      }
-    }
-
-    async function submitVerificationEntry(e) {
-      e.preventDefault();
-      const pic = getActivePic();
-      const allowedBloks = getActiveCoverageBlocks();
-      const tanggal = document.getElementById('entryTanggal').value || getTodayISO();
-      const blok = document.getElementById('entryBlok').value;
-      const nbk = document.getElementById('entryNbk').value.trim();
-
-      if (!allowedBloks.includes(blok)) {
-        showToast(`Blok ${blok} di luar coverage ${pic.nama}.`, 'error');
-        return;
-      }
-      if (!/^\d+$/.test(nbk)) {
-        showToast('NBK wajib diisi angka numerik.', 'error');
-        return;
-      }
-
-      const bNum = Number(currentEntryBatch || 1);
-      const isRecheckMode = Boolean(activeRecheckContext && activeRecheckContext.isRecheck);
-
-      const matchingIndex = state.records.findIndex(
-        r => r.tanggal === tanggal && r.blok === blok && String(r.nbk).trim() === nbk && Number(r.batch) === bNum
-      );
-
-      if (!isRecheckMode && matchingIndex !== -1) {
-        showToast(`Data ${formatDdMmmYyyy(tanggal)} · Batch ${bNum} · NBK ${nbk} sudah ada. Gunakan menu Riwayat untuk Cek Ulang.`, 'error');
-        return;
-      }
-
-      const cfg = BATCH_CONFIG[bNum] || BATCH_CONFIG[1];
-      const failedItems = [];
-      cfg.items.forEach(item => {
-        if (entryChecks[item.id] === false) failedItems.push(item.label);
-      });
-      if (cfg.hasKebersihan) {
-        KEBERSIHAN_ITEMS.forEach(sub => {
-          if (entryChecks[sub.id] === false) failedItems.push(sub.label);
-        });
-      }
-
-      const skorVisual = Number(document.getElementById('scoreVisual').value || 0);
-      const skorDimensi = Number(document.getElementById('scoreDimensi').value || 0);
-      const skorBerat = Number(document.getElementById('scoreBerat').value || 0);
-      const jumlahSilang = failedItems.length;
-      const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
-      const statusCekUlang = isRecheckMode ? 'Sudah Cek Ulang' : 'Belum Cek Ulang';
-      const recheckNote = isRecheckMode ? (document.getElementById('recheckNotesInput')?.value || '').trim() : '';
-      const baseNote = document.getElementById('entryCatatan').value.trim();
-      const catatan = recheckNote || baseNote || (jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedItems.join(', '));
-
-      const nowTime = new Date().toTimeString().slice(0, 8);
-      const wilayah = getWilayahByBlok(blok);
-
-      const recordObj = {
-        id: matchingIndex !== -1 ? state.records[matchingIndex].id : `VKP-${Date.now()}`,
-        timestamp: `${tanggal} ${nowTime}`,
-        tanggal,
-        picId: pic.id,
-        picJabatan: pic.jabatan,
-        picNama: pic.nama,
-        blok,
-        wilayah,
-        nbk,
-        batch: bNum,
-        skorVisual,
-        skorDimensi,
-        skorBerat,
-        jumlahSilang,
-        statusKonsistensi,
-        statusCekUlang,
-        itemMenyimpang: failedItems.join(', '),
-        kebersihanDetail: cfg.hasKebersihan
-          ? KEBERSIHAN_ITEMS.map(k => `${k.shortLabel}: ${entryChecks[k.id] === false ? '✕' : (entryChecks[k.id] === true ? '✓' : '-')}`).join(' | ')
-          : '-',
-        checklistState: { ...entryChecks },
-        catatan
-      };
-
-      if (matchingIndex !== -1) {
-        state.records[matchingIndex] = recordObj;
-      } else {
-        state.records.unshift(recordObj);
-      }
-
-      saveRecordsLocal();
-      closeEntryModal();
-      refreshAllViews();
-      showToast(
-        matchingIndex !== -1
-          ? `Data ${formatDdMmmYyyy(tanggal)} · Batch ${bNum} · NBK ${nbk} digantikan dengan hasil Cek Ulang.`
-          : `Verifikasi ${blok} · NBK ${nbk} · Batch ${bNum} berhasil disimpan.`,
-        'success'
-      );
-      await pushRecordToSheets(recordObj);
-    }
-
-    function switchMasterVerSubTab(subTab) {
-      const isEditor = subTab === 'editor';
-      document.getElementById('mvEditorPanel').classList.toggle('hidden', !isEditor);
-      document.getElementById('mvPreviewPanel').classList.toggle('hidden', isEditor);
-      document.getElementById('tabMvEditor').className = isEditor
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75';
-      document.getElementById('tabMvPreview').className = !isEditor
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75';
-      if (!isEditor) {
-        renderMasterVerifikasiPreview();
-      }
-    }
-
-    function renderMasterVerifikasiView() {
-      const unlocked = hasKasiPinAccess();
-      document.getElementById('masterVerLockedNotice')?.classList.toggle('hidden', unlocked);
-      document.getElementById('masterVerContentPanel')?.classList.toggle('hidden', !unlocked);
-      if (!unlocked) return;
-      syncMasterVerifikasiFormFromState();
-    }
-
-    function syncMasterVerifikasiFormFromState() {
-      const jSel = document.getElementById('mvJumlahBatchSelect');
-      if (jSel) jSel.value = String(masterVerifikasi.totalBatch || 4);
-
-      const bSel = document.getElementById('mvActiveBatchSelect');
-      if (bSel) {
-        const prev = Number(bSel.value || 1);
-        const maxB = Number(masterVerifikasi.totalBatch || 4);
-        bSel.innerHTML = Array.from({ length: maxB }, (_, i) => i + 1)
-          .map(b => `<option value="${b}">Batch ${b} (${escapeHTML(BATCH_CONFIG[b]?.title || 'Batch ' + b)})</option>`)
-          .join('');
-        bSel.value = String(prev <= maxB ? prev : 1);
-      }
-
-      document.getElementById('mvSampleV').value = masterVerifikasi.sampleSize?.v ?? '';
-      document.getElementById('mvSampleD').value = masterVerifikasi.sampleSize?.d ?? '';
-      document.getElementById('mvSampleB').value = masterVerifikasi.sampleSize?.b ?? '';
-
-      const cr = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
-      document.getElementById('mvRedOp1').value = cr.red.op1 || '≤';
-      document.getElementById('mvRedVal1').value = cr.red.val1 ?? 70;
-      document.getElementById('mvRedOp2').value = cr.red.op2 || '≤';
-      document.getElementById('mvRedVal2').value = cr.red.val2 ?? 100;
-
-      document.getElementById('mvYellowOp1').value = cr.yellow.op1 || '>';
-      document.getElementById('mvYellowVal1').value = cr.yellow.val1 ?? 70;
-      document.getElementById('mvYellowOp2').value = cr.yellow.op2 || '<';
-      document.getElementById('mvYellowVal2').value = cr.yellow.val2 ?? 90;
-
-      document.getElementById('mvGreenOp1').value = cr.green.op1 || '≥';
-      document.getElementById('mvGreenVal1').value = cr.green.val1 ?? 90;
-      document.getElementById('mvGreenOp2').value = cr.green.op2 || '≤';
-      document.getElementById('mvGreenVal2').value = cr.green.val2 ?? 100;
-
-      renderMasterVerifikasiBatchEditor();
-    }
-
-    function handleMvJumlahBatchChange() {
-      const nextCount = Number(document.getElementById('mvJumlahBatchSelect').value || 4);
-      masterVerifikasi.totalBatch = nextCount;
-      applyMasterVerifikasiConfig(masterVerifikasi);
-      syncMasterVerifikasiFormFromState();
-      renderBatchChoiceButtons();
-    }
-
-    function renderMasterVerifikasiBatchEditor() {
-      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
-      const cfg = BATCH_CONFIG[bNum] || { title: `Batch ${bNum}`, items: [] };
-      document.getElementById('mvBatchSubTitle').textContent = `Sub 2: Daftar Verifikasi — ${cfg.title}`;
-
-      const listEl = document.getElementById('mvItemsList');
-      if (!listEl) return;
-      if (!cfg.items.length) {
-        listEl.innerHTML = `<div class="text-xs opacity-60 py-3">Belum ada item verifikasi pada Batch ${bNum}.</div>`;
-        return;
-      }
-      listEl.innerHTML = cfg.items.map((it, idx) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border text-xs">
-          <div class="font-semibold"><span class="font-mono opacity-60 mr-2">${idx + 1}.</span>${escapeHTML(it.label)}</div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="startEditMvItem(${bNum}, '${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg theme-card border font-bold">Edit</button>
-            <button type="button" onclick="deleteMvItem(${bNum}, '${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 font-bold text-rose-700">Hapus</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function startEditMvItem(bNum, itemId) {
-      const item = (BATCH_CONFIG[bNum]?.items || []).find(i => i.id === itemId);
-      if (!item) return;
-      mvEditingItemId = itemId;
-      document.getElementById('mvItemInput').value = item.label;
-      document.getElementById('mvSaveItemBtnLabel').textContent = 'Simpan Perubahan Item';
-      document.getElementById('mvCancelEditItemBtn').classList.remove('hidden');
-      document.getElementById('mvEditingBadge').classList.remove('hidden');
-    }
-
-    function cancelEditMvItem() {
-      mvEditingItemId = null;
-      document.getElementById('mvItemInput').value = '';
-      document.getElementById('mvSaveItemBtnLabel').textContent = '+ Tambah Item';
-      document.getElementById('mvCancelEditItemBtn').classList.add('hidden');
-      document.getElementById('mvEditingBadge').classList.add('hidden');
-    }
-
-    function saveMasterVerifikasiItem() {
-      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
-      const label = document.getElementById('mvItemInput').value.trim();
-      if (!label) {
-        showToast('Nama item verifikasi tidak boleh kosong.', 'error');
-        return;
-      }
-      if (!BATCH_CONFIG[bNum]) {
-        BATCH_CONFIG[bNum] = { title: `Batch ${bNum}`, hasKebersihan: bNum >= 2, items: [] };
-      }
-      if (mvEditingItemId) {
-        const target = BATCH_CONFIG[bNum].items.find(i => i.id === mvEditingItemId);
-        if (target) target.label = label;
-        cancelEditMvItem();
-      } else {
-        BATCH_CONFIG[bNum].items.push({ id: `item_${bNum}_${Date.now()}`, label });
-        document.getElementById('mvItemInput').value = '';
-      }
-      renderMasterVerifikasiBatchEditor();
-    }
-
-    function deleteMvItem(bNum, itemId) {
-      if (!BATCH_CONFIG[bNum]) return;
-      BATCH_CONFIG[bNum].items = BATCH_CONFIG[bNum].items.filter(i => i.id !== itemId);
-      if (mvEditingItemId === itemId) cancelEditMvItem();
-      renderMasterVerifikasiBatchEditor();
-    }
-
-    async function saveMasterVerifikasiConfig() {
-      const totalBatch = Number(document.getElementById('mvJumlahBatchSelect')?.value || 4);
-      const updated = {
-        id: 'MV-DEFAULT',
-        totalBatch,
-        sampleSize: {
-          v: (document.getElementById('mvSampleV')?.value || '').trim(),
-          d: (document.getElementById('mvSampleD')?.value || '').trim(),
-          b: (document.getElementById('mvSampleB')?.value || '').trim()
-        },
-        colorRules: {
-          red: {
-            op1: document.getElementById('mvRedOp1').value,
-            val1: Number(document.getElementById('mvRedVal1').value || 0),
-            op2: document.getElementById('mvRedOp2').value,
-            val2: Number(document.getElementById('mvRedVal2').value || 0)
-          },
-          yellow: {
-            op1: document.getElementById('mvYellowOp1').value,
-            val1: Number(document.getElementById('mvYellowVal1').value || 0),
-            op2: document.getElementById('mvYellowOp2').value,
-            val2: Number(document.getElementById('mvYellowVal2').value || 0)
-          },
-          green: {
-            op1: document.getElementById('mvGreenOp1').value,
-            val1: Number(document.getElementById('mvGreenVal1').value || 0),
-            op2: document.getElementById('mvGreenOp2').value,
-            val2: Number(document.getElementById('mvGreenVal2').value || 0)
-          }
-        },
-        batches: BATCH_CONFIG
-      };
-
-      applyMasterVerifikasiConfig(updated);
-      saveMasterVerifikasiLocal();
-      updateSampleSizeLabels();
-      renderBatchChoiceButtons();
-      renderMasterVerifikasiPreview();
-      renderRiwayatThumbnails();
-      showToast('Master Verifikasi tersimpan & diterapkan ke Entry Verifikasi serta Riwayat.', 'success');
-
-      if (isValidGasUrl(getActiveGasUrl())) {
-        await postToGas({
-          sheet: 'Master_Verifikasi',
-          action: 'upsert',
-          record: {
-            id: masterVerifikasi.id,
-            totalBatch: masterVerifikasi.totalBatch,
-            batchConfigJson: masterVerifikasi
-          }
-        });
-      }
-    }
-
-    function resetMasterVerifikasiToDefault() {
-      applyMasterVerifikasiConfig(DEFAULT_MASTER_VERIFIKASI);
-      saveMasterVerifikasiLocal();
-      syncMasterVerifikasiFormFromState();
-      renderBatchChoiceButtons();
-      renderRiwayatThumbnails();
-      showToast('Master Verifikasi dikembalikan ke pengaturan default.', 'info');
-    }
-
-    function renderMasterVerifikasiPreview() {
-      const container = document.getElementById('mvPreviewPanel');
-      if (!container) return;
-      const totalB = Number(masterVerifikasi.totalBatch || 4);
-      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
-      const cr = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
-
-      const batchCards = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
-        const cfg = BATCH_CONFIG[b] || { title: `Batch ${b}`, hasKebersihan: false, items: [] };
-        const itemsHtml = cfg.items.length
-          ? cfg.items.map(it => `<li class="text-xs py-1 border-b border-slate-200/60 last:border-0">${escapeHTML(it.label)}</li>`).join('')
-          : `<li class="text-xs opacity-60 py-1">Tidak ada item</li>`;
-        return `
-          <div class="border border-slate-200/80 rounded-2xl p-3.5 theme-subtle space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold">${escapeHTML(cfg.title)}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full theme-card border">${cfg.items.length} Item</span>
-            </div>
-            <ul class="theme-card border rounded-xl px-3 py-1">${itemsHtml}</ul>
-            ${cfg.hasKebersihan ? `<div class="text-[11px] font-semibold opacity-75">Termasuk item Kebersihan (Lop, Batukan, Ban Giling)</div>` : ''}
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = `
-        <div class="space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="theme-subtle border rounded-xl p-3 text-xs">
-              <div class="opacity-70 font-bold">Total Batch Aktif</div>
-              <div class="text-base font-black mt-0.5">${totalB} Batch</div>
-            </div>
-            <div class="theme-subtle border rounded-xl p-3 text-xs">
-              <div class="opacity-70 font-bold">Sample Size (V / D / B)</div>
-              <div class="text-base font-black font-mono mt-0.5">V:${escapeHTML(ss.v || '-')} · D:${escapeHTML(ss.d || '-')} · B:${escapeHTML(ss.b || '-')}</div>
-            </div>
-            <div class="theme-subtle border rounded-xl p-3 text-xs space-y-1">
-              <div class="opacity-70 font-bold">Aturan Warna Riwayat</div>
-              <div class="text-[11px] font-mono">Merah: ${escapeHTML(cr.red.op1)}${escapeHTML(String(cr.red.val1))}% s/d ${escapeHTML(cr.red.op2)}${escapeHTML(String(cr.red.val2))}%</div>
-              <div class="text-[11px] font-mono">Kuning: ${escapeHTML(cr.yellow.op1)}${escapeHTML(String(cr.yellow.val1))}% s/d ${escapeHTML(cr.yellow.op2)}${escapeHTML(String(cr.yellow.val2))}%</div>
-              <div class="text-[11px] font-mono">Hijau: ${escapeHTML(cr.green.op1)}${escapeHTML(String(cr.green.val1))}% s/d ${escapeHTML(cr.green.op2)}${escapeHTML(String(cr.green.val2))}%</div>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${batchCards}</div>
-        </div>
-      `;
-    }
-
-    function renderEmpCoverageButtons(selectedBloks = []) {
-      const grid = document.getElementById('empCoverageButtonsGrid');
-      if (!grid) return;
-      const activeSet = new Set(selectedBloks);
-      grid.innerHTML = ALL_BLOKS.map(blk => {
-        const isSel = activeSet.has(blk);
-        return `
-          <button type="button" data-emp-blok="${blk}" onclick="toggleEmpCoverageButton('${blk}')" class="emp-blok-btn py-1.5 px-2 rounded-xl border text-[11px] font-mono font-extrabold transition ${isSel ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}">
-            ${blk}
-          </button>
-        `;
-      }).join('');
-    }
-
-    function toggleEmpCoverageButton(blk) {
-      const btn = document.querySelector(`.emp-blok-btn[data-emp-blok="${blk}"]`);
-      if (!btn) return;
-      const nowSelected = !btn.classList.contains('theme-btn-primary');
-      btn.className = `emp-blok-btn py-1.5 px-2 rounded-xl border text-[11px] font-mono font-extrabold transition ${nowSelected ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}`;
-    }
-
-    function selectAllEmpCoverage(selectAll) {
-      renderEmpCoverageButtons(selectAll ? ALL_BLOKS : []);
-    }
-
-    function getSelectedEmpCoverageButtons() {
-      const chosen = [];
-      document.querySelectorAll('.emp-blok-btn').forEach(btn => {
-        if (btn.classList.contains('theme-btn-primary') && btn.dataset.empBlok) {
-          chosen.push(btn.dataset.empBlok);
-        }
-      });
-      return chosen;
-    }
-
-    function renderKelolaView() {
-      const isKasi = hasKasiPinAccess();
-      document.getElementById('kelolaLockedNotice').classList.toggle('hidden', isKasi);
-      document.getElementById('kelolaContentPanel').classList.toggle('hidden', !isKasi);
-      if (!isKasi) return;
-
-      switchKelolaSubTab(kelolaActiveSubTab, false);
-
-      if (!document.querySelector('.emp-blok-btn')) {
-        renderEmpCoverageButtons(['A01']);
-      }
-
-      document.getElementById('employeeTableBody').innerHTML = state.employees.map(emp => {
-        const covList = parseCoverageBloks(emp.coverageBlok, emp.blok);
-        return `
-          <tr>
-            <td class="py-2 px-3 font-bold">${escapeHTML(emp.jabatan)}</td>
-            <td class="py-2 px-3">${escapeHTML(emp.nama)}</td>
-            <td class="py-2 px-3">${escapeHTML(emp.wilayah)}</td>
-            <td class="py-2 px-3 font-mono font-bold">${escapeHTML(covList.join(', '))}</td>
-            <td class="py-2 px-3 text-right space-x-1">
-              <button type="button" onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg border font-bold">Edit</button>
-              <button type="button" onclick="deleteEmployee('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Hapus</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      const blokFilterSel = document.getElementById('kelolaLogBlokFilter');
-      if (blokFilterSel) {
-        const allowedBloks = getActiveCoverageBlocks();
-        const prevVal = blokFilterSel.value;
-        blokFilterSel.innerHTML = `<option value="ALL">Semua Blok Coverage (${allowedBloks.length})</option>` +
-          allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
-        blokFilterSel.value = (prevVal === 'ALL' || allowedBloks.includes(prevVal)) ? prevVal : 'ALL';
-      }
-
-      renderKelolaLogTable();
-    }
-
-    function switchKelolaSubTab(tabKey, reRender = true) {
-      kelolaActiveSubTab = tabKey === 'log' ? 'log' : 'karyawan';
-      const isKaryawan = kelolaActiveSubTab === 'karyawan';
-      document.getElementById('kelolaSubPanel-karyawan')?.classList.toggle('hidden', !isKaryawan);
-      document.getElementById('kelolaSubPanel-log')?.classList.toggle('hidden', isKaryawan);
-
-      const btnKar = document.getElementById('subKelolaBtn-karyawan');
-      const btnLog = document.getElementById('subKelolaBtn-log');
-      if (btnKar && btnLog) {
-        btnKar.className = isKaryawan
-          ? 'px-4 py-2 rounded-xl text-xs font-extrabold theme-btn-primary transition'
-          : 'px-4 py-2 rounded-xl text-xs font-extrabold theme-subtle border transition';
-        btnLog.className = !isKaryawan
-          ? 'px-4 py-2 rounded-xl text-xs font-extrabold theme-btn-primary transition'
-          : 'px-4 py-2 rounded-xl text-xs font-extrabold theme-subtle border transition';
-      }
-      if (reRender && !isKaryawan) renderKelolaLogTable();
-    }
-
-    function getFilteredKelolaLogs() {
-      const dateVal = document.getElementById('kelolaLogDateFilter')?.value || '';
-      const blokVal = document.getElementById('kelolaLogBlokFilter')?.value || 'ALL';
-      const searchVal = (document.getElementById('kelolaLogSearchInput')?.value || '').trim().toLowerCase();
-
-      return getFilteredRecordsByCoverage(null).filter(r => {
-        if (dateVal && r.tanggal !== dateVal) return false;
-        if (blokVal !== 'ALL' && r.blok !== blokVal) return false;
-        if (searchVal) {
-          const hay = `${r.nbk} ${r.picNama} ${r.statusCekUlang} ${r.statusKonsistensi} ${r.blok}`.toLowerCase();
-          if (!hay.includes(searchVal)) return false;
+      const rows = state.records.filter(r => {
+        if (!scopedBloks.includes(r.blok)) return false;
+        if (!matchesPeriodFilter(r.tanggal, 'nbkPopup')) return false;
+        if (selectedNbk !== 'ALL' && String(r.nbk) !== String(selectedNbk)) return false;
+        if (selectedBlok !== 'ALL' && r.blok !== selectedBlok) return false;
+        if (selectedBatch !== 'ALL' && String(r.batch) !== String(selectedBatch)) return false;
+        if (searchQ) {
+          const hay = `${r.itemMenyimpang || ''} ${r.picNama || ''} ${r.blok || ''} ${r.nbk || ''}`.toLowerCase();
+          if (!hay.includes(searchQ)) return false;
         }
         return true;
       });
-    }
 
-    function renderKelolaLogTable() {
-      const tbody = document.getElementById('manageRecordsBody');
-      if (!tbody) return;
-      const scopedRecs = getFilteredKelolaLogs();
-      const visibleIds = new Set(scopedRecs.map(r => r.id));
-      selectedKelolaRecordIds.forEach(id => {
-        if (!visibleIds.has(id)) selectedKelolaRecordIds.delete(id);
+      const periodCaption = document.getElementById('nbkPopupPeriodCaption');
+      if (periodCaption) {
+        const nbkLabel = selectedNbk === 'ALL' ? 'Semua NBK' : `NBK ${selectedNbk}`;
+        periodCaption.textContent = `${nbkLabel} · Periode: ${win.label}`;
+      }
+
+      const totalSilang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+      const summaryBadge = document.getElementById('nbkPopupSummaryBadge');
+      if (summaryBadge) summaryBadge.textContent = `${rows.length} log · ${totalSilang} silang`;
+
+      const devCounts = new Map();
+      rows.forEach(r => {
+        String(r.itemMenyimpang || '')
+          .split(',')
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(item => {
+            devCounts.set(item, (devCounts.get(item) || 0) + 1);
+          });
       });
 
-      tbody.innerHTML = scopedRecs.length
-        ? scopedRecs.map(r => {
-            const checked = selectedKelolaRecordIds.has(r.id) ? 'checked' : '';
-            return `
-              <tr class="hover:opacity-95">
-                <td class="py-2 px-3"><input type="checkbox" ${checked} onchange="toggleKelolaRecordSelection('${escapeHTML(r.id)}', this.checked)" class="rounded cursor-pointer" /></td>
+      const top3 = Array.from(devCounts.entries())
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 3);
+
+      const top3Container = document.getElementById('nbkPopupTop3Container');
+      if (top3Container) {
+        top3Container.innerHTML = top3.length
+          ? top3.map(([label, count], idx) => `
+              <div class="theme-subtle border rounded-xl p-3 flex items-start justify-between gap-2">
+                <div class="space-y-1">
+                  <span class="inline-block px-2 py-0.5 rounded-full theme-grad-badge text-white text-[10px] font-extrabold">Prioritas #${idx + 1}</span>
+                  <div class="text-xs font-extrabold">${escapeHTML(label)}</div>
+                  <div class="text-[11px] opacity-75">Fokus pembinaan &amp; cek ulang pada item ini</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-black shrink-0">${count}x</span>
+              </div>
+            `).join('')
+          : `<div class="col-span-full text-xs opacity-65 py-3 text-center">Tidak ditemukan penyimpangan pada periode &amp; filter yang dipilih.</div>`;
+      }
+
+      const countBadge = document.getElementById('nbkPopupDataCountBadge');
+      if (countBadge) countBadge.textContent = `${rows.length} baris`;
+
+      const tbody = document.getElementById('nbkPopupTableBody');
+      if (tbody) {
+        tbody.innerHTML = rows.length
+          ? rows.map(r => `
+              <tr class="hover:opacity-90">
                 <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
                 <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
-                <td class="py-2 px-3 font-bold">NBK ${escapeHTML(String(r.nbk))}</td>
+                <td class="py-2 px-3 font-extrabold">NBK ${escapeHTML(String(r.nbk))}</td>
                 <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
                 <td class="py-2 px-3 font-mono">${r.skorVisual}/${r.skorDimensi}/${r.skorBerat}</td>
                 <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahSilang}</td>
-                <td class="py-2 px-3">${escapeHTML(r.statusCekUlang || 'Belum Cek Ulang')}</td>
+                <td class="py-2 px-3 font-semibold">${escapeHTML(r.statusCekUlang || 'Belum Cek Ulang')}</td>
+                <td class="py-2 px-3">${escapeHTML(r.itemMenyimpang || '-')}</td>
                 <td class="py-2 px-3">${escapeHTML(r.picNama || '-')}</td>
-                <td class="py-2 px-3 text-right space-x-1 whitespace-nowrap">
-                  <button type="button" onclick="openSingleEditLogModal('${escapeHTML(r.id)}')" class="px-2 py-1 rounded-lg border font-bold">Edit</button>
-                  <button type="button" onclick="deleteRecordById('${escapeHTML(r.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold">Hapus</button>
-                </td>
               </tr>
-            `;
-          }).join('')
-        : `<tr><td colspan="10" class="py-6 text-center opacity-60">Tidak ada data verifikasi pada filter ini.</td></tr>`;
-
-      updateKelolaSelectionUI(scopedRecs.length);
-    }
-
-    function toggleKelolaRecordSelection(id, isChecked) {
-      if (isChecked) selectedKelolaRecordIds.add(id);
-      else selectedKelolaRecordIds.delete(id);
-      updateKelolaSelectionUI(getFilteredKelolaLogs().length);
-    }
-
-    function toggleSelectAllKelolaLogs(isChecked) {
-      const scopedRecs = getFilteredKelolaLogs();
-      selectedKelolaRecordIds.clear();
-      if (isChecked) {
-        scopedRecs.forEach(r => selectedKelolaRecordIds.add(r.id));
-      }
-      renderKelolaLogTable();
-    }
-
-    function updateKelolaSelectionUI(totalVisible) {
-      const badge = document.getElementById('selectedLogCountBadge');
-      if (badge) badge.textContent = `${selectedKelolaRecordIds.size} dipilih`;
-      const allCb = document.getElementById('kelolaSelectAllCheckbox');
-      if (allCb) {
-        allCb.checked = totalVisible > 0 && selectedKelolaRecordIds.size === totalVisible;
+            `).join('')
+          : `<tr><td colspan="9" class="py-6 text-center opacity-60">Tidak ada data pada periode &amp; filter ini.</td></tr>`;
       }
     }
 
@@ -3996,7 +3761,7 @@
       initPwaInstallSupport();
       loadInitialState();
       initPeriodFilterDefaults();
-      handleReportScopeChange();
+      populateReportCoverageOptions();
       refreshAllViews();
       pullFromSheets(false);
       setInterval(() => pullFromSheets(false), 20000);
