@@ -324,53 +324,53 @@
       </div>
 
       <!-- VIEW 1: DASHBOARD INTERAKTIF -->
-      <section id="view-dashboard" class="view-section space-y-5">
-        <div class="theme-card border rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <section id="view-dashboard" class="view-section space-y-4">
+        <div class="theme-card border rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-end gap-2.5">
-            <div>
-              <label class="block text-[10px] font-bold opacity-75 mb-1">Periode Dashboard</label>
-              <select id="dashPeriodMode" onchange="handlePeriodModeChange('dash')" class="px-2.5 py-1.5 rounded-xl border text-xs font-bold">
+            <div class="w-full sm:w-36">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
+              <select id="dashPeriodMode" onchange="handlePeriodModeChange('dash')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                 <option value="DAILY" selected>Harian</option>
                 <option value="WEEKLY">Mingguan</option>
                 <option value="MONTHLY">Bulanan</option>
               </select>
             </div>
-            <div id="dashDailyBox" class="flex flex-wrap items-end gap-1.5">
+            <div id="dashDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tanggal Awal (<span id="dashDateStartFmt" class="font-mono"></span>)</label>
-                <input id="dashDateStart" type="date" onchange="syncFormattedDateLabel('dashDateStart','dashDateStartFmt');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-semibold" />
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="dashDateStartFmt" class="font-mono"></span>)</label>
+                <input id="dashDateStart" type="date" onchange="syncFormattedDateLabel('dashDateStart','dashDateStartFmt');renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tanggal Akhir (<span id="dashDateEndFmt" class="font-mono"></span>)</label>
-                <input id="dashDateEnd" type="date" onchange="syncFormattedDateLabel('dashDateEnd','dashDateEndFmt');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-semibold" />
-              </div>
-            </div>
-            <div id="dashWeeklyBox" class="hidden flex flex-wrap items-end gap-1.5">
-              <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tahun</label>
-                <select id="dashWeekYear" onchange="populatePeriodYearAndWeekControls();renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Minggu Awal</label>
-                <select id="dashWeekStart" onchange="syncWeekRangeBounds('dash','start');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Minggu Akhir</label>
-                <select id="dashWeekEnd" onchange="syncWeekRangeBounds('dash','end');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="dashDateEndFmt" class="font-mono"></span>)</label>
+                <input id="dashDateEnd" type="date" onchange="syncFormattedDateLabel('dashDateEnd','dashDateEndFmt');renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
               </div>
             </div>
-            <div id="dashMonthlyBox" class="hidden flex flex-wrap items-end gap-1.5">
+            <div id="dashWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Tahun</label>
-                <select id="dashMonthYear" onchange="populatePeriodYearAndWeekControls();renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="dashWeekYear" onchange="populatePeriodYearAndWeekControls();renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
               </div>
               <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Bulan Awal</label>
-                <select id="dashMonthStart" onchange="syncMonthRangeBounds('dash','start');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                <select id="dashWeekStart" onchange="syncWeekRangeBounds('dash','start');renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
               </div>
               <div>
-                <label class="block text-[10px] font-bold opacity-75 mb-0.5">Bulan Akhir</label>
-                <select id="dashMonthEnd" onchange="syncMonthRangeBounds('dash','end');renderDashboard()" class="px-2 py-1.5 rounded-xl border text-xs font-bold"></select>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                <select id="dashWeekEnd" onchange="syncWeekRangeBounds('dash','end');renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+            </div>
+            <div id="dashMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                <select id="dashMonthYear" onchange="populatePeriodYearAndWeekControls();renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                <select id="dashMonthStart" onchange="syncMonthRangeBounds('dash','start');renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                <select id="dashMonthEnd" onchange="syncMonthRangeBounds('dash','end');renderDashboard()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
               </div>
             </div>
           </div>
@@ -458,32 +458,32 @@
       </section>
 
       <!-- VIEW 2: MENU RIWAYAT -->
-      <section id="view-riwayat" class="view-section hidden space-y-5">
-        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+      <section id="view-riwayat" class="view-section hidden space-y-4">
+        <div class="theme-card border rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-extrabold">Riwayat Verifikasi &amp; Status Cek Ulang</h2>
               <p class="text-xs opacity-70">Klik thumbnail NBK untuk membuka form Entry Verifikasi Teknis Proses beserta panel Cek Ulang di sebelah kanan</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">Hijau</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Kuning</span>
-              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Merah</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-300">Putih: Belum diperiksa</span>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              <span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">Hijau</span>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">Kuning</span>
+              <span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-900 border border-rose-300">Merah</span>
+              <span class="px-2 py-0.5 rounded-lg bg-white text-slate-700 border border-slate-300">Putih</span>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-200/60">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2.5 border-t border-slate-200/60">
             <div>
               <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal (<span id="riwayatTglFmt" class="font-mono"></span>)</label>
               <input id="riwayatTanggalFilter" type="date" onchange="syncFormattedDateLabel('riwayatTanggalFilter','riwayatTglFmt');syncRiwayatDateToDaily()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Blok (Sesuai Coverage)</label>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Blok</label>
               <select id="riwayatBlokFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Filter Status Cek Ulang</label>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Status Cek Ulang</label>
               <select id="riwayatCekUlangFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold">
                 <option value="ALL">Semua Status</option>
                 <option value="PERLU_CEK_ULANG">Perlu Cek Ulang</option>
@@ -497,54 +497,56 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-200/60 items-end">
-            <div class="lg:col-span-3">
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Periode Riwayat</label>
-              <select id="riwayatPeriodMode" onchange="handlePeriodModeChange('riwayat')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
-                <option value="DAILY" selected>Harian</option>
-                <option value="WEEKLY">Mingguan</option>
-                <option value="MONTHLY">Bulanan</option>
-              </select>
+          <div class="space-y-2.5 pt-2.5 border-t border-slate-200/70">
+            <div class="flex flex-wrap items-end gap-2.5">
+              <div class="w-full sm:w-36">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
+                <select id="riwayatPeriodMode" onchange="handlePeriodModeChange('riwayat')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                  <option value="DAILY" selected>Harian</option>
+                  <option value="WEEKLY">Mingguan</option>
+                  <option value="MONTHLY">Bulanan</option>
+                </select>
+              </div>
+              <div id="riwayatDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="riwayatDateStartFmt" class="font-mono"></span>)</label>
+                  <input id="riwayatDateStart" type="date" onchange="syncFormattedDateLabel('riwayatDateStart','riwayatDateStartFmt');renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="riwayatDateEndFmt" class="font-mono"></span>)</label>
+                  <input id="riwayatDateEnd" type="date" onchange="syncFormattedDateLabel('riwayatDateEnd','riwayatDateEndFmt');renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                </div>
+              </div>
+              <div id="riwayatWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                  <select id="riwayatWeekYear" onchange="populatePeriodYearAndWeekControls();renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                  <select id="riwayatWeekStart" onchange="syncWeekRangeBounds('riwayat','start');renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                  <select id="riwayatWeekEnd" onchange="syncWeekRangeBounds('riwayat','end');renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
+              <div id="riwayatMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                  <select id="riwayatMonthYear" onchange="populatePeriodYearAndWeekControls();renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                  <select id="riwayatMonthStart" onchange="syncMonthRangeBounds('riwayat','start');renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                  <select id="riwayatMonthEnd" onchange="syncMonthRangeBounds('riwayat','end');renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
             </div>
-            <div id="riwayatDailyBox" class="lg:col-span-5 grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Awal (<span id="riwayatDateStartFmt" class="font-mono"></span>)</label>
-                <input id="riwayatDateStart" type="date" onchange="syncFormattedDateLabel('riwayatDateStart','riwayatDateStartFmt');renderRiwayatThumbnails()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Akhir (<span id="riwayatDateEndFmt" class="font-mono"></span>)</label>
-                <input id="riwayatDateEnd" type="date" onchange="syncFormattedDateLabel('riwayatDateEnd','riwayatDateEndFmt');renderRiwayatThumbnails()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
-              </div>
-            </div>
-            <div id="riwayatWeeklyBox" class="hidden lg:col-span-5 grid grid-cols-3 gap-1.5">
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
-                <select id="riwayatWeekYear" onchange="populatePeriodYearAndWeekControls();renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Awal</label>
-                <select id="riwayatWeekStart" onchange="syncWeekRangeBounds('riwayat','start');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Akhir</label>
-                <select id="riwayatWeekEnd" onchange="syncWeekRangeBounds('riwayat','end');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-            </div>
-            <div id="riwayatMonthlyBox" class="hidden lg:col-span-5 grid grid-cols-3 gap-1.5">
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
-                <select id="riwayatMonthYear" onchange="populatePeriodYearAndWeekControls();renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Awal</label>
-                <select id="riwayatMonthStart" onchange="syncMonthRangeBounds('riwayat','start');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Akhir</label>
-                <select id="riwayatMonthEnd" onchange="syncMonthRangeBounds('riwayat','end');renderRiwayatThumbnails()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-            </div>
-            <div id="riwayatPeriodProgressBanner" class="lg:col-span-4 theme-subtle border rounded-xl px-3 py-2 text-xs"></div>
+            <div id="riwayatPeriodProgressBanner" class="w-full theme-subtle border rounded-xl p-3 text-xs space-y-2"></div>
           </div>
         </div>
 
@@ -552,27 +554,27 @@
       </section>
 
       <!-- VIEW 3: LAPORAN & PROFIL NBK -->
-      <section id="view-laporan" class="view-section hidden space-y-5">
-        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4 no-print">
+      <section id="view-laporan" class="view-section hidden space-y-4">
+        <div class="theme-card border rounded-2xl p-4 space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-extrabold">Laporan Hierarki (Area · Wilayah · Blok) &amp; Profil NBK</h2>
               <p class="text-xs opacity-70">Filter otomatis menyesuaikan coverage blok pada Master Data Karyawan</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="openSelectedNbkProfile()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">◈ Profil NBK (Riwayat)</button>
-              <button type="button" onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↓ Export CSV</button>
+              <button type="button" onclick="openSelectedNbkProfile()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">◈ Profil NBK</button>
+              <button type="button" onclick="exportReportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↓ CSV</button>
               <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl theme-btn-primary text-xs font-bold">⎙ Cetak</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-200/60">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2.5 border-t border-slate-200/60">
             <div>
               <label class="block text-[11px] font-bold opacity-75 mb-1">Level Hierarki</label>
               <select id="reportScopeLevel" onchange="handleReportScopeChange()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
                 <option value="AREA">Area</option>
                 <option value="WILAYAH">Wilayah</option>
-                <option value="BLOK" selected>Blok (Otomatis Semua NBK)</option>
+                <option value="BLOK" selected>Blok</option>
               </select>
             </div>
 
@@ -587,59 +589,61 @@
             </div>
 
             <div id="reportNbkBox">
-              <label id="reportNbkLabel" class="block text-[11px] font-bold opacity-75 mb-1">NBK (Semua NBK Blok)</label>
+              <label id="reportNbkLabel" class="block text-[11px] font-bold opacity-75 mb-1">NBK</label>
               <select id="reportNbkSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-200/60 items-end">
-            <div class="lg:col-span-3">
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Periode Laporan</label>
-              <select id="reportPeriodMode" onchange="handlePeriodModeChange('report')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
-                <option value="DAILY" selected>Harian</option>
-                <option value="WEEKLY">Mingguan</option>
-                <option value="MONTHLY">Bulanan</option>
-              </select>
+          <div class="space-y-2.5 pt-2.5 border-t border-slate-200/70">
+            <div class="flex flex-wrap items-end gap-2.5">
+              <div class="w-full sm:w-36">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
+                <select id="reportPeriodMode" onchange="handlePeriodModeChange('report')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                  <option value="DAILY" selected>Harian</option>
+                  <option value="WEEKLY">Mingguan</option>
+                  <option value="MONTHLY">Bulanan</option>
+                </select>
+              </div>
+              <div id="reportDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="reportDateStartFmt" class="font-mono"></span>)</label>
+                  <input id="reportDateStart" type="date" onchange="syncFormattedDateLabel('reportDateStart','reportDateStartFmt');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="reportDateEndFmt" class="font-mono"></span>)</label>
+                  <input id="reportDateEnd" type="date" onchange="syncFormattedDateLabel('reportDateEnd','reportDateEndFmt');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                </div>
+              </div>
+              <div id="reportWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                  <select id="reportWeekYear" onchange="populatePeriodYearAndWeekControls();renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                  <select id="reportWeekStart" onchange="syncWeekRangeBounds('report','start');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                  <select id="reportWeekEnd" onchange="syncWeekRangeBounds('report','end');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
+              <div id="reportMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                  <select id="reportMonthYear" onchange="populatePeriodYearAndWeekControls();renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                  <select id="reportMonthStart" onchange="syncMonthRangeBounds('report','start');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                  <select id="reportMonthEnd" onchange="syncMonthRangeBounds('report','end');renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
             </div>
-            <div id="reportDailyBox" class="lg:col-span-4 grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Awal (<span id="reportDateStartFmt" class="font-mono"></span>)</label>
-                <input id="reportDateStart" type="date" onchange="syncFormattedDateLabel('reportDateStart','reportDateStartFmt');renderReportView()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tanggal Akhir (<span id="reportDateEndFmt" class="font-mono"></span>)</label>
-                <input id="reportDateEnd" type="date" onchange="syncFormattedDateLabel('reportDateEnd','reportDateEndFmt');renderReportView()" class="w-full px-2.5 py-2 rounded-xl border text-xs font-semibold" />
-              </div>
-            </div>
-            <div id="reportWeeklyBox" class="hidden lg:col-span-4 grid grid-cols-3 gap-1.5">
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
-                <select id="reportWeekYear" onchange="populatePeriodYearAndWeekControls();renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Awal</label>
-                <select id="reportWeekStart" onchange="syncWeekRangeBounds('report','start');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Minggu Akhir</label>
-                <select id="reportWeekEnd" onchange="syncWeekRangeBounds('report','end');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-            </div>
-            <div id="reportMonthlyBox" class="hidden lg:col-span-4 grid grid-cols-3 gap-1.5">
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
-                <select id="reportMonthYear" onchange="populatePeriodYearAndWeekControls();renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Awal</label>
-                <select id="reportMonthStart" onchange="syncMonthRangeBounds('report','start');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold opacity-75 mb-1">Bulan Akhir</label>
-                <select id="reportMonthEnd" onchange="syncMonthRangeBounds('report','end');renderReportView()" class="w-full px-2 py-2 rounded-xl border text-xs font-bold"></select>
-              </div>
-            </div>
-            <div id="reportPeriodProgressCard" class="lg:col-span-5 theme-subtle border rounded-xl p-2.5 text-xs space-y-1.5"></div>
+            <div id="reportPeriodProgressCard" class="w-full theme-subtle border rounded-xl p-3 text-xs space-y-2"></div>
           </div>
         </div>
 
@@ -1715,7 +1719,7 @@
     function renderPeriodComparisonHtml(prefix, baseRecords) {
       const win = getActivePeriodWindow(prefix);
       if (win.mode === 'ALL' || !win.start || !win.end) {
-        return `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold">Progress Periode:</span><span class="opacity-75">Menampilkan <strong>Semua Periode</strong>. Pilih Harian, Mingguan (Week 1–52), atau Bulanan (Jan–Des · Weekly Basis) untuk membandingkan dengan periode sebelumnya.</span></div>`;
+        return `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold">Progress Periode:</span><span class="opacity-75">Menampilkan semua periode.</span></div>`;
       }
       const curRows = baseRecords.filter(r => isDateInRange(r.tanggal, win.start, win.end));
       const prevRows = baseRecords.filter(r => isDateInRange(r.tanggal, win.prevStart, win.prevEnd));
@@ -1723,38 +1727,38 @@
       const prevM = computePeriodMetrics(prevRows);
 
       return `
-        <div class="flex flex-wrap items-center justify-between gap-1">
-          <span class="font-extrabold text-[11px]">Progress vs Periode Sebelumnya</span>
-          <span class="text-[10px] opacity-75">Aktif: <strong>${escapeHTML(win.label)}</strong> · Lalu: <strong>${escapeHTML(win.prevLabel)}</strong></span>
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-extrabold text-xs">Progress vs Periode Sebelumnya</span>
+          <span class="text-[11px] opacity-75 font-semibold">${escapeHTML(win.label)} <span class="opacity-60">←</span> ${escapeHTML(win.prevLabel)}</span>
         </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-1 text-[11px]">
-          <div class="theme-card border rounded-xl p-2 space-y-0.5">
-            <div class="text-[10px] opacity-70 font-bold">Jumlah Verifikasi</div>
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-black">${curM.totalLog} <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.totalLog})</span></span>
-              ${formatDeltaBadge(curM.totalLog, prevM.totalLog, false)}
+        <div class="grid grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
+          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] opacity-70 font-bold">Verifikasi</div>
+              <div class="text-sm font-black">${curM.totalLog} <span class="text-[11px] font-semibold opacity-65">/ ${prevM.totalLog}</span></div>
             </div>
+            ${formatDeltaBadge(curM.totalLog, prevM.totalLog, false)}
           </div>
-          <div class="theme-card border rounded-xl p-2 space-y-0.5">
-            <div class="text-[10px] opacity-70 font-bold">Total Silang (✕)</div>
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-black text-rose-600">${curM.totalSilang} <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.totalSilang})</span></span>
-              ${formatDeltaBadge(curM.totalSilang, prevM.totalSilang, true)}
+          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] opacity-70 font-bold">Silang (✕)</div>
+              <div class="text-sm font-black text-rose-600">${curM.totalSilang} <span class="text-[11px] font-semibold opacity-65">/ ${prevM.totalSilang}</span></div>
             </div>
+            ${formatDeltaBadge(curM.totalSilang, prevM.totalSilang, true)}
           </div>
-          <div class="theme-card border rounded-xl p-2 space-y-0.5">
-            <div class="text-[10px] opacity-70 font-bold">Rata Skor V/D/B</div>
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-black">${curM.avgScore.toFixed(1)} <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.avgScore.toFixed(1)})</span></span>
-              ${formatDeltaBadge(curM.avgScore, prevM.avgScore, false)}
+          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] opacity-70 font-bold">Skor V/D/B</div>
+              <div class="text-sm font-black">${curM.avgScore.toFixed(1)} <span class="text-[11px] font-semibold opacity-65">/ ${prevM.avgScore.toFixed(1)}</span></div>
             </div>
+            ${formatDeltaBadge(curM.avgScore, prevM.avgScore, false)}
           </div>
-          <div class="theme-card border rounded-xl p-2 space-y-0.5">
-            <div class="text-[10px] opacity-70 font-bold">Konsistensi (%)</div>
-            <div class="flex items-center justify-between gap-1">
-              <span class="font-black text-emerald-600">${curM.consistencyRate.toFixed(1)}% <span class="text-[10px] font-normal opacity-70">(lalu:${prevM.consistencyRate.toFixed(1)}%)</span></span>
-              ${formatDeltaBadge(curM.consistencyRate, prevM.consistencyRate, false)}
+          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] opacity-70 font-bold">Konsistensi</div>
+              <div class="text-sm font-black text-emerald-600">${curM.consistencyRate.toFixed(1)}% <span class="text-[11px] font-semibold opacity-65">/ ${prevM.consistencyRate.toFixed(1)}%</span></div>
             </div>
+            ${formatDeltaBadge(curM.consistencyRate, prevM.consistencyRate, false)}
           </div>
         </div>
       `;
