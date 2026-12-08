@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Konsistensi" />
   <link id="pwaManifestLink" rel="manifest" />
   <link id="appleTouchIconLink" rel="apple-touch-icon" />
-  <title>VERIFIKASI KONSISTENSI PROSES</title>
+  <title>VERIFIKASI KONSISTENSI PROSES — Final 2</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -126,7 +126,7 @@
         <div id="sidebarCoverageDisplay" class="text-[11px] text-slate-300 font-mono">Coverage: Blok A01 · Wil. 1</div>
       </div>
 
-      <!-- Main Navigation Links (Pictograms) -->
+      <!-- Main Navigation Links -->
       <nav class="p-3 mt-2 space-y-1.5" aria-label="Menu Utama">
         <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Menu Aplikasi</p>
 
@@ -184,7 +184,7 @@
     <!-- TWO-ROW COLORFUL STICKY HEADER                                      -->
     <!-- =================================================================== -->
     <header class="sticky top-0 z-30 bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white shadow-md border-b border-indigo-800/60 no-print">
-      <!-- ROW 1: Menu Button + Title VERIFIKASI KONSISTENSI PROSES + DB Sync Status -->
+      <!-- ROW 1: Menu Button + Title + DB Sync Status -->
       <div class="px-4 lg:px-8 py-3 flex items-center justify-between gap-3 border-b border-white/10">
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base leading-none shrink-0" aria-label="Buka Menu">
@@ -213,18 +213,18 @@
         </div>
       </div>
 
-      <!-- ROW 2: Jabatan & Nama PIC Selector -->
+      <!-- ROW 2: Jabatan (PIN Protected for Kasi) & Nama PIC Selector -->
       <div class="px-4 lg:px-8 py-2.5 bg-slate-950/35 flex flex-wrap items-center gap-2.5 sm:gap-4">
         <div class="flex items-center gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">● PIC Aktif:</span>
         </div>
 
-        <div class="flex items-center gap-2 flex-1 min-w-[140px] max-w-[210px]">
+        <div class="flex items-center gap-2 flex-1 min-w-[140px] max-w-[220px]">
           <label for="headerJabatanSelect" class="text-xs font-semibold text-slate-300 shrink-0">Jabatan</label>
           <select id="headerJabatanSelect" onchange="handleHeaderJabatanChange()" class="w-full bg-slate-900/90 border border-indigo-400/40 text-white text-xs font-bold rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-teal-400">
             <option value="Mandor">Mandor</option>
             <option value="Kaur">Kaur</option>
-            <option value="Kasi">Kasi</option>
+            <option value="Kasi">Kasi (PIN)</option>
             <option value="Auditor">Auditor</option>
           </select>
         </div>
@@ -256,7 +256,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <h2 class="text-sm font-extrabold text-slate-900">▤ Filter Periode Tanggal &amp; Trend Penyimpangan</h2>
-              <p class="text-xs text-slate-500">Atur rentang tanggal untuk memperbarui KPI, ranking blok, dan grafik analisis</p>
+              <p class="text-xs text-slate-500">Atur rentang tanggal untuk memperbarui KPI, ranking per coverage, rekomendasi perbaikan, dan grafik</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="applyDashboardPreset('all')" data-preset="all" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-900 bg-slate-900 text-white">Semua Data</button>
@@ -331,6 +331,77 @@
           </div>
         </div>
 
+        <!-- NEW FEATURE #3: RANKING PER KATEGORI COVERAGE (CHART WILAYAH & CHART SEMUA BLOK) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Chart 1: Ranking Wilayah (3 Wilayah) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">▲ Chart Ranking Kategori Coverage: Wilayah</h3>
+                <p class="text-xs text-slate-500">Perbandingan penyimpangan &amp; rata skor pada Wilayah 1, Wilayah 2, dan Wilayah 3</p>
+              </div>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200">3 Wilayah</span>
+            </div>
+            <div class="relative flex-1 min-h-[260px]">
+              <canvas id="chartRankingWilayah"></canvas>
+            </div>
+            <div id="wilayahRankingCards" class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs"></div>
+          </div>
+
+          <!-- Chart 2: Ranking Blok (Semua Blok A01-A13) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">▲ Chart Ranking Kategori Coverage: Semua Blok (A01–A13)</h3>
+                <p class="text-xs text-slate-500">Urutan peringkat blok dari total silang (✕) tertinggi hingga terendah</p>
+              </div>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">All Blok</span>
+            </div>
+            <div class="relative flex-1 min-h-[290px]">
+              <canvas id="chartRankingAllBlok"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW FEATURE #4: REKOMENDASI CONCERN PERBAIKAN (BLOK -> REKOMENDASI NBK) -->
+        <div class="bg-white rounded-2xl border-2 border-amber-300/80 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">
+                <span>★ Actionable Recommendation</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-black text-slate-900">Rekomendasi Concern Perbaikan per Blok &amp; Target NBK</h3>
+              <p class="text-xs text-slate-500">Identifikasi otomatis Blok prioritas perbaikan beserta daftar <strong>NBK yang wajib dibina</strong> berdasarkan total nilai skor (V/D/B) atau concern teknis tertentu</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div>
+                <label for="recModeSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Dasar Analisis Rekomendasi</label>
+                <select id="recModeSelect" onchange="renderRekomendasiPerbaikan()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-slate-50 text-slate-900 focus:outline-none focus:border-teal-500">
+                  <option value="total_nilai">Total Nilai Skor (V+D+B Terendah) &amp; Silang</option>
+                  <option value="concern_teknis">Concern Teknis Tertentu (Filter Item)</option>
+                </select>
+              </div>
+
+              <div id="recTeknisItemWrapper" class="hidden">
+                <label for="recTeknisItemSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Pilih Concern Teknis</label>
+                <select id="recTeknisItemSelect" onchange="renderRekomendasiPerbaikan()" class="border border-amber-400 rounded-xl px-3 py-2 text-xs font-bold bg-amber-50 text-amber-950 focus:outline-none">
+                  <option value="ALL">Semua Concern Teknis</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="recFocusBlokSelect" class="block text-[11px] font-bold text-slate-600 mb-1">Filter Blok Rekomendasi</label>
+                <select id="recFocusBlokSelect" onchange="renderRekomendasiPerbaikan()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white text-slate-900 focus:outline-none focus:border-teal-500">
+                  <option value="AUTO">Otomatis Prioritas Blok</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="rekomendasiContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+
         <!-- Monitoring Trend Penyimpangan -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -372,7 +443,7 @@
           </div>
         </div>
 
-        <!-- Row 2: Chart Jenis Penyimpangan (% General) & 3 Concern Utama per Blok -->
+        <!-- Row: Chart Jenis Penyimpangan (% General) & 3 Concern Utama per Blok -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col">
             <div class="flex items-start justify-between gap-2 mb-4">
@@ -417,7 +488,7 @@
           </div>
         </div>
 
-        <!-- Row 3: Chart Penyimpangan Teknis per Batch, Blok / Total -->
+        <!-- Row: Chart Penyimpangan Teknis per Batch, Blok / Total -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
@@ -435,7 +506,7 @@
           </div>
         </div>
 
-        <!-- Row 4: Ranking Blok, % Penyimpangan Blok & NBK, dan % Penyimpangan per Batch -->
+        <!-- Row: Ranking Blok, % Penyimpangan Blok & NBK, dan % Penyimpangan per Batch -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
             <div class="flex items-center justify-between mb-3">
@@ -481,7 +552,7 @@
             <div>
               <h2 class="text-base font-extrabold text-slate-900">◉ Master Data Karyawan &amp; Coverage Blok</h2>
               <p class="text-xs text-slate-500">
-                Input <strong>Mandor</strong> (1 Blok), <strong>Kaur</strong> (Multi-Blok &amp; Wilayah), <strong>Kasi</strong> (All Blok / Custom Coverage), atau <strong>Auditor</strong>. Data langsung digunakan sebagai identitas PIC di header &amp; verifikasi.
+                Input <strong>Mandor</strong> (1 Blok), <strong>Kaur</strong> (Multi-Blok &amp; Wilayah), <strong>Kasi</strong> (All Blok / Custom Coverage), atau <strong>Auditor</strong>.
               </p>
             </div>
             <button type="button" onclick="pushEmployeesToSheets(false)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold self-start">
@@ -531,7 +602,6 @@
               </div>
             </div>
 
-            <!-- Multi-Blok Coverage Checkboxes -->
             <div id="empMultiBlokWrapper" class="hidden p-4 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -547,7 +617,6 @@
               <div id="empMultiBlokCheckboxes" class="grid grid-cols-4 sm:grid-cols-7 md:grid-cols-13 gap-2"></div>
             </div>
 
-            <!-- Dedicated SIMPAN Button Row -->
             <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
               <button type="button" id="btnCancelEditEmp" onclick="resetEmployeeForm()" class="hidden px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold">
                 ✕ Batal Edit
@@ -560,7 +629,6 @@
           </form>
         </div>
 
-        <!-- Daftar Master Data Karyawan -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
@@ -601,14 +669,14 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 3: MENU LAPORAN (HARIAN, MINGGUAN, BULANAN)                  -->
+      <!-- VIEW 3: MENU LAPORAN (HIERARKI AREA, WILAYAH, BLOK & PROFIL NBK)  -->
       <!-- ================================================================= -->
       <section id="view-laporan" class="app-view hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h2 class="text-base font-extrabold text-slate-900">▤ Laporan Verifikasi Teknis Proses</h2>
-              <p class="text-xs text-slate-500">Pilih periode Laporan Harian, Mingguan, atau Bulanan serta ekspor CSV / Cetak</p>
+              <h2 class="text-base font-extrabold text-slate-900">▤ Laporan Verifikasi Teknis Proses (Hierarki Area · Wilayah · Blok)</h2>
+              <p class="text-xs text-slate-500">Pilih periode Laporan Harian, Mingguan, atau Bulanan dengan filter hierarki &amp; Profil Riwayat NBK</p>
             </div>
             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start no-print">
               <button type="button" onclick="setReportMode('daily')" data-rep-mode="daily" class="rep-mode-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 text-white shadow-xs">Laporan Harian</button>
@@ -617,7 +685,8 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-slate-100 no-print">
+          <!-- Row 1 Filters: Periode & Scope Level (Area / Wilayah / Blok) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100 no-print">
             <div id="repDailyWrapper">
               <label for="repDailyDate" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
               <input type="date" id="repDailyDate" onchange="renderReports()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
@@ -630,27 +699,78 @@
               <label for="repMonthInput" class="block text-xs font-semibold text-slate-600 mb-1">Bulan</label>
               <input type="month" id="repMonthInput" onchange="renderReports()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
             </div>
+
+            <!-- NEW FEATURE #2: Hierarki Level Filter (Area, Wilayah, Blok) -->
             <div>
-              <label for="repBlokFilter" class="block text-xs font-semibold text-slate-600 mb-1">Filter Blok</label>
-              <select id="repBlokFilter" onchange="renderReports()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white">
+              <label for="repScopeLevel" class="block text-xs font-bold text-indigo-900 mb-1">Tingkat Filter (Area / Wilayah / Blok)</label>
+              <select id="repScopeLevel" onchange="handleReportScopeLevelChange()" class="w-full border border-indigo-300 bg-indigo-50/70 rounded-xl px-3 py-2 text-sm font-extrabold text-indigo-950 focus:outline-none focus:border-indigo-500">
+                <option value="AREA">Area (Total Area · Wilayah · Blok · NBK Opsional)</option>
+                <option value="WILAYAH">Wilayah (Pilih Wilayah · Blok · NBK Opsional)</option>
+                <option value="BLOK">Blok (Pilih Blok · Otomatis Semua NBK)</option>
+              </select>
+            </div>
+
+            <!-- Wilayah Selector (Visible for Area & Wilayah) -->
+            <div id="repWilayahWrapper">
+              <label for="repWilayahFilter" class="block text-xs font-semibold text-slate-600 mb-1">Pilih Wilayah</label>
+              <select id="repWilayahFilter" onchange="handleReportWilayahChange()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white">
+                <option value="ALL">Semua Wilayah (1, 2, 3)</option>
+                <option value="1">Wilayah 1 (A01–A04)</option>
+                <option value="2">Wilayah 2 (A05–A08)</option>
+                <option value="3">Wilayah 3 (A09–A13)</option>
+              </select>
+            </div>
+
+            <!-- Blok Selector (Contextual per Scope Level) -->
+            <div>
+              <label for="repBlokFilter" class="block text-xs font-semibold text-slate-600 mb-1">Blok Berapa</label>
+              <select id="repBlokFilter" onchange="handleReportBlokChange()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white">
                 <option value="ALL">Semua Blok</option>
               </select>
             </div>
-            <div>
-              <label for="repSearchInput" class="block text-xs font-semibold text-slate-600 mb-1">Cari NBK / PIC / Item</label>
-              <input type="text" id="repSearchInput" oninput="renderReports()" placeholder="Ketik kata kunci..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
+          </div>
+
+          <!-- Row 2 Filters: NBK (Optional di Area/Wilayah, Otomatis Semua NBK di Blok) & Profil NBK -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-2 no-print items-end">
+            <div class="lg:col-span-4">
+              <div class="flex items-center justify-between mb-1">
+                <label for="repNbkFilter" class="text-xs font-bold text-slate-700">Data NBK</label>
+                <span id="repNbkModeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Opsional</span>
+              </div>
+              <select id="repNbkFilter" onchange="renderReports()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono font-bold bg-white">
+                <option value="ALL">Semua NBK</option>
+              </select>
             </div>
-            <div class="flex items-end gap-2 lg:col-span-2">
-              <button type="button" onclick="exportReportCSV()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-                <span>⬇</span><span>Export CSV</span>
+
+            <div class="lg:col-span-4">
+              <label for="repSearchInput" class="block text-xs font-semibold text-slate-600 mb-1">Cari PIC / Item Menyimpang</label>
+              <input type="text" id="repSearchInput" oninput="renderReports()" placeholder="Ketik nama PIC atau item..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white" />
+            </div>
+
+            <div class="lg:col-span-4 flex flex-wrap gap-2">
+              <button type="button" id="btnToggleNbkProfile" onclick="toggleNbkProfilePanel()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-xs">
+                <span>◈</span><span>Profil NBK (Riwayat)</span>
               </button>
-              <button type="button" onclick="window.print()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
+              <button type="button" onclick="exportReportCSV()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                <span>⬇</span><span>CSV</span>
+              </button>
+              <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">
                 <span>⎙</span><span>Print</span>
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <!-- Dynamic Hierarchical Summary Cards (Area / Wilayah / Blok / NBK) -->
+          <div id="repHierarchySummaryBox" class="p-3.5 rounded-xl bg-slate-900 text-white space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="repScopeTitleBadge" class="text-xs font-black uppercase tracking-wider text-teal-300">Ringkasan Total Area (Semua Wilayah &amp; Blok)</span>
+              <span id="repScopeAvailableNbks" class="text-[11px] font-mono text-slate-300">NBK Terdata: -</span>
+            </div>
+            <div id="repScopeBreakdownGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+          </div>
+
+          <!-- Standard Summary Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div class="text-[11px] font-semibold text-slate-500">Jumlah Pemeriksaan</div>
               <div id="repSumTotal" class="text-xl font-black text-slate-900 mt-0.5">0</div>
@@ -670,6 +790,24 @@
           </div>
         </div>
 
+        <!-- NEW FEATURE #2B: PROFIL NBK DARI RIWAYAT DATA (OPTIONAL PANEL) -->
+        <div id="nbkProfilePanel" class="hidden bg-white rounded-2xl border-2 border-indigo-300 p-5 sm:p-6 shadow-md space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full">Profil Historis NBK</span>
+              <h3 class="text-base font-black text-slate-900 mt-1">◈ Profil Lengkap NBK dari Seluruh Riwayat Data</h3>
+              <p class="text-xs text-slate-500">Menganalisis rekam jejak konsistensi, skor rata-rata V/D/B, batch rawan, dan histori temuan teknis untuk NBK terpilih</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="profileNbkSelect" onchange="renderNbkProfileDetail()" class="border border-indigo-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-extrabold bg-indigo-50 text-indigo-950"></select>
+              <button type="button" onclick="toggleNbkProfilePanel(false)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">✕ Tutup</button>
+            </div>
+          </div>
+
+          <div id="nbkProfileBody" class="space-y-4"></div>
+        </div>
+
+        <!-- Report Table -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -693,18 +831,18 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 4: MENU KELOLA DATA (KHUSUS JABATAN KASI)                    -->
+      <!-- VIEW 4: MENU KELOLA DATA (KHUSUS JABATAN KASI + PIN VERIFIED)     -->
       <!-- ================================================================= -->
       <section id="view-kelola" class="app-view hidden space-y-6">
         <div id="kelolaAccessLockedBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-6 text-center space-y-2">
-          <div class="font-black text-amber-950 text-base">❖ Akses Terbatas — Khusus Jabatan Kasi</div>
-          <p class="text-xs sm:text-sm text-amber-800">Pilih Jabatan <strong>Kasi</strong> pada baris kedua header aplikasi untuk membuka Menu Kelola Data.</p>
+          <div class="font-black text-amber-950 text-base">❖ Akses Terbatas — Khusus Jabatan Kasi (Terverifikasi PIN)</div>
+          <p class="text-xs sm:text-sm text-amber-800">Pilih Jabatan <strong>Kasi</strong> pada baris kedua header aplikasi dan masukkan PIN Kasi untuk membuka Menu Kelola Data.</p>
         </div>
 
         <div id="kelolaDataContent" class="space-y-6">
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <span class="inline-block text-[11px] font-black uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">Role Aktif: Kasi</span>
+              <span class="inline-block text-[11px] font-black uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1">Role Aktif: Kasi (PIN Terverifikasi)</span>
               <h2 class="text-base font-extrabold text-slate-900">❖ Kelola Data Verifikasi (Edit &amp; Hapus Individual / Seluruhnya)</h2>
               <p class="text-xs text-slate-500">Ubah detail log verifikasi atau hapus catatan per baris maupun seluruh data secara bersamaan</p>
             </div>
@@ -717,7 +855,6 @@
             </div>
           </div>
 
-          <!-- Inline Confirmation Banner for Delete All -->
           <div id="deleteAllConfirmPanel" class="hidden bg-red-50 border-2 border-red-300 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div class="text-sm font-black text-red-900">Konfirmasi Hapus Seluruh Data Verifikasi</div>
@@ -729,7 +866,6 @@
             </div>
           </div>
 
-          <!-- Inline Edit Record Panel -->
           <div id="editRecordPanel" class="hidden bg-slate-900 text-white rounded-2xl p-5 shadow-lg border border-slate-700 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
@@ -823,9 +959,36 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 5: PENGATURAN, URL DB DEFAULT & PWA CACHE                    -->
+      <!-- VIEW 5: PENGATURAN, KEAMANAN PIN KASI & SYNC DB                   -->
       <!-- ================================================================= -->
       <section id="view-settings" class="app-view hidden space-y-6">
+        <!-- KEAMANAN PIN ROLE KASI CARD -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">❖ Pengaturan Keamanan PIN Role Kasi</h2>
+              <p class="text-xs text-slate-500">PIN hanya diminta ketika pengguna memilih role <strong>Kasi</strong>. Default PIN awal: <code class="font-mono font-bold bg-slate-100 px-1.5 py-0.5 rounded">1234</code></p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 self-start">Khusus Role Kasi</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+              <label for="settingsOldKasiPin" class="block text-xs font-bold text-slate-700 mb-1">PIN Kasi Saat Ini</label>
+              <input type="password" inputmode="numeric" maxlength="6" id="settingsOldKasiPin" placeholder="••••" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono bg-white" />
+            </div>
+            <div>
+              <label for="settingsNewKasiPin" class="block text-xs font-bold text-slate-700 mb-1">PIN Kasi Baru (4–6 Digit)</label>
+              <input type="password" inputmode="numeric" maxlength="6" id="settingsNewKasiPin" placeholder="Contoh: 2580" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono bg-white" />
+            </div>
+            <div>
+              <button type="button" onclick="updateKasiPinFromSettings()" class="w-full px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black">
+                ✓ Simpan PIN Kasi Baru
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Google Apps Script DB Connection Card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -839,7 +1002,6 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
             <div class="text-slate-500 font-semibold">Status URL Web App Aktif:</div>
             <div id="settingsDefaultUrlPreview" class="font-mono font-bold text-teal-700 break-all"></div>
-            <div class="text-[11px] text-slate-500">Tip: URL di atas sudah tertanam langsung pada aplikasi sehingga semua HP otomatis terhubung saat dibuka.</div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -871,7 +1033,6 @@
             </button>
           </div>
 
-          <!-- Diagnostic Output Box -->
           <div id="dbDiagnosticBox" class="hidden p-3.5 rounded-xl border text-xs space-y-1"></div>
         </div>
 
@@ -918,12 +1079,40 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- MODAL VERIFIKASI PIN ROLE KASI                                        -->
+  <!-- ===================================================================== -->
+  <div id="kasiPinModal" class="fixed inset-0 z-[90] hidden bg-slate-950/80 backdrop-blur-xs overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="kasiPinModalTitle">
+    <div class="min-h-screen px-4 py-6 flex items-center justify-center">
+      <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 to-amber-900 text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-300">Kontrol Akses Khusus</span>
+            <h3 id="kasiPinModalTitle" class="font-black text-base">❖ Verifikasi PIN Role Kasi</h3>
+          </div>
+          <button type="button" onclick="cancelKasiPinPrompt()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕</button>
+        </div>
+        <form id="kasiPinForm" class="p-5 space-y-4">
+          <p class="text-xs text-slate-600">Masukkan <strong>PIN Kasi</strong> untuk mengaktifkan identitas Kasi dan membuka akses <strong>Menu Kelola Data</strong>.</p>
+          <div>
+            <label for="kasiPinInput" class="block text-xs font-bold text-slate-700 mb-1">PIN Kasi (4–6 Digit)</label>
+            <input type="password" inputmode="numeric" maxlength="6" id="kasiPinInput" required placeholder="••••" class="w-full border-2 border-slate-300 focus:border-amber-500 rounded-xl px-4 py-3 text-center text-xl font-mono font-black tracking-[0.4em] bg-slate-50 focus:outline-none" />
+            <p id="kasiPinErrorMsg" class="hidden text-xs font-bold text-red-600 mt-1.5">PIN Kasi salah. Silakan coba lagi.</p>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <button type="button" onclick="cancelKasiPinPrompt()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black shadow-xs">✓ Buka Akses Kasi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL FORM ENTRY VERIFIKASI PROSES                                    -->
   <!-- ===================================================================== -->
   <div id="entryModal" class="fixed inset-0 z-[75] hidden bg-slate-900/75 backdrop-blur-xs overflow-y-auto no-print" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
     <div class="min-h-screen px-2.5 sm:px-4 py-4 sm:py-6 flex items-center justify-center">
       <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
-        <!-- Modal Header -->
         <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 id="entryModalTitle" class="font-black text-sm sm:text-base leading-snug">
@@ -936,12 +1125,9 @@
           </button>
         </div>
 
-        <!-- Modal Body Form -->
         <form id="entryVerificationForm" class="p-4 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-          <!-- Save Feedback Banner inside Modal -->
           <div id="entrySaveFeedbackBanner" class="hidden p-3 rounded-xl border text-xs font-extrabold"></div>
 
-          <!-- Tanggal, Blok (Strictly filtered by PIC Coverage), & NBK -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="entryTanggal" class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
@@ -957,7 +1143,6 @@
             </div>
           </div>
 
-          <!-- Quick NBK Chips & Real-time Daily Verification Status Banner -->
           <div class="space-y-2">
             <div id="entryQuickNbkChips" class="flex flex-wrap items-center gap-1.5"></div>
             <div id="entryNbkStatusBanner" class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600">
@@ -965,7 +1150,6 @@
             </div>
           </div>
 
-          <!-- Batch by Choice (1, 2, 3, 4) -->
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Batch by Choice (1, 2, 3, 4)</label>
             <div class="grid grid-cols-4 gap-2">
@@ -976,7 +1160,6 @@
             </div>
           </div>
 
-          <!-- Master List Verifikasi per Batch (2-Button Centang / Silang) -->
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <h4 id="batchChecklistTitle" class="text-xs sm:text-sm font-extrabold text-slate-900">Master List Verifikasi — Batch 1 (Awal Proses)</h4>
@@ -985,7 +1168,6 @@
             <div id="dynamicBatchChecklist" class="space-y-2"></div>
           </div>
 
-          <!-- Cek Hasil (3 Cell Sejajar Satu Baris: Visual, Dimensi, Berat 1-10) -->
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             <div class="flex items-center justify-between">
               <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Cek Hasil (Skala 1 – 10)</h4>
@@ -1007,19 +1189,16 @@
             </div>
           </div>
 
-          <!-- Kebersihan (Batch 2, 3, 4: Lop, Batukan, Ban Giling) -->
           <div id="kebersihanSection" class="hidden space-y-2.5">
             <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">Kebersihan (Lop, Batukan &amp; Ban Giling)</h4>
             <div id="kebersihanChecklist" class="space-y-2"></div>
           </div>
 
-          <!-- Catatan Tambahan -->
           <div>
             <label for="entryCatatan" class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
             <input type="text" id="entryCatatan" placeholder="Keterangan tambahan lapangan jika ada..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-teal-500" />
           </div>
 
-          <!-- Live Calculation Banner -->
           <div id="entryLiveSummary" class="rounded-xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-emerald-50 border-emerald-200">
             <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
               <span id="liveStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
@@ -1030,7 +1209,6 @@
             </div>
           </div>
 
-          <!-- Form Action Buttons -->
           <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
             <button type="button" onclick="closeEntryModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold">Tutup</button>
             <button type="submit" id="btnSubmitVerification" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow-sm">
@@ -1085,8 +1263,14 @@
     const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyJvynKTcpYYYM58V5q1ubxQcFt2fVsHs7i9ednUbbxEExKIgUeGvSJCYj38rTrxpJD/exec';
     const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
     const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
+    const DEFAULT_KASI_PIN = '1234';
 
     const BLOCKS = ['A01','A02','A03','A04','A05','A06','A07','A08','A09','A10','A11','A12','A13'];
+    const WILAYAH_MAP = {
+      '1': ['A01', 'A02', 'A03', 'A04'],
+      '2': ['A05', 'A06', 'A07', 'A08'],
+      '3': ['A09', 'A10', 'A11', 'A12', 'A13']
+    };
 
     const STORAGE_KEYS = {
       EMPLOYEES: 'kp_pwa_employees_v3',
@@ -1225,6 +1409,8 @@
         jabatan: 'Mandor',
         empId: 'EMP-01'
       },
+      kasiPinUnlocked: false,
+      previousNonKasiRole: 'Mandor',
       entry: {
         batch: 1,
         checks: {}
@@ -1237,9 +1423,12 @@
       reportMode: 'daily',
       settings: {
         gasWebAppUrl: DEFAULT_GAS_WEB_APP_URL,
-        sheetVerifikasi: DEFAULT_SHEET_VERIFIKASI
+        sheetVerifikasi: DEFAULT_SHEET_VERIFIKASI,
+        kasiPin: DEFAULT_KASI_PIN
       },
       charts: {
+        rankingWilayah: null,
+        rankingAllBlok: null,
         trendPenyimpangan: null,
         jenisGeneral: null,
         batchBlokTotal: null
@@ -1366,6 +1555,11 @@
       try {
         const picRaw = localStorage.getItem(STORAGE_KEYS.PIC_STATE);
         if (picRaw) state.pic = { ...state.pic, ...JSON.parse(picRaw) };
+        if (state.pic.jabatan === 'Kasi') {
+          state.pic.jabatan = 'Mandor';
+          const fallbackEmp = state.employees.find(e => e.jabatan === 'Mandor');
+          if (fallbackEmp) state.pic.empId = fallbackEmp.id;
+        }
       } catch (e) {}
 
       try {
@@ -1374,14 +1568,13 @@
           const parsedSet = JSON.parse(setRaw);
           state.settings = { ...state.settings, ...parsedSet };
         }
-        // Pastikan jika URL tersimpan belum valid tetapi DEFAULT_GAS_WEB_APP_URL valid, gunakan default
+        if (!state.settings.kasiPin) state.settings.kasiPin = DEFAULT_KASI_PIN;
         if (!isValidGasUrl(state.settings.gasWebAppUrl) && isValidGasUrl(DEFAULT_GAS_WEB_APP_URL)) {
           state.settings.gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
           saveSettings();
         }
       } catch (e) {}
 
-      // Jika URL membawa parameter ?db=https://script.google.com/.../exec, otomatis simpan ke pengaturan
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const sharedDbUrl = (urlParams.get('db') || '').trim();
@@ -1389,7 +1582,7 @@
           state.settings.gasWebAppUrl = sharedDbUrl;
           saveSettings();
           window.history.replaceState({}, document.title, window.location.pathname);
-          setTimeout(() => showToast('URL Database berhasil terhubung otomatis dari Link Sync!', 'success'), 400);
+          setTimeout(() => showToast('URL Database terhubung otomatis dari Link Sync!', 'success'), 400);
         }
       } catch (e) {}
     }
@@ -1413,10 +1606,10 @@
     }
 
     function populateStaticDropdowns() {
-      ['empBlok', 'filterEmpBlok', 'dashConcernBlokSelect', 'repBlokFilter', 'editRecBlok'].forEach(id => {
+      ['empBlok', 'filterEmpBlok', 'dashConcernBlokSelect', 'repBlokFilter', 'editRecBlok', 'recFocusBlokSelect'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        const keepFirst = id === 'filterEmpBlok' || id === 'repBlokFilter';
+        const keepFirst = id === 'filterEmpBlok' || id === 'repBlokFilter' || id === 'recFocusBlokSelect';
         const firstOpt = keepFirst ? el.innerHTML : '';
         el.innerHTML = firstOpt;
         BLOCKS.forEach(b => {
@@ -1465,13 +1658,22 @@
       const urlInput = document.getElementById('settingsGasUrlInput');
       if (urlInput) urlInput.value = isValidGasUrl(getActiveGasUrl()) ? getActiveGasUrl() : '';
       const defPreview = document.getElementById('settingsDefaultUrlPreview');
-      if (defPreview) defPreview.textContent = isValidGasUrl(getActiveGasUrl()) ? getActiveGasUrl() : 'Belum diatur (Isi URL /exec atau buka Link Sync)';
+      if (defPreview) defPreview.textContent = isValidGasUrl(getActiveGasUrl()) ? getActiveGasUrl() : 'Belum diatur';
       updateSyncStatusUI();
+      handleReportScopeLevelChange(true);
     }
 
     // =========================================================================
-    // 4. COVERAGE & HEADER PIC SELECTORS
+    // 4. COVERAGE, PIN KASI & HEADER PIC SELECTORS
     // =========================================================================
+    function getWilayahForBlok(blok) {
+      const clean = String(blok || '').trim().toUpperCase();
+      if (WILAYAH_MAP['1'].includes(clean)) return '1';
+      if (WILAYAH_MAP['2'].includes(clean)) return '2';
+      if (WILAYAH_MAP['3'].includes(clean)) return '3';
+      return '1';
+    }
+
     function getEmployeeCoveredBlocks(emp) {
       if (!emp || !emp.blok) return [...BLOCKS];
       const raw = String(emp.blok).trim();
@@ -1519,12 +1721,77 @@
       syncHeaderPicDisplay();
     }
 
+    // NEW FEATURE #1: PIN Access Control ONLY when selecting Kasi role
     function handleHeaderJabatanChange() {
       const jabSel = document.getElementById('headerJabatanSelect');
-      state.pic.jabatan = jabSel.value;
+      const chosenRole = jabSel.value;
+
+      if (chosenRole === 'Kasi' && !state.kasiPinUnlocked) {
+        const modal = document.getElementById('kasiPinModal');
+        const input = document.getElementById('kasiPinInput');
+        const errEl = document.getElementById('kasiPinErrorMsg');
+        if (errEl) errEl.classList.add('hidden');
+        if (input) input.value = '';
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(() => input?.focus(), 60);
+        return;
+      }
+
+      if (chosenRole !== 'Kasi') {
+        state.kasiPinUnlocked = false;
+        state.previousNonKasiRole = chosenRole;
+      }
+
+      state.pic.jabatan = chosenRole;
       const firstMatch = state.employees.find(e => e.jabatan === state.pic.jabatan);
       if (firstMatch) state.pic.empId = firstMatch.id;
       initHeaderPicSelectors();
+    }
+
+    document.getElementById('kasiPinForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const entered = (document.getElementById('kasiPinInput').value || '').trim();
+      const validPin = String(state.settings.kasiPin || DEFAULT_KASI_PIN);
+
+      if (entered === validPin) {
+        state.kasiPinUnlocked = true;
+        state.pic.jabatan = 'Kasi';
+        const firstKasi = state.employees.find(emp => emp.jabatan === 'Kasi');
+        if (firstKasi) state.pic.empId = firstKasi.id;
+        document.getElementById('kasiPinModal').classList.add('hidden');
+        initHeaderPicSelectors();
+        showToast('Akses Role Kasi & Menu Kelola Data dibuka.', 'success');
+      } else {
+        const errEl = document.getElementById('kasiPinErrorMsg');
+        if (errEl) errEl.classList.remove('hidden');
+        document.getElementById('kasiPinInput').select();
+      }
+    });
+
+    function cancelKasiPinPrompt() {
+      document.getElementById('kasiPinModal')?.classList.add('hidden');
+      const jabSel = document.getElementById('headerJabatanSelect');
+      if (jabSel) jabSel.value = state.previousNonKasiRole || 'Mandor';
+    }
+
+    function updateKasiPinFromSettings() {
+      const oldPin = (document.getElementById('settingsOldKasiPin').value || '').trim();
+      const newPin = (document.getElementById('settingsNewKasiPin').value || '').trim();
+      const currentPin = String(state.settings.kasiPin || DEFAULT_KASI_PIN);
+
+      if (oldPin !== currentPin) {
+        showToast('PIN Kasi saat ini tidak sesuai.', 'error');
+        return;
+      }
+      if (!/^\d{4,6}$/.test(newPin)) {
+        showToast('PIN Kasi baru harus 4 sampai 6 digit angka.', 'error');
+        return;
+      }
+      state.settings.kasiPin = newPin;
+      saveSettings();
+      document.getElementById('settingsOldKasiPin').value = '';
+      document.getElementById('settingsNewKasiPin').value = '';
+      showToast('PIN Kasi baru berhasil disimpan.', 'success');
     }
 
     function handleHeaderNamaPicChange() {
@@ -1551,7 +1818,7 @@
       const mSum = document.getElementById('modalPicSummary');
       if (mSum) mSum.textContent = `${pic.jabatan} — ${pic.nama} (Coverage: ${covText})`;
 
-      const isKasi = pic.jabatan === 'Kasi';
+      const isKasi = pic.jabatan === 'Kasi' && state.kasiPinUnlocked;
       const navKelola = document.getElementById('navKelolaDataBtn');
       if (navKelola) navKelola.classList.toggle('hidden', !isKasi);
       if (!isKasi && state.activeView === 'kelola') {
@@ -1593,7 +1860,7 @@
       if (viewName === 'laporan') renderReports();
       if (viewName === 'kelola') {
         updateKelolaMenuAccess();
-        if (getActivePic()?.jabatan === 'Kasi') renderKelolaDataTable();
+        if (getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked) renderKelolaDataTable();
       }
       toggleSidebar(false);
     }
@@ -1606,7 +1873,7 @@
     }
 
     // =========================================================================
-    // 6. ENTRY VERIFIKASI MODAL (MAX 4 BATCH/HARI, OPTIONAL CHECK ITEMS)
+    // 6. ENTRY VERIFIKASI MODAL
     // =========================================================================
     function openEntryModal() {
       const modal = document.getElementById('entryModal');
@@ -1854,8 +2121,7 @@
 
       const now = new Date();
       const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const matchedEmp = state.employees.find(emp => employeeCoversBlok(emp, blok) && emp.wilayah && emp.wilayah !== 'All Wilayah');
-      const wilayah = matchedEmp ? matchedEmp.wilayah : (pic.wilayah && pic.wilayah !== 'All Wilayah' ? pic.wilayah : '1');
+      const wilayah = getWilayahForBlok(blok);
 
       const newRecord = {
         id: `VKP-${Date.now()}`,
@@ -1915,7 +2181,7 @@
     });
 
     // =========================================================================
-    // 9. DASHBOARD INTERAKTIF & MONITORING TREND PENYIMPANGAN
+    // 7. DASHBOARD INTERAKTIF, RANKING COVERAGE & REKOMENDASI PERBAIKAN
     // =========================================================================
     function formatDdMmm(isoDateStr) {
       const clean = String(isoDateStr || '').trim().slice(0, 10);
@@ -1982,6 +2248,10 @@
       document.getElementById('kpiDeviationAvgSub').textContent = `Rata-rata ${avgSilang} silang / pemeriksaan`;
 
       renderTrendCard();
+      renderRankingWilayahChart(filtered);
+      renderRankingAllBlokChart(filtered);
+      populateRekomendasiTeknisOptions(filtered);
+      renderRekomendasiPerbaikan(filtered);
       populateTrendJenisOptions(filtered);
       renderTrendMonitoringChart(filtered);
       renderChartJenisGeneral(filtered, totalSilang);
@@ -1990,6 +2260,321 @@
       renderRankingBlok(filtered, totalSilang);
       renderRankingBlokNbk(filtered, totalSilang);
       renderRankingBatch(filtered, totalSilang);
+    }
+
+    // NEW FEATURE #3A: Chart Ranking Wilayah (3 Wilayah)
+    function renderRankingWilayahChart(records) {
+      const wilStats = ['1', '2', '3'].map(w => {
+        const bloksInWil = WILAYAH_MAP[w];
+        const rows = records.filter(r => bloksInWil.includes(r.blok) || String(r.wilayah) === w);
+        const silang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+        const checks = rows.length;
+        const avgTotalScore = checks > 0
+          ? Number((rows.reduce((s, r) => s + Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0), 0) / checks).toFixed(1))
+          : 0;
+        return {
+          wilayah: w,
+          label: `Wilayah ${w} (${bloksInWil[0]}–${bloksInWil[bloksInWil.length - 1]})`,
+          shortLabel: `Wilayah ${w}`,
+          silang,
+          checks,
+          avgTotalScore
+        };
+      }).sort((a, b) => b.silang - a.silang || a.avgTotalScore - b.avgTotalScore);
+
+      const cardsEl = document.getElementById('wilayahRankingCards');
+      if (cardsEl) {
+        cardsEl.innerHTML = wilStats.map((w, idx) => `
+          <div class="p-2 rounded-xl border ${idx === 0 && w.silang > 0 ? 'bg-red-50 border-red-200' : 'bg-slate-50 border-slate-200'}">
+            <div class="font-extrabold text-slate-900">#${idx + 1} ${escapeHTML(w.shortLabel)}</div>
+            <div class="font-mono font-bold text-red-600 mt-0.5">${w.silang} silang (✕)</div>
+            <div class="text-[10px] text-slate-500">Rata Nilai: ${w.avgTotalScore}/30</div>
+          </div>
+        `).join('');
+      }
+
+      const canvas = document.getElementById('chartRankingWilayah');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (state.charts.rankingWilayah) state.charts.rankingWilayah.destroy();
+
+      state.charts.rankingWilayah = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: wilStats.map(w => w.shortLabel),
+          datasets: [
+            {
+              label: 'Total Silang (✕)',
+              data: wilStats.map(w => w.silang),
+              backgroundColor: ['#dc2626', '#f59e0b', '#0d9488'],
+              borderRadius: 8,
+              barThickness: 32
+            },
+            {
+              label: 'Jumlah Pemeriksaan',
+              data: wilStats.map(w => w.checks),
+              backgroundColor: '#334155',
+              borderRadius: 8,
+              barThickness: 32
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11, weight: '700' } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '700' } } },
+            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 11 } }, grid: { color: '#f1f5f9' } }
+          }
+        }
+      });
+    }
+
+    // NEW FEATURE #3B: Chart Ranking Semua Blok (A01-A13)
+    function renderRankingAllBlokChart(records) {
+      const rankedBloks = BLOCKS.map(blk => {
+        const rows = records.filter(r => r.blok === blk);
+        const silang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+        const checks = rows.length;
+        return { blok: blk, silang, checks };
+      }).sort((a, b) => b.silang - a.silang || b.checks - a.checks);
+
+      const canvas = document.getElementById('chartRankingAllBlok');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (state.charts.rankingAllBlok) state.charts.rankingAllBlok.destroy();
+
+      state.charts.rankingAllBlok = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: rankedBloks.map((b, i) => `#${i + 1} ${b.blok}`),
+          datasets: [
+            {
+              label: 'Total Penyimpangan (✕)',
+              data: rankedBloks.map(b => b.silang),
+              backgroundColor: rankedBloks.map((b, i) => b.silang === 0 ? '#10b981' : (i < 3 ? '#dc2626' : '#f59e0b')),
+              borderRadius: 6
+            },
+            {
+              label: 'Total Pemeriksaan',
+              data: rankedBloks.map(b => b.checks),
+              backgroundColor: '#cbd5e1',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11, weight: '700' } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '700' } } },
+            y: { beginAtZero: true, ticks: { precision: 0, font: { size: 11 } }, grid: { color: '#f1f5f9' } }
+          }
+        }
+      });
+    }
+
+    // NEW FEATURE #4: Rekomendasi Concern Perbaikan berdasarkan Total Nilai atau Concern Teknis Tertentu (Blok -> Rekomendasi NBK)
+    function populateRekomendasiTeknisOptions(records) {
+      const sel = document.getElementById('recTeknisItemSelect');
+      if (!sel) return;
+      const prev = sel.value || 'ALL';
+      const set = new Set();
+      records.forEach(r => {
+        String(r.itemMenyimpang || '').split(',').map(s => s.trim()).filter(Boolean).forEach(it => set.add(it));
+      });
+      const items = Array.from(set).sort();
+      sel.innerHTML = '<option value="ALL">Semua Concern Teknis</option>';
+      items.forEach(it => {
+        const opt = document.createElement('option');
+        opt.value = it;
+        opt.textContent = it;
+        sel.appendChild(opt);
+      });
+      sel.value = items.includes(prev) ? prev : 'ALL';
+    }
+
+    function renderRekomendasiPerbaikan(preFiltered) {
+      const records = preFiltered || getDashboardFilteredRecords();
+      const mode = document.getElementById('recModeSelect')?.value || 'total_nilai';
+      const teknisWrap = document.getElementById('recTeknisItemWrapper');
+      if (teknisWrap) teknisWrap.classList.toggle('hidden', mode !== 'concern_teknis');
+
+      const selectedTeknis = document.getElementById('recTeknisItemSelect')?.value || 'ALL';
+      const focusBlok = document.getElementById('recFocusBlokSelect')?.value || 'AUTO';
+      const container = document.getElementById('rekomendasiContainer');
+      if (!container) return;
+
+      const candidateBloks = focusBlok === 'AUTO' ? BLOCKS : [focusBlok];
+
+      const blokEvaluations = candidateBloks.map(blk => {
+        const bRows = records.filter(r => r.blok === blk);
+        if (bRows.length === 0) return null;
+
+        let totalSilang = 0;
+        let totalNilaiSum = 0;
+        const concernCounter = {};
+        const nbkMap = {};
+
+        bRows.forEach(r => {
+          const items = String(r.itemMenyimpang || '').split(',').map(s => s.trim()).filter(Boolean);
+          const matchedItems = (mode === 'concern_teknis' && selectedTeknis !== 'ALL')
+            ? items.filter(it => it === selectedTeknis)
+            : items;
+
+          const scoreSum = Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0);
+          totalNilaiSum += scoreSum;
+          totalSilang += matchedItems.length;
+
+          matchedItems.forEach(it => {
+            concernCounter[it] = (concernCounter[it] || 0) + 1;
+          });
+
+          const nbkKey = String(r.nbk || '-').trim();
+          if (!nbkMap[nbkKey]) {
+            nbkMap[nbkKey] = {
+              nbk: nbkKey,
+              checks: 0,
+              silang: 0,
+              scoreSum: 0,
+              concerns: {},
+              batches: new Set()
+            };
+          }
+          nbkMap[nbkKey].checks += 1;
+          nbkMap[nbkKey].silang += matchedItems.length;
+          nbkMap[nbkKey].scoreSum += scoreSum;
+          nbkMap[nbkKey].batches.add(Number(r.batch || 1));
+          matchedItems.forEach(it => {
+            nbkMap[nbkKey].concerns[it] = (nbkMap[nbkKey].concerns[it] || 0) + 1;
+          });
+        });
+
+        const avgTotalNilai = Number((totalNilaiSum / bRows.length).toFixed(1));
+        const topConcerns = Object.entries(concernCounter).sort((a, b) => b[1] - a[1]);
+
+        const recommendedNbks = Object.values(nbkMap)
+          .map(n => ({
+            ...n,
+            avgNilai: Number((n.scoreSum / n.checks).toFixed(1)),
+            topConcernList: Object.entries(n.concerns).sort((a, b) => b[1] - a[1]).map(x => `${x[0]} (${x[1]}x)`)
+          }))
+          .filter(n => {
+            if (mode === 'concern_teknis' && selectedTeknis !== 'ALL') return n.silang > 0;
+            return n.silang > 0 || n.avgNilai < 24;
+          })
+          .sort((a, b) => {
+            if (mode === 'total_nilai') {
+              return a.avgNilai - b.avgNilai || b.silang - a.silang;
+            }
+            return b.silang - a.silang || a.avgNilai - b.avgNilai;
+          });
+
+        if (focusBlok === 'AUTO' && recommendedNbks.length === 0) return null;
+
+        return {
+          blok: blk,
+          wilayah: getWilayahForBlok(blk),
+          checks: bRows.length,
+          totalSilang,
+          avgTotalNilai,
+          topConcerns,
+          recommendedNbks
+        };
+      }).filter(Boolean);
+
+      blokEvaluations.sort((a, b) => {
+        if (mode === 'total_nilai') {
+          return a.avgTotalNilai - b.avgTotalNilai || b.totalSilang - a.totalSilang;
+        }
+        return b.totalSilang - a.totalSilang || a.avgTotalNilai - b.avgTotalNilai;
+      });
+
+      const displayList = focusBlok === 'AUTO' ? blokEvaluations.slice(0, 6) : blokEvaluations;
+
+      if (displayList.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-6 rounded-xl border border-dashed border-slate-200 text-center text-xs text-slate-500">
+            Tidak ditemukan blok atau NBK dengan penyimpangan / skor rendah pada kriteria filter ini. Seluruh proses terpantau konsisten!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = displayList.map((b, idx) => {
+        const isCritical = b.avgTotalNilai < 21 || b.totalSilang >= 3;
+        return `
+          <div class="rounded-2xl border ${isCritical ? 'border-red-300 bg-red-50/35' : 'border-amber-200 bg-amber-50/35'} p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg ${isCritical ? 'bg-red-600 text-white' : 'bg-amber-500 text-slate-950'} font-mono font-black text-xs">
+                    #${idx + 1} BLOK ${escapeHTML(b.blok)}
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-500">Wil. ${escapeHTML(b.wilayah)}</span>
+                </div>
+                <span class="font-mono text-xs font-extrabold ${b.avgTotalNilai < 22 ? 'text-red-700' : 'text-slate-800'}">
+                  Nilai: ${b.avgTotalNilai}/30
+                </span>
+              </div>
+
+              <div class="text-xs text-slate-700 font-semibold">
+                Concern Utama: <span class="text-red-700 font-extrabold">${b.topConcerns.length ? escapeHTML(b.topConcerns.slice(0, 2).map(c => `${c[0]} (${c[1]}x)`).join(', ')) : 'Skor V/D/B di bawah standar'}</span>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200/80 space-y-1.5">
+                <div class="text-[11px] font-black uppercase tracking-wider text-slate-600">Rekomendasi NBK Wajib Dibina (${b.recommendedNbks.length} NBK):</div>
+                ${b.recommendedNbks.length === 0
+                  ? '<div class="text-xs text-slate-400">Tidak ada NBK bermasalah pada blok ini.</div>'
+                  : b.recommendedNbks.map(n => `
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-2 text-xs">
+                      <div class="min-w-0">
+                        <div class="font-mono font-black text-slate-900">NBK ${escapeHTML(n.nbk)} <span class="font-normal text-[10px] text-slate-500">(Batch ${Array.from(n.batches).sort().join(',')})</span></div>
+                        <div class="text-[11px] text-red-700 font-semibold truncate">${n.topConcernList.length ? escapeHTML(n.topConcernList.join(', ')) : 'Total nilai skor rendah'}</div>
+                      </div>
+                      <div class="text-right shrink-0 font-mono">
+                        <div class="font-extrabold text-red-600">${n.silang}✕</div>
+                        <div class="text-[10px] text-slate-500">Nilai ${n.avgNilai}/30</div>
+                      </div>
+                    </div>
+                  `).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200/60 flex justify-end">
+              <button type="button" onclick="openNbkProfileFromRecommendation('${escapeHTML(b.blok)}', '${escapeHTML(b.recommendedNbks[0]?.nbk || '')}')" class="text-[11px] font-extrabold text-indigo-700 hover:text-indigo-900 underline">
+                Lihat Profil Riwayat NBK →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openNbkProfileFromRecommendation(blok, nbk) {
+      navigateTo('laporan');
+      const scopeSel = document.getElementById('repScopeLevel');
+      if (scopeSel) {
+        scopeSel.value = 'BLOK';
+        handleReportScopeLevelChange(true);
+      }
+      const blokSel = document.getElementById('repBlokFilter');
+      if (blokSel && BLOCKS.includes(blok)) {
+        blokSel.value = blok;
+        handleReportBlokChange();
+      }
+      if (nbk) {
+        const nbkSel = document.getElementById('repNbkFilter');
+        if (nbkSel) nbkSel.value = nbk;
+      }
+      renderReports();
+      toggleNbkProfilePanel(true, nbk);
     }
 
     function renderTrendCard() {
@@ -2429,7 +3014,7 @@
     }
 
     // =========================================================================
-    // 10. MASTER DATA KARYAWAN CRUD & RENDER
+    // 8. MASTER DATA KARYAWAN CRUD & RENDER
     // =========================================================================
     function handleEmpJabatanChange() {
       const jabatan = document.getElementById('empJabatan').value;
@@ -2635,7 +3220,7 @@
     }
 
     // =========================================================================
-    // 11. MENU LAPORAN (HARIAN, MINGGUAN, BULANAN)
+    // 9. MENU LAPORAN (HIERARKI AREA, WILAYAH, BLOK & PROFIL NBK)
     // =========================================================================
     function setReportMode(mode) {
       state.reportMode = mode;
@@ -2651,9 +3236,117 @@
       renderReports();
     }
 
+    // NEW FEATURE #2: Hierarchical Filter Handlers (Area -> Wilayah -> Blok -> NBK)
+    function handleReportScopeLevelChange(skipRender = false) {
+      const level = document.getElementById('repScopeLevel')?.value || 'AREA';
+      const wilWrap = document.getElementById('repWilayahWrapper');
+      const wilSel = document.getElementById('repWilayahFilter');
+      const blokSel = document.getElementById('repBlokFilter');
+      const nbkBadge = document.getElementById('repNbkModeBadge');
+
+      if (level === 'AREA') {
+        if (wilWrap) wilWrap.classList.remove('hidden');
+        if (wilSel) wilSel.value = 'ALL';
+        populateReportBlokDropdown('ALL', true);
+        if (nbkBadge) {
+          nbkBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600';
+          nbkBadge.textContent = 'Opsional (Area)';
+        }
+      } else if (level === 'WILAYAH') {
+        if (wilWrap) wilWrap.classList.remove('hidden');
+        if (wilSel && wilSel.value === 'ALL') wilSel.value = '1';
+        populateReportBlokDropdown(wilSel?.value || '1', true);
+        if (nbkBadge) {
+          nbkBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800';
+          nbkBadge.textContent = 'Opsional (Wilayah)';
+        }
+      } else if (level === 'BLOK') {
+        if (wilWrap) wilWrap.classList.add('hidden');
+        populateReportBlokDropdown('ALL', false);
+        if (blokSel && (!blokSel.value || blokSel.value === 'ALL')) {
+          blokSel.value = BLOCKS[0];
+        }
+        if (nbkBadge) {
+          nbkBadge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+          nbkBadge.textContent = 'Otomatis Semua NBK Blok';
+        }
+      }
+
+      populateReportNbkOptions();
+      if (!skipRender) renderReports();
+    }
+
+    function handleReportWilayahChange() {
+      const wil = document.getElementById('repWilayahFilter')?.value || 'ALL';
+      populateReportBlokDropdown(wil, true);
+      populateReportNbkOptions();
+      renderReports();
+    }
+
+    function handleReportBlokChange() {
+      populateReportNbkOptions();
+      renderReports();
+    }
+
+    function populateReportBlokDropdown(wilayahVal, includeAllOption) {
+      const blokSel = document.getElementById('repBlokFilter');
+      if (!blokSel) return;
+      const prev = blokSel.value;
+      const allowedBloks = (wilayahVal && wilayahVal !== 'ALL' && WILAYAH_MAP[wilayahVal])
+        ? WILAYAH_MAP[wilayahVal]
+        : BLOCKS;
+
+      blokSel.innerHTML = includeAllOption ? '<option value="ALL">Semua Blok</option>' : '';
+      allowedBloks.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = `Blok ${b}`;
+        blokSel.appendChild(opt);
+      });
+
+      if (Array.from(blokSel.options).some(o => o.value === prev)) {
+        blokSel.value = prev;
+      } else if (!includeAllOption && allowedBloks.length > 0) {
+        blokSel.value = allowedBloks[0];
+      } else {
+        blokSel.value = 'ALL';
+      }
+    }
+
+    function populateReportNbkOptions() {
+      const nbkSel = document.getElementById('repNbkFilter');
+      if (!nbkSel) return;
+      const prev = nbkSel.value || 'ALL';
+      const level = document.getElementById('repScopeLevel')?.value || 'AREA';
+      const wil = document.getElementById('repWilayahFilter')?.value || 'ALL';
+      const blok = document.getElementById('repBlokFilter')?.value || 'ALL';
+
+      const nbkSet = new Set();
+      state.records.forEach(r => {
+        const rWil = String(r.wilayah || getWilayahForBlok(r.blok));
+        if (level !== 'BLOK' && wil !== 'ALL' && rWil !== wil) return;
+        if (blok !== 'ALL' && r.blok !== blok) return;
+        if (r.nbk) nbkSet.add(String(r.nbk).trim());
+      });
+
+      const nbkList = Array.from(nbkSet).sort((a, b) => Number(a) - Number(b));
+      nbkSel.innerHTML = `<option value="ALL">${level === 'BLOK' ? `Semua NBK Blok ${blok} (${nbkList.length} NBK)` : 'Semua NBK (Opsional)'}</option>`;
+      nbkList.forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n;
+        opt.textContent = `NBK ${n}`;
+        nbkSel.appendChild(opt);
+      });
+
+      nbkSel.value = nbkList.includes(prev) ? prev : 'ALL';
+    }
+
     function getFilteredReportRecords() {
       const mode = state.reportMode;
+      const level = document.getElementById('repScopeLevel')?.value || 'AREA';
+      const wil = document.getElementById('repWilayahFilter')?.value || 'ALL';
       const blok = document.getElementById('repBlokFilter')?.value || 'ALL';
+      const nbk = document.getElementById('repNbkFilter')?.value || 'ALL';
       const q = (document.getElementById('repSearchInput')?.value || '').trim().toLowerCase();
 
       return state.records.filter(r => {
@@ -2667,7 +3360,11 @@
           const m = document.getElementById('repMonthInput')?.value;
           if (m && !String(r.tanggal || '').startsWith(m)) return false;
         }
+
+        const rWil = String(r.wilayah || getWilayahForBlok(r.blok));
+        if (level !== 'BLOK' && wil !== 'ALL' && rWil !== wil) return false;
         if (blok !== 'ALL' && r.blok !== blok) return false;
+        if (nbk !== 'ALL' && String(r.nbk).trim() !== nbk) return false;
         if (q && !`${r.nbk} ${r.picNama} ${r.picJabatan} ${r.itemMenyimpang} ${r.blok}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -2692,6 +3389,8 @@
         document.getElementById('repSumAvgScores').textContent = '-';
       }
 
+      renderHierarchicalReportBanner(rows);
+
       const tbody = document.getElementById('reportTableBody');
       if (!tbody) return;
 
@@ -2710,9 +3409,13 @@
             </td>
             <td class="py-3 px-3 whitespace-nowrap">
               <span class="font-mono font-extrabold text-slate-900">${escapeHTML(r.blok)}</span>
-              <span class="text-[11px] text-slate-500 block">Wil. ${escapeHTML(r.wilayah || '1')}</span>
+              <span class="text-[11px] text-slate-500 block">Wil. ${escapeHTML(r.wilayah || getWilayahForBlok(r.blok))}</span>
             </td>
-            <td class="py-3 px-3 font-mono font-bold text-slate-800">${escapeHTML(r.nbk)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <button type="button" onclick="toggleNbkProfilePanel(true, '${escapeHTML(r.nbk)}')" class="font-mono font-extrabold text-indigo-700 hover:underline" title="Lihat Profil Riwayat NBK ${escapeHTML(r.nbk)}">
+                ${escapeHTML(r.nbk)}
+              </button>
+            </td>
             <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-bold text-xs">Batch ${r.batch}</span></td>
             <td class="py-3 px-3">
               <div class="font-bold text-slate-900">${escapeHTML(r.picNama || '-')}</div>
@@ -2727,6 +3430,179 @@
           </tr>
         `;
       }).join('');
+    }
+
+    function renderHierarchicalReportBanner(rows) {
+      const level = document.getElementById('repScopeLevel')?.value || 'AREA';
+      const wil = document.getElementById('repWilayahFilter')?.value || 'ALL';
+      const blok = document.getElementById('repBlokFilter')?.value || 'ALL';
+      const titleEl = document.getElementById('repScopeTitleBadge');
+      const nbksEl = document.getElementById('repScopeAvailableNbks');
+      const gridEl = document.getElementById('repScopeBreakdownGrid');
+      if (!titleEl || !nbksEl || !gridEl) return;
+
+      const uniqueNbks = Array.from(new Set(rows.map(r => String(r.nbk).trim()).filter(Boolean))).sort((a, b) => Number(a) - Number(b));
+      nbksEl.textContent = `NBK Terdata (${uniqueNbks.length}): ${uniqueNbks.length ? uniqueNbks.join(', ') : '-'}`;
+
+      if (level === 'AREA') {
+        titleEl.textContent = 'Rekap Total Area (Wilayah 1, 2, 3 & Semua Blok)';
+        gridEl.innerHTML = ['1', '2', '3'].map(w => {
+          const wRows = rows.filter(r => String(r.wilayah || getWilayahForBlok(r.blok)) === w);
+          const silang = wRows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+          return `
+            <div class="p-2.5 rounded-lg bg-white/10 border border-white/10">
+              <div class="text-teal-300 font-bold">Wilayah ${w}</div>
+              <div class="font-mono font-black text-sm mt-0.5">${wRows.length} cek · ${silang}✕</div>
+            </div>
+          `;
+        }).join('') + `
+          <div class="p-2.5 rounded-lg bg-teal-500/20 border border-teal-400/30">
+            <div class="text-teal-200 font-bold">Total Area</div>
+            <div class="font-mono font-black text-sm mt-0.5">${rows.length} cek · ${uniqueNbks.length} NBK</div>
+          </div>
+        `;
+      } else if (level === 'WILAYAH') {
+        const wBloks = WILAYAH_MAP[wil] || BLOCKS;
+        titleEl.textContent = `Rekap Wilayah ${wil} (${wBloks.join(', ')})`;
+        gridEl.innerHTML = wBloks.map(b => {
+          const bRows = rows.filter(r => r.blok === b);
+          const silang = bRows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+          return `
+            <div class="p-2.5 rounded-lg bg-white/10 border border-white/10">
+              <div class="text-teal-300 font-bold">Blok ${b}</div>
+              <div class="font-mono font-black text-sm mt-0.5">${bRows.length} cek · ${silang}✕</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        titleEl.textContent = `Rekap Blok ${blok} — Otomatis Seluruh NBK (${uniqueNbks.length} NBK)`;
+        if (uniqueNbks.length === 0) {
+          gridEl.innerHTML = `<div class="col-span-full text-slate-300 text-xs">Belum ada NBK terverifikasi pada Blok ${escapeHTML(blok)} di periode ini.</div>`;
+        } else {
+          gridEl.innerHTML = uniqueNbks.slice(0, 8).map(n => {
+            const nRows = rows.filter(r => String(r.nbk).trim() === n);
+            const silang = nRows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+            return `
+              <button type="button" onclick="toggleNbkProfilePanel(true, '${escapeHTML(n)}')" class="text-left p-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 transition">
+                <div class="text-amber-300 font-mono font-extrabold">NBK ${escapeHTML(n)}</div>
+                <div class="font-mono text-xs mt-0.5">${nRows.length} batch · ${silang}✕</div>
+              </button>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    // NEW FEATURE #2B: Profil NBK dari Riwayat Data
+    function toggleNbkProfilePanel(forceOpen, preferredNbk) {
+      const panel = document.getElementById('nbkProfilePanel');
+      if (!panel) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      if (!shouldOpen) return;
+
+      const sel = document.getElementById('profileNbkSelect');
+      if (!sel) return;
+      const allNbks = Array.from(new Set(state.records.map(r => String(r.nbk || '').trim()).filter(Boolean)))
+        .sort((a, b) => Number(a) - Number(b));
+
+      sel.innerHTML = allNbks.map(n => `<option value="${escapeHTML(n)}">NBK ${escapeHTML(n)}</option>`).join('');
+
+      const filterNbk = document.getElementById('repNbkFilter')?.value;
+      const targetNbk = preferredNbk && allNbks.includes(String(preferredNbk))
+        ? String(preferredNbk)
+        : (filterNbk && filterNbk !== 'ALL' && allNbks.includes(filterNbk) ? filterNbk : allNbks[0]);
+
+      if (targetNbk) sel.value = targetNbk;
+      renderNbkProfileDetail();
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderNbkProfileDetail() {
+      const selNbk = document.getElementById('profileNbkSelect')?.value || '';
+      const body = document.getElementById('nbkProfileBody');
+      if (!body) return;
+
+      const history = state.records
+        .filter(r => String(r.nbk || '').trim() === selNbk)
+        .sort((a, b) => String(b.timestamp || b.tanggal).localeCompare(String(a.timestamp || a.tanggal)));
+
+      if (history.length === 0) {
+        body.innerHTML = `<div class="text-xs text-slate-400 py-4">Tidak ada riwayat data untuk NBK ini.</div>`;
+        return;
+      }
+
+      const totalChecks = history.length;
+      const consistentCount = history.filter(r => Number(r.jumlahSilang || 0) === 0).length;
+      const totalSilang = history.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+      const consistencyPct = Math.round((consistentCount / totalChecks) * 100);
+      const avgV = (history.reduce((s, r) => s + Number(r.skorVisual || 0), 0) / totalChecks).toFixed(1);
+      const avgD = (history.reduce((s, r) => s + Number(r.skorDimensi || 0), 0) / totalChecks).toFixed(1);
+      const avgB = (history.reduce((s, r) => s + Number(r.skorBerat || 0), 0) / totalChecks).toFixed(1);
+      const bloksInvolved = Array.from(new Set(history.map(r => r.blok))).join(', ');
+
+      const concernMap = {};
+      history.forEach(r => {
+        String(r.itemMenyimpang || '').split(',').map(s => s.trim()).filter(Boolean).forEach(it => {
+          concernMap[it] = (concernMap[it] || 0) + 1;
+        });
+      });
+      const topConcerns = Object.entries(concernMap).sort((a, b) => b[1] - a[1]);
+
+      body.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-[11px] font-bold text-indigo-800">Identitas NBK &amp; Blok</div>
+            <div class="text-base font-mono font-black text-indigo-950 mt-0.5">NBK ${escapeHTML(selNbk)} (${escapeHTML(bloksInvolved)})</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-bold text-emerald-800">Tingkat Konsistensi</div>
+            <div class="text-base font-black text-emerald-700 mt-0.5">${consistencyPct}% (${consistentCount}/${totalChecks} cek)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-red-50 border border-red-200">
+            <div class="text-[11px] font-bold text-red-800">Total Penyimpangan</div>
+            <div class="text-base font-mono font-black text-red-700 mt-0.5">${totalSilang} silang (✕)</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[11px] font-bold text-amber-800">Rata Skor (V / D / B)</div>
+            <div class="text-base font-mono font-black text-amber-950 mt-0.5">${avgV} / ${avgD} / ${avgB}</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <span class="font-extrabold text-slate-800">Rekam Jejak Item Menyimpang NBK ${escapeHTML(selNbk)}: </span>
+          <span class="${topConcerns.length ? 'text-red-700 font-bold' : 'text-emerald-700 font-bold'}">
+            ${topConcerns.length ? escapeHTML(topConcerns.map(c => `${c[0]} (${c[1]}x)`).join(', ')) : 'Selalu Konsisten (0 penyimpangan)'}
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-100 text-[11px] font-extrabold text-slate-600 uppercase">
+                <th class="py-2 px-3">Tanggal &amp; Jam</th>
+                <th class="py-2 px-3">Blok</th>
+                <th class="py-2 px-3">Batch</th>
+                <th class="py-2 px-3">PIC</th>
+                <th class="py-2 px-3 text-center">V/D/B</th>
+                <th class="py-2 px-3">Temuan Teknis</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${history.map(h => `
+                <tr>
+                  <td class="py-2 px-3 font-mono">${escapeHTML(h.tanggal)} ${escapeHTML(h.jam || '')}</td>
+                  <td class="py-2 px-3 font-mono font-bold">${escapeHTML(h.blok)}</td>
+                  <td class="py-2 px-3 font-bold">Batch ${h.batch}</td>
+                  <td class="py-2 px-3">${escapeHTML(h.picNama || '-')} (${escapeHTML(h.picJabatan)})</td>
+                  <td class="py-2 px-3 text-center font-mono font-bold">${h.skorVisual}/${h.skorDimensi}/${h.skorBerat}</td>
+                  <td class="py-2 px-3 ${Number(h.jumlahSilang || 0) > 0 ? 'text-red-700 font-semibold' : 'text-emerald-700'}">${escapeHTML(h.itemMenyimpang || 'Konsisten')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
     }
 
     function exportReportCSV() {
@@ -2753,10 +3629,10 @@
     }
 
     // =========================================================================
-    // 12. MENU KELOLA DATA (KHUSUS JABATAN KASI)
+    // 10. MENU KELOLA DATA (KHUSUS JABATAN KASI + PIN)
     // =========================================================================
     function updateKelolaMenuAccess() {
-      const isKasi = getActivePic()?.jabatan === 'Kasi';
+      const isKasi = getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked;
       const locked = document.getElementById('kelolaAccessLockedBanner');
       const content = document.getElementById('kelolaDataContent');
       if (locked && content) {
@@ -2766,7 +3642,7 @@
     }
 
     function renderKelolaDataTable() {
-      if (getActivePic()?.jabatan !== 'Kasi') {
+      if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) {
         updateKelolaMenuAccess();
         return;
       }
@@ -2811,7 +3687,7 @@
     }
 
     function openEditRecordPanel(recId) {
-      if (getActivePic()?.jabatan !== 'Kasi') return;
+      if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
       const rec = state.records.find(r => r.id === recId);
       if (!rec) return;
 
@@ -2839,7 +3715,7 @@
 
     document.getElementById('editRecordForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      if (getActivePic()?.jabatan !== 'Kasi') return;
+      if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
       const recId = document.getElementById('editRecId').value;
       const idx = state.records.findIndex(r => r.id === recId);
       if (idx === -1) return;
@@ -2861,6 +3737,7 @@
         ...state.records[idx],
         tanggal,
         blok,
+        wilayah: getWilayahForBlok(blok),
         nbk,
         batch,
         skorVisual,
@@ -2883,7 +3760,7 @@
     });
 
     async function deleteSingleRecord(recId) {
-      if (getActivePic()?.jabatan !== 'Kasi') return;
+      if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
       const target = state.records.find(r => r.id === recId);
       if (!target) return;
       state.records = state.records.filter(r => r.id !== recId);
@@ -2901,7 +3778,7 @@
     }
 
     function handleDeleteAllRecordsAction() {
-      if (getActivePic()?.jabatan !== 'Kasi') return;
+      if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
       if (state.records.length === 0) {
         showToast('Tidak ada data untuk dihapus.', 'info');
         return;
@@ -2915,7 +3792,7 @@
     }
 
     async function confirmDeleteAllRecords() {
-      if (getActivePic()?.jabatan !== 'Kasi') return;
+      if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
       state.records = [];
       saveRecords();
       closeEditRecordPanel();
@@ -2969,12 +3846,12 @@
       if (allVerOk) {
         showToast(`${state.records.length} data verifikasi & ${state.employees.length} karyawan berhasil dikirim ke DB.`, 'success');
       } else {
-        showToast('Sebagian data gagal dikirim ke DB. Periksa koneksi internet Anda.', 'error');
+        showToast('Sebagian data gagal dikirim ke DB.', 'error');
       }
     }
 
     // =========================================================================
-    // 13. GOOGLE SHEETS SYNC HELPERS (MULTI-DEVICE SYNC VIA GAS WEB APP)
+    // 11. GOOGLE SHEETS SYNC HELPERS (MULTI-DEVICE SYNC VIA GAS WEB APP)
     // =========================================================================
     function getActiveGasUrl() {
       return (state.settings.gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL || '').trim();
@@ -3025,7 +3902,7 @@
         if (label) label.textContent = customText || 'DB: Mode Lokal';
         if (badge) {
           badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start';
-          badge.textContent = 'Mode Lokal (Belum Diatur)';
+          badge.textContent = 'Mode Lokal';
         }
       }
     }
@@ -3038,6 +3915,7 @@
       const ts = String(r.timestamp ?? r.timestamp_server ?? '').trim();
       const tgl = String(r.tanggal || (ts ? ts.slice(0, 10) : getTodayISO())).trim().slice(0, 10);
       const jam = String(r.jam || (ts.length >= 16 ? ts.slice(11, 16) : '')).trim();
+      const blokClean = String(r.blok || 'A01').trim();
 
       return {
         id: String(r.id || '').trim() || `VKP-SH-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -3047,8 +3925,8 @@
         picId: String(r.picId || '').trim(),
         picJabatan: String(r.picJabatan ?? r.jabatan ?? 'Mandor').trim(),
         picNama: String(r.picNama ?? r.nama_pic ?? '').trim(),
-        blok: String(r.blok || 'A01').trim(),
-        wilayah: String(r.wilayah || '1').trim(),
+        blok: blokClean,
+        wilayah: String(r.wilayah || getWilayahForBlok(blokClean)).trim(),
         nbk: String(r.nbk || '').trim(),
         batch: Number(r.batch || 1),
         skorVisual: Number(r.skorVisual ?? r.skor_visual ?? 8),
@@ -3079,7 +3957,7 @@
           if (!settled) {
             settled = true;
             cleanup();
-            reject(new Error('Timeout (15 dtk). Pastikan Deployment Google Apps Script disetel "Who has access: Anyone (Siapa saja)" dan tidak diblokir login Google/VPN.'));
+            reject(new Error('Timeout (15 dtk).'));
           }
         }, 15000);
 
@@ -3097,7 +3975,7 @@
             settled = true;
             clearTimeout(timer);
             cleanup();
-            reject(new Error('Browser gagal memuat respon dari Google Apps Script. Periksa apakah URL /exec benar dan akses "Anyone" aktif.'));
+            reject(new Error('Gagal memuat respon Google Apps Script.'));
           }
         };
 
@@ -3114,7 +3992,7 @@
 
       if (!isValidGasUrl(url)) {
         box.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs space-y-1';
-        box.innerHTML = `<strong>✕ URL Web App Belum Valid:</strong> URL yang tersimpan di device ini adalah <code class="font-mono">${escapeHTML(url || '(kosong)')}</code>. Tempel URL <code class="font-mono">https://script.google.com/macros/s/.../exec</code> lalu klik <strong>Simpan URL DB</strong>.`;
+        box.innerHTML = `<strong>✕ URL Web App Belum Valid.</strong>`;
         return;
       }
 
@@ -3130,22 +4008,14 @@
           box.innerHTML = `
             <div><strong>✓ Koneksi Berhasil!</strong> Server merespon normal (${escapeHTML(res.serverTime || 'OK')}).</div>
             <div>Data di Google Sheets saat ini: <strong>${recCount} baris Verifikasi</strong> &amp; <strong>${empCount} baris Master_Karyawan</strong>.</div>
-            ${recCount === 0 && empCount === 0 ? '<div class="text-amber-800 font-bold">Catatan: Tab Verifikasi &amp; Master_Karyawan di Sheets masih 0 baris. Buka HP utama yang berisi data, lalu klik tombol "Kirim Semua Data Lokal ke DB".</div>' : ''}
           `;
         } else {
           box.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs space-y-1';
-          box.innerHTML = `<strong>✕ Server Mengembalikan Error:</strong> ${escapeHTML(res?.message || JSON.stringify(res))}`;
+          box.innerHTML = `<strong>✕ Server Error:</strong> ${escapeHTML(res?.message || JSON.stringify(res))}`;
         }
       } catch (err) {
         box.className = 'p-3.5 rounded-xl border border-red-300 bg-red-50 text-red-900 text-xs space-y-1';
-        box.innerHTML = `
-          <div><strong>✕ Gagal Terhubung dari Device Ini:</strong> ${escapeHTML(err.message)}</div>
-          <div>Pastikan di Apps Script &rarr; <strong>Deploy &rarr; Manage deployments</strong>:</div>
-          <ul class="list-disc list-inside">
-            <li><strong>Execute as:</strong> Me (Email Anda)</li>
-            <li><strong>Who has access:</strong> Anyone (Siapa saja) — <em>bukan "Only myself"</em></li>
-          </ul>
-        `;
+        box.innerHTML = `<div><strong>✕ Gagal Terhubung:</strong> ${escapeHTML(err.message)}</div>`;
       }
     }
 
@@ -3176,17 +4046,12 @@
       if (defPreview) defPreview.textContent = isValidGasUrl(urlVal) ? urlVal : 'Belum diatur';
       updateSyncStatusUI();
       showToast('URL DB Google Apps Script tersimpan.', 'success');
-      if (isValidGasUrl(urlVal)) {
-        syncAllFromSheets(false);
-      }
+      if (isValidGasUrl(urlVal)) syncAllFromSheets(false);
     }
 
     async function postToGas(payload) {
       const url = getActiveGasUrl();
-      if (!isValidGasUrl(url)) {
-        showToast('URL Web App (/exec) belum diisi di Pengaturan & Sync DB!', 'error');
-        return false;
-      }
+      if (!isValidGasUrl(url)) return false;
       try {
         updateSyncStatusUI('syncing', 'Menyimpan ke DB...');
         const serialized = JSON.stringify(payload);
@@ -3197,11 +4062,6 @@
             if (res && res.status === 'ok') {
               updateSyncStatusUI('synced', 'DB Tersinkron');
               return true;
-            }
-            if (res && res.status === 'error') {
-              updateSyncStatusUI('error', 'Error DB');
-              showToast('Server DB menolak: ' + (res.message || 'Unknown error'), 'error');
-              return false;
             }
           } catch (getErr) {}
         }
@@ -3231,10 +4091,7 @@
           const finish = () => {
             if (done) return;
             done = true;
-            setTimeout(() => {
-              iframe.remove();
-              form.remove();
-            }, 500);
+            setTimeout(() => { iframe.remove(); form.remove(); }, 500);
             resolve(true);
           };
 
@@ -3247,17 +4104,13 @@
         return true;
       } catch (e) {
         updateSyncStatusUI('error', 'Mode Lokal');
-        showToast('Gagal kirim ke DB: ' + e.message, 'error');
         return false;
       }
     }
 
     function copyShareSyncLink() {
       const url = getActiveGasUrl();
-      if (!isValidGasUrl(url)) {
-        showToast('Simpan URL /exec Google Apps Script terlebih dahulu sebelum menyalin link.', 'error');
-        return;
-      }
+      if (!isValidGasUrl(url)) return;
       const shareUrl = `${window.location.origin}${window.location.pathname}?db=${encodeURIComponent(url)}`;
       const tempInput = document.createElement('input');
       tempInput.value = shareUrl;
@@ -3265,22 +4118,14 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast('Link Sync Device Lain disalin! Buka link ini di HP/device lain untuk langsung terhubung otomatis.', 'success');
-      } catch (e) {
-        showToast('Salin URL ini secara manual: ' + shareUrl, 'info');
-      }
+        showToast('Link Sync Device Lain disalin!', 'success');
+      } catch (e) {}
       document.body.removeChild(tempInput);
     }
 
     async function syncAllFromSheets(silent = false) {
       const url = getActiveGasUrl();
-      if (!isValidGasUrl(url)) {
-        if (!silent) {
-          showToast('Isi URL /exec Google Apps Script Anda di menu Pengaturan & Sync DB.', 'info');
-          navigateTo('settings');
-        }
-        return;
-      }
+      if (!isValidGasUrl(url)) return;
       try {
         updateSyncStatusUI('syncing', 'Sinkron DB...');
         const json = await fetchGasData(`${url}?sheet=all&t=${Date.now()}`);
@@ -3297,57 +4142,44 @@
           }
 
           const incomingEmps = json.karyawan || json.employees;
-          if (Array.isArray(incomingEmps)) {
-            if (incomingEmps.length > 0) {
-              state.employees = incomingEmps
-                .filter(e => e && (e.id || e.nama))
-                .map((e, i) => {
-                  const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
-                    ? e.coverageBlok.join(', ')
-                    : String(e.blok || e.coverageBlok || 'A01');
-                  return {
-                    id: String(e.id || ('EMP-SH-' + i)),
-                    jabatan: String(e.jabatan || 'Mandor'),
-                    nama: String(e.nama || ''),
-                    blok: covStr,
-                    wilayah: String(e.wilayah || '1')
-                  };
-                });
-              saveEmployees();
-              initHeaderPicSelectors();
-            } else if (!silent) {
-              showToast('Tab Master_Karyawan di Google Sheets masih kosong. Klik "Sync Karyawan ke DB" di menu Master Data pada HP utama Anda.', 'info');
-            }
+          if (Array.isArray(incomingEmps) && incomingEmps.length > 0) {
+            state.employees = incomingEmps
+              .filter(e => e && (e.id || e.nama))
+              .map((e, i) => {
+                const covStr = Array.isArray(e.coverageBlok) && e.coverageBlok.length > 0 && e.blok !== 'All Blok'
+                  ? e.coverageBlok.join(', ')
+                  : String(e.blok || e.coverageBlok || 'A01');
+                return {
+                  id: String(e.id || ('EMP-SH-' + i)),
+                  jabatan: String(e.jabatan || 'Mandor'),
+                  nama: String(e.nama || ''),
+                  blok: covStr,
+                  wilayah: String(e.wilayah || '1')
+                };
+              });
+            saveEmployees();
+            initHeaderPicSelectors();
           }
 
           updateSyncStatusUI('synced', 'DB Tersinkron');
+          populateReportNbkOptions();
           renderDashboard();
           renderEmployeeTable();
           renderReports();
           updateEntryNbkStatusBanner();
           if (state.activeView === 'kelola') renderKelolaDataTable();
-          if (!silent) {
-            showToast(`Sinkronisasi berhasil (${state.records.length} log & ${state.employees.length} karyawan).`, 'success');
-          }
+          if (!silent) showToast(`Sinkronisasi berhasil (${state.records.length} log & ${state.employees.length} karyawan).`, 'success');
         } else {
           updateSyncStatusUI('error', 'Gagal DB');
-          if (!silent) showToast(json?.message || 'Respon DB tidak valid.', 'error');
         }
       } catch (err) {
         updateSyncStatusUI('error', 'Mode Lokal');
-        if (!silent) showToast('Tidak dapat menjangkau server DB: ' + err.message, 'error');
       }
     }
 
     async function pushEmployeesToSheets(silent = false) {
       const url = getActiveGasUrl();
-      if (!isValidGasUrl(url)) {
-        if (!silent) {
-          showToast('Isi URL /exec Apps Script di menu Pengaturan & Sync DB terlebih dahulu.', 'error');
-          navigateTo('settings');
-        }
-        return;
-      }
+      if (!isValidGasUrl(url)) return;
       const mappedEmployees = state.employees.map(emp => ({
         ...emp,
         coverageBlok: getEmployeeCoveredBlocks(emp)
@@ -3362,23 +4194,15 @@
           action: i === 0 ? 'replace_all' : 'upsert',
           records: chunk
         });
-        if (!ok) {
-          allOk = false;
-          break;
-        }
+        if (!ok) { allOk = false; break; }
       }
-
-      if (!silent) {
-        if (allOk) {
-          showToast(`${mappedEmployees.length} data karyawan berhasil disinkronkan ke tab Master_Karyawan.`, 'success');
-        } else {
-          showToast('Gagal menyinkronkan data karyawan ke DB. Pastikan Code.gs sudah di-deploy New version.', 'error');
-        }
+      if (!silent && allOk) {
+        showToast(`${mappedEmployees.length} data karyawan disinkronkan ke DB.`, 'success');
       }
     }
 
     // =========================================================================
-    // 14. UTILITY HELPERS & BOOTSTRAP
+    // 12. UTILITY HELPERS & BOOTSTRAP
     // =========================================================================
     function getTodayISO() {
       return formatDateISO(new Date());
