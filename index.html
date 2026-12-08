@@ -116,7 +116,7 @@
         </button>
       </div>
 
-      <!-- Active Role & Coverage Info Card (Synced from Top Header Row 2) -->
+      <!-- Active Role & Coverage Info Card -->
       <div class="p-3.5 mx-3 mt-4 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="text-[10px] font-bold uppercase tracking-wider text-teal-300">● Identitas PIC Aktif</span>
@@ -168,6 +168,10 @@
         <span class="text-slate-400">Total Karyawan:</span>
         <span id="sidebarEmpCount" class="font-mono font-extrabold text-slate-200">0</span>
       </div>
+      <div class="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[11px]">
+        <span class="text-slate-500">Sync Terakhir:</span>
+        <span id="sidebarLastSyncTime" class="font-mono text-slate-400">-</span>
+      </div>
     </div>
   </aside>
 
@@ -201,7 +205,7 @@
           <button type="button" id="btnHeaderInstallPwa" onclick="triggerInstallApp()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
             <span>⬇</span><span>Instal App</span>
           </button>
-          <button type="button" id="headerSyncStatusBtn" onclick="syncAllFromSheets()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition" title="Klik untuk sinkronisasi dengan DB_VERIFIKASI">
+          <button type="button" id="headerSyncStatusBtn" onclick="syncAllFromSheets(false)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold transition" title="Klik untuk sinkronisasi dengan DB_VERIFIKASI">
             <span id="headerSyncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
             <span id="headerSyncLabel" class="truncate max-w-[130px] sm:max-w-[200px]">DB: Default Siap</span>
             <span class="text-[11px] opacity-80">↻</span>
@@ -209,7 +213,7 @@
         </div>
       </div>
 
-      <!-- ROW 2: Jabatan & Nama PIC Selector (Below Menu Button, No Overlap) -->
+      <!-- ROW 2: Jabatan & Nama PIC Selector -->
       <div class="px-4 lg:px-8 py-2.5 bg-slate-950/35 flex flex-wrap items-center gap-2.5 sm:gap-4">
         <div class="flex items-center gap-2">
           <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">● PIC Aktif:</span>
@@ -278,7 +282,7 @@
               </select>
             </div>
             <div class="flex items-end">
-              <button type="button" onclick="syncAllFromSheets()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition">
+              <button type="button" onclick="syncAllFromSheets(false)" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold transition">
                 <span>↻</span><span>Tarik Data Terbaru DB</span>
               </button>
             </div>
@@ -327,9 +331,7 @@
           </div>
         </div>
 
-        <!-- =============================================================== -->
-        <!-- MONITORING TREND PENYIMPANGAN (HARIAN, MINGGUAN, BULANAN & JENIS) -->
-        <!-- =============================================================== -->
+        <!-- Monitoring Trend Penyimpangan -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
@@ -350,7 +352,6 @@
             </div>
           </div>
 
-          <!-- Ringkasan Cepat Trend Terpilih -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div class="text-[11px] font-semibold text-slate-500">Total Titik Periode</div>
@@ -472,7 +473,7 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 2: MASTER DATA KARYAWAN (FORM + TOMBOL SIMPAN + LIST DATA)   -->
+      <!-- VIEW 2: MASTER DATA KARYAWAN                                      -->
       <!-- ================================================================= -->
       <section id="view-master" class="app-view hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
@@ -530,7 +531,7 @@
               </div>
             </div>
 
-            <!-- Multi-Blok Coverage Checkboxes (untuk Kaur & Kasi Custom Coverage) -->
+            <!-- Multi-Blok Coverage Checkboxes -->
             <div id="empMultiBlokWrapper" class="hidden p-4 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -838,7 +839,7 @@
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
             <div class="text-slate-500 font-semibold">Status URL Web App Aktif:</div>
             <div id="settingsDefaultUrlPreview" class="font-mono font-bold text-teal-700 break-all"></div>
-            <div class="text-[11px] text-slate-500">Tip: Untuk menghubungkan HP/device lain secara instan tanpa mengetik ulang URL, klik tombol <strong>Salin Link Sync Device Lain</strong> di bawah lalu buka link tersebut di HP lain.</div>
+            <div class="text-[11px] text-slate-500">Tip: URL di atas sudah tertanam langsung pada aplikasi sehingga semua HP otomatis terhubung saat dibuka.</div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -872,7 +873,6 @@
 
           <!-- Diagnostic Output Box -->
           <div id="dbDiagnosticBox" class="hidden p-3.5 rounded-xl border text-xs space-y-1"></div>
-        </div>
         </div>
 
         <!-- PWA Installation & Cache Control Card -->
@@ -1082,7 +1082,6 @@
     // =========================================================================
     // 1. CONSTANTS & MASTER DATA DEFINITIONS
     // =========================================================================
-    // Catatan: Ganti placeholder di bawah dengan URL /exec Anda jika ingin tertanam permanen di semua HP
     const DEFAULT_GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyJvynKTcpYYYM58V5q1ubxQcFt2fVsHs7i9ednUbbxEExKIgUeGvSJCYj38rTrxpJD/exec';
     const DEFAULT_SHEET_VERIFIKASI = 'Verifikasi';
     const DEFAULT_SHEET_KARYAWAN = 'Master_Karyawan';
@@ -1200,6 +1199,7 @@
           jumlahSilang,
           statusKonsistensi,
           itemMenyimpang: failedLabels.join(', '),
+          kebersihanDetail: bNum >= 2 ? 'Lop: ✓, Batukan: ✓, Ban Giling: ✓' : '-',
           catatan: jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', ')
         };
       };
@@ -1276,10 +1276,31 @@
 
     function setupPWAFeatures() {
       const icon192 = generateAppIconDataUrl(192);
+      const icon512 = generateAppIconDataUrl(512);
       const preview = document.getElementById('settingsAppIconPreview');
       if (preview && icon192) preview.src = icon192;
       const appleLink = document.getElementById('appleTouchIconLink');
       if (appleLink && icon192) appleLink.href = icon192;
+
+      const manifestLink = document.getElementById('pwaManifestLink');
+      if (manifestLink && icon192) {
+        try {
+          const manifestObj = {
+            name: 'Verifikasi Konsistensi Proses',
+            short_name: 'Konsistensi',
+            start_url: './',
+            display: 'standalone',
+            theme_color: '#0f172a',
+            background_color: '#f1f5f9',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png' },
+              { src: icon512 || icon192, sizes: '512x512', type: 'image/png' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          manifestLink.href = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
     }
 
     async function forceRefreshAppCache() {
@@ -1349,7 +1370,15 @@
 
       try {
         const setRaw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
-        if (setRaw) state.settings = { ...state.settings, ...JSON.parse(setRaw) };
+        if (setRaw) {
+          const parsedSet = JSON.parse(setRaw);
+          state.settings = { ...state.settings, ...parsedSet };
+        }
+        // Pastikan jika URL tersimpan belum valid tetapi DEFAULT_GAS_WEB_APP_URL valid, gunakan default
+        if (!isValidGasUrl(state.settings.gasWebAppUrl) && isValidGasUrl(DEFAULT_GAS_WEB_APP_URL)) {
+          state.settings.gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
+          saveSettings();
+        }
       } catch (e) {}
 
       // Jika URL membawa parameter ?db=https://script.google.com/.../exec, otomatis simpan ke pengaturan
@@ -1783,7 +1812,11 @@
         r => r.tanggal === tanggal && r.blok === blok && String(r.nbk).trim() === nbkRaw
       );
       const existingBatches = new Set(sameDayRecords.map(r => Number(r.batch || 1)));
-      if (!existingBatches.has(bNum) && existingBatches.size >= 4) {
+      if (existingBatches.has(bNum)) {
+        showToast(`NBK ${nbkRaw} (Blok ${blok}) pada Batch ${bNum} sudah terverifikasi hari ini (${tanggal}).`, 'error');
+        return;
+      }
+      if (existingBatches.size >= 4) {
         showToast(`NBK ${nbkRaw} (Blok ${blok}) sudah terverifikasi 4 kali pada ${tanggal}.`, 'error');
         return;
       }
@@ -1793,10 +1826,22 @@
       cfg.items.forEach(item => {
         if (state.entry.checks[item.id] === false) failedLabels.push(item.label);
       });
+
+      let kebersihanDetailStr = '-';
       if (cfg.hasKebersihan) {
+        const kebParts = [];
         KEBERSIHAN_SUBITEMS.forEach(sub => {
-          if (state.entry.checks[sub.id] === false) failedLabels.push(sub.label);
+          const val = state.entry.checks[sub.id];
+          if (val === false) {
+            failedLabels.push(sub.label);
+            kebParts.push(`${sub.shortLabel}: ✕`);
+          } else if (val === true) {
+            kebParts.push(`${sub.shortLabel}: ✓`);
+          } else {
+            kebParts.push(`${sub.shortLabel}: -`);
+          }
         });
+        kebersihanDetailStr = kebParts.join(', ');
       }
 
       const pic = getActivePic();
@@ -1830,6 +1875,7 @@
         jumlahSilang,
         statusKonsistensi,
         itemMenyimpang: failedLabels.join(', '),
+        kebersihanDetail: kebersihanDetailStr,
         checklistState: { ...state.entry.checks },
         catatan
       };
@@ -2689,7 +2735,7 @@
         showToast('Tidak ada data untuk diekspor.', 'error');
         return;
       }
-      const headers = ['tanggal','jam','blok','wilayah','nbk','batch','picJabatan','picNama','statusKonsistensi','jumlahSilang','skorVisual','skorDimensi','skorBerat','itemMenyimpang','catatan'];
+      const headers = ['tanggal','jam','blok','wilayah','nbk','batch','picJabatan','picNama','statusKonsistensi','jumlahSilang','skorVisual','skorDimensi','skorBerat','itemMenyimpang','kebersihanDetail','catatan'];
       const lines = [headers.join(',')];
       rows.forEach(r => {
         lines.push(headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(','));
@@ -2898,16 +2944,32 @@
         showToast('Isi URL /exec Google Apps Script terlebih dahulu.', 'error');
         return;
       }
-      const ok = await postToGas({
-        sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-        action: 'upsert',
-        records: state.records
-      });
+
+      showToast('Mengirim seluruh data verifikasi & karyawan ke DB...', 'info');
+      const chunkSize = 5;
+      let allVerOk = true;
+      for (let i = 0; i < state.records.length; i += chunkSize) {
+        const chunk = state.records.slice(i, i + chunkSize).map(r => {
+          const copy = { ...r };
+          delete copy.checklistState;
+          return copy;
+        });
+        const ok = await postToGas({
+          sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
+          action: 'upsert',
+          records: chunk
+        });
+        if (!ok) {
+          allVerOk = false;
+          break;
+        }
+      }
+
       await pushEmployeesToSheets(true);
-      if (ok) {
-        showToast(`${state.records.length} data verifikasi & master karyawan berhasil dikirim ke DB.`, 'success');
+      if (allVerOk) {
+        showToast(`${state.records.length} data verifikasi & ${state.employees.length} karyawan berhasil dikirim ke DB.`, 'success');
       } else {
-        showToast('Gagal mengirim semua data ke DB.', 'error');
+        showToast('Sebagian data gagal dikirim ke DB. Periksa koneksi internet Anda.', 'error');
       }
     }
 
@@ -2940,6 +3002,10 @@
           badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start';
           badge.textContent = 'Terhubung & Tersinkron';
         }
+        const now = new Date();
+        const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        const sideSync = document.getElementById('sidebarLastSyncTime');
+        if (sideSync) sideSync.textContent = tStr;
       } else if (statusMode === 'error') {
         if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
         if (label) label.textContent = customText || 'Gagal Sync DB';
@@ -2991,6 +3057,7 @@
         jumlahSilang: silang,
         statusKonsistensi: String(r.statusKonsistensi ?? r.status_konsistensi ?? (silang === 0 ? 'Konsisten' : 'Ada Penyimpangan')).trim(),
         itemMenyimpang: rawItems,
+        kebersihanDetail: String(r.kebersihanDetail || '-').trim(),
         checklistState: typeof r.checklistState === 'object' && r.checklistState !== null ? r.checklistState : {},
         catatan: String(r.catatan || (silang === 0 ? 'Semua standar terpenuhi' : rawItems)).trim()
       };
@@ -3083,8 +3150,6 @@
     }
 
     async function fetchGasData(urlWithParams) {
-      // Gunakan JSONP terlebih dahulu karena Google Apps Script selalu melakukan HTTP 302 Redirect
-      // ke script.googleusercontent.com yang sering ditolak oleh fetch() di Chrome Android/Safari iOS
       try {
         return await fetchGasJsonp(urlWithParams);
       } catch (jsonpErr) {
@@ -3116,15 +3181,6 @@
       }
     }
 
-    function resetToDefaultGasUrl() {
-      state.settings.gasWebAppUrl = DEFAULT_GAS_WEB_APP_URL;
-      state.settings.sheetVerifikasi = DEFAULT_SHEET_VERIFIKASI;
-      saveSettings();
-      document.getElementById('settingsGasUrlInput').value = isValidGasUrl(DEFAULT_GAS_WEB_APP_URL) ? DEFAULT_GAS_WEB_APP_URL : '';
-      updateSyncStatusUI();
-      showToast('Konfigurasi URL direset.', 'info');
-    }
-
     async function postToGas(payload) {
       const url = getActiveGasUrl();
       if (!isValidGasUrl(url)) {
@@ -3135,7 +3191,6 @@
         updateSyncStatusUI('syncing', 'Menyimpan ke DB...');
         const serialized = JSON.stringify(payload);
 
-        // 1. Kirim via GET (?payload=...) + JSONP agar mendapat balasan langsung dari server
         if (serialized.length <= 3500) {
           try {
             const res = await fetchGasData(`${url}?payload=${encodeURIComponent(serialized)}&t=${Date.now()}`);
@@ -3148,12 +3203,9 @@
               showToast('Server DB menolak: ' + (res.message || 'Unknown error'), 'error');
               return false;
             }
-          } catch (getErr) {
-            // Lanjut ke metode hidden form POST di bawah jika GET diblokir/timeout
-          }
+          } catch (getErr) {}
         }
 
-        // 2. Fallback Hidden HTML Form POST (kebal terhadap CORS & redirect Google Apps Script)
         await new Promise((resolve) => {
           const frameName = 'kpGasPostFrame_' + Date.now();
           const iframe = document.createElement('iframe');
@@ -3235,7 +3287,6 @@
         if (json && json.status === 'ok') {
           const incomingRecs = json.records || json.data;
           if (Array.isArray(incomingRecs)) {
-            // Jadikan data dari Google Sheets sebagai sumber tunggal kebenaran (tanpa data dummy bawaan)
             const remoteMap = new Map();
             incomingRecs.forEach(r => {
               const norm = normalizeRemoteRecord(r);
@@ -3389,7 +3440,6 @@
         syncAllFromSheets(true);
       }
 
-      // Auto-sync latar belakang setiap 20 detik & saat berpindah layar kembali ke aplikasi
       setInterval(() => {
         if (!document.hidden && isValidGasUrl(getActiveGasUrl())) {
           syncAllFromSheets(true);
