@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Konsistensi" />
   <link id="pwaManifestLink" rel="manifest" />
   <link id="appleTouchIconLink" rel="apple-touch-icon" />
-  <title>VERIFIKASI KONSISTENSI PROSES — Final 2</title>
+  <title>VERIFIKASI KONSISTENSI PROSES — Final 3</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -250,6 +250,15 @@
       <!-- VIEW 1: DASHBOARD INTERAKTIF                                      -->
       <!-- ================================================================= -->
       <section id="view-dashboard" class="app-view space-y-6">
+
+        <!-- Active Coverage Indicator Banner -->
+        <div class="bg-gradient-to-r from-indigo-950 to-slate-900 text-white rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-xs border border-indigo-800/60">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-md bg-teal-500/20 border border-teal-400/40 text-teal-300 font-extrabold uppercase">Scope Coverage PIC</span>
+            <span id="dashCoverageBannerText" class="font-semibold text-slate-200">Menampilkan data sesuai Master Data Karyawan: Blok A01 (Wilayah 1)</span>
+          </div>
+          <span id="dashCoverageBlokChips" class="font-mono text-[11px] font-bold text-teal-300">A01</span>
+        </div>
 
         <!-- Filter Periode Tanggal & Trend Mode -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
@@ -1719,6 +1728,7 @@
 
       savePicState();
       syncHeaderPicDisplay();
+      applyActivePicCoverageAcrossAllMenus();
     }
 
     // NEW FEATURE #1: PIN Access Control ONLY when selecting Kasi role
@@ -1801,6 +1811,94 @@
       if (emp) state.pic.jabatan = emp.jabatan;
       savePicState();
       syncHeaderPicDisplay();
+      applyActivePicCoverageAcrossAllMenus();
+    }
+
+    // =========================================================================
+    // UNIVERSAL COVERAGE HELPERS (BERDASARKAN MASTER DATA KARYAWAN)
+    // =========================================================================
+    function getActivePicCoveredBlocks() {
+      return getEmployeeCoveredBlocks(getActivePic());
+    }
+
+    function getActivePicCoveredWilayahs() {
+      const bloks = getActivePicCoveredBlocks();
+      const set = new Set(bloks.map(b => getWilayahForBlok(b)));
+      return ['1', '2', '3'].filter(w => set.has(w));
+    }
+
+    function isBlokInActiveCoverage(blok) {
+      return getActivePicCoveredBlocks().includes(String(blok || '').trim().toUpperCase());
+    }
+
+    function applyActivePicCoverageAcrossAllMenus() {
+      const pic = getActivePic();
+      const coveredBloks = getActivePicCoveredBlocks();
+      const coveredWils = getActivePicCoveredWilayahs();
+      const isAllBloks = coveredBloks.length === BLOCKS.length;
+
+      // 1. Update Dashboard Coverage Banner & Dropdowns
+      const bannerText = document.getElementById('dashCoverageBannerText');
+      const bannerChips = document.getElementById('dashCoverageBlokChips');
+      if (bannerText) {
+        bannerText.textContent = `${pic.jabatan} (${pic.nama}) — Coverage Master Data: ${isAllBloks ? 'All Blok (A01–A13 · Wilayah 1–3)' : `${coveredBloks.join(', ')} (Wilayah ${coveredWils.join(', ')})`}`;
+      }
+      if (bannerChips) {
+        bannerChips.textContent = isAllBloks ? 'ALL BLOK (13)' : `${coveredBloks.length} BLOK: ${coveredBloks.join(' · ')}`;
+      }
+
+      const concernBlokSel = document.getElementById('dashConcernBlokSelect');
+      if (concernBlokSel) {
+        const prev = concernBlokSel.value;
+        concernBlokSel.innerHTML = coveredBloks.map(b => `<option value="${b}">${b}</option>`).join('');
+        concernBlokSel.value = coveredBloks.includes(prev) ? prev : coveredBloks[0];
+      }
+
+      const recFocusSel = document.getElementById('recFocusBlokSelect');
+      if (recFocusSel) {
+        const prev = recFocusSel.value || 'AUTO';
+        recFocusSel.innerHTML = `<option value="AUTO">Otomatis Prioritas (${isAllBloks ? 'All Blok' : coveredBloks.join(', ')})</option>` +
+          coveredBloks.map(b => `<option value="${b}">Blok ${b}</option>`).join('');
+        recFocusSel.value = (prev === 'AUTO' || coveredBloks.includes(prev)) ? prev : 'AUTO';
+      }
+
+      // 2. Update Menu Laporan Scope & Wilayah Options sesuai Coverage PIC
+      const repScopeSel = document.getElementById('repScopeLevel');
+      const repWilSel = document.getElementById('repWilayahFilter');
+      if (repWilSel) {
+        const prevWil = repWilSel.value;
+        let wilOpts = '';
+        if (coveredWils.length > 1) {
+          wilOpts += `<option value="ALL">Semua Wilayah Coverage (${coveredWils.join(', ')})</option>`;
+        }
+        coveredWils.forEach(w => {
+          const bloksInW = WILAYAH_MAP[w].filter(b => coveredBloks.includes(b));
+          wilOpts += `<option value="${w}">Wilayah ${w} (${bloksInW.join(', ')})</option>`;
+        });
+        repWilSel.innerHTML = wilOpts;
+        if (Array.from(repWilSel.options).some(o => o.value === prevWil)) {
+          repWilSel.value = prevWil;
+        }
+      }
+      if (repScopeSel) {
+        if (coveredBloks.length === 1) {
+          repScopeSel.value = 'BLOK';
+        } else if (coveredWils.length === 1 && repScopeSel.value === 'AREA') {
+          repScopeSel.value = 'WILAYAH';
+        }
+        handleReportScopeLevelChange(true);
+      }
+
+      // 3. Update Edit Record Blok Dropdown di Menu Kelola Data
+      const editRecBlokSel = document.getElementById('editRecBlok');
+      if (editRecBlokSel) {
+        editRecBlokSel.innerHTML = coveredBloks.map(b => `<option value="${b}">${b}</option>`).join('');
+      }
+
+      // 4. Refresh active view
+      if (state.activeView === 'dashboard') renderDashboard();
+      if (state.activeView === 'laporan') renderReports();
+      if (state.activeView === 'kelola') renderKelolaDataTable();
     }
 
     function syncHeaderPicDisplay() {
@@ -2225,7 +2323,9 @@
     function getDashboardFilteredRecords() {
       const start = document.getElementById('dashStartDate')?.value || '';
       const end = document.getElementById('dashEndDate')?.value || '';
+      const coveredBloks = getActivePicCoveredBlocks();
       return state.records.filter(r => {
+        if (!coveredBloks.includes(r.blok)) return false;
         if (start && r.tanggal < start) return false;
         if (end && r.tanggal > end) return false;
         return true;
@@ -2260,13 +2360,13 @@
       renderRankingBlok(filtered, totalSilang);
       renderRankingBlokNbk(filtered, totalSilang);
       renderRankingBatch(filtered, totalSilang);
-    }
-
-    // NEW FEATURE #3A: Chart Ranking Wilayah (3 Wilayah)
+    // NEW FEATURE #3A: Chart Ranking Wilayah (3 Wilayah - Sesuai Coverage PIC)
     function renderRankingWilayahChart(records) {
-      const wilStats = ['1', '2', '3'].map(w => {
-        const bloksInWil = WILAYAH_MAP[w];
-        const rows = records.filter(r => bloksInWil.includes(r.blok) || String(r.wilayah) === w);
+      const coveredBloks = getActivePicCoveredBlocks();
+      const coveredWils = getActivePicCoveredWilayahs();
+      const wilStats = coveredWils.map(w => {
+        const bloksInWil = WILAYAH_MAP[w].filter(b => coveredBloks.includes(b));
+        const rows = records.filter(r => bloksInWil.includes(r.blok));
         const silang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
         const checks = rows.length;
         const avgTotalScore = checks > 0
@@ -2274,7 +2374,7 @@
           : 0;
         return {
           wilayah: w,
-          label: `Wilayah ${w} (${bloksInWil[0]}–${bloksInWil[bloksInWil.length - 1]})`,
+          label: `Wilayah ${w} (${bloksInWil.join(', ')})`,
           shortLabel: `Wilayah ${w}`,
           silang,
           checks,
@@ -2332,10 +2432,10 @@
         }
       });
     }
-
-    // NEW FEATURE #3B: Chart Ranking Semua Blok (A01-A13)
+    // NEW FEATURE #3B: Chart Ranking Blok (Sesuai Coverage Blok PIC di Master Data)
     function renderRankingAllBlokChart(records) {
-      const rankedBloks = BLOCKS.map(blk => {
+      const coveredBloks = getActivePicCoveredBlocks();
+      const rankedBloks = coveredBloks.map(blk => {
         const rows = records.filter(r => r.blok === blk);
         const silang = rows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
         const checks = rows.length;
@@ -2411,7 +2511,10 @@
       const container = document.getElementById('rekomendasiContainer');
       if (!container) return;
 
-      const candidateBloks = focusBlok === 'AUTO' ? BLOCKS : [focusBlok];
+      const coveredBloks = getActivePicCoveredBlocks();
+      const candidateBloks = focusBlok === 'AUTO'
+        ? coveredBloks
+        : (coveredBloks.includes(focusBlok) ? [focusBlok] : coveredBloks);
 
       const blokEvaluations = candidateBloks.map(blk => {
         const bRows = records.filter(r => r.blok === blk);
@@ -2596,9 +2699,13 @@
       const curEndISO = formatDateISO(endDate);
       const prevStartISO = formatDateISO(prevStart);
       const prevEndISO = formatDateISO(prevEnd);
+      const coveredBloks = getActivePicCoveredBlocks();
 
       const curSilang = state.records
-        .filter(r => r.tanggal >= curStartISO && r.tanggal <= curEndISO)
+        .filter(r => coveredBloks.includes(r.blok) && r.tanggal >= curStartISO && r.tanggal <= curEndISO)
+        .reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+      const prevSilang = state.records
+        .filter(r => coveredBloks.includes(r.blok) && r.tanggal >= prevStartISO && r.tanggal <= prevEndISO)
         .reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
       const prevSilang = state.records
         .filter(r => r.tanggal >= prevStartISO && r.tanggal <= prevEndISO)
@@ -2820,7 +2927,9 @@
 
     function renderConcernPerBlok(preFiltered) {
       const records = preFiltered || getDashboardFilteredRecords();
-      const selectedBlok = document.getElementById('dashConcernBlokSelect')?.value || 'A02';
+      const coveredBloks = getActivePicCoveredBlocks();
+      const rawSel = document.getElementById('dashConcernBlokSelect')?.value;
+      const selectedBlok = coveredBloks.includes(rawSel) ? rawSel : coveredBloks[0];
       const blokRows = records.filter(r => r.blok === selectedBlok);
       const totalBlokChecks = blokRows.length;
       const totalBlokSilang = blokRows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
@@ -2905,11 +3014,11 @@
           { label: 'Total Item Silang (✕)', data: [totalSilang], backgroundColor: '#dc2626', borderRadius: 8 }
         ];
       } else if (mode === 'blok') {
-        labels = BLOCKS;
+        labels = getActivePicCoveredBlocks();
         const batchColors = ['#059669', '#0284c7', '#d97706', '#dc2626'];
         datasets = [1, 2, 3, 4].map((bNum, idx) => ({
           label: `Batch ${bNum}`,
-          data: BLOCKS.map(blk => records.filter(r => r.blok === blk && Number(r.batch) === bNum).reduce((s, r) => s + Number(r.jumlahSilang || 0), 0)),
+          data: labels.map(blk => records.filter(r => r.blok === blk && Number(r.batch) === bNum).reduce((s, r) => s + Number(r.jumlahSilang || 0), 0)),
           backgroundColor: batchColors[idx],
           borderRadius: 4
         }));
@@ -2938,7 +3047,8 @@
 
     function renderRankingBlok(records, totalSilang) {
       const container = document.getElementById('rankingBlokContainer');
-      const ranked = BLOCKS.map(blk => {
+      const coveredBloks = getActivePicCoveredBlocks();
+      const ranked = coveredBloks.map(blk => {
         const bRows = records.filter(r => r.blok === blk);
         const silang = bRows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
         const pct = totalSilang > 0 ? Number(((silang / totalSilang) * 100).toFixed(1)) : 0;
@@ -3116,6 +3226,7 @@
       resetEmployeeForm();
       renderEmployeeTable();
       initHeaderPicSelectors();
+      applyActivePicCoverageAcrossAllMenus();
       if (isValidGasUrl(getActiveGasUrl()) && savedEmp) {
         const synced = await postToGas({
           sheet: DEFAULT_SHEET_KARYAWAN,
@@ -3243,19 +3354,25 @@
       const wilSel = document.getElementById('repWilayahFilter');
       const blokSel = document.getElementById('repBlokFilter');
       const nbkBadge = document.getElementById('repNbkModeBadge');
+      const coveredBloks = getActivePicCoveredBlocks();
+      const coveredWils = getActivePicCoveredWilayahs();
 
       if (level === 'AREA') {
         if (wilWrap) wilWrap.classList.remove('hidden');
-        if (wilSel) wilSel.value = 'ALL';
-        populateReportBlokDropdown('ALL', true);
+        if (wilSel && Array.from(wilSel.options).some(o => o.value === 'ALL')) {
+          wilSel.value = 'ALL';
+        }
+        populateReportBlokDropdown(wilSel?.value || 'ALL', coveredBloks.length > 1);
         if (nbkBadge) {
           nbkBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600';
-          nbkBadge.textContent = 'Opsional (Area)';
+          nbkBadge.textContent = 'Opsional (Area Coverage)';
         }
       } else if (level === 'WILAYAH') {
         if (wilWrap) wilWrap.classList.remove('hidden');
-        if (wilSel && wilSel.value === 'ALL') wilSel.value = '1';
-        populateReportBlokDropdown(wilSel?.value || '1', true);
+        if (wilSel && wilSel.value === 'ALL' && coveredWils.length > 0) {
+          wilSel.value = coveredWils[0];
+        }
+        populateReportBlokDropdown(wilSel?.value || coveredWils[0] || 'ALL', true);
         if (nbkBadge) {
           nbkBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800';
           nbkBadge.textContent = 'Opsional (Wilayah)';
@@ -3263,8 +3380,8 @@
       } else if (level === 'BLOK') {
         if (wilWrap) wilWrap.classList.add('hidden');
         populateReportBlokDropdown('ALL', false);
-        if (blokSel && (!blokSel.value || blokSel.value === 'ALL')) {
-          blokSel.value = BLOCKS[0];
+        if (blokSel && (!blokSel.value || blokSel.value === 'ALL' || !coveredBloks.includes(blokSel.value))) {
+          blokSel.value = coveredBloks[0];
         }
         if (nbkBadge) {
           nbkBadge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
@@ -3292,11 +3409,15 @@
       const blokSel = document.getElementById('repBlokFilter');
       if (!blokSel) return;
       const prev = blokSel.value;
-      const allowedBloks = (wilayahVal && wilayahVal !== 'ALL' && WILAYAH_MAP[wilayahVal])
+      const coveredBloks = getActivePicCoveredBlocks();
+      const baseBloks = (wilayahVal && wilayahVal !== 'ALL' && WILAYAH_MAP[wilayahVal])
         ? WILAYAH_MAP[wilayahVal]
         : BLOCKS;
+      const allowedBloks = baseBloks.filter(b => coveredBloks.includes(b));
 
-      blokSel.innerHTML = includeAllOption ? '<option value="ALL">Semua Blok</option>' : '';
+      blokSel.innerHTML = (includeAllOption && allowedBloks.length > 1)
+        ? `<option value="ALL">Semua Blok Coverage (${allowedBloks.length})</option>`
+        : '';
       allowedBloks.forEach(b => {
         const opt = document.createElement('option');
         opt.value = b;
@@ -3306,7 +3427,7 @@
 
       if (Array.from(blokSel.options).some(o => o.value === prev)) {
         blokSel.value = prev;
-      } else if (!includeAllOption && allowedBloks.length > 0) {
+      } else if (allowedBloks.length > 0 && (!includeAllOption || allowedBloks.length === 1)) {
         blokSel.value = allowedBloks[0];
       } else {
         blokSel.value = 'ALL';
@@ -3320,9 +3441,11 @@
       const level = document.getElementById('repScopeLevel')?.value || 'AREA';
       const wil = document.getElementById('repWilayahFilter')?.value || 'ALL';
       const blok = document.getElementById('repBlokFilter')?.value || 'ALL';
+      const coveredBloks = getActivePicCoveredBlocks();
 
       const nbkSet = new Set();
       state.records.forEach(r => {
+        if (!coveredBloks.includes(r.blok)) return;
         const rWil = String(r.wilayah || getWilayahForBlok(r.blok));
         if (level !== 'BLOK' && wil !== 'ALL' && rWil !== wil) return;
         if (blok !== 'ALL' && r.blok !== blok) return;
@@ -3348,8 +3471,11 @@
       const blok = document.getElementById('repBlokFilter')?.value || 'ALL';
       const nbk = document.getElementById('repNbkFilter')?.value || 'ALL';
       const q = (document.getElementById('repSearchInput')?.value || '').trim().toLowerCase();
+      const coveredBloks = getActivePicCoveredBlocks();
 
       return state.records.filter(r => {
+        if (!coveredBloks.includes(r.blok)) return false;
+
         if (mode === 'daily') {
           const d = document.getElementById('repDailyDate')?.value;
           if (d && r.tanggal !== d) return false;
@@ -3442,11 +3568,13 @@
       if (!titleEl || !nbksEl || !gridEl) return;
 
       const uniqueNbks = Array.from(new Set(rows.map(r => String(r.nbk).trim()).filter(Boolean))).sort((a, b) => Number(a) - Number(b));
+      const coveredBloks = getActivePicCoveredBlocks();
+      const coveredWils = getActivePicCoveredWilayahs();
       nbksEl.textContent = `NBK Terdata (${uniqueNbks.length}): ${uniqueNbks.length ? uniqueNbks.join(', ') : '-'}`;
 
       if (level === 'AREA') {
-        titleEl.textContent = 'Rekap Total Area (Wilayah 1, 2, 3 & Semua Blok)';
-        gridEl.innerHTML = ['1', '2', '3'].map(w => {
+        titleEl.textContent = `Rekap Coverage Area (${coveredBloks.length === BLOCKS.length ? 'All Wilayah & All Blok' : coveredBloks.join(', ')})`;
+        gridEl.innerHTML = coveredWils.map(w => {
           const wRows = rows.filter(r => String(r.wilayah || getWilayahForBlok(r.blok)) === w);
           const silang = wRows.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
           return `
@@ -3457,12 +3585,12 @@
           `;
         }).join('') + `
           <div class="p-2.5 rounded-lg bg-teal-500/20 border border-teal-400/30">
-            <div class="text-teal-200 font-bold">Total Area</div>
+            <div class="text-teal-200 font-bold">Total Coverage</div>
             <div class="font-mono font-black text-sm mt-0.5">${rows.length} cek · ${uniqueNbks.length} NBK</div>
           </div>
         `;
       } else if (level === 'WILAYAH') {
-        const wBloks = WILAYAH_MAP[wil] || BLOCKS;
+        const wBloks = (WILAYAH_MAP[wil] || BLOCKS).filter(b => coveredBloks.includes(b));
         titleEl.textContent = `Rekap Wilayah ${wil} (${wBloks.join(', ')})`;
         gridEl.innerHTML = wBloks.map(b => {
           const bRows = rows.filter(r => r.blok === b);
@@ -3503,8 +3631,13 @@
 
       const sel = document.getElementById('profileNbkSelect');
       if (!sel) return;
-      const allNbks = Array.from(new Set(state.records.map(r => String(r.nbk || '').trim()).filter(Boolean)))
-        .sort((a, b) => Number(a) - Number(b));
+      const coveredBloks = getActivePicCoveredBlocks();
+      const allNbks = Array.from(new Set(
+        state.records
+          .filter(r => coveredBloks.includes(r.blok))
+          .map(r => String(r.nbk || '').trim())
+          .filter(Boolean)
+      )).sort((a, b) => Number(a) - Number(b));
 
       sel.innerHTML = allNbks.map(n => `<option value="${escapeHTML(n)}">NBK ${escapeHTML(n)}</option>`).join('');
 
@@ -3522,9 +3655,10 @@
       const selNbk = document.getElementById('profileNbkSelect')?.value || '';
       const body = document.getElementById('nbkProfileBody');
       if (!body) return;
+      const coveredBloks = getActivePicCoveredBlocks();
 
       const history = state.records
-        .filter(r => String(r.nbk || '').trim() === selNbk)
+        .filter(r => coveredBloks.includes(r.blok) && String(r.nbk || '').trim() === selNbk)
         .sort((a, b) => String(b.timestamp || b.tanggal).localeCompare(String(a.timestamp || a.tanggal)));
 
       if (history.length === 0) {
@@ -3646,8 +3780,10 @@
         updateKelolaMenuAccess();
         return;
       }
+      const coveredBloks = getActivePicCoveredBlocks();
       const q = (document.getElementById('kelolaSearchInput')?.value || '').trim().toLowerCase();
       const rows = state.records.filter(r => {
+        if (!coveredBloks.includes(r.blok)) return false;
         if (!q) return true;
         return `${r.tanggal} ${r.blok} ${r.nbk} ${r.batch} ${r.picNama} ${r.picJabatan} ${r.itemMenyimpang} ${r.statusKonsistensi}`.toLowerCase().includes(q);
       });
@@ -3690,11 +3826,14 @@
       if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
       const rec = state.records.find(r => r.id === recId);
       if (!rec) return;
+      const coveredBloks = getActivePicCoveredBlocks();
 
       document.getElementById('editRecId').value = rec.id;
       document.getElementById('editRecordTitle').textContent = `Edit Data ${rec.blok} · NBK ${rec.nbk} · Batch ${rec.batch} (${rec.tanggal})`;
       document.getElementById('editRecTanggal').value = rec.tanggal || getTodayISO();
-      document.getElementById('editRecBlok').value = BLOCKS.includes(rec.blok) ? rec.blok : 'A01';
+      const editBlokSel = document.getElementById('editRecBlok');
+      editBlokSel.innerHTML = coveredBloks.map(b => `<option value="${b}">${b}</option>`).join('');
+      editBlokSel.value = coveredBloks.includes(rec.blok) ? rec.blok : coveredBloks[0];
       document.getElementById('editRecNbk').value = rec.nbk || '';
       document.getElementById('editRecBatch').value = String(rec.batch || 1);
       document.getElementById('editRecVisual').value = String(rec.skorVisual ?? 8);
@@ -3779,11 +3918,13 @@
 
     function handleDeleteAllRecordsAction() {
       if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
-      if (state.records.length === 0) {
-        showToast('Tidak ada data untuk dihapus.', 'info');
+      const coveredBloks = getActivePicCoveredBlocks();
+      const targetRecords = state.records.filter(r => coveredBloks.includes(r.blok));
+      if (targetRecords.length === 0) {
+        showToast('Tidak ada data pada coverage blok Anda untuk dihapus.', 'info');
         return;
       }
-      document.getElementById('deleteAllCountLabel').textContent = String(state.records.length);
+      document.getElementById('deleteAllCountLabel').textContent = String(targetRecords.length);
       document.getElementById('deleteAllConfirmPanel').classList.remove('hidden');
     }
 
@@ -3793,116 +3934,29 @@
 
     async function confirmDeleteAllRecords() {
       if (!(getActivePic()?.jabatan === 'Kasi' && state.kasiPinUnlocked)) return;
-      state.records = [];
+      const coveredBloks = getActivePicCoveredBlocks();
+      const isAllBloks = coveredBloks.length === BLOCKS.length;
+      const toDelete = state.records.filter(r => coveredBloks.includes(r.blok));
+      state.records = state.records.filter(r => !coveredBloks.includes(r.blok));
       saveRecords();
       closeEditRecordPanel();
       cancelDeleteAllRecords();
       renderKelolaDataTable();
       renderDashboard();
       renderReports();
-      showToast('Seluruh data verifikasi berhasil dihapus.', 'info');
-      await postToGas({
-        sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-        action: 'delete_all'
-      });
-    }
-
-    async function pushSingleRecordToSheets(record) {
-      await postToGas({
-        sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-        action: 'upsert',
-        record
-      });
-    }
-
-    async function pushAllLocalToSheets() {
-      const url = getActiveGasUrl();
-      if (!isValidGasUrl(url)) {
-        showToast('Isi URL /exec Google Apps Script terlebih dahulu.', 'error');
-        return;
-      }
-
-      showToast('Mengirim seluruh data verifikasi & karyawan ke DB...', 'info');
-      const chunkSize = 5;
-      let allVerOk = true;
-      for (let i = 0; i < state.records.length; i += chunkSize) {
-        const chunk = state.records.slice(i, i + chunkSize).map(r => {
-          const copy = { ...r };
-          delete copy.checklistState;
-          return copy;
-        });
-        const ok = await postToGas({
+      showToast(`${toDelete.length} data verifikasi pada coverage blok berhasil dihapus.`, 'info');
+      if (isAllBloks) {
+        await postToGas({
           sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
-          action: 'upsert',
-          records: chunk
+          action: 'delete_all'
         });
-        if (!ok) {
-          allVerOk = false;
-          break;
-        }
-      }
-
-      await pushEmployeesToSheets(true);
-      if (allVerOk) {
-        showToast(`${state.records.length} data verifikasi & ${state.employees.length} karyawan berhasil dikirim ke DB.`, 'success');
       } else {
-        showToast('Sebagian data gagal dikirim ke DB.', 'error');
-      }
-    }
-
-    // =========================================================================
-    // 11. GOOGLE SHEETS SYNC HELPERS (MULTI-DEVICE SYNC VIA GAS WEB APP)
-    // =========================================================================
-    function getActiveGasUrl() {
-      return (state.settings.gasWebAppUrl || DEFAULT_GAS_WEB_APP_URL || '').trim();
-    }
-
-    function isValidGasUrl(url) {
-      const clean = String(url || '').trim();
-      return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/.test(clean) && !clean.includes('AKfycbz-DEFAULT-DB-VERIFIKASI-WEBAPP');
-    }
-
-    function updateSyncStatusUI(mode, customText) {
-      const dot = document.getElementById('headerSyncDot');
-      const label = document.getElementById('headerSyncLabel');
-      const badge = document.getElementById('settingsConnectionBadge');
-      const hasUrl = isValidGasUrl(getActiveGasUrl());
-
-      const statusMode = mode || (hasUrl ? 'ready' : 'local');
-      if (statusMode === 'syncing') {
-        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse';
-        if (label) label.textContent = customText || 'Sinkronisasi...';
-      } else if (statusMode === 'synced') {
-        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        if (label) label.textContent = customText || 'DB Tersinkron';
-        if (badge) {
-          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start';
-          badge.textContent = 'Terhubung & Tersinkron';
-        }
-        const now = new Date();
-        const tStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-        const sideSync = document.getElementById('sidebarLastSyncTime');
-        if (sideSync) sideSync.textContent = tStr;
-      } else if (statusMode === 'error') {
-        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-red-400';
-        if (label) label.textContent = customText || 'Gagal Sync DB';
-        if (badge) {
-          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-800 self-start';
-          badge.textContent = 'Koneksi DB Bermasalah';
-        }
-      } else if (hasUrl) {
-        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        if (label) label.textContent = customText || 'DB: Siap Sync';
-        if (badge) {
-          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start';
-          badge.textContent = 'URL Web App Aktif';
-        }
-      } else {
-        if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
-        if (label) label.textContent = customText || 'DB: Mode Lokal';
-        if (badge) {
-          badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 self-start';
-          badge.textContent = 'Mode Lokal';
+        for (const rec of toDelete) {
+          await postToGas({
+            sheet: state.settings.sheetVerifikasi || DEFAULT_SHEET_VERIFIKASI,
+            action: 'delete',
+            id: rec.id
+          });
         }
       }
     }
@@ -4257,9 +4311,8 @@
       populateStaticDropdowns();
       initHeaderPicSelectors();
       updateSidebarCounters();
-      renderDashboard();
+      applyActivePicCoverageAcrossAllMenus();
       renderEmployeeTable();
-      renderReports();
       if (isValidGasUrl(getActiveGasUrl())) {
         syncAllFromSheets(true);
       }
