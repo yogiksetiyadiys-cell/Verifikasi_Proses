@@ -28,6 +28,11 @@
   </script>
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     :root {
       --bg-app: #ffffff;
       --bg-surface: #ffffff;
@@ -215,57 +220,53 @@
 
   <!-- TOP HEADER BAR -->
   <header class="sticky top-0 z-30 theme-header border-b shadow-2xs no-print">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 space-y-2">
-      <!-- BARIS PERTAMA: TOMBOL MENU + JUDUL + V1.0 + IKON TEMA & DB STATUS -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <button type="button" onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold shrink-0" aria-label="Buka Menu">☰</button>
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">Verifikasi Konsistensi Proses</span>
-            <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold theme-grad-badge shrink-0">V1.0</span>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
+      <!-- SISI KIRI: TOMBOL MENU + JUDUL + ICON TEMA & DB DI BAWAH TULISAN VERIFIKASI -->
+      <div class="flex items-start gap-2.5 min-w-0 flex-1">
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden mt-0.5 px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold shrink-0" aria-label="Buka Menu">☰</button>
+
+        <div class="min-w-0 flex-1 space-y-1.5">
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span class="text-xs sm:text-base font-extrabold tracking-tight truncate">Verifikasi Konsistensi Proses</span>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold theme-grad-badge shrink-0">V1.0</span>
           </div>
-        </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-8 h-8 rounded-full theme-grad-badge flex items-center justify-center shadow-xs hover:opacity-95 transition active:scale-95">
-            <svg id="themeModeIcon" data-no-theme-tint="true" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
+          <!-- ICON TEMA & DB DI BAWAH TULISAN VERIFIKASI -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-7 h-7 rounded-full theme-grad-badge flex items-center justify-center shadow-xs hover:opacity-95 transition active:scale-95 shrink-0">
+              <svg id="themeModeIcon" data-no-theme-tint="true" class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
 
-          <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" class="px-2.5 py-1.5 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[11px] hover:bg-violet-200 transition">
-            ● DB: Siap Sync
-          </button>
+            <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" class="px-2.5 py-1 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[10px] sm:text-[11px] hover:bg-violet-200 transition truncate">
+              ● DB: Siap Sync
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- BARIS KEDUA: 3 SHAPES PERSEGI PANJANG ROUND BERISI JABATAN, NAMA, BLOK -->
-      <div class="grid grid-cols-3 gap-2 text-xs">
-        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1.5 min-w-0">
-          <span class="text-[10px] uppercase tracking-wider font-bold shrink-0">Jabatan:</span>
-          <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="w-full bg-transparent font-bold focus:outline-none cursor-pointer truncate">
-            <option value="Mandor">Mandor</option>
-            <option value="Kaur">Kaur</option>
-            <option value="Kasi">Kasi</option>
-            <option value="Auditor">Auditor</option>
-          </select>
-        </div>
+      <!-- SISI KANAN: TRIGGER POPUP PIC (PICTOGRAM USER DI DALAM LINGKARAN) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openPicSelectorModal()" title="Pilih PIC (Jabatan, Nama & Blok)" aria-label="Pilih PIC" class="flex items-center gap-2 text-right min-w-0 max-w-[200px] cursor-pointer hover:opacity-90 transition">
+          <div class="hidden sm:flex flex-col items-end min-w-0">
+            <span id="headerQuickPicName" class="text-xs font-extrabold truncate w-full">Budi Santoso</span>
+            <span id="headerQuickPicMeta" class="text-[10px] font-bold opacity-75 truncate w-full">Mandor · Blok A01</span>
+          </div>
+        </button>
 
-        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1.5 min-w-0">
-          <span class="text-[10px] uppercase tracking-wider font-bold shrink-0">Nama:</span>
-          <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="w-full bg-transparent font-bold focus:outline-none cursor-pointer truncate"></select>
-        </div>
-
-        <div class="flex items-center gap-1.5 theme-chip border rounded-xl px-2.5 py-1.5 min-w-0">
-          <span class="text-[10px] uppercase tracking-wider font-bold shrink-0">Blok:</span>
-          <span id="headerBlokLabel" class="font-bold truncate">-</span>
-        </div>
+        <button id="headerPicTriggerBtn" type="button" onclick="openPicSelectorModal()" title="Pilih PIC (Jabatan, Nama & Blok)" aria-label="Pilih PIC" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full theme-grad-badge flex items-center justify-center shadow-md hover:opacity-95 transition active:scale-95 shrink-0 ring-2 ring-violet-300/60 cursor-pointer">
+          <svg data-no-theme-tint="true" class="w-5 h-5 text-white pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- WORKSPACE SHELL: SIDEBAR MENU + MAIN CONTENT -->
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 flex gap-4 items-start">
+  <div class="max-w-[1440px] mx-auto px-2.5 sm:px-6 py-3 sm:py-4 flex gap-4 items-start overflow-x-hidden">
 
     <!-- SIDEBAR NAVIGATION -->
     <aside id="appSidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 h-[calc(100vh-4rem)] lg:h-auto w-64 shrink-0 theme-card border rounded-2xl p-3 shadow-xl lg:shadow-none transition-transform duration-200 -translate-x-full lg:translate-x-0 overflow-y-auto no-print">
@@ -320,15 +321,7 @@
     </aside>
 
     <!-- MAIN CONTENT AREA -->
-    <main class="flex-1 min-w-0 space-y-5">
-      <!-- Active Coverage & Role Banner -->
-      <div id="coverageBanner" class="theme-card border rounded-2xl px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full theme-btn-primary font-bold" id="activeRoleBadge">Mandor</span>
-          <span class="font-bold" id="activePicLabel">Mandor Budi Santoso (Blok A01)</span>
-        </div>
-        <span id="activeWilayahText" class="font-semibold opacity-75">Wilayah 1</span>
-      </div>
+    <main class="flex-1 min-w-0 w-full space-y-4 sm:space-y-5">
 
       <!-- VIEW 1: DASHBOARD INTERAKTIF -->
       <section id="view-dashboard" class="view-section space-y-4">
@@ -385,29 +378,29 @@
 
         <div id="kpiGrid" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="theme-card border rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <h2 class="text-sm font-extrabold">Ranking Kategori Coverage: Wilayah (3 Wilayah)</h2>
-                <p class="text-[11px] opacity-70">Peringkat penyimpangan per Wilayah sesuai coverage PIC aktif</p>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-extrabold truncate">Ranking Kategori Coverage: Wilayah (3 Wilayah)</h2>
+                <p class="text-[11px] opacity-70 truncate">Peringkat penyimpangan per Wilayah sesuai coverage PIC aktif</p>
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border">Wilayah 1–3</span>
+              <span class="text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border shrink-0">Wilayah 1–3</span>
             </div>
-            <div class="h-64">
+            <div class="h-56 sm:h-64 w-full relative">
               <canvas id="chartRankingWilayah"></canvas>
             </div>
           </div>
 
-          <div class="theme-card border rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-3">
-              <div>
-                <h2 class="text-sm font-extrabold">Ranking Kategori Coverage: Semua Blok</h2>
-                <p class="text-[11px] opacity-70">Peringkat penyimpangan per Blok dalam coverage PIC aktif</p>
+          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-extrabold truncate">Ranking Kategori Coverage: Semua Blok</h2>
+                <p class="text-[11px] opacity-70 truncate">Peringkat penyimpangan per Blok dalam coverage PIC aktif</p>
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border">Blok Coverage</span>
+              <span class="text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border shrink-0">Blok Coverage</span>
             </div>
-            <div class="h-64">
+            <div class="h-56 sm:h-64 w-full relative">
               <canvas id="chartRankingSemuaBlok"></canvas>
             </div>
           </div>
@@ -441,22 +434,22 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="theme-card border rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold">Trend Penyimpangan Harian</h2>
+          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-xs sm:text-sm font-extrabold">Trend Penyimpangan Harian</h2>
               <span class="text-[11px] opacity-70 font-semibold">Coverage Aktif</span>
             </div>
-            <div class="h-60">
+            <div class="h-56 sm:h-60 w-full relative">
               <canvas id="chartTrendDaily"></canvas>
             </div>
           </div>
 
-          <div class="theme-card border rounded-2xl p-4">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="text-sm font-extrabold">Top Item Menyimpang</h2>
+          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-xs sm:text-sm font-extrabold">Top Item Menyimpang</h2>
               <span class="text-[11px] opacity-70 font-semibold">Frekuensi Silang (✕)</span>
             </div>
-            <div class="h-60">
+            <div class="h-56 sm:h-60 w-full relative">
               <canvas id="chartTopIssues"></canvas>
             </div>
           </div>
@@ -555,7 +548,7 @@
           </div>
         </div>
 
-        <div id="riwayatThumbnailGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3"></div>
+        <div id="riwayatThumbnailGrid" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3"></div>
       </section>
 
       <!-- VIEW 3: LAPORAN & PROGRESS -->
@@ -664,18 +657,18 @@
               </select>
             </div>
           </div>
-          <div class="h-64">
+          <div class="h-56 sm:h-64 w-full relative">
             <canvas id="chartReportPeriodLine"></canvas>
           </div>
         </div>
 
         <div class="theme-card border rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-200/70 flex items-center justify-between">
+          <div class="px-3.5 sm:px-4 py-3 border-b border-slate-200/70 flex items-center justify-between">
             <h3 class="text-sm font-extrabold">Data</h3>
             <span id="reportDataCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-subtle border">0 baris</span>
           </div>
-          <div class="overflow-x-auto table-sticky max-h-[460px]">
-            <table class="w-full text-left border-collapse text-xs">
+          <div class="overflow-x-auto table-sticky max-h-[460px] w-full">
+            <table class="w-full min-w-[760px] text-left border-collapse text-xs">
               <thead class="theme-grad-badge text-white">
                 <tr>
                   <th class="py-2.5 px-3">Tanggal</th>
@@ -1284,48 +1277,100 @@
               <select id="nbkPopupBatchSelect" onchange="renderNbkProfilePopupContent()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Filter Penyimpangan / Cari</label>
-              <input id="nbkPopupSearchInput" type="text" oninput="renderNbkProfilePopupContent()" placeholder="Ketik item / PIC..." class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Cari Catatan / Item</label>
+              <input id="nbkPopupSearchInput" type="text" oninput="renderNbkProfilePopupContent()" placeholder="Cari item / PIC..." class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
           </div>
         </div>
 
-        <!-- REKOMENDASI 3 PENYIMPANGAN TERBANYAK -->
-        <div class="theme-card border rounded-2xl p-4 space-y-3">
+        <div class="theme-card border rounded-2xl p-3.5 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-sm font-extrabold">Rekomendasi 3 Penyimpangan Terbanyak</h4>
+              <h4 class="text-xs sm:text-sm font-extrabold">Rekomendasi 3 Penyimpangan Terbanyak</h4>
               <p id="nbkPopupPeriodCaption" class="text-[11px] opacity-70">-</p>
             </div>
-            <span id="nbkPopupSummaryBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-subtle border">0 log · 0 silang</span>
+            <span id="nbkPopupSummaryBadge" class="px-2.5 py-1 rounded-full theme-subtle border text-[11px] font-bold">0 log · 0 silang</span>
           </div>
-          <div id="nbkPopupTop3Container" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+          <div id="nbkPopupTop3Container" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
-        <!-- DATA PROFILE NBK -->
         <div class="theme-card border rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-200/70 flex items-center justify-between">
-            <h4 class="text-sm font-extrabold">Data</h4>
+          <div class="px-3.5 py-2.5 border-b border-slate-200/70 flex items-center justify-between">
+            <h4 class="text-xs font-extrabold">Riwayat Log NBK</h4>
             <span id="nbkPopupDataCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-subtle border">0 baris</span>
           </div>
-          <div class="overflow-x-auto table-sticky max-h-72">
-            <table class="w-full text-left border-collapse text-xs">
+          <div class="overflow-x-auto max-h-64 table-sticky">
+            <table class="w-full min-w-[640px] text-left border-collapse text-xs">
               <thead class="theme-grad-badge text-white">
                 <tr>
                   <th class="py-2 px-3">Tanggal</th>
                   <th class="py-2 px-3">Blok</th>
                   <th class="py-2 px-3">NBK</th>
                   <th class="py-2 px-3">Batch</th>
-                  <th class="py-2 px-3">Skor V/D/B</th>
+                  <th class="py-2 px-3">V/D/B</th>
                   <th class="py-2 px-3">Silang</th>
                   <th class="py-2 px-3">Cek Ulang</th>
-                  <th class="py-2 px-3">Penyimpangan Teknis</th>
+                  <th class="py-2 px-3">Item Menyimpang</th>
                   <th class="py-2 px-3">PIC</th>
                 </tr>
               </thead>
               <tbody id="nbkPopupTableBody" class="divide-y divide-slate-200/60"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POPUP PILIHAN PIC (JABATAN, NAMA & BLOK) -->
+  <div id="picSelectorModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="theme-card border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div class="theme-grad-badge text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+            <svg data-no-theme-tint="true" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold">Identitas &amp; Coverage PIC</h3>
+            <p class="text-[11px] text-violet-100">Pilih Jabatan, Nama, dan cek cakupan Blok aktif</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePicSelectorModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Jabatan</label>
+            <select id="headerRoleSelect" onchange="handleRoleChange(this.value)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer">
+              <option value="Mandor">Mandor</option>
+              <option value="Kaur">Kaur</option>
+              <option value="Kasi">Kasi</option>
+              <option value="Auditor">Auditor</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Nama PIC</label>
+            <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer"></select>
+          </div>
+
+          <div class="theme-subtle border rounded-xl p-3 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-extrabold uppercase tracking-wider opacity-75">Cakupan Blok</span>
+              <span id="picModalWilayahBadge" class="px-2 py-0.5 rounded-full theme-grad-badge text-white text-[10px] font-bold">Wilayah 1</span>
+            </div>
+            <div id="headerBlokLabel" class="text-xs font-extrabold break-words">-</div>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-2 border-t border-slate-200/70">
+          <button type="button" onclick="closePicSelectorModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-extrabold">
+            ✓ Selesai &amp; Terapkan
+          </button>
         </div>
       </div>
     </div>
@@ -2566,9 +2611,19 @@
       setTimeout(() => pinInput?.focus(), 50);
     }
 
+    function openPicSelectorModal() {
+      updateHeaderAndBanner();
+      document.getElementById('picSelectorModal')?.classList.remove('hidden');
+    }
+
+    function closePicSelectorModal() {
+      document.getElementById('picSelectorModal')?.classList.add('hidden');
+    }
+
     function handleRoleChange(newRole) {
       if (newRole === 'Kasi' && !state.kasiUnlocked) {
-        document.getElementById('headerRoleSelect').value = state.role;
+        const roleSel = document.getElementById('headerRoleSelect');
+        if (roleSel) roleSel.value = state.role;
         promptKasiPinAccess(null);
         return;
       }
@@ -2625,19 +2680,32 @@
       const blokSummary = covList.length === ALL_BLOKS.length
         ? 'Semua Blok (A01–A13)'
         : covList.join(', ');
+      const wilayahLabel = pic.wilayah === 'All' ? 'Semua Wilayah (1–3)' : `Wilayah ${pic.wilayah}`;
 
-      document.getElementById('headerRoleSelect').value = state.role;
+      const roleSel = document.getElementById('headerRoleSelect');
+      if (roleSel) roleSel.value = state.role;
+
       const picSel = document.getElementById('headerPicSelect');
-      const candidates = getEmployeesByRole(state.role);
-      picSel.innerHTML = candidates.map(e => `<option value="${e.id}">${escapeHTML(e.nama || formatPicDisplayName(e))}</option>`).join('');
-      picSel.value = pic.id;
+      if (picSel) {
+        const candidates = getEmployeesByRole(state.role);
+        picSel.innerHTML = candidates.map(e => `<option value="${e.id}">${escapeHTML(e.nama || formatPicDisplayName(e))}</option>`).join('');
+        picSel.value = pic.id;
+      }
 
       const headerBlokEl = document.getElementById('headerBlokLabel');
       if (headerBlokEl) headerBlokEl.textContent = blokSummary;
 
-      document.getElementById('activeRoleBadge').textContent = state.role;
-      document.getElementById('activePicLabel').textContent = formattedPic;
-      document.getElementById('activeWilayahText').textContent = pic.wilayah === 'All' ? 'Semua Wilayah (1–3)' : `Wilayah ${pic.wilayah}`;
+      const modalWilBadge = document.getElementById('picModalWilayahBadge');
+      if (modalWilBadge) modalWilBadge.textContent = wilayahLabel;
+
+      const quickNameEl = document.getElementById('headerQuickPicName');
+      if (quickNameEl) quickNameEl.textContent = pic.nama || '-';
+
+      const quickMetaEl = document.getElementById('headerQuickPicMeta');
+      if (quickMetaEl) {
+        const shortBlok = covList.length === ALL_BLOKS.length ? 'All Blok' : (covList.length === 1 ? `Blok ${covList[0]}` : `${covList.length} Blok`);
+        quickMetaEl.textContent = `${state.role} · ${shortBlok}`;
+      }
     }
 
     function refreshAllViews() {
