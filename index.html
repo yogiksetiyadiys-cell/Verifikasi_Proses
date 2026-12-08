@@ -46,7 +46,7 @@
       --grad-mid: #7c3aed;
       --grad-end: #a855f7;
       --accent-gradient: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 55%, var(--grad-end) 100%);
-      --accent-gradient-hover: linear-gradient(135deg, #240b52 0%, #6d28d9 55%, #9333ea 100%);
+      --accent-gradient-hover: linear-gradient(135deg, #240b52 0%, #6d28d9 55%, #9333ea) 100%);
       --accent-primary: #7c3aed;
       --accent-text: #ffffff;
       --accent-soft-bg: #f3e8ff;
@@ -323,6 +323,12 @@
     <!-- MAIN CONTENT AREA -->
     <main class="flex-1 min-w-0 w-full space-y-4 sm:space-y-5">
 
+      <!-- ACTIVE MENU TITLE BAR -->
+      <div class="theme-grad-badge text-white rounded-2xl px-4 py-2.5 shadow-xs flex items-center justify-between gap-2">
+        <span id="activeMenuTitleText" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider truncate">DASHBOARD INTERAKTIF</span>
+        <span id="activeMenuSubtitleBadge" class="text-[10px] sm:text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full shrink-0">Coverage Aktif</span>
+      </div>
+
       <!-- VIEW 1: DASHBOARD INTERAKTIF -->
       <section id="view-dashboard" class="view-section space-y-4">
         <div class="theme-card border rounded-2xl p-4 space-y-3">
@@ -376,7 +382,7 @@
           </div>
         </div>
 
-        <div id="kpiGrid" class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+        <div id="kpiGrid" class="space-y-2.5 sm:space-y-3"></div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
@@ -410,11 +416,11 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold">Rekomendasi Concern Perbaikan per Blok &amp; Target NBK</h2>
-              <p class="text-xs opacity-70">Prioritas pembinaan berdasarkan Total Nilai Skor (V+D+B) maupun Concern Teknis Tertentu pada coverage aktif</p>
+              <p class="text-xs opacity-70">Prioritas pembinaan berdasarkan Total Nilai Cek Hasil (V+D+B) maupun Concern Teknis Tertentu pada coverage aktif</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="recBasisSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">
-                <option value="SCORE">Basis: Total Nilai Skor (V+D+B Terendah)</option>
+                <option value="SCORE">Basis: Total Cek Hasil (V+D+B Terendah)</option>
                 <option value="CONCERN">Basis: Concern Teknis Tertentu</option>
               </select>
               <select id="recConcernSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">
@@ -548,7 +554,7 @@
           </div>
         </div>
 
-        <div id="riwayatThumbnailGrid" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3"></div>
+        <div id="riwayatThumbnailGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-3"></div>
       </section>
 
       <!-- VIEW 3: LAPORAN & PROGRESS -->
@@ -676,7 +682,7 @@
                   <th class="py-2.5 px-3">Blok</th>
                   <th class="py-2.5 px-3">NBK</th>
                   <th class="py-2.5 px-3">Batch</th>
-                  <th class="py-2.5 px-3">Skor V/D/B</th>
+                  <th class="py-2.5 px-3">Cek Hasil V/D/B</th>
                   <th class="py-2.5 px-3">Silang</th>
                   <th class="py-2.5 px-3">Status</th>
                   <th class="py-2.5 px-3">Cek Ulang</th>
@@ -973,15 +979,15 @@
               <input id="kelolaEditTargetIds" type="hidden" />
               <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
                 <div>
-                  <label class="block text-[10px] font-bold opacity-75 mb-1">Skor Visual (V)</label>
+                  <label class="block text-[10px] font-bold opacity-75 mb-1">Visual (V)</label>
                   <input id="kelolaEditVisual" type="number" min="0" max="100" placeholder="Tetap" class="w-full px-2.5 py-1.5 rounded-xl border font-mono font-bold" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold opacity-75 mb-1">Skor Dimensi (D)</label>
+                  <label class="block text-[10px] font-bold opacity-75 mb-1">Dimensi (D)</label>
                   <input id="kelolaEditDimensi" type="number" min="0" max="100" placeholder="Tetap" class="w-full px-2.5 py-1.5 rounded-xl border font-mono font-bold" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold opacity-75 mb-1">Skor Berat (B)</label>
+                  <label class="block text-[10px] font-bold opacity-75 mb-1">Berat (B)</label>
                   <input id="kelolaEditBerat" type="number" min="0" max="100" placeholder="Tetap" class="w-full px-2.5 py-1.5 rounded-xl border font-mono font-bold" />
                 </div>
                 <div>
@@ -1114,7 +1120,7 @@
       <div class="theme-grad-badge text-white px-5 py-3.5 flex items-center justify-between gap-2">
         <div>
           <h3 id="entryModalTitle" class="text-sm sm:text-base font-extrabold">Entry Verifikasi Teknis Proses</h3>
-          <p id="entryModalSubtitle" class="text-[11px] text-violet-100">Pencatatan checklist proses per batch, skor V/D/B &amp; status cek ulang</p>
+          <p id="entryModalSubtitle" class="text-[11px] text-violet-100">Pencatatan checklist proses per batch, cek hasil V/D/B &amp; status cek ulang</p>
         </div>
         <button type="button" onclick="closeEntryModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
       </div>
@@ -1147,30 +1153,30 @@
             <div id="entryChecklistContainer" class="border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5"></div>
 
             <div class="border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
-              <div class="text-xs font-extrabold">Penilaian Hasil (Skor 0 – 10)</div>
+              <div class="text-xs font-extrabold">Cek Hasil</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label id="labelScoreVisual" class="block text-[11px] font-bold opacity-80 mb-1">Visual (V)</label>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="adjustScoreStepper('scoreVisual', -1)" class="w-9 h-9 rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">−</button>
-                    <input id="scoreVisual" type="number" min="0" max="10" value="0" required class="w-full px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
-                    <button type="button" onclick="adjustScoreStepper('scoreVisual', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">+</button>
+                    <button type="button" data-stepper-target="scoreVisual" data-stepper-delta="-1" class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95 shrink-0 select-none">−</button>
+                    <input id="scoreVisual" type="number" min="0" max="10" value="0" required class="w-full min-w-0 px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
+                    <button type="button" data-stepper-target="scoreVisual" data-stepper-delta="1" class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95 shrink-0 select-none">+</button>
                   </div>
                 </div>
                 <div>
                   <label id="labelScoreDimensi" class="block text-[11px] font-bold opacity-80 mb-1">Dimensi (D)</label>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="adjustScoreStepper('scoreDimensi', -1)" class="w-9 h-9 rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">−</button>
-                    <input id="scoreDimensi" type="number" min="0" max="10" value="0" required class="w-full px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
-                    <button type="button" onclick="adjustScoreStepper('scoreDimensi', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">+</button>
+                    <button type="button" data-stepper-target="scoreDimensi" data-stepper-delta="-1" class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95 shrink-0 select-none">−</button>
+                    <input id="scoreDimensi" type="number" min="0" max="5" value="0" required class="w-full min-w-0 px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
+                    <button type="button" data-stepper-target="scoreDimensi" data-stepper-delta="1" class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95 shrink-0 select-none">+</button>
                   </div>
                 </div>
                 <div>
                   <label id="labelScoreBerat" class="block text-[11px] font-bold opacity-80 mb-1">Berat (B)</label>
                   <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="adjustScoreStepper('scoreBerat', -1)" class="w-9 h-9 rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">−</button>
-                    <input id="scoreBerat" type="number" min="0" max="10" value="0" required class="w-full px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
-                    <button type="button" onclick="adjustScoreStepper('scoreBerat', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95">+</button>
+                    <button type="button" data-stepper-target="scoreBerat" data-stepper-delta="-1" class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-xl border theme-subtle font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95 shrink-0 select-none">−</button>
+                    <input id="scoreBerat" type="number" min="0" max="5" value="0" required class="w-full min-w-0 px-2 py-2 rounded-xl border text-center text-xs font-mono font-black no-spinner" />
+                    <button type="button" data-stepper-target="scoreBerat" data-stepper-delta="1" class="w-9 h-9 min-w-[2.25rem] min-h-[2.25rem] rounded-xl theme-btn-primary font-black text-base flex items-center justify-center hover:opacity-90 active:scale-95 shrink-0 select-none">+</button>
                   </div>
                 </div>
               </div>
@@ -1868,78 +1874,6 @@
       return isDateInRange(dateStr, win.start, win.end);
     }
 
-    function computePeriodMetrics(recordList) {
-      const totalLog = recordList.length;
-      const totalSilang = recordList.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
-      const avgScore = totalLog
-        ? recordList.reduce((s, r) => s + ((Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0)) / 3), 0) / totalLog
-        : 0;
-      const consistencyRate = totalLog
-        ? (recordList.filter(r => Number(r.jumlahSilang || 0) === 0).length / totalLog) * 100
-        : 0;
-      return { totalLog, totalSilang, avgScore, consistencyRate };
-    }
-
-    function formatDeltaBadge(currentVal, prevVal, lowerIsBetter = false) {
-      const diff = Number((currentVal - prevVal).toFixed(1));
-      const pct = prevVal !== 0 ? ((diff / Math.abs(prevVal)) * 100).toFixed(1) : (currentVal !== 0 ? '100.0' : '0.0');
-      if (Math.abs(diff) < 0.05) {
-        return `<span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800 text-[10px] font-extrabold">0.0 (0%)</span>`;
-      }
-      const improved = lowerIsBetter ? diff < 0 : diff > 0;
-      const tone = improved ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900';
-      const sign = diff > 0 ? '+' : '';
-      return `<span class="px-2 py-0.5 rounded-full ${tone} text-[10px] font-extrabold">${sign}${diff} (${sign}${pct}%)</span>`;
-    }
-
-    function renderPeriodComparisonHtml(prefix, baseRecords) {
-      const win = getActivePeriodWindow(prefix);
-      if (win.mode === 'ALL' || !win.start || !win.end) {
-        return `<div class="flex flex-wrap items-center justify-between gap-2"><span class="font-extrabold">Progress Periode:</span><span class="opacity-75">Menampilkan semua periode.</span></div>`;
-      }
-      const curRows = baseRecords.filter(r => isDateInRange(r.tanggal, win.start, win.end));
-      const prevRows = baseRecords.filter(r => isDateInRange(r.tanggal, win.prevStart, win.prevEnd));
-      const curM = computePeriodMetrics(curRows);
-      const prevM = computePeriodMetrics(prevRows);
-
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <span class="font-extrabold text-xs">Progress vs Periode Sebelumnya</span>
-          <span class="text-[11px] opacity-75 font-semibold">${escapeHTML(win.label)} <span class="opacity-60">←</span> ${escapeHTML(win.prevLabel)}</span>
-        </div>
-        <div class="grid grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
-          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] opacity-70 font-bold">Verifikasi</div>
-              <div class="text-sm font-black">${curM.totalLog} <span class="text-[11px] font-semibold opacity-65">/ ${prevM.totalLog}</span></div>
-            </div>
-            ${formatDeltaBadge(curM.totalLog, prevM.totalLog, false)}
-          </div>
-          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] opacity-70 font-bold">Silang (✕)</div>
-              <div class="text-sm font-black text-rose-600">${curM.totalSilang} <span class="text-[11px] font-semibold opacity-65">/ ${prevM.totalSilang}</span></div>
-            </div>
-            ${formatDeltaBadge(curM.totalSilang, prevM.totalSilang, true)}
-          </div>
-          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] opacity-70 font-bold">Skor V/D/B</div>
-              <div class="text-sm font-black">${curM.avgScore.toFixed(1)} <span class="text-[11px] font-semibold opacity-65">/ ${prevM.avgScore.toFixed(1)}</span></div>
-            </div>
-            ${formatDeltaBadge(curM.avgScore, prevM.avgScore, false)}
-          </div>
-          <div class="theme-card border rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] opacity-70 font-bold">Konsistensi</div>
-              <div class="text-sm font-black text-emerald-600">${curM.consistencyRate.toFixed(1)}% <span class="text-[11px] font-semibold opacity-65">/ ${prevM.consistencyRate.toFixed(1)}%</span></div>
-            </div>
-            ${formatDeltaBadge(curM.consistencyRate, prevM.consistencyRate, false)}
-          </div>
-        </div>
-      `;
-    }
-
     function initPwaInstallSupport() {
       try {
         const canvas = document.createElement('canvas');
@@ -2146,17 +2080,17 @@
       const today = getTodayISO();
       const prevDay = addDaysIso(today, -1);
       return [
-        makeRec('VKP-SIM-01', today, '07:45', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 9, 9, [], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-02', today, '08:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 4, 8, ['Setting'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-03', today, '10:20', 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 3, 7, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-04', today, '07:50', 'A03', '1', 11, 1, 'Mandor', 'Agus Setiawan', 8, 7, 8, ['Cek timbangan'], 'Belum Cek Ulang'),
-        makeRec('VKP-SIM-05', today, '09:30', 'A05', '2', 15, 2, 'Kaur', 'Siti Aminah', 8, 6, 7, ['Perataan', 'Cocohan'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-06', today, '11:10', 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 6, 7, ['Lorot dan Setting', 'Tarikan stang'], 'Belum Cek Ulang'),
-        makeRec('VKP-SIM-07', today, '08:05', 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 9, 9, 9, [], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-08', today, '10:00', 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 7, 7, ['Cek timbangan', 'Setting'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-09', today, '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 9, 9, [], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-10', prevDay, '08:30', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 8, 7, 8, ['Setting'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-11', prevDay, '09:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 7, 5, 7, ['Setting', 'Cek timbangan'], 'Perlu Cek Ulang')
+        makeRec('VKP-SIM-01', today, '07:45', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 5, 5, [], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-02', today, '08:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 2, 4, ['Setting'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-03', today, '10:20', 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 2, 3, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-04', today, '07:50', 'A03', '1', 11, 1, 'Mandor', 'Agus Setiawan', 8, 4, 4, ['Cek timbangan'], 'Belum Cek Ulang'),
+        makeRec('VKP-SIM-05', today, '09:30', 'A05', '2', 15, 2, 'Kaur', 'Siti Aminah', 8, 3, 4, ['Perataan', 'Cocohan'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-06', today, '11:10', 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 3, 3, ['Lorot dan Setting', 'Tarikan stang'], 'Belum Cek Ulang'),
+        makeRec('VKP-SIM-07', today, '08:05', 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 10, 5, 5, [], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-08', today, '10:00', 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 4, 3, ['Cek timbangan', 'Setting'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-09', today, '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 5, 5, [], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-10', prevDay, '08:30', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 8, 4, 4, ['Setting'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-11', prevDay, '09:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 7, 3, 3, ['Setting', 'Cek timbangan'], 'Perlu Cek Ulang')
       ];
     }
 
@@ -2326,9 +2260,20 @@
       const vLbl = document.getElementById('labelScoreVisual');
       const dLbl = document.getElementById('labelScoreDimensi');
       const bLbl = document.getElementById('labelScoreBerat');
-      if (vLbl) vLbl.textContent = `Visual (V)${ss.v ? ` · Sample ${ss.v}` : ''}`;
-      if (dLbl) dLbl.textContent = `Dimensi (D)${ss.d ? ` · Sample ${ss.d}` : ''}`;
-      if (bLbl) bLbl.textContent = `Berat (B)${ss.b ? ` · Sample ${ss.b}` : ''}`;
+      const vMax = Math.max(1, Number(ss.v || 10));
+      const dMax = Math.max(1, Number(ss.d || 5));
+      const bMax = Math.max(1, Number(ss.b || 5));
+
+      const vInp = document.getElementById('scoreVisual');
+      const dInp = document.getElementById('scoreDimensi');
+      const bInp = document.getElementById('scoreBerat');
+      if (vInp) vInp.max = String(vMax);
+      if (dInp) dInp.max = String(dMax);
+      if (bInp) bInp.max = String(bMax);
+
+      if (vLbl) vLbl.textContent = `Visual (V) · Sample ${vMax}`;
+      if (dLbl) dLbl.textContent = `Dimensi (D) · Sample ${dMax}`;
+      if (bLbl) bLbl.textContent = `Berat (B) · Sample ${bMax}`;
     }
 
     function renderBatchChoiceButtons() {
@@ -2515,9 +2460,38 @@
       const curVal = Number(inp.value || 0);
       const nextVal = Math.min(maxVal, Math.max(minVal, curVal + Number(delta || 0)));
       inp.value = String(nextVal);
+      inp.style.display = '';
+      inp.style.visibility = 'visible';
+
+      const plusBtn = document.querySelector(`button[data-stepper-target="${inputId}"][data-stepper-delta="1"]`);
+      const minusBtn = document.querySelector(`button[data-stepper-target="${inputId}"][data-stepper-delta="-1"]`);
+      [plusBtn, minusBtn].forEach(btn => {
+        if (btn) {
+          btn.style.display = 'flex';
+          btn.style.visibility = 'visible';
+          btn.style.opacity = '1';
+        }
+      });
+    }
+
+    function initCekHasilStepperDelegation() {
+      const modal = document.getElementById('entryModal');
+      if (!modal || modal.dataset.stepperBound === '1') return;
+      modal.dataset.stepperBound = '1';
+
+      modal.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-stepper-target]');
+        if (!btn || !modal.contains(btn)) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        const targetId = btn.getAttribute('data-stepper-target');
+        const delta = Number(btn.getAttribute('data-stepper-delta') || 0);
+        adjustScoreStepper(targetId, delta);
+      }, true);
     }
 
     function openEntryModal(opts = {}) {
+      initCekHasilStepperDelegation();
       const modal = document.getElementById('entryModal');
       if (!modal) return;
 
@@ -2565,7 +2539,7 @@
             ? `
                 <div><strong>Tanggal:</strong> ${escapeHTML(formatDdMmmYyyy(prev.tanggal))}</div>
                 <div><strong>Blok / NBK / Batch:</strong> ${escapeHTML(prev.blok)} / NBK ${escapeHTML(String(prev.nbk))} / Batch ${escapeHTML(String(prev.batch))}</div>
-                <div><strong>Skor V/D/B Lama:</strong> ${escapeHTML(String(prev.skorVisual))}/${escapeHTML(String(prev.skorDimensi))}/${escapeHTML(String(prev.skorBerat))}</div>
+                <div><strong>Cek Hasil V/D/B Lama:</strong> ${escapeHTML(String(prev.skorVisual))}/${escapeHTML(String(prev.skorDimensi))}/${escapeHTML(String(prev.skorBerat))}</div>
                 <div><strong>Silang Lama:</strong> ${escapeHTML(String(prev.jumlahSilang))} (${escapeHTML(prev.itemMenyimpang || '-')})</div>
               `
             : `<div>Belum ada data verifikasi sebelumnya untuk NBK ini.</div>`;
@@ -2595,6 +2569,19 @@
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`view-${viewName}`);
       if (target) target.classList.remove('hidden');
+
+      const MENU_TITLES = {
+        'dashboard': 'DASHBOARD INTERAKTIF',
+        'riwayat': 'RIWAYAT',
+        'laporan': 'LAPORAN & PROGRESS',
+        'master-verifikasi': 'MASTER VERIFIKASI',
+        'kelola': 'KELOLA DATA',
+        'settings': 'PENGATURAN & SYNC DB'
+      };
+      const titleEl = document.getElementById('activeMenuTitleText');
+      if (titleEl) {
+        titleEl.textContent = MENU_TITLES[viewName] || String(viewName || '').toUpperCase();
+      }
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.className = 'nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition';
@@ -2686,12 +2673,18 @@
 
     function updateHeaderAndBanner() {
       const pic = getActivePic();
-      const formattedPic = formatPicDisplayName(pic);
       const covList = parseCoverageBloks(pic.coverageBlok, pic.blok);
       const blokSummary = covList.length === ALL_BLOKS.length
         ? 'Semua Blok (A01–A13)'
         : covList.join(', ');
       const wilayahLabel = pic.wilayah === 'All' ? 'Semua Wilayah (1–3)' : `Wilayah ${pic.wilayah}`;
+
+      const menuCovBadge = document.getElementById('activeMenuSubtitleBadge');
+      if (menuCovBadge) {
+        menuCovBadge.textContent = covList.length === ALL_BLOKS.length
+          ? 'All Blok'
+          : (covList.length === 1 ? `Blok ${covList[0]}` : `${covList.length} Blok`);
+      }
 
       const roleSel = document.getElementById('headerRoleSelect');
       if (roleSel) roleSel.value = state.role;
@@ -2719,6 +2712,574 @@
       }
     }
 
+    // =========================================================================
+    // MASTER VERIFIKASI & SUB MENU PREVIEW MASTER VERIFIKASI
+    // =========================================================================
+    function renderMasterVerifikasiView() {
+      const unlocked = hasKasiPinAccess();
+      const lockedNotice = document.getElementById('masterVerLockedNotice');
+      const contentPanel = document.getElementById('masterVerContentPanel');
+      if (lockedNotice) lockedNotice.classList.toggle('hidden', unlocked);
+      if (contentPanel) contentPanel.classList.toggle('hidden', !unlocked);
+      if (!unlocked) return;
+
+      const totalSel = document.getElementById('mvJumlahBatchSelect');
+      const totalB = Number(masterVerifikasi.totalBatch || 4);
+      if (totalSel) totalSel.value = String(totalB);
+
+      const batchSel = document.getElementById('mvActiveBatchSelect');
+      if (batchSel) {
+        const curBatch = Math.min(totalB, Math.max(1, Number(batchSel.value || 1)));
+        batchSel.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1)
+          .map(b => `<option value="${b}">Batch ${b}</option>`)
+          .join('');
+        batchSel.value = String(curBatch);
+      }
+
+      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      const inpV = document.getElementById('mvSampleV');
+      const inpD = document.getElementById('mvSampleD');
+      const inpB = document.getElementById('mvSampleB');
+      if (inpV) inpV.value = ss.v ?? '10';
+      if (inpD) inpD.value = ss.d ?? '5';
+      if (inpB) inpB.value = ss.b ?? '5';
+
+      const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
+      const setRuleInputs = (prefix, r) => {
+        if (!r) return;
+        const op1 = document.getElementById(`${prefix}Op1`);
+        const val1 = document.getElementById(`${prefix}Val1`);
+        const op2 = document.getElementById(`${prefix}Op2`);
+        const val2 = document.getElementById(`${prefix}Val2`);
+        if (op1) op1.value = r.op1 || '≤';
+        if (val1) val1.value = r.val1 ?? '';
+        if (op2) op2.value = r.op2 || '≤';
+        if (val2) val2.value = r.val2 ?? '';
+      };
+      setRuleInputs('mvRed', rules.red);
+      setRuleInputs('mvYellow', rules.yellow);
+      setRuleInputs('mvGreen', rules.green);
+
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function switchMasterVerSubTab(tabName) {
+      const isPreview = tabName === 'preview';
+      const editorPanel = document.getElementById('mvEditorPanel');
+      const previewPanel = document.getElementById('mvPreviewPanel');
+      const tabEditor = document.getElementById('tabMvEditor');
+      const tabPreview = document.getElementById('tabMvPreview');
+
+      if (editorPanel) editorPanel.classList.toggle('hidden', isPreview);
+      if (previewPanel) previewPanel.classList.toggle('hidden', !isPreview);
+
+      if (tabEditor) {
+        tabEditor.className = isPreview
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75 hover:opacity-100 transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary transition';
+      }
+      if (tabPreview) {
+        tabPreview.className = isPreview
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75 hover:opacity-100 transition';
+      }
+
+      if (isPreview) {
+        renderMasterVerifikasiPreview();
+      } else {
+        renderMasterVerifikasiBatchEditor();
+      }
+    }
+
+    function handleMvJumlahBatchChange() {
+      const totalB = Math.min(6, Math.max(1, Number(document.getElementById('mvJumlahBatchSelect')?.value || 4)));
+      masterVerifikasi.totalBatch = totalB;
+      for (let b = 1; b <= totalB; b++) {
+        if (!masterVerifikasi.batches[b]) {
+          masterVerifikasi.batches[b] = {
+            title: `Batch ${b}`,
+            hasKebersihan: b >= 2,
+            items: [
+              { id: `item_b${b}_1`, label: 'Cek timbangan' },
+              { id: `item_b${b}_2`, label: 'Setting' },
+              { id: `item_b${b}_3`, label: 'Perataan' }
+            ]
+          };
+        }
+      }
+      BATCH_CONFIG = masterVerifikasi.batches;
+      cancelEditMvItem();
+
+      const batchSel = document.getElementById('mvActiveBatchSelect');
+      if (batchSel) {
+        const prev = Math.min(totalB, Math.max(1, Number(batchSel.value || 1)));
+        batchSel.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1)
+          .map(b => `<option value="${b}">Batch ${b}</option>`)
+          .join('');
+        batchSel.value = String(prev);
+      }
+
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function renderMasterVerifikasiBatchEditor() {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      const batchObj = masterVerifikasi.batches[bNum] || { title: `Batch ${bNum}`, hasKebersihan: bNum >= 2, items: [] };
+      masterVerifikasi.batches[bNum] = batchObj;
+
+      const subTitle = document.getElementById('mvBatchSubTitle');
+      if (subTitle) {
+        subTitle.textContent = `Sub 2: Daftar Verifikasi — Batch ${bNum}`;
+      }
+
+      const listEl = document.getElementById('mvItemsList');
+      if (!listEl) return;
+
+      const items = Array.isArray(batchObj.items) ? batchObj.items : [];
+      let html = items.length
+        ? items.map((it, idx) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl theme-subtle border text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md theme-grad-badge text-white font-mono text-[10px] font-bold">#${idx + 1}</span>
+                <span class="font-bold truncate">${escapeHTML(it.label)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="startEditMvItem('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px]">Edit</button>
+                <button type="button" onclick="deleteMasterVerifikasiItem('${escapeHTML(it.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold text-[11px]">Hapus</button>
+              </div>
+            </div>
+          `).join('')
+        : `<div class="text-xs opacity-65 py-3 text-center border border-dashed rounded-xl">Belum ada item verifikasi pada Batch ${bNum}. Tambahkan item di atas.</div>`;
+
+      html += `
+        <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-violet-50/70 border border-violet-200 text-xs mt-2">
+          <div>
+            <div class="font-extrabold text-violet-950">Paket Kebersihan (Lop, Batukan, Ban Giling)</div>
+            <div class="text-[11px] opacity-75">Aktifkan pengecekan kebersihan 3 titik pada Batch ${bNum}</div>
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer font-extrabold text-violet-950">
+            <input type="checkbox" ${batchObj.hasKebersihan ? 'checked' : ''} onchange="toggleMvBatchKebersihan(${bNum}, this.checked)" class="w-4 h-4 rounded accent-violet-700" />
+            <span>${batchObj.hasKebersihan ? 'Aktif' : 'Nonaktif'}</span>
+          </label>
+        </div>
+      `;
+
+      listEl.innerHTML = html;
+    }
+
+    function toggleMvBatchKebersihan(bNum, checked) {
+      if (!masterVerifikasi.batches[bNum]) {
+        masterVerifikasi.batches[bNum] = { title: `Batch ${bNum}`, hasKebersihan: Boolean(checked), items: [] };
+      } else {
+        masterVerifikasi.batches[bNum].hasKebersihan = Boolean(checked);
+      }
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function saveMasterVerifikasiItem() {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      const inp = document.getElementById('mvItemInput');
+      const label = (inp?.value || '').trim();
+      if (!label) {
+        showToast('Nama item verifikasi tidak boleh kosong.', 'error');
+        return;
+      }
+
+      if (!masterVerifikasi.batches[bNum]) {
+        masterVerifikasi.batches[bNum] = { title: `Batch ${bNum}`, hasKebersihan: bNum >= 2, items: [] };
+      }
+      const items = masterVerifikasi.batches[bNum].items;
+
+      if (mvEditingItemId) {
+        const target = items.find(x => x.id === mvEditingItemId);
+        if (target) target.label = label;
+        cancelEditMvItem();
+        showToast(`Item Batch ${bNum} diperbarui.`, 'success');
+      } else {
+        items.push({ id: `item_b${bNum}_${Date.now()}`, label });
+        if (inp) inp.value = '';
+        showToast(`Item ditambahkan ke Batch ${bNum}.`, 'success');
+      }
+
+      BATCH_CONFIG = masterVerifikasi.batches;
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function startEditMvItem(itemId) {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      const items = masterVerifikasi.batches[bNum]?.items || [];
+      const found = items.find(x => x.id === itemId);
+      if (!found) return;
+
+      mvEditingItemId = itemId;
+      const inp = document.getElementById('mvItemInput');
+      if (inp) {
+        inp.value = found.label;
+        inp.focus();
+      }
+      document.getElementById('mvEditingBadge')?.classList.remove('hidden');
+      document.getElementById('mvCancelEditItemBtn')?.classList.remove('hidden');
+      const btnLbl = document.getElementById('mvSaveItemBtnLabel');
+      if (btnLbl) btnLbl.textContent = '✓ Update Item';
+    }
+
+    function cancelEditMvItem() {
+      mvEditingItemId = null;
+      const inp = document.getElementById('mvItemInput');
+      if (inp) inp.value = '';
+      document.getElementById('mvEditingBadge')?.classList.add('hidden');
+      document.getElementById('mvCancelEditItemBtn')?.classList.add('hidden');
+      const btnLbl = document.getElementById('mvSaveItemBtnLabel');
+      if (btnLbl) btnLbl.textContent = '+ Tambah Item';
+    }
+
+    function deleteMasterVerifikasiItem(itemId) {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      if (!masterVerifikasi.batches[bNum]) return;
+      masterVerifikasi.batches[bNum].items = masterVerifikasi.batches[bNum].items.filter(x => x.id !== itemId);
+      if (mvEditingItemId === itemId) cancelEditMvItem();
+      BATCH_CONFIG = masterVerifikasi.batches;
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+      showToast('Item verifikasi dihapus.', 'info');
+    }
+
+    function renderMasterVerifikasiPreview() {
+      const container = document.getElementById('mvPreviewPanel');
+      if (!container) return;
+
+      const totalB = Number(masterVerifikasi.totalBatch || 4);
+      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
+
+      const batchCardsHtml = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
+        const cfg = masterVerifikasi.batches[b] || { title: `Batch ${b}`, hasKebersihan: b >= 2, items: [] };
+        const itemsList = (cfg.items || []).map((it, idx) => `
+          <li class="flex items-center justify-between py-1 border-b border-slate-200/60 last:border-0 text-xs">
+            <span>${idx + 1}. ${escapeHTML(it.label)}</span>
+            <span class="font-mono text-[11px] font-bold opacity-70">[ ✓ / ✕ ]</span>
+          </li>
+        `).join('') || `<li class="text-xs opacity-60 py-1">Tidak ada item teknis</li>`;
+
+        const kebBadge = cfg.hasKebersihan
+          ? `<div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] font-bold text-violet-700">+ Kebersihan: Lop, Batukan, Ban Giling</div>`
+          : `<div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] opacity-60">Tanpa item kebersihan</div>`;
+
+        return `
+          <div class="theme-subtle border rounded-2xl p-3.5 space-y-2 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full theme-grad-badge text-white text-xs font-extrabold">Batch ${b}</span>
+                <span class="text-[11px] font-bold opacity-70">${(cfg.items || []).length} Item</span>
+              </div>
+              <ul class="theme-card border rounded-xl px-3 py-1.5">${itemsList}</ul>
+            </div>
+            ${kebBadge}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="theme-subtle border rounded-2xl p-3.5 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Ringkasan Paket &amp; Sample Size</div>
+              <div class="text-sm font-black">Total Paket Aktif: ${totalB} Batch</div>
+              <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-xl theme-card border">Visual (V): ${escapeHTML(String(ss.v || '10'))} sample</span>
+                <span class="px-2.5 py-1 rounded-xl theme-card border">Dimensi (D): ${escapeHTML(String(ss.d || '5'))} sample</span>
+                <span class="px-2.5 py-1 rounded-xl theme-card border">Berat (B): ${escapeHTML(String(ss.b || '5'))} sample</span>
+              </div>
+            </div>
+
+            <div class="theme-subtle border rounded-2xl p-3.5 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Aturan Warna Thumbnail Riwayat</div>
+              <div class="grid grid-cols-3 gap-2 pt-1 text-[11px] font-extrabold text-center">
+                <div class="p-2 rounded-xl bg-rose-100 text-rose-900 border border-rose-300">
+                  Merah<br/><span class="font-mono">${escapeHTML(rules.red.op1)} ${rules.red.val1}% .. ${escapeHTML(rules.red.op2)} ${rules.red.val2}%</span>
+                </div>
+                <div class="p-2 rounded-xl bg-amber-100 text-amber-900 border border-amber-300">
+                  Kuning<br/><span class="font-mono">${escapeHTML(rules.yellow.op1)} ${rules.yellow.val1}% .. ${escapeHTML(rules.yellow.op2)} ${rules.yellow.val2}%</span>
+                </div>
+                <div class="p-2 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300">
+                  Hijau<br/><span class="font-mono">${escapeHTML(rules.green.op1)} ${rules.green.val1}% .. ${escapeHTML(rules.green.op2)} ${rules.green.val2}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+            ${batchCardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveMasterVerifikasiConfig() {
+      const totalB = Math.min(6, Math.max(1, Number(document.getElementById('mvJumlahBatchSelect')?.value || 4)));
+      const vVal = (document.getElementById('mvSampleV')?.value || '').trim() || '10';
+      const dVal = (document.getElementById('mvSampleD')?.value || '').trim() || '5';
+      const bVal = (document.getElementById('mvSampleB')?.value || '').trim() || '5';
+
+      const readRule = (prefix, fallback) => ({
+        op1: document.getElementById(`${prefix}Op1`)?.value || fallback.op1,
+        val1: Number(document.getElementById(`${prefix}Val1`)?.value ?? fallback.val1),
+        op2: document.getElementById(`${prefix}Op2`)?.value || fallback.op2,
+        val2: Number(document.getElementById(`${prefix}Val2`)?.value ?? fallback.val2)
+      });
+
+      const nextConfig = {
+        id: masterVerifikasi.id || 'MV-DEFAULT',
+        totalBatch: totalB,
+        sampleSize: { v: vVal, d: dVal, b: bVal },
+        colorRules: {
+          red: readRule('mvRed', DEFAULT_MASTER_VERIFIKASI.colorRules.red),
+          yellow: readRule('mvYellow', DEFAULT_MASTER_VERIFIKASI.colorRules.yellow),
+          green: readRule('mvGreen', DEFAULT_MASTER_VERIFIKASI.colorRules.green)
+        },
+        batches: masterVerifikasi.batches
+      };
+
+      applyMasterVerifikasiConfig(nextConfig);
+      saveMasterVerifikasiLocal();
+      updateSampleSizeLabels();
+      renderMasterVerifikasiView();
+      showToast('Konfigurasi Master Verifikasi berhasil disimpan.', 'success');
+
+      await postToGas({
+        sheet: 'Master_Verifikasi',
+        action: 'upsert',
+        record: {
+          id: masterVerifikasi.id,
+          totalBatch: masterVerifikasi.totalBatch,
+          batchConfigJson: masterVerifikasi,
+          updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+        }
+      });
+    }
+
+    async function resetMasterVerifikasiToDefault() {
+      applyMasterVerifikasiConfig(DEFAULT_MASTER_VERIFIKASI);
+      saveMasterVerifikasiLocal();
+      cancelEditMvItem();
+      updateSampleSizeLabels();
+      renderMasterVerifikasiView();
+      showToast('Master Verifikasi dikembalikan ke pengaturan default.', 'info');
+
+      await postToGas({
+        sheet: 'Master_Verifikasi',
+        action: 'upsert',
+        record: {
+          id: masterVerifikasi.id,
+          totalBatch: masterVerifikasi.totalBatch,
+          batchConfigJson: masterVerifikasi,
+          updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+        }
+      });
+    }
+
+    // =========================================================================
+    // KELOLA DATA: DATA KARYAWAN & LOG DATA VERIFIKASI
+    // =========================================================================
+    function renderKelolaView() {
+      const unlocked = hasKasiPinAccess();
+      const lockedNotice = document.getElementById('kelolaLockedNotice');
+      const contentPanel = document.getElementById('kelolaContentPanel');
+      if (lockedNotice) lockedNotice.classList.toggle('hidden', unlocked);
+      if (contentPanel) contentPanel.classList.toggle('hidden', !unlocked);
+      if (!unlocked) return;
+
+      if (!document.querySelector('#empCoverageButtonsGrid button')) {
+        const editId = document.getElementById('empIdInput')?.value;
+        const currentEmp = editId ? state.employees.find(x => x.id === editId) : null;
+        renderEmpCoverageButtons(currentEmp ? parseCoverageBloks(currentEmp.coverageBlok, currentEmp.blok) : ['A01']);
+      }
+
+      switchKelolaSubTab(kelolaActiveSubTab || 'karyawan');
+      renderEmployeeTable();
+      renderKelolaLogTable();
+    }
+
+    function switchKelolaSubTab(tabName) {
+      kelolaActiveSubTab = tabName === 'log' ? 'log' : 'karyawan';
+      const isLog = kelolaActiveSubTab === 'log';
+
+      document.getElementById('kelolaSubPanel-karyawan')?.classList.toggle('hidden', isLog);
+      document.getElementById('kelolaSubPanel-log')?.classList.toggle('hidden', !isLog);
+
+      const btnKaryawan = document.getElementById('subKelolaBtn-karyawan');
+      const btnLog = document.getElementById('subKelolaBtn-log');
+      if (btnKaryawan) {
+        btnKaryawan.className = !isLog
+          ? 'px-4 py-2 rounded-xl text-xs font-extrabold theme-btn-primary transition'
+          : 'px-4 py-2 rounded-xl text-xs font-extrabold theme-subtle border transition';
+      }
+      if (btnLog) {
+        btnLog.className = isLog
+          ? 'px-4 py-2 rounded-xl text-xs font-extrabold theme-btn-primary transition'
+          : 'px-4 py-2 rounded-xl text-xs font-extrabold theme-subtle border transition';
+      }
+
+      if (isLog) {
+        renderKelolaLogTable();
+      } else {
+        renderEmployeeTable();
+      }
+    }
+
+    function renderEmpCoverageButtons(selectedBloks = []) {
+      const grid = document.getElementById('empCoverageButtonsGrid');
+      if (!grid) return;
+      const selectedSet = new Set(parseCoverageBloks(selectedBloks, ''));
+      grid.innerHTML = ALL_BLOKS.map(blok => {
+        const active = selectedSet.has(blok);
+        return `
+          <button type="button" data-blok="${blok}" onclick="toggleEmpCoverageButton(this)" class="py-1.5 px-2 rounded-xl border text-xs font-extrabold transition ${active ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}">
+            ${blok}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleEmpCoverageButton(btn) {
+      if (!btn) return;
+      const isActive = btn.classList.contains('theme-btn-primary');
+      if (isActive) {
+        btn.classList.remove('theme-btn-primary');
+        btn.classList.add('theme-card', 'hover:opacity-90');
+      } else {
+        btn.classList.add('theme-btn-primary');
+        btn.classList.remove('theme-card', 'hover:opacity-90');
+      }
+    }
+
+    function selectAllEmpCoverage(selectAll) {
+      renderEmpCoverageButtons(selectAll ? [...ALL_BLOKS] : []);
+    }
+
+    function getSelectedEmpCoverageButtons() {
+      const btns = document.querySelectorAll('#empCoverageButtonsGrid button.theme-btn-primary');
+      return Array.from(btns).map(b => b.dataset.blok).filter(b => ALL_BLOKS.includes(b));
+    }
+
+    function renderEmployeeTable() {
+      const tbody = document.getElementById('employeeTableBody');
+      if (!tbody) return;
+
+      if (!state.employees.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center opacity-60">Belum ada data karyawan.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.employees.map(emp => {
+        const covList = parseCoverageBloks(emp.coverageBlok, emp.blok);
+        const covText = covList.length === ALL_BLOKS.length ? 'Semua Blok (A01–A13)' : covList.join(', ');
+        const wilText = emp.wilayah === 'All' ? 'All Wilayah' : `Wilayah ${emp.wilayah || getWilayahByBlok(covList[0])}`;
+        return `
+          <tr class="hover:opacity-90">
+            <td class="py-2.5 px-3 font-extrabold">${escapeHTML(emp.jabatan || '-')}</td>
+            <td class="py-2.5 px-3 font-bold">${escapeHTML(emp.nama || '-')}</td>
+            <td class="py-2.5 px-3">${escapeHTML(wilText)}</td>
+            <td class="py-2.5 px-3 font-mono text-[11px]">${escapeHTML(covText)}</td>
+            <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+              <button type="button" onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px]">Edit</button>
+              <button type="button" onclick="deleteEmployee('${escapeHTML(emp.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold text-[11px]">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function getFilteredKelolaLogs() {
+      const dateFilter = document.getElementById('kelolaLogDateFilter')?.value || '';
+      const blokFilter = document.getElementById('kelolaLogBlokFilter')?.value || 'ALL';
+      const searchQ = (document.getElementById('kelolaLogSearchInput')?.value || '').trim().toLowerCase();
+
+      return state.records.filter(r => {
+        if (dateFilter && String(r.tanggal || '') !== dateFilter) return false;
+        if (blokFilter !== 'ALL' && r.blok !== blokFilter) return false;
+        if (searchQ) {
+          const hay = `${r.nbk || ''} ${r.picNama || ''} ${r.blok || ''} ${r.statusKonsistensi || ''} ${r.statusCekUlang || ''}`.toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateSelectedLogBadge() {
+      const badge = document.getElementById('selectedLogCountBadge');
+      if (badge) badge.textContent = `${selectedKelolaRecordIds.size} dipilih`;
+    }
+
+    function toggleSelectKelolaLogRow(id, checked) {
+      if (checked) {
+        selectedKelolaRecordIds.add(id);
+      } else {
+        selectedKelolaRecordIds.delete(id);
+      }
+      updateSelectedLogBadge();
+    }
+
+    function toggleSelectAllKelolaLogs(checked) {
+      const rows = getFilteredKelolaLogs();
+      if (checked) {
+        rows.forEach(r => selectedKelolaRecordIds.add(r.id));
+      } else {
+        rows.forEach(r => selectedKelolaRecordIds.delete(r.id));
+      }
+      renderKelolaLogTable();
+    }
+
+    function renderKelolaLogTable() {
+      const blokSel = document.getElementById('kelolaLogBlokFilter');
+      if (blokSel && !blokSel.options.length) {
+        blokSel.innerHTML = `<option value="ALL">Semua Blok (A01–A13)</option>` +
+          ALL_BLOKS.map(b => `<option value="${b}">Blok ${b}</option>`).join('');
+      }
+
+      const tbody = document.getElementById('manageRecordsBody');
+      if (!tbody) return;
+
+      const rows = getFilteredKelolaLogs();
+      const selectAllCb = document.getElementById('kelolaSelectAllCheckbox');
+      if (selectAllCb) {
+        selectAllCb.checked = rows.length > 0 && rows.every(r => selectedKelolaRecordIds.has(r.id));
+      }
+      updateSelectedLogBadge();
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-6 text-center opacity-60">Tidak ada log verifikasi yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const isChecked = selectedKelolaRecordIds.has(r.id);
+        return `
+          <tr class="hover:opacity-90">
+            <td class="py-2 px-3">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSelectKelolaLogRow('${escapeHTML(r.id)}', this.checked)" class="rounded cursor-pointer" />
+            </td>
+            <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
+            <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
+            <td class="py-2 px-3 font-extrabold">NBK ${escapeHTML(String(r.nbk))}</td>
+            <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
+            <td class="py-2 px-3 font-mono">${r.skorVisual}/${r.skorDimensi}/${r.skorBerat}</td>
+            <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahSilang}</td>
+            <td class="py-2 px-3 font-semibold">${escapeHTML(r.statusCekUlang || 'Belum Cek Ulang')}</td>
+            <td class="py-2 px-3">${escapeHTML(r.picNama || '-')}</td>
+            <td class="py-2 px-3 text-right space-x-1 whitespace-nowrap">
+              <button type="button" onclick="openSingleEditLogModal('${escapeHTML(r.id)}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px]">Edit</button>
+              <button type="button" onclick="deleteRecordById('${escapeHTML(r.id)}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold text-[11px]">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function refreshAllViews() {
       updateHeaderAndBanner();
       if (state.activeView === 'dashboard') renderDashboard();
@@ -2729,36 +3290,202 @@
       if (state.activeView === 'settings') renderSettingsView();
     }
 
+    function getSampleMaxes() {
+      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      return {
+        vMax: Math.max(1, Number(ss.v || 10)),
+        dMax: Math.max(1, Number(ss.d || 5)),
+        bMax: Math.max(1, Number(ss.b || 5))
+      };
+    }
+
+    function getRecordCekHasilPct(rec) {
+      if (!rec) return 0;
+      const { vMax, dMax, bMax } = getSampleMaxes();
+      const vPct = Math.min(100, (Number(rec.skorVisual || 0) / vMax) * 100);
+      const dPct = Math.min(100, (Number(rec.skorDimensi || 0) / dMax) * 100);
+      const bPct = Math.min(100, (Number(rec.skorBerat || 0) / bMax) * 100);
+      return (vPct + dPct + bPct) / 3;
+    }
+
     function renderDashboard() {
       const recs = getFilteredRecordsByCoverage('dash');
       const allowedBloks = getActiveCoverageBlocks();
       const totalLog = recs.length;
+      const { vMax, dMax, bMax } = getSampleMaxes();
+      const totalBatchConfigured = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
+
+      // --- BARIS 1: Total NBK Terverifikasi + Breakdown per Batch, Frekuensi Penyimpangan + %, Batch Penyimpangan Terbanyak ---
+      const uniqueNbksAll = new Set(
+        recs.filter(r => String(r.nbk || '').trim() !== '').map(r => `${r.blok}::${String(r.nbk).trim()}`)
+      );
+      const totalNbkVerified = uniqueNbksAll.size;
+
+      const batchBreakdownList = Array.from({ length: totalBatchConfigured }, (_, i) => i + 1).map(bNum => {
+        const bNbks = new Set(
+          recs
+            .filter(r => Number(r.batch) === bNum && String(r.nbk || '').trim() !== '')
+            .map(r => `${r.blok}::${String(r.nbk).trim()}`)
+        );
+        return `B${bNum}:${bNbks.size}`;
+      });
+
       const totalSilang = recs.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
-      const cekUlangCount = recs.filter(r => r.statusCekUlang === 'Sudah Cek Ulang').length;
-      const avgScore = totalLog
-        ? (recs.reduce((s, r) => s + ((Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0)) / 3), 0) / totalLog).toFixed(1)
+      const totalChecklistChecked = recs.reduce((s, r) => {
+        const bNum = Number(r.batch || 1);
+        const cfg = BATCH_CONFIG[bNum] || { items: [], hasKebersihan: false };
+        const itemCount = (cfg.items?.length || 4) + (cfg.hasKebersihan ? KEBERSIHAN_ITEMS.length : 0);
+        return s + Math.max(1, itemCount);
+      }, 0);
+      const penyimpanganPct = totalChecklistChecked > 0
+        ? ((totalSilang / totalChecklistChecked) * 100).toFixed(1)
         : '0.0';
 
+      const batchIssueMap = new Map();
+      recs.forEach(r => {
+        const bNum = Number(r.batch || 1);
+        batchIssueMap.set(bNum, (batchIssueMap.get(bNum) || 0) + Number(r.jumlahSilang || 0));
+      });
+      let topBatchLabel = '-';
+      let topBatchCount = 0;
+      batchIssueMap.forEach((cnt, bNum) => {
+        if (cnt > topBatchCount) {
+          topBatchCount = cnt;
+          topBatchLabel = `Batch ${bNum}`;
+        }
+      });
+
+      // --- BARIS 2: Rata-rata Produk Visual OK, Dimensi OK, Berat OK + Prosentase ---
+      const avgVisual = totalLog ? recs.reduce((s, r) => s + Number(r.skorVisual || 0), 0) / totalLog : 0;
+      const avgDimensi = totalLog ? recs.reduce((s, r) => s + Number(r.skorDimensi || 0), 0) / totalLog : 0;
+      const avgBerat = totalLog ? recs.reduce((s, r) => s + Number(r.skorBerat || 0), 0) / totalLog : 0;
+
+      const avgVisualPct = totalLog ? Math.min(100, (avgVisual / vMax) * 100).toFixed(1) : '0.0';
+      const avgDimensiPct = totalLog ? Math.min(100, (avgDimensi / dMax) * 100).toFixed(1) : '0.0';
+      const avgBeratPct = totalLog ? Math.min(100, (avgBerat / bMax) * 100).toFixed(1) : '0.0';
+
+      // --- BARIS 3: Status NBK Hijau, Cek Ulang, dan Sudah Cek Ulang ---
+      const nbkGroupMap = new Map();
+      recs.forEach(r => {
+        const nbkStr = String(r.nbk || '').trim();
+        if (!nbkStr) return;
+        const key = `${r.blok}::${nbkStr}`;
+        if (!nbkGroupMap.has(key)) nbkGroupMap.set(key, []);
+        nbkGroupMap.get(key).push(r);
+      });
+
+      let nbkHijauCount = 0;
+      let nbkCekUlangTotal = 0;
+      let nbkSudahCekUlangCount = 0;
+
+      nbkGroupMap.forEach(list => {
+        const sorted = [...list].sort(
+          (a, b) =>
+            String(b.tanggal || '').localeCompare(String(a.tanggal || '')) ||
+            Number(b.batch || 0) - Number(a.batch || 0) ||
+            String(b.timestamp || '').localeCompare(String(a.timestamp || ''))
+        );
+        const latestRec = sorted[0];
+        const theme = getRiwayatThumbnailTheme(latestRec);
+        const isAlreadyRechecked = latestRec?.statusCekUlang === 'Sudah Cek Ulang';
+        const hadRecheckStatus =
+          isAlreadyRechecked ||
+          latestRec?.statusCekUlang === 'Perlu Cek Ulang' ||
+          theme.key === 'MERAH' ||
+          theme.key === 'KUNING';
+
+        if (theme.key === 'HIJAU') nbkHijauCount += 1;
+        if (hadRecheckStatus) nbkCekUlangTotal += 1;
+        if (isAlreadyRechecked) nbkSudahCekUlangCount += 1;
+      });
+
+      const pctHijau = totalNbkVerified > 0 ? ((nbkHijauCount / totalNbkVerified) * 100).toFixed(1) : '0.0';
+      const pctCekUlang = totalNbkVerified > 0 ? ((nbkCekUlangTotal / totalNbkVerified) * 100).toFixed(1) : '0.0';
+      const pctSudahCekUlang = nbkCekUlangTotal > 0 ? ((nbkSudahCekUlangCount / nbkCekUlangTotal) * 100).toFixed(1) : '0.0';
+
       document.getElementById('kpiGrid').innerHTML = `
-        <div class="theme-card border rounded-2xl p-4">
-          <div class="text-[11px] font-bold opacity-70">Total Verifikasi (Coverage)</div>
-          <div class="text-2xl font-black mt-1">${totalLog}</div>
-          <div class="text-[11px] opacity-60 mt-1">${allowedBloks.length} Blok aktif</div>
+        <!-- BARIS 1 -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">NBK Terverifikasi</div>
+            <div class="text-lg sm:text-2xl font-black mt-0.5 leading-tight">${totalNbkVerified}</div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-75 mt-1 truncate">${batchBreakdownList.join(' · ')}</div>
+          </div>
+
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Penyimpangan</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-rose-600 leading-tight">${totalSilang}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-rose-600">(${penyimpanganPct}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">${totalLog} Log</div>
+          </div>
+
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Batch Terbanyak</div>
+            <div class="text-base sm:text-2xl font-black text-amber-600 mt-0.5 leading-tight truncate">${topBatchLabel}</div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-75 mt-1 truncate">${topBatchCount > 0 ? `${topBatchCount} silang` : '0 silang'}</div>
+          </div>
         </div>
-        <div class="theme-card border rounded-2xl p-4">
-          <div class="text-[11px] font-bold opacity-70">Total Item Silang (✕)</div>
-          <div class="text-2xl font-black text-rose-600 mt-1">${totalSilang}</div>
-          <div class="text-[11px] opacity-60 mt-1">Akumulasi penyimpangan</div>
+
+        <!-- BARIS 2 -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Visual OK</div>
+            <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${avgVisual.toFixed(1)}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${avgVisualPct}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Sample ${vMax}</div>
+          </div>
+
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Dimensi OK</div>
+            <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${avgDimensi.toFixed(1)}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${avgDimensiPct}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Sample ${dMax}</div>
+          </div>
+
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Berat OK</div>
+            <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${avgBerat.toFixed(1)}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${avgBeratPct}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Sample ${bMax}</div>
+          </div>
         </div>
-        <div class="theme-card border rounded-2xl p-4">
-          <div class="text-[11px] font-bold opacity-70">Rata-rata Skor V/D/B</div>
-          <div class="text-2xl font-black text-emerald-600 mt-1">${avgScore} <span class="text-xs font-semibold opacity-60">/ 10</span></div>
-          <div class="text-[11px] opacity-60 mt-1">Kualitas proses</div>
-        </div>
-        <div class="theme-card border rounded-2xl p-4">
-          <div class="text-[11px] font-bold opacity-70">Sudah Cek Ulang</div>
-          <div class="text-2xl font-black text-indigo-600 mt-1">${cekUlangCount}</div>
-          <div class="text-[11px] opacity-60 mt-1">Dari ${totalLog} pemeriksaan</div>
+
+        <!-- BARIS 3 -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">NBK Hijau</div>
+            <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${nbkHijauCount}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${pctHijau}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Dari ${totalNbkVerified} NBK</div>
+          </div>
+
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">NBK Cek Ulang</div>
+            <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-rose-600 leading-tight">${nbkCekUlangTotal}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-rose-600">(${pctCekUlang}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Dari ${totalNbkVerified} NBK</div>
+          </div>
+
+          <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Sudah Cek Ulang</div>
+            <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
+              <span class="text-lg sm:text-2xl font-black text-indigo-600 leading-tight">${nbkSudahCekUlangCount}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-indigo-600">(${pctSudahCekUlang}%)</span>
+            </div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Dari ${nbkCekUlangTotal} Cek Ulang</div>
+          </div>
         </div>
       `;
 
@@ -2870,7 +3597,7 @@
           ? c.sortedNbks.slice(0, 4).map(n => `
               <li class="flex items-center justify-between text-xs py-1 border-b border-slate-200/60 last:border-0">
                 <span class="font-bold">NBK ${escapeHTML(n.nbk)}</span>
-                <span class="text-[11px] opacity-80">Skor: <strong>${n.scoreSum}</strong> · Silang: <strong class="text-rose-600">${n.silangSum}</strong></span>
+                <span class="text-[11px] opacity-80">Hasil: <strong>${n.scoreSum}</strong> · Silang: <strong class="text-rose-600">${n.silangSum}</strong></span>
               </li>
             `).join('')
           : `<li class="text-xs opacity-60 py-2">Belum ada catatan pada filter ini.</li>`;
@@ -2958,14 +3685,11 @@
 
     function getRecordScorePct(rec) {
       if (!rec) return null;
-      const v = Number(rec.skorVisual ?? 0);
-      const d = Number(rec.skorDimensi ?? 0);
-      const b = Number(rec.skorBerat ?? 0);
-      const avg10 = (v + d + b) / 3;
+      const hasilPct = getRecordCekHasilPct(rec);
       const totalItems = Math.max(1, (BATCH_CONFIG[Number(rec.batch || 1)]?.items?.length || 4));
       const silang = Number(rec.jumlahSilang || 0);
       const checkPct = Math.max(0, ((totalItems - silang) / totalItems) * 100);
-      return Number(((avg10 * 10) * 0.5 + checkPct * 0.5).toFixed(1));
+      return Number((hasilPct * 0.5 + checkPct * 0.5).toFixed(1));
     }
 
     function getRiwayatThumbnailTheme(latestRec) {
@@ -3105,26 +3829,26 @@
         let actionBtnHtml = '';
         if (item.needsRecheckAction) {
           if (item.isAlreadyRechecked) {
-            actionBtnHtml = `<button type="button" disabled class="w-full py-1.5 px-2 rounded-xl bg-slate-300/80 text-slate-700 text-[11px] font-extrabold cursor-not-allowed">sudah cek ulang</button>`;
+            actionBtnHtml = `<button type="button" disabled class="w-full py-1 px-1.5 rounded-lg bg-slate-300/80 text-slate-700 text-[9px] sm:text-[10px] font-extrabold cursor-not-allowed truncate">sudah cek ulang</button>`;
           } else {
-            actionBtnHtml = `<button type="button" onclick="event.stopPropagation(); ${openCall}" class="w-full py-1.5 px-2 rounded-xl bg-slate-950 text-white text-[11px] font-extrabold hover:opacity-90 transition">Cek Ulang</button>`;
+            actionBtnHtml = `<button type="button" onclick="event.stopPropagation(); ${openCall}" class="w-full py-1 px-1.5 rounded-lg bg-slate-950 text-white text-[9px] sm:text-[10px] font-extrabold hover:opacity-90 transition truncate">Cek Ulang</button>`;
           }
         }
 
         return `
-          <div onclick="${openCall}" class="cursor-pointer rounded-2xl border-2 p-3.5 shadow-2xs hover:scale-[1.01] transition flex flex-col justify-between gap-2.5 ${item.theme.cardClass}">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="text-[10px] font-bold uppercase opacity-75">Blok ${escapeHTML(item.blok)}</div>
-                <div class="text-base font-black tracking-tight">NBK ${escapeHTML(item.nbk)}</div>
+          <div onclick="${openCall}" class="cursor-pointer rounded-xl sm:rounded-2xl border-2 p-2 sm:p-3 shadow-2xs hover:scale-[1.01] transition flex flex-col justify-between gap-1.5 ${item.theme.cardClass}">
+            <div class="flex items-start justify-between gap-1">
+              <div class="min-w-0">
+                <div class="text-[9px] sm:text-[10px] font-bold uppercase opacity-75 truncate">${escapeHTML(item.blok)}</div>
+                <div class="text-xs sm:text-sm font-black tracking-tight truncate">NBK ${escapeHTML(item.nbk)}</div>
               </div>
-              <div class="w-11 h-11 rounded-full ${item.theme.circleClass} flex items-center justify-center text-xs font-black shrink-0 shadow-2xs">
+              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full ${item.theme.circleClass} flex items-center justify-center text-[9px] sm:text-[11px] font-black shrink-0 shadow-2xs">
                 ${escapeHTML(item.theme.pctText)}
               </div>
             </div>
 
-            <div class="text-[11px] font-bold">
-              ${rec ? `${escapeHTML(formatDdMmmYyyy(rec.tanggal))} · Batch ${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}` : 'Belum diperiksa'}
+            <div class="text-[9px] sm:text-[10px] font-bold leading-tight truncate">
+              ${rec ? `B${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}` : 'Belum diperiksa'}
             </div>
 
             ${actionBtnHtml}
@@ -3839,6 +4563,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initPwaInstallSupport();
+      initCekHasilStepperDelegation();
       loadInitialState();
       initPeriodFilterDefaults();
       populateReportCoverageOptions();
