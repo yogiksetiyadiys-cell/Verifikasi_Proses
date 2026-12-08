@@ -197,6 +197,16 @@
       top: 0;
       z-index: 5;
     }
+
+    input.no-spinner::-webkit-outer-spin-button,
+    input.no-spinner::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input.no-spinner {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
   </style>
 </head>
 <body data-theme="slate" class="antialiased selection:bg-sky-500 selection:text-white">
@@ -952,12 +962,17 @@
   <!-- MODAL ENTRY VERIFIKASI TEKNIS PROSES (+ PANEL CEK ULANG DI KANAN) -->
   <div id="entryModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
     <div id="entryModalCard" class="theme-card border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden my-auto transition-all">
-      <div class="theme-grad-badge text-white px-5 py-3.5 flex items-center justify-between">
+      <div class="theme-grad-badge text-white px-5 py-3.5 flex items-center justify-between gap-2">
         <div>
           <h3 id="entryModalTitle" class="text-sm sm:text-base font-extrabold">Entry Verifikasi Teknis Proses</h3>
           <p id="entryModalPicInfo" class="text-[11px] text-violet-100">PIC: -</p>
         </div>
-        <button onclick="closeEntryModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="cleanEntryVerificationForm()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">
+            ↺ Clean Form
+          </button>
+          <button type="button" onclick="closeEntryModal()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
+        </div>
       </div>
 
       <div id="entryModalSplitBody" class="p-4 sm:p-5 grid grid-cols-1 gap-5 max-h-[82vh] overflow-y-auto">
@@ -991,7 +1006,7 @@
               <div id="labelScoreVisual" class="text-[11px] font-extrabold opacity-85 text-center">VISUAL (smp : 10)</div>
               <div class="flex items-center justify-between gap-2">
                 <button type="button" onclick="adjustScoreCounter('scoreVisual', -1)" class="w-9 h-9 rounded-xl border font-black text-base flex items-center justify-center active:scale-95">-</button>
-                <input id="scoreVisual" type="number" min="0" max="100" required class="w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
+                <input id="scoreVisual" type="number" min="0" max="100" value="0" required class="no-spinner w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
                 <button type="button" onclick="adjustScoreCounter('scoreVisual', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center active:scale-95">+</button>
               </div>
             </div>
@@ -1000,7 +1015,7 @@
               <div id="labelScoreDimensi" class="text-[11px] font-extrabold opacity-85 text-center">DIMENSI (smp : 5)</div>
               <div class="flex items-center justify-between gap-2">
                 <button type="button" onclick="adjustScoreCounter('scoreDimensi', -1)" class="w-9 h-9 rounded-xl border font-black text-base flex items-center justify-center active:scale-95">-</button>
-                <input id="scoreDimensi" type="number" min="0" max="100" required class="w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
+                <input id="scoreDimensi" type="number" min="0" max="100" value="0" required class="no-spinner w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
                 <button type="button" onclick="adjustScoreCounter('scoreDimensi', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center active:scale-95">+</button>
               </div>
             </div>
@@ -1009,7 +1024,7 @@
               <div id="labelScoreBerat" class="text-[11px] font-extrabold opacity-85 text-center">BERAT (smp : 5)</div>
               <div class="flex items-center justify-between gap-2">
                 <button type="button" onclick="adjustScoreCounter('scoreBerat', -1)" class="w-9 h-9 rounded-xl border font-black text-base flex items-center justify-center active:scale-95">-</button>
-                <input id="scoreBerat" type="number" min="0" max="100" required class="w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
+                <input id="scoreBerat" type="number" min="0" max="100" value="0" required class="no-spinner w-16 text-center px-2 py-1.5 rounded-xl border text-sm font-black font-mono" />
                 <button type="button" onclick="adjustScoreCounter('scoreBerat', 1)" class="w-9 h-9 rounded-xl theme-btn-primary font-black text-base flex items-center justify-center active:scale-95">+</button>
               </div>
             </div>
@@ -2309,18 +2324,42 @@
       selectEntryBatch(options.batch || 1);
 
       if (options.previousRecord) {
-        document.getElementById('scoreVisual').value = String(options.previousRecord.skorVisual ?? 8);
-        document.getElementById('scoreDimensi').value = String(options.previousRecord.skorDimensi ?? 8);
-        document.getElementById('scoreBerat').value = String(options.previousRecord.skorBerat ?? 8);
+        document.getElementById('scoreVisual').value = String(options.previousRecord.skorVisual ?? 0);
+        document.getElementById('scoreDimensi').value = String(options.previousRecord.skorDimensi ?? 0);
+        document.getElementById('scoreBerat').value = String(options.previousRecord.skorBerat ?? 0);
       } else {
         ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
-          document.getElementById(id).value = '8';
+          document.getElementById(id).value = '0';
         });
       }
 
       document.getElementById('entryModalPicInfo').textContent = `PIC: ${formatPicDisplayName(pic)}`;
       updateEntryNbkStatusBanner();
       document.getElementById('entryModal').classList.remove('hidden');
+    }
+
+    function cleanEntryVerificationForm() {
+      const isRecheck = Boolean(activeRecheckContext && activeRecheckContext.isRecheck);
+      if (!isRecheck) {
+        const allowedBloks = getActiveCoverageBlocks();
+        document.getElementById('entryTanggal').value = getTodayISO();
+        const blokSel = document.getElementById('entryBlok');
+        if (blokSel && allowedBloks.length) blokSel.value = allowedBloks[0];
+        document.getElementById('entryNbk').value = '';
+        selectEntryBatch(1);
+      } else {
+        renderEntryChecklist(currentEntryBatch);
+        const recheckNotes = document.getElementById('recheckNotesInput');
+        if (recheckNotes) recheckNotes.value = '';
+      }
+
+      ['scoreVisual', 'scoreDimensi', 'scoreBerat'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '0';
+      });
+      document.getElementById('entryCatatan').value = '';
+      updateEntryNbkStatusBanner();
+      showToast('Form verifikasi dibersihkan.', 'info');
     }
 
     function closeEntryModal() {
@@ -2459,9 +2498,9 @@
         });
       }
 
-      const skorVisual = Number(document.getElementById('scoreVisual').value || 8);
-      const skorDimensi = Number(document.getElementById('scoreDimensi').value || 8);
-      const skorBerat = Number(document.getElementById('scoreBerat').value || 8);
+      const skorVisual = Number(document.getElementById('scoreVisual').value || 0);
+      const skorDimensi = Number(document.getElementById('scoreDimensi').value || 0);
+      const skorBerat = Number(document.getElementById('scoreBerat').value || 0);
       const jumlahSilang = failedItems.length;
       const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
       const statusCekUlang = isRecheckMode ? 'Sudah Cek Ulang' : 'Belum Cek Ulang';
