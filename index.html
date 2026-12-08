@@ -220,46 +220,46 @@
 
   <!-- TOP HEADER BAR -->
   <header class="sticky top-0 z-30 theme-header border-b shadow-2xs no-print">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2.5">
-      <!-- SISI KIRI: TOMBOL MENU + JUDUL + ICON TEMA & DB DI BAWAH TULISAN VERIFIKASI -->
-      <div class="flex items-start gap-2.5 min-w-0 flex-1">
-        <button type="button" onclick="toggleSidebar()" class="lg:hidden mt-0.5 px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold shrink-0" aria-label="Buka Menu">☰</button>
-
-        <div class="min-w-0 flex-1 space-y-1.5">
-          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <span class="text-xs sm:text-base font-extrabold tracking-tight truncate">Verifikasi Konsistensi Proses</span>
-            <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold theme-grad-badge shrink-0">V1.0</span>
-          </div>
-
-          <!-- ICON TEMA & DB DI BAWAH TULISAN VERIFIKASI -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-7 h-7 rounded-full theme-grad-badge flex items-center justify-center shadow-xs hover:opacity-95 transition active:scale-95 shrink-0">
-              <svg id="themeModeIcon" data-no-theme-tint="true" class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </button>
-
-            <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" class="px-2.5 py-1 rounded-xl bg-violet-100 text-violet-900 border border-violet-300 font-bold text-[10px] sm:text-[11px] hover:bg-violet-200 transition truncate">
-              ● DB: Siap Sync
-            </button>
-          </div>
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
+      <!-- BARIS 1: TOMBOL MENU & JUDUL APLIKASI -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-xl theme-chip border hover:opacity-90 text-xs font-bold shrink-0" aria-label="Buka Menu">☰</button>
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span class="text-sm sm:text-base font-extrabold tracking-tight truncate">Verifikasi Konsistensi Proses</span>
+          <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold theme-grad-badge shrink-0">V1.0</span>
         </div>
       </div>
 
-      <!-- SISI KANAN: TRIGGER POPUP PIC (PICTOGRAM USER DI DALAM LINGKARAN) -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="openPicSelectorModal()" title="Pilih PIC (Jabatan, Nama & Blok)" aria-label="Pilih PIC" class="flex items-center gap-2 text-right min-w-0 max-w-[200px] cursor-pointer hover:opacity-90 transition">
-          <div class="hidden sm:flex flex-col items-end min-w-0">
-            <span id="headerQuickPicName" class="text-xs font-extrabold truncate w-full">Budi Santoso</span>
-            <span id="headerQuickPicMeta" class="text-[10px] font-bold opacity-75 truncate w-full">Mandor · Blok A01</span>
-          </div>
-        </button>
+      <!-- BARIS 2 (TURUN 2 BARIS): ICON TEMA, ICON DB LINGKARAN & ICON USER + INFO USER LENGKAP -->
+      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60">
+        <!-- KIRI: ICON TEMA & ICON DB LINGKARAN PICTOGRAM HURUF DB -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="headerThemeToggleBtn" type="button" onclick="toggleThemeMode()" title="Ganti Mode Tema (Putih Gradasi Ungu / Mode Dark)" aria-label="Ganti Mode Tema" class="w-9 h-9 rounded-full theme-grad-badge flex items-center justify-center shadow-sm hover:opacity-95 transition active:scale-95 shrink-0">
+            <svg id="themeModeIcon" data-no-theme-tint="true" class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
 
-        <button id="headerPicTriggerBtn" type="button" onclick="openPicSelectorModal()" title="Pilih PIC (Jabatan, Nama & Blok)" aria-label="Pilih PIC" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full theme-grad-badge flex items-center justify-center shadow-md hover:opacity-95 transition active:scale-95 shrink-0 ring-2 ring-violet-300/60 cursor-pointer">
-          <svg data-no-theme-tint="true" class="w-5 h-5 text-white pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
-          </svg>
+          <button id="syncStatusPill" type="button" onclick="navigateTo('settings')" title="DB: Siap Sync — Pengaturan Database" aria-label="Status Database" class="w-9 h-9 rounded-full bg-violet-100 text-violet-900 border border-violet-300 flex items-center justify-center shadow-sm hover:opacity-95 transition active:scale-95 shrink-0">
+            <svg data-no-theme-tint="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <text x="12" y="15.5" text-anchor="middle" fill="currentColor" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="900" letter-spacing="-0.4">DB</text>
+            </svg>
+          </button>
+        </div>
+
+        <!-- KANAN: ICON USER + INFORMASI NAMA, JABATAN & BLOK TERBACA JELAS DI HP -->
+        <button id="headerPicTriggerBtn" type="button" onclick="openPicSelectorModal()" title="Pilih PIC (Jabatan, Nama & Blok)" aria-label="Pilih PIC" class="flex items-center justify-end gap-2.5 min-w-0 flex-1 max-w-[78%] sm:max-w-[360px] cursor-pointer hover:opacity-90 transition text-right">
+          <div class="flex flex-col items-end min-w-0 flex-1">
+            <span id="headerQuickPicName" class="text-xs font-extrabold truncate w-full leading-tight">Budi Santoso</span>
+            <span id="headerQuickPicMeta" class="text-[11px] font-bold opacity-80 truncate w-full leading-tight">Mandor · Blok A01</span>
+          </div>
+
+          <span class="w-9 h-9 rounded-full theme-grad-badge flex items-center justify-center shadow-sm shrink-0 ring-2 ring-violet-300/60">
+            <svg data-no-theme-tint="true" class="w-4 h-4 text-white pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
         </button>
       </div>
     </div>
@@ -1965,15 +1965,15 @@
         const iconDataUrl = canvas.toDataURL('image/png');
         const appleLink = document.getElementById('appleTouchIconLink');
         if (appleLink) appleLink.href = iconDataUrl;
-
-        const baseAppUrl = window.location.origin + window.location.pathname;
+        const baseAppUrl = window.location.href.split('#')[0];
+        const baseDirUrl = baseAppUrl.substring(0, baseAppUrl.lastIndexOf('/') + 1);
         const manifestObj = {
           id: baseAppUrl,
           name: 'Verifikasi Konsistensi Proses',
           short_name: 'Verifikasi SKT',
           description: 'Aplikasi Verifikasi Konsistensi Proses SKT',
           start_url: baseAppUrl,
-          scope: window.location.origin + '/',
+          scope: baseDirUrl,
           display: 'standalone',
           orientation: 'portrait',
           background_color: '#ffffff',
@@ -1995,7 +1995,7 @@
           `;
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
+          navigator.serviceWorker.register(swUrl, { scope: './' }).catch(() => {});
         }
       } catch (e) {}
 
@@ -2015,6 +2015,10 @@
     }
 
     async function triggerPwaInstall() {
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        showToast('Aplikasi sudah terpasang dan sedang berjalan dalam mode aplikasi!', 'success');
+        return;
+      }
       if (deferredPwaPrompt) {
         deferredPwaPrompt.prompt();
         const choice = await deferredPwaPrompt.userChoice;
@@ -2024,7 +2028,14 @@
         deferredPwaPrompt = null;
         return;
       }
-      showToast('Gunakan menu browser: Android (⋮ → Install app) atau iPhone Safari (Share → Add to Home Screen).', 'info');
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const hintEl = document.getElementById('pwaInstallHint');
+      if (hintEl) {
+        hintEl.innerHTML = isIos
+          ? '<span class="text-violet-700 font-extrabold">Langkah iPhone (Safari):</span> Ketuk ikon <strong>Bagikan (Share ⍗)</strong> di bawah layar → geser ke bawah → pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.'
+          : '<span class="text-violet-700 font-extrabold">Langkah Android (Chrome):</span> Pastikan dibuka lewat <strong>Google Chrome</strong> (bukan browser dalam WhatsApp) → ketuk menu <strong>⋮</strong> di kanan atas → pilih <strong>Install app / Tambahkan ke layar utama</strong>.';
+      }
+      showToast(isIos ? 'Ikuti langkah Safari: Share → Tambah ke Layar Utama.' : 'Buka di Chrome lalu ketuk ⋮ → Install app.', 'info');
     }
 
     function applyTheme(themeKey) {
@@ -3640,10 +3651,11 @@
     function updateSyncStatusBadge(ok, text) {
       const pill = document.getElementById('syncStatusPill');
       if (!pill) return;
-      pill.textContent = text;
+      pill.title = `${text} — Klik untuk Pengaturan Database`;
+      pill.setAttribute('aria-label', text);
       pill.className = ok
-        ? 'px-2.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold text-[11px] hover:bg-emerald-200 transition'
-        : 'px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[11px] hover:bg-amber-200 transition';
+        ? 'w-9 h-9 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-400 flex items-center justify-center shadow-sm hover:opacity-95 transition active:scale-95 shrink-0'
+        : 'w-9 h-9 rounded-full bg-amber-100 text-amber-900 border border-amber-400 flex items-center justify-center shadow-sm hover:opacity-95 transition active:scale-95 shrink-0';
     }
 
     function jsonpRequest(url, timeoutMs = 12000) {
