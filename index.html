@@ -672,7 +672,13 @@
 
       <!-- VIEW 4: MASTER VERIFIKASI & PREVIEW -->
       <section id="view-master-verifikasi" class="view-section hidden space-y-5">
-        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-5">
+        <div id="masterVerLockedNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 text-xs text-amber-950 space-y-3">
+          <div class="font-extrabold text-sm">Akses Terbatas — Khusus Kasi &amp; Verifikasi PIN</div>
+          <p>Untuk membuka <strong>Master Verifikasi</strong>, pilih jabatan <strong>Kasi</strong> pada header dan masukkan <strong>PIN Kasi</strong> terlebih dahulu.</p>
+          <button type="button" onclick="promptKasiPinAccess('master-verifikasi')" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">Masukkan PIN Kasi</button>
+        </div>
+
+        <div id="masterVerContentPanel" class="theme-card border rounded-2xl p-4 sm:p-5 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
             <div>
               <h2 class="text-base font-extrabold">Master Verifikasi &amp; Sub Menu Preview</h2>
@@ -838,9 +844,10 @@
 
       <!-- VIEW 5: KELOLA DATA -->
       <section id="view-kelola" class="view-section hidden space-y-5">
-        <div id="kelolaLockedNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 text-xs text-amber-950 space-y-2">
-          <div class="font-extrabold text-sm">Akses Terbatas — Khusus Kasi</div>
-          <p>Pilih jabatan <strong>Kasi</strong> pada header dan masukkan PIN Kasi untuk mengelola Data Karyawan &amp; Log Data Verifikasi.</p>
+        <div id="kelolaLockedNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 text-xs text-amber-950 space-y-3">
+          <div class="font-extrabold text-sm">Akses Terbatas — Khusus Kasi &amp; Verifikasi PIN</div>
+          <p>Untuk membuka <strong>Kelola Data</strong>, pilih jabatan <strong>Kasi</strong> pada header dan masukkan <strong>PIN Kasi</strong> terlebih dahulu.</p>
+          <button type="button" onclick="promptKasiPinAccess('kelola')" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">Masukkan PIN Kasi</button>
         </div>
 
         <div id="kelolaContentPanel" class="space-y-5">
@@ -1318,6 +1325,7 @@
     let kelolaActiveSubTab = 'karyawan';
     let selectedKelolaRecordIds = new Set();
     let deferredPwaPrompt = null;
+    let pendingKasiTarget = null;
 
     function getTodayISO() {
       const now = new Date();
@@ -2110,6 +2118,11 @@
     }
 
     function navigateTo(viewName) {
+      if ((viewName === 'master-verifikasi' || viewName === 'kelola') && !hasKasiPinAccess()) {
+        promptKasiPinAccess(viewName);
+        return;
+      }
+
       state.activeView = viewName;
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(`view-${viewName}`);
@@ -2127,36 +2140,62 @@
       refreshAllViews();
     }
 
+    function hasKasiPinAccess() {
+      return state.role === 'Kasi' && Boolean(state.kasiUnlocked);
+    }
+
+    function promptKasiPinAccess(targetViewAfterUnlock = null) {
+      pendingKasiTarget = targetViewAfterUnlock;
+      const pinInput = document.getElementById('pinModalInput');
+      const pinErr = document.getElementById('pinModalError');
+      if (pinInput) pinInput.value = '';
+      if (pinErr) pinErr.classList.add('hidden');
+      document.getElementById('pinModal')?.classList.remove('hidden');
+      setTimeout(() => pinInput?.focus(), 50);
+    }
+
     function handleRoleChange(newRole) {
       if (newRole === 'Kasi' && !state.kasiUnlocked) {
         document.getElementById('headerRoleSelect').value = state.role;
-        document.getElementById('pinModalInput').value = '';
-        document.getElementById('pinModalError').classList.add('hidden');
-        document.getElementById('pinModal').classList.remove('hidden');
+        promptKasiPinAccess(null);
         return;
+      }
+      if (newRole !== 'Kasi') {
+        state.kasiUnlocked = false;
       }
       state.role = newRole;
       ensureValidPicSelection();
       savePicStateLocal();
+      if ((state.activeView === 'master-verifikasi' || state.activeView === 'kelola') && !hasKasiPinAccess()) {
+        navigateTo('dashboard');
+        return;
+      }
       refreshAllViews();
     }
 
     function verifyKasiPin() {
       const entered = document.getElementById('pinModalInput').value.trim();
       if (entered === String(state.settings.kasiPin || '1234')) {
+        const nextView = pendingKasiTarget;
+        pendingKasiTarget = null;
         state.kasiUnlocked = true;
         state.role = 'Kasi';
         ensureValidPicSelection();
         savePicStateLocal();
         document.getElementById('pinModal').classList.add('hidden');
-        showToast('PIN Kasi terverifikasi.', 'success');
-        refreshAllViews();
+        showToast('Role Kasi & PIN terverifikasi. Fitur terbuka.', 'success');
+        if (nextView) {
+          navigateTo(nextView);
+        } else {
+          refreshAllViews();
+        }
       } else {
         document.getElementById('pinModalError').classList.remove('hidden');
       }
     }
 
     function cancelKasiPinModal() {
+      pendingKasiTarget = null;
       document.getElementById('pinModal').classList.add('hidden');
       document.getElementById('headerRoleSelect').value = state.role;
     }
@@ -2187,7 +2226,7 @@
       if (state.activeView === 'dashboard') renderDashboard();
       if (state.activeView === 'riwayat') renderRiwayatThumbnails();
       if (state.activeView === 'laporan') renderReportView();
-      if (state.activeView === 'master-verifikasi') syncMasterVerifikasiFormFromState();
+      if (state.activeView === 'master-verifikasi') renderMasterVerifikasiView();
       if (state.activeView === 'kelola') renderKelolaView();
       if (state.activeView === 'settings') renderSettingsView();
     }
@@ -3125,7 +3164,17 @@
       document.getElementById('tabMvPreview').className = !isEditor
         ? 'px-3 py-1.5 rounded-lg text-xs font-bold theme-btn-primary'
         : 'px-3 py-1.5 rounded-lg text-xs font-bold opacity-75';
-      if (!isEditor) renderMasterVerifikasiPreview();
+      if (!isEditor) {
+        renderMasterVerifikasiPreview();
+      }
+    }
+
+    function renderMasterVerifikasiView() {
+      const unlocked = hasKasiPinAccess();
+      document.getElementById('masterVerLockedNotice')?.classList.toggle('hidden', unlocked);
+      document.getElementById('masterVerContentPanel')?.classList.toggle('hidden', !unlocked);
+      if (!unlocked) return;
+      syncMasterVerifikasiFormFromState();
     }
 
     function syncMasterVerifikasiFormFromState() {
@@ -3387,7 +3436,7 @@
     }
 
     function renderKelolaView() {
-      const isKasi = state.role === 'Kasi' && state.kasiUnlocked;
+      const isKasi = hasKasiPinAccess();
       document.getElementById('kelolaLockedNotice').classList.toggle('hidden', isKasi);
       document.getElementById('kelolaContentPanel').classList.toggle('hidden', !isKasi);
       if (!isKasi) return;
