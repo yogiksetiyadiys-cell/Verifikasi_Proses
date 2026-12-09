@@ -326,13 +326,17 @@
       <!-- ACTIVE MENU TITLE BAR -->
       <div class="theme-grad-badge text-white rounded-2xl px-4 py-2.5 shadow-xs flex items-center justify-between gap-2">
         <span id="activeMenuTitleText" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider truncate">DASHBOARD INTERAKTIF</span>
-        <span id="activeMenuSubtitleBadge" class="text-[10px] sm:text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full shrink-0">Coverage Aktif</span>
+        <span id="activeMenuSubtitleBadge" class="text-[10px] sm:text-[11px] font-bold bg-white/20 px-2.5 py-0.5 rounded-full shrink-0">Area</span>
       </div>
 
       <!-- VIEW 1: DASHBOARD INTERAKTIF -->
       <section id="view-dashboard" class="view-section space-y-4">
         <div class="theme-card border rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-end gap-2.5">
+            <div class="w-full sm:w-44">
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
+              <select id="dashCoverageSelect" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+            </div>
             <div class="w-full sm:w-36">
               <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
               <select id="dashPeriodMode" onchange="handlePeriodModeChange('dash')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
@@ -484,8 +488,8 @@
               <input id="riwayatTanggalFilter" type="date" onchange="syncFormattedDateLabel('riwayatTanggalFilter','riwayatTglFmt');syncRiwayatDateToDaily()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold opacity-75 mb-1">Blok</label>
-              <select id="riwayatBlokFilter" onchange="renderRiwayatThumbnails()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold"></select>
+              <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
+              <select id="riwayatBlokFilter" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select w-full px-3 py-2 rounded-xl border text-xs font-semibold"></select>
             </div>
             <div>
               <label class="block text-[11px] font-bold opacity-75 mb-1">Status Cek Ulang</label>
@@ -623,7 +627,7 @@
 
               <div class="w-full sm:w-44">
                 <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
-                <select id="reportCoverageSelect" onchange="renderReportView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                <select id="reportCoverageSelect" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
               </div>
             </div>
 
@@ -988,7 +992,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input id="kelolaLogDateFilter" type="date" onchange="renderKelolaLogTable()" class="px-3 py-2 rounded-xl border text-xs font-semibold" />
-              <select id="kelolaLogBlokFilter" onchange="renderKelolaLogTable()" class="px-3 py-2 rounded-xl border text-xs font-semibold"></select>
+              <select id="kelolaLogBlokFilter" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select px-3 py-2 rounded-xl border text-xs font-semibold"></select>
               <input id="kelolaLogSearchInput" type="text" oninput="renderKelolaLogTable()" placeholder="Cari NBK / PIC / Status..." class="px-3 py-2 rounded-xl border text-xs font-semibold" />
             </div>
 
@@ -1553,6 +1557,7 @@
       activeView: 'dashboard',
       role: 'Mandor',
       selectedPicId: 'EMP-01',
+      selectedCoverageScope: 'DEFAULT',
       kasiUnlocked: false,
       records: [],
       employees: [],
@@ -2336,8 +2341,104 @@
       return parseCoverageBloks(pic.coverageBlok, pic.blok);
     }
 
+    function getRoleDefaultCoverageLabel() {
+      const pic = getActivePic();
+      const role = pic.jabatan || state.role;
+      const baseBloks = getActiveCoverageBlocks();
+      if (role === 'Kasi' || role === 'Auditor') return 'Area';
+      if (role === 'Kaur') {
+        const w = pic.wilayah && pic.wilayah !== 'All' ? pic.wilayah : getWilayahByBlok(baseBloks[0]);
+        return `Wilayah ${w}`;
+      }
+      if (baseBloks.length === 1) return `Blok ${baseBloks[0]}`;
+      const uniqWil = Array.from(new Set(baseBloks.map(b => getWilayahByBlok(b))));
+      return uniqWil.length === 1 ? `Wilayah ${uniqWil[0]}` : 'Area';
+    }
+
+    function getCoverageOptionsForActiveRole() {
+      const pic = getActivePic();
+      const role = pic.jabatan || state.role;
+      const baseBloks = getActiveCoverageBlocks();
+      const options = [];
+
+      if (role === 'Kasi' || role === 'Auditor') {
+        options.push({ value: 'ALL_AREA', label: 'Area' });
+        ['1', '2', '3'].forEach(w => {
+          if (baseBloks.some(b => getWilayahByBlok(b) === w)) {
+            options.push({ value: `WIL_${w}`, label: `Wilayah ${w}` });
+          }
+        });
+        baseBloks.forEach(b => {
+          options.push({ value: `BLOK_${b}`, label: `Blok ${b}` });
+        });
+      } else if (role === 'Kaur') {
+        const w = pic.wilayah && pic.wilayah !== 'All' ? pic.wilayah : getWilayahByBlok(baseBloks[0]);
+        options.push({ value: `WIL_${w}`, label: `Wilayah ${w}` });
+        baseBloks.forEach(b => {
+          options.push({ value: `BLOK_${b}`, label: `Blok ${b}` });
+        });
+      } else {
+        baseBloks.forEach(b => {
+          options.push({ value: `BLOK_${b}`, label: `Blok ${b}` });
+        });
+      }
+
+      if (!options.length) {
+        options.push({ value: 'BLOK_A01', label: 'Blok A01' });
+      }
+      return options;
+    }
+
+    function ensureValidCoverageScope() {
+      const opts = getCoverageOptionsForActiveRole();
+      const validValues = new Set(opts.map(o => o.value));
+      if (!validValues.has(state.selectedCoverageScope)) {
+        state.selectedCoverageScope = opts[0].value;
+      }
+      return opts;
+    }
+
+    function getScopedCoverageBlocks() {
+      const baseBloks = getActiveCoverageBlocks();
+      const opts = ensureValidCoverageScope();
+      const scope = state.selectedCoverageScope || opts[0]?.value || 'ALL_AREA';
+
+      if (scope.startsWith('WIL_')) {
+        const w = scope.replace('WIL_', '');
+        const filtered = baseBloks.filter(b => getWilayahByBlok(b) === w);
+        return filtered.length ? filtered : baseBloks;
+      }
+      if (scope.startsWith('BLOK_')) {
+        const b = scope.replace('BLOK_', '');
+        return baseBloks.includes(b) ? [b] : [baseBloks[0]];
+      }
+      return baseBloks;
+    }
+
+    function getActiveCoverageDisplayText() {
+      const opts = ensureValidCoverageScope();
+      const found = opts.find(o => o.value === state.selectedCoverageScope);
+      return found ? found.label : getRoleDefaultCoverageLabel();
+    }
+
+    function syncAllCoverageSelectors() {
+      const opts = ensureValidCoverageScope();
+      const optionsHtml = opts.map(o => `<option value="${escapeHTML(o.value)}">${escapeHTML(o.label)}</option>`).join('');
+      document.querySelectorAll('.global-coverage-select').forEach(sel => {
+        sel.innerHTML = optionsHtml;
+        sel.value = state.selectedCoverageScope;
+      });
+    }
+
+    function handleGlobalCoverageChange(newScope) {
+      state.selectedCoverageScope = newScope;
+      ensureValidCoverageScope();
+      syncAllCoverageSelectors();
+      refreshAllViews();
+    }
+
     function getFilteredRecordsByCoverage(periodPrefix = null) {
-      const allowed = new Set(getActiveCoverageBlocks());
+      const allowed = new Set(getScopedCoverageBlocks());
       return state.records.filter(r => {
         if (!allowed.has(r.blok)) return false;
         if (periodPrefix && !matchesPeriodFilter(r.tanggal, periodPrefix)) return false;
@@ -2603,7 +2704,7 @@
       const modal = document.getElementById('entryModal');
       if (!modal) return;
 
-      const allowedBloks = getActiveCoverageBlocks();
+      const allowedBloks = getScopedCoverageBlocks();
       const blokSel = document.getElementById('entryBlok');
       if (blokSel) {
         blokSel.innerHTML = allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
@@ -2746,6 +2847,8 @@
       }
       state.role = newRole;
       ensureValidPicSelection();
+      state.selectedCoverageScope = 'DEFAULT';
+      ensureValidCoverageScope();
       savePicStateLocal();
       if ((state.activeView === 'master-verifikasi' || state.activeView === 'kelola') && !hasKasiPinAccess()) {
         navigateTo('dashboard');
@@ -2762,6 +2865,8 @@
         state.kasiUnlocked = true;
         state.role = 'Kasi';
         ensureValidPicSelection();
+        state.selectedCoverageScope = 'DEFAULT';
+        ensureValidCoverageScope();
         savePicStateLocal();
         document.getElementById('pinModal').classList.add('hidden');
         showToast('Role Kasi & PIN terverifikasi. Fitur terbuka.', 'success');
@@ -2772,6 +2877,57 @@
         }
       } else {
         document.getElementById('pinModalError').classList.remove('hidden');
+      }
+    }
+
+    function cancelKasiPinModal() {
+      pendingKasiTarget = null;
+      document.getElementById('pinModal').classList.add('hidden');
+      document.getElementById('headerRoleSelect').value = state.role;
+    }
+
+    function handlePicChange(picId) {
+      state.selectedPicId = picId;
+      state.selectedCoverageScope = 'DEFAULT';
+      ensureValidCoverageScope();
+      savePicStateLocal();
+      refreshAllViews();
+    }
+
+    function updateHeaderAndBanner() {
+      const pic = getActivePic();
+      syncAllCoverageSelectors();
+      const roleCoverageText = getRoleDefaultCoverageLabel();
+      const activeScopeText = getActiveCoverageDisplayText();
+      const wilayahLabel = pic.wilayah === 'All' ? 'Area' : `Wilayah ${pic.wilayah}`;
+
+      const menuCovBadge = document.getElementById('activeMenuSubtitleBadge');
+      if (menuCovBadge) {
+        menuCovBadge.textContent = activeScopeText;
+      }
+
+      const roleSel = document.getElementById('headerRoleSelect');
+      if (roleSel) roleSel.value = state.role;
+
+      const picSel = document.getElementById('headerPicSelect');
+      if (picSel) {
+        const candidates = getEmployeesByRole(state.role);
+        picSel.innerHTML = candidates.map(e => `<option value="${e.id}">${escapeHTML(e.nama || formatPicDisplayName(e))}</option>`).join('');
+        picSel.value = pic.id;
+      }
+
+      const headerBlokEl = document.getElementById('headerBlokLabel');
+      if (headerBlokEl) headerBlokEl.textContent = roleCoverageText;
+
+      const modalWilBadge = document.getElementById('picModalWilayahBadge');
+      if (modalWilBadge) modalWilBadge.textContent = wilayahLabel;
+
+      const quickNameEl = document.getElementById('headerQuickPicName');
+      if (quickNameEl) quickNameEl.textContent = pic.nama || '-';
+
+      const quickMetaEl = document.getElementById('headerQuickPicMeta');
+      if (quickMetaEl) {
+        quickMetaEl.textContent = `${state.role} · ${activeScopeText}`;
       }
     }
 
@@ -3439,12 +3595,12 @@
 
     function getFilteredKelolaLogs() {
       const dateFilter = document.getElementById('kelolaLogDateFilter')?.value || '';
-      const blokFilter = document.getElementById('kelolaLogBlokFilter')?.value || 'ALL';
+      const allowedBloks = new Set(getScopedCoverageBlocks());
       const searchQ = (document.getElementById('kelolaLogSearchInput')?.value || '').trim().toLowerCase();
 
       return state.records.filter(r => {
+        if (!allowedBloks.has(r.blok)) return false;
         if (dateFilter && String(r.tanggal || '') !== dateFilter) return false;
-        if (blokFilter !== 'ALL' && r.blok !== blokFilter) return false;
         if (searchQ) {
           const hay = `${r.nbk || ''} ${r.picNama || ''} ${r.blok || ''} ${r.statusKonsistensi || ''} ${r.statusCekUlang || ''}`.toLowerCase();
           if (!hay.includes(searchQ)) return false;
@@ -3478,11 +3634,7 @@
     }
 
     function renderKelolaLogTable() {
-      const blokSel = document.getElementById('kelolaLogBlokFilter');
-      if (blokSel && !blokSel.options.length) {
-        blokSel.innerHTML = `<option value="ALL">Semua Blok (A01–A13)</option>` +
-          ALL_BLOKS.map(b => `<option value="${b}">Blok ${b}</option>`).join('');
-      }
+      syncAllCoverageSelectors();
 
       const tbody = document.getElementById('manageRecordsBody');
       if (!tbody) return;
@@ -3553,7 +3705,7 @@
 
     function renderDashboard() {
       const recs = getFilteredRecordsByCoverage('dash');
-      const allowedBloks = getActiveCoverageBlocks();
+      const allowedBloks = getScopedCoverageBlocks();
       const totalLog = recs.length;
       const defaultMaxes = getSampleMaxes(1);
       const totalBatchConfigured = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
@@ -3811,7 +3963,7 @@
       if (!grid) return;
 
       const recs = recsInput || getFilteredRecordsByCoverage('dash');
-      const allowedBloks = allowedBloksInput || getActiveCoverageBlocks();
+      const allowedBloks = allowedBloksInput || getScopedCoverageBlocks();
       const basis = document.getElementById('recBasisSelect')?.value || 'SCORE';
       const concernFilter = document.getElementById('recConcernSelect')?.value || 'ALL';
 
@@ -4025,20 +4177,10 @@
       syncFormattedDateLabel('riwayatTanggalFilter', 'riwayatTglFmt');
       const tgl = tglInput?.value || getTodayISO();
 
-      const allowedBloks = getActiveCoverageBlocks();
-      const blokSel = document.getElementById('riwayatBlokFilter');
-      if (blokSel) {
-        const curBlok = blokSel.value;
-        blokSel.innerHTML = `<option value="ALL">Semua Blok Coverage (${allowedBloks.join(', ')})</option>` +
-          allowedBloks.map(b => `<option value="${b}">${b}</option>`).join('');
-        blokSel.value = (curBlok === 'ALL' || allowedBloks.includes(curBlok)) ? curBlok : 'ALL';
-      }
-
-      const selectedBlok = blokSel?.value || 'ALL';
+      syncAllCoverageSelectors();
+      const targetBloks = getScopedCoverageBlocks();
       const statusFilter = document.getElementById('riwayatCekUlangFilter')?.value || 'ALL';
       const searchQ = (document.getElementById('riwayatSearchNbk')?.value || '').trim().toLowerCase();
-
-      const targetBloks = selectedBlok === 'ALL' ? allowedBloks : [selectedBlok];
       const nbkMap = new Map();
 
       targetBloks.forEach(blk => {
@@ -4160,18 +4302,11 @@
     }
 
     function populateReportCoverageOptions() {
-      const allowedBloks = getActiveCoverageBlocks();
-      const sel = document.getElementById('reportCoverageSelect');
-      if (!sel) return;
-      const prevVal = sel.value;
-      const optionsHtml = [
-        `<option value="ALL_COVERAGE">Semua Coverage (${allowedBloks.length} Blok)</option>`,
-        ...['1', '2', '3'].filter(w => allowedBloks.some(b => getWilayahByBlok(b) === w)).map(w => `<option value="WIL_${w}">Wilayah ${w}</option>`),
-        ...allowedBloks.map(b => `<option value="BLOK_${b}">Blok ${b}</option>`)
-      ];
-      sel.innerHTML = optionsHtml.join('');
-      const validValues = new Set(Array.from(sel.options).map(o => o.value));
-      sel.value = validValues.has(prevVal) ? prevVal : 'ALL_COVERAGE';
+      syncAllCoverageSelectors();
+    }
+
+    function getReportSelectedBloks() {
+      return getScopedCoverageBlocks();
     }
 
     function getReportSelectedBloks() {
@@ -4610,7 +4745,7 @@
     }
 
     function exportReportCSV() {
-      const allowedBloks = getActiveCoverageBlocks();
+      const allowedBloks = getScopedCoverageBlocks();
       const rows = state.records.filter(r => allowedBloks.includes(r.blok) && matchesPeriodFilter(r.tanggal, 'report'));
       if (!rows.length) {
         showToast('Tidak ada data untuk diexport.', 'info');
