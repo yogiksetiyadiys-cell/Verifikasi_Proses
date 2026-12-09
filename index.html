@@ -635,61 +635,9 @@
 
         <div id="kapabilitasContentPanel" class="space-y-4">
           <div class="theme-card border rounded-2xl p-4 space-y-3">
-            <div class="flex flex-wrap items-end justify-between gap-2.5">
-              <div class="flex flex-wrap items-end gap-2.5 flex-1 min-w-0">
-                <div class="w-full sm:w-44">
-                  <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
-                  <select id="kapCoverageSelect" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                </div>
-                <div class="w-full sm:w-36">
-                  <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
-                  <select id="kapPeriodMode" onchange="handlePeriodModeChange('kap')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
-                    <option value="DAILY" selected>Harian</option>
-                    <option value="WEEKLY">Mingguan</option>
-                    <option value="MONTHLY">Bulanan</option>
-                  </select>
-                </div>
-                <div id="kapDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="kapDateStartFmt" class="font-mono"></span>)</label>
-                    <input id="kapDateStart" type="date" onchange="syncFormattedDateLabel('kapDateStart','kapDateStartFmt');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="kapDateEndFmt" class="font-mono"></span>)</label>
-                    <input id="kapDateEnd" type="date" onchange="syncFormattedDateLabel('kapDateEnd','kapDateEndFmt');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
-                  </div>
-                </div>
-                <div id="kapWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
-                    <select id="kapWeekYear" onchange="populatePeriodYearAndWeekControls();renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
-                    <select id="kapWeekStart" onchange="syncWeekRangeBounds('kap','start');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
-                    <select id="kapWeekEnd" onchange="syncWeekRangeBounds('kap','end');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                  </div>
-                </div>
-                <div id="kapMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
-                    <select id="kapMonthYear" onchange="populatePeriodYearAndWeekControls();renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
-                    <select id="kapMonthStart" onchange="syncMonthRangeBounds('kap','start');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
-                    <select id="kapMonthEnd" onchange="syncMonthRangeBounds('kap','end');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
-                  </div>
-                </div>
-              </div>
-
-              <div id="kapKaurAccessControlBox" class="theme-subtle border rounded-xl px-3 py-2 flex items-center gap-2.5 shrink-0">
+            <!-- BARIS ATAS: TOMBOL BERI AKSES KEPADA KAUR DI SEBELAH KIRI -->
+            <div id="kapKaurAccessControlBox" class="flex items-center justify-start">
+              <div class="theme-subtle border rounded-xl px-3 py-2 inline-flex items-center gap-2.5">
                 <span class="text-[11px] font-extrabold">Beri akses kepada Kaur</span>
                 <select id="kapAllowKaurSelect" onchange="handleKapAllowKaurChange(this.value)" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold cursor-pointer">
                   <option value="NO">Tidak</option>
@@ -697,9 +645,63 @@
                 </select>
               </div>
             </div>
+
+            <!-- BARIS FILTER: PILIH COVERAGE & PERIODE -->
+            <div class="flex flex-wrap items-end gap-2.5">
+              <div class="w-full sm:w-44">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
+                <select id="kapCoverageSelect" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+              <div class="w-full sm:w-36">
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
+                <select id="kapPeriodMode" onchange="handlePeriodModeChange('kap')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                  <option value="DAILY" selected>Harian</option>
+                  <option value="WEEKLY">Mingguan</option>
+                  <option value="MONTHLY">Bulanan</option>
+                </select>
+              </div>
+              <div id="kapDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="kapDateStartFmt" class="font-mono"></span>)</label>
+                  <input id="kapDateStart" type="date" onchange="syncFormattedDateLabel('kapDateStart','kapDateStartFmt');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="kapDateEndFmt" class="font-mono"></span>)</label>
+                  <input id="kapDateEnd" type="date" onchange="syncFormattedDateLabel('kapDateEnd','kapDateEndFmt');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                </div>
+              </div>
+              <div id="kapWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                  <select id="kapWeekYear" onchange="populatePeriodYearAndWeekControls();renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                  <select id="kapWeekStart" onchange="syncWeekRangeBounds('kap','start');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                  <select id="kapWeekEnd" onchange="syncWeekRangeBounds('kap','end');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
+              <div id="kapMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                  <select id="kapMonthYear" onchange="populatePeriodYearAndWeekControls();renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                  <select id="kapMonthStart" onchange="syncMonthRangeBounds('kap','start');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                  <select id="kapMonthEnd" onchange="syncMonthRangeBounds('kap','end');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- 12 KOTAK METRIK KAPABILITAS (2 KOTAK PER BARIS) -->
+          <!-- KOTAK METRIK KAPABILITAS (2 BARIS PERTAMA 1 KOTAK PENUH, SISANYA 2 KOTAK PER BARIS) -->
           <div id="kapabilitasMetricsGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3"></div>
 
           <!-- CHART LINE KOMPARASI TREND ANTAR DATA -->
@@ -707,7 +709,6 @@
             <div class="flex flex-wrap items-end justify-between gap-2.5">
               <div class="min-w-0">
                 <h2 class="text-xs sm:text-sm font-extrabold">Komparasi Trend Data Kapabilitas</h2>
-                <p id="kapChartSubtitle" class="text-[11px] opacity-70 truncate">Perbandingan tren harian antar parameter kapabilitas</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full sm:w-auto">
                 <div>
@@ -4771,10 +4772,8 @@
           : '-';
         batchHoursParts.push(`B${b}: ${bTime}`);
       }
-      const avgVerifyTimeText = batchHoursParts.slice(0, 2).join(' · ');
-      const avgVerifyByBatchText = batchHoursParts.length > 2
-        ? batchHoursParts.slice(2).join(' · ')
-        : 'Jam awal per batch';
+      const avgVerifyTimeText = batchHoursParts.join(' · ');
+      const avgVerifyByBatchText = 'Rata-rata jam mulai per batch';
 
       // 2. Rata-rata durasi waktu per batch (akumulasi durasi 1 sesi batch per tanggal + blok + PIC + batch)
       const batchSessionDurMap = new Map();
@@ -5032,26 +5031,26 @@
       const snap = computeKapabilitasSnapshot(recs);
 
       const cards = [
-        { title: 'Rata-rata Waktu Verifikasi / Batch', value: snap.avgVerifyTimeText, sub: snap.avgVerifyByBatchText },
-        { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Total durasi per sesi batch' },
-        { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Rata-rata per NBK per batch' },
-        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'NBK terverifikasi per verifikator' },
-        { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch` },
-        { title: 'Item Beda dgn Batch Sebelumnya', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Kecocokan item < 2 item' },
-        { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel },
-        { title: 'Ketelitian Mandor vs Kaur', value: `${snap.mandorKaurStrictPct}%`, sub: snap.mandorKaurStrictLabel },
-        { title: 'Peluang Kaur Cek 10 Besar Silang', value: `${snap.kaurTop10ChancePct}%`, sub: 'NBK penyimpangan tertinggi' },
-        { title: 'Peluang Mandor Sasar 2 Dominan', value: `${snap.mandorTop2DomPct}%`, sub: '2 penyimpangan dominan per ID' },
-        { title: 'Rata-rata Penurunan Penyimpangan', value: `${snap.avgDeviationDropPct}%`, sub: 'Penurunan temuan seluruh NBK' },
-        { title: 'Peluang Pergantian Penyimpangan', value: `${snap.deviationShiftPct}%`, sub: 'Pergantian jenis per batch/ID' }
+        { title: 'Rata-rata Waktu Verifikasi / Batch', value: snap.avgVerifyTimeText, sub: snap.avgVerifyByBatchText, fullRow: true },
+        { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Total durasi per sesi batch', fullRow: true },
+        { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Rata-rata per NBK per batch', fullRow: false },
+        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'NBK terverifikasi per verifikator', fullRow: false },
+        { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch`, fullRow: false },
+        { title: 'Item Beda dgn Batch Sebelumnya', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Kecocokan item < 2 item', fullRow: false },
+        { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel, fullRow: false },
+        { title: 'Ketelitian Mandor vs Kaur', value: `${snap.mandorKaurStrictPct}%`, sub: snap.mandorKaurStrictLabel, fullRow: false },
+        { title: 'Peluang Kaur Cek 10 Besar Silang', value: `${snap.kaurTop10ChancePct}%`, sub: 'NBK penyimpangan tertinggi', fullRow: false },
+        { title: 'Peluang Mandor Sasar 2 Dominan', value: `${snap.mandorTop2DomPct}%`, sub: '2 penyimpangan dominan per ID', fullRow: false },
+        { title: 'Rata-rata Penurunan Penyimpangan', value: `${snap.avgDeviationDropPct}%`, sub: 'Penurunan temuan seluruh NBK', fullRow: false },
+        { title: 'Peluang Pergantian Penyimpangan', value: `${snap.deviationShiftPct}%`, sub: 'Pergantian jenis per batch/ID', fullRow: false }
       ];
 
       const grid = document.getElementById('kapabilitasMetricsGrid');
       if (grid) {
         grid.innerHTML = cards.map(c => `
-          <div class="theme-card border rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-w-0">
+          <div class="${c.fullRow ? 'col-span-2' : ''} theme-card border rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-w-0">
             <div class="text-[10px] sm:text-xs font-extrabold opacity-75 leading-snug">${escapeHTML(c.title)}</div>
-            <div class="text-base sm:text-xl font-black mt-1 leading-tight truncate">${escapeHTML(c.value)}</div>
+            <div class="${c.fullRow ? 'text-sm sm:text-lg break-words' : 'text-base sm:text-xl truncate'} font-black mt-1 leading-tight">${escapeHTML(c.value)}</div>
             <div class="text-[10px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">${escapeHTML(c.sub)}</div>
           </div>
         `).join('');
@@ -5086,11 +5085,6 @@
       const m2Key = document.getElementById('kapCompareMetric2')?.value || 'mandorKaurMatchPct';
       const def1 = KAPABILITAS_METRIC_DEFS.find(d => d.key === m1Key) || KAPABILITAS_METRIC_DEFS[1];
       const def2 = KAPABILITAS_METRIC_DEFS.find(d => d.key === m2Key) || KAPABILITAS_METRIC_DEFS[6];
-
-      const subEl = document.getElementById('kapChartSubtitle');
-      if (subEl) {
-        subEl.textContent = `${def1.label} (${def1.unit}) vs ${def2.label} (${def2.unit})`;
-      }
 
       const byDate = new Map();
       recs.forEach(r => {
