@@ -16,12 +16,132 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            }
           }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Proteksi ukuran SVG, layout & utility inti agar tetap rapi walau CDN Tailwind offline/lambat */
+    svg {
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+    header svg, nav svg, button svg {
+      width: 1.15rem;
+      height: 1.15rem;
+    }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .w-9 { width: 2.25rem; }
+    .h-9 { height: 2.25rem; }
+    .w-12 { width: 3rem; }
+    .h-12 { height: 3rem; }
+    .w-14 { width: 3.5rem; }
+    .h-14 { height: 3.5rem; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-2 { border-width: 2px; border-style: solid; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .bottom-5 { bottom: 1.25rem; }
+    .right-5 { right: 1.25rem; }
+    .left-5 { left: 1.25rem; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+
+    #appSidebar.-translate-x-full {
+      transform: translateX(-110%);
+      position: fixed;
+      left: 0;
+      top: 4rem;
+      z-index: 40;
+      width: 16rem;
+    }
+    @media (min-width: 1024px) {
+      #appSidebar.-translate-x-full {
+        transform: none;
+        position: sticky;
+      }
+      .lg\:hidden { display: none !important; }
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
         }
       }
     };
@@ -2024,15 +2144,11 @@
         const manifestEl = document.getElementById('dynamicAppManifest');
         if (manifestEl) manifestEl.href = manifestDataUri;
 
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-          const swCode = `
-            self.addEventListener('install', (e) => { self.skipWaiting(); });
-            self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-            self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl, { scope: './' }).catch(() => {});
+        // Bersihkan service worker lama berbasis blob agar tidak memicu blank screen di HP
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations()
+            .then(regs => regs.forEach(reg => reg.unregister()))
+            .catch(() => {});
         }
       } catch (e) {}
 
@@ -3941,7 +4057,7 @@
 
     function renderRankingWilayahChart(recs) {
       const ctx = document.getElementById('chartRankingWilayah');
-      if (!ctx) return;
+      if (!ctx || typeof Chart === 'undefined') return;
       destroyChart('wilayah');
 
       const wScores = ['1', '2', '3'].map(w => {
@@ -3967,7 +4083,7 @@
 
     function renderRankingSemuaBlokChart(recs, allowedBloks) {
       const ctx = document.getElementById('chartRankingSemuaBlok');
-      if (!ctx) return;
+      if (!ctx || typeof Chart === 'undefined') return;
       destroyChart('blok');
 
       const bScores = allowedBloks.map(b => {
@@ -4054,7 +4170,7 @@
     function renderTrendAndIssuesCharts(recs) {
       const ctxTrend = document.getElementById('chartTrendDaily');
       const ctxIssues = document.getElementById('chartTopIssues');
-      if (!ctxTrend || !ctxIssues) return;
+      if (!ctxTrend || !ctxIssues || typeof Chart === 'undefined') return;
       destroyChart('trend');
       destroyChart('issues');
 
@@ -4370,7 +4486,7 @@
 
     function renderReportPeriodLineChart(rows, win, penyimpanganFilter) {
       const ctx = document.getElementById('chartReportPeriodLine');
-      if (!ctx) return;
+      if (!ctx || typeof Chart === 'undefined') return;
       destroyChart('reportPeriodLine');
 
       const caption = document.getElementById('reportChartRangeCaption');
@@ -4987,6 +5103,7 @@
     async function pullFromSheets(showFeedback = false) {
       const url = getActiveGasUrl();
       if (!isValidGasUrl(url)) return;
+      if (!showFeedback && typeof navigator !== 'undefined' && navigator.onLine === false) return;
       try {
         const data = await jsonpRequest(`${url}?sheet=all`);
         if (data && data.status === 'ok') {
