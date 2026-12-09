@@ -445,6 +445,11 @@
           <span class="text-sm w-4 text-center">▤</span>
           <span>LAPORAN &amp; PROGRESS</span>
         </button>
+
+        <button id="nav-kapabilitas" type="button" onclick="navigateTo('kapabilitas')" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold text-left theme-nav-idle transition">
+          <span class="text-sm w-4 text-center">✦</span>
+          <span>KAPABILITAS</span>
+        </button>
       </nav>
 
       <p class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-widest opacity-60">ADMINISTRASI &amp; MASTER</p>
@@ -615,6 +620,108 @@
             </div>
             <div class="h-56 sm:h-60 w-full relative">
               <canvas id="chartTopIssues"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2B: MENU KAPABILITAS (KHUSUS KASI / KAUR JIKA DIIZINKAN) -->
+      <section id="view-kapabilitas" class="view-section hidden space-y-4">
+        <div id="kapabilitasLockedNotice" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-5 text-xs text-amber-950 space-y-3">
+          <div class="font-extrabold text-sm">Akses Terbatas — Menu KAPABILITAS</div>
+          <p>Menu <strong>KAPABILITAS</strong> hanya dapat diakses oleh <strong>Kasi</strong> (atau <strong>Kaur</strong> apabila Kasi mengaktifkan opsi akses Kaur).</p>
+          <button type="button" onclick="promptKasiPinAccess('kapabilitas')" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">Masukkan PIN Kasi</button>
+        </div>
+
+        <div id="kapabilitasContentPanel" class="space-y-4">
+          <div class="theme-card border rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-end justify-between gap-2.5">
+              <div class="flex flex-wrap items-end gap-2.5 flex-1 min-w-0">
+                <div class="w-full sm:w-44">
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
+                  <select id="kapCoverageSelect" onchange="handleGlobalCoverageChange(this.value)" class="global-coverage-select w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div class="w-full sm:w-36">
+                  <label class="block text-[11px] font-bold opacity-75 mb-1">Periode</label>
+                  <select id="kapPeriodMode" onchange="handlePeriodModeChange('kap')" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                    <option value="DAILY" selected>Harian</option>
+                    <option value="WEEKLY">Mingguan</option>
+                    <option value="MONTHLY">Bulanan</option>
+                  </select>
+                </div>
+                <div id="kapDailyBox" class="w-full sm:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Awal (<span id="kapDateStartFmt" class="font-mono"></span>)</label>
+                    <input id="kapDateStart" type="date" onchange="syncFormattedDateLabel('kapDateStart','kapDateStartFmt');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir (<span id="kapDateEndFmt" class="font-mono"></span>)</label>
+                    <input id="kapDateEnd" type="date" onchange="syncFormattedDateLabel('kapDateEnd','kapDateEndFmt');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-semibold" />
+                  </div>
+                </div>
+                <div id="kapWeeklyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                    <select id="kapWeekYear" onchange="populatePeriodYearAndWeekControls();renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                    <select id="kapWeekStart" onchange="syncWeekRangeBounds('kap','start');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                    <select id="kapWeekEnd" onchange="syncWeekRangeBounds('kap','end');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                  </div>
+                </div>
+                <div id="kapMonthlyBox" class="hidden w-full sm:w-auto grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Tahun</label>
+                    <select id="kapMonthYear" onchange="populatePeriodYearAndWeekControls();renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Awal</label>
+                    <select id="kapMonthStart" onchange="syncMonthRangeBounds('kap','start');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold opacity-75 mb-1">Akhir</label>
+                    <select id="kapMonthEnd" onchange="syncMonthRangeBounds('kap','end');renderKapabilitasView()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div id="kapKaurAccessControlBox" class="theme-subtle border rounded-xl px-3 py-2 flex items-center gap-2.5 shrink-0">
+                <span class="text-[11px] font-extrabold">Beri akses kepada Kaur</span>
+                <select id="kapAllowKaurSelect" onchange="handleKapAllowKaurChange(this.value)" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold cursor-pointer">
+                  <option value="NO">Tidak</option>
+                  <option value="YES">Ya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12 KOTAK METRIK KAPABILITAS (2 KOTAK PER BARIS) -->
+          <div id="kapabilitasMetricsGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3"></div>
+
+          <!-- CHART LINE KOMPARASI TREND ANTAR DATA -->
+          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-end justify-between gap-2.5">
+              <div class="min-w-0">
+                <h2 class="text-xs sm:text-sm font-extrabold">Komparasi Trend Data Kapabilitas</h2>
+                <p id="kapChartSubtitle" class="text-[11px] opacity-70 truncate">Perbandingan tren harian antar parameter kapabilitas</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full sm:w-auto">
+                <div>
+                  <label class="block text-[10px] font-bold opacity-75 mb-0.5">Parameter 1 (Garis Ungu)</label>
+                  <select id="kapCompareMetric1" onchange="renderKapabilitasCompareChart()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs font-bold"></select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold opacity-75 mb-0.5">Dibandingkan Dengan (Garis Hijau)</label>
+                  <select id="kapCompareMetric2" onchange="renderKapabilitasCompareChart()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs font-bold"></select>
+                </div>
+              </div>
+            </div>
+            <div class="h-60 sm:h-64 w-full relative">
+              <canvas id="chartKapabilitasCompare"></canvas>
             </div>
           </div>
         </div>
@@ -1314,11 +1421,11 @@
               </div>
               <div>
                 <label class="block text-[11px] font-bold opacity-75 mb-1">Blok (Coverage)</label>
-                <select id="entryBlok" onchange="updateEntryNbkStatusBanner()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+                <select id="entryBlok" onchange="handleEntryBlokOrNbkSelected(true)" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
               </div>
               <div>
                 <label class="block text-[11px] font-bold opacity-75 mb-1">Nomor NBK</label>
-                <input id="entryNbk" type="text" inputmode="numeric" required oninput="this.value=this.value.replace(/[^0-9]/g,'');updateEntryNbkStatusBanner()" placeholder="Contoh: 4" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
+                <input id="entryNbk" type="text" inputmode="numeric" required oninput="this.value=this.value.replace(/[^0-9]/g,'');handleEntryBlokOrNbkSelected(false)" placeholder="Contoh: 4" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
               </div>
             </div>
 
@@ -1718,7 +1825,8 @@
       settings: {
         gasUrl: DEFAULT_GAS_WEB_APP_URL,
         kasiPin: '1234',
-        theme: 'light'
+        theme: 'light',
+        allowKaurKapabilitas: false
       }
     };
 
@@ -1729,6 +1837,8 @@
 
     let currentEntryBatch = 1;
     let entryChecks = {};
+    let entryStartTimestampMs = null;
+    let entryTrackedNbkKey = '';
     let chartInstances = {};
     let kelolaActiveSubTab = 'karyawan';
     let selectedKelolaRecordIds = new Set();
@@ -1903,7 +2013,7 @@
       const currentMonth = Number(today.slice(5, 7)) || 1;
       const years = [nowYear - 2, nowYear - 1, nowYear, nowYear + 1];
 
-      ['dash', 'riwayat', 'report', 'nbkPopup'].forEach(prefix => {
+      ['dash', 'kap', 'riwayat', 'report', 'nbkPopup'].forEach(prefix => {
         const wy = document.getElementById(`${prefix}WeekYear`);
         const ws = document.getElementById(`${prefix}WeekStart`);
         const we = document.getElementById(`${prefix}WeekEnd`);
@@ -1941,7 +2051,7 @@
     function initPeriodFilterDefaults() {
       const today = getTodayISO();
       populatePeriodYearAndWeekControls();
-      ['dash', 'riwayat', 'report', 'nbkPopup'].forEach(prefix => {
+      ['dash', 'kap', 'riwayat', 'report', 'nbkPopup'].forEach(prefix => {
         const ds = document.getElementById(`${prefix}DateStart`);
         const de = document.getElementById(`${prefix}DateEnd`);
         if (ds && !ds.value) ds.value = today;
@@ -1968,6 +2078,7 @@
       document.getElementById(`${prefix}MonthlyBox`)?.classList.toggle('hidden', mode !== 'MONTHLY');
 
       if (prefix === 'dash') renderDashboard();
+      else if (prefix === 'kap') renderKapabilitasView();
       else if (prefix === 'riwayat') renderRiwayatThumbnails();
       else if (prefix === 'report') renderReportView();
       else if (prefix === 'nbkPopup') renderNbkProfilePopupContent();
@@ -2270,14 +2381,27 @@
     }
 
     function buildSampleRecords() {
-      const makeRec = (id, tanggal, jam, blok, wilayah, nbk, bNum, picJabatan, picNama, visual, dimensi, berat, failedLabels, statusCekUlang = 'Belum Cek Ulang') => {
+      const makeRec = (id, tanggal, jam, durationMinutes, blok, wilayah, nbk, bNum, picJabatan, picNama, visual, dimensi, berat, failedLabels, checkedLabels, statusCekUlang = 'Belum Cek Ulang') => {
         const jumlahSilang = failedLabels.length;
         const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
+        const checklistState = {};
+        const cfg = BATCH_CONFIG[bNum] || DEFAULT_MASTER_VERIFIKASI.batches[bNum] || { items: [] };
+        (checkedLabels || []).forEach(lbl => {
+          const found = (cfg.items || []).find(it => it.label.toLowerCase() === lbl.toLowerCase());
+          if (found) {
+            checklistState[found.id] = !failedLabels.some(f => f.toLowerCase() === lbl.toLowerCase());
+          }
+          const foundKeb = KEBERSIHAN_ITEMS.find(k => k.label.toLowerCase() === lbl.toLowerCase());
+          if (foundKeb) {
+            checklistState[foundKeb.id] = !failedLabels.some(f => f.toLowerCase() === lbl.toLowerCase());
+          }
+        });
         return {
           id,
           timestamp: `${tanggal} ${jam}:00`,
           tanggal,
           jam,
+          durationMinutes,
           picId: '',
           picJabatan,
           picNama,
@@ -2291,6 +2415,7 @@
           jumlahSilang,
           statusKonsistensi,
           statusCekUlang,
+          checklistState,
           itemMenyimpang: failedLabels.join(', '),
           catatan: jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', ')
         };
@@ -2299,17 +2424,18 @@
       const today = getTodayISO();
       const prevDay = addDaysIso(today, -1);
       return [
-        makeRec('VKP-SIM-01', today, '07:45', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 5, 5, [], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-02', today, '08:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 2, 4, ['Setting'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-03', today, '10:20', 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 2, 3, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-04', today, '07:50', 'A03', '1', 11, 1, 'Mandor', 'Agus Setiawan', 8, 4, 4, ['Cek timbangan'], 'Belum Cek Ulang'),
-        makeRec('VKP-SIM-05', today, '09:30', 'A05', '2', 15, 2, 'Kaur', 'Siti Aminah', 8, 3, 4, ['Perataan', 'Cocohan'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-06', today, '11:10', 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 3, 3, ['Lorot dan Setting', 'Tarikan stang'], 'Belum Cek Ulang'),
-        makeRec('VKP-SIM-07', today, '08:05', 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 10, 5, 5, [], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-08', today, '10:00', 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 4, 3, ['Cek timbangan', 'Setting'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-09', today, '13:15', 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 5, 5, [], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-10', prevDay, '08:30', 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 8, 4, 4, ['Setting'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-11', prevDay, '09:15', 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 7, 3, 3, ['Setting', 'Cek timbangan'], 'Perlu Cek Ulang')
+        makeRec('VKP-SIM-01', today, '07:45', 6, 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 5, 5, [], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-01B', today, '09:10', 5, 'A01', '1', 4, 1, 'Kaur', 'Dewi Sartika', 9, 5, 5, [], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-02', today, '08:15', 7, 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 2, 4, ['Setting'], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang', 'Cocohan'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-03', today, '10:20', 9, 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 2, 3, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop'], ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop', 'Kebersihan - Batukan'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-04', today, '07:50', 5, 'A03', '1', 11, 1, 'Mandor', 'Agus Setiawan', 8, 4, 4, ['Cek timbangan'], ['Cek timbangan', 'Setting', 'Perataan'], 'Belum Cek Ulang'),
+        makeRec('VKP-SIM-05', today, '09:30', 8, 'A05', '2', 15, 2, 'Kaur', 'Siti Aminah', 8, 3, 4, ['Perataan', 'Cocohan'], ['Perataan', 'Cocohan', 'Setting', 'Tarikan stang'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-06', today, '11:10', 6, 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 3, 3, ['Lorot dan Setting', 'Tarikan stang'], ['Lorot dan Setting', 'Tarikan stang', 'Pesutan'], 'Belum Cek Ulang'),
+        makeRec('VKP-SIM-07', today, '08:05', 4, 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 10, 5, 5, [], ['Cek timbangan', 'Setting'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-08', today, '10:00', 7, 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 4, 3, ['Cek timbangan', 'Setting'], ['Cek timbangan', 'Setting', 'Perataan'], 'Perlu Cek Ulang'),
+        makeRec('VKP-SIM-09', today, '13:15', 6, 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 5, 5, [], ['Cek timbangan', 'Setting', 'Perataan'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-10', prevDay, '08:30', 6, 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 8, 4, 4, ['Setting'], ['Cek timbangan', 'Setting', 'Perataan'], 'Sudah Cek Ulang'),
+        makeRec('VKP-SIM-11', prevDay, '09:15', 8, 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 7, 3, 3, ['Setting', 'Cek timbangan'], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang'], 'Perlu Cek Ulang')
       ];
     }
 
@@ -2414,6 +2540,7 @@
         state.settings.gasUrl = rawSettings.gasUrl || DEFAULT_GAS_WEB_APP_URL;
         state.settings.kasiPin = rawSettings.kasiPin || '1234';
         state.settings.theme = rawSettings.theme === 'dark' ? 'dark' : 'light';
+        state.settings.allowKaurKapabilitas = Boolean(rawSettings.allowKaurKapabilitas);
       } catch (e) {}
 
       try {
@@ -2695,6 +2822,22 @@
       renderEntryChecklistForBatch(currentEntryBatch);
     }
 
+    function handleEntryBlokOrNbkSelected(forceReset = false) {
+      const blok = document.getElementById('entryBlok')?.value || '';
+      const nbk = (document.getElementById('entryNbk')?.value || '').trim();
+      if (!nbk) {
+        entryStartTimestampMs = null;
+        entryTrackedNbkKey = '';
+      } else {
+        const nextKey = `${blok}::${nbk}`;
+        if (forceReset || entryTrackedNbkKey !== nextKey || !entryStartTimestampMs) {
+          entryTrackedNbkKey = nextKey;
+          entryStartTimestampMs = Date.now();
+        }
+      }
+      updateEntryNbkStatusBanner();
+    }
+
     function updateEntryNbkStatusBanner() {
       const box = document.getElementById('entryNbkStatusBox');
       if (!box) return;
@@ -2759,11 +2902,14 @@
       const pic = getActivePic();
       const now = new Date();
       const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const elapsedMinutes = entryStartTimestampMs
+        ? Math.max(0.1, Number(((Date.now() - entryStartTimestampMs) / 60000).toFixed(1)))
+        : 1.0;
       const jumlahSilang = failedLabels.length;
       const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
 
       const existingIdx = state.records.findIndex(
-        r => r.tanggal === tanggal && r.blok === blok && String(r.nbk) === nbk && Number(r.batch) === bNum
+        r => r.tanggal === tanggal && r.blok === blok && String(r.nbk) === nbk && Number(r.batch) === bNum && String(r.picJabatan || '') === String(pic.jabatan || state.role)
       );
 
       const statusCekUlang = isRecheck
@@ -2779,6 +2925,7 @@
         timestamp: `${tanggal} ${jam}:00`,
         tanggal,
         jam,
+        durationMinutes: elapsedMinutes,
         picId: pic.id || '',
         picJabatan: pic.jabatan || state.role,
         picNama: pic.nama || '-',
@@ -2794,7 +2941,7 @@
         statusCekUlang,
         itemMenyimpang: failedLabels.join(', '),
         kebersihanDetail: cfg.hasKebersihan ? (kebersihanFailed.length ? kebersihanFailed.join(', ') : 'Bersih') : '-',
-        checklistState: entryChecks,
+        checklistState: { ...entryChecks },
         catatan: combinedCatatan
       };
 
@@ -2853,6 +3000,8 @@
       initCekHasilStepperDelegation();
       const modal = document.getElementById('entryModal');
       if (!modal) return;
+      entryStartTimestampMs = null;
+      entryTrackedNbkKey = '';
 
       const allowedBloks = getScopedCoverageBlocks();
       const blokSel = document.getElementById('entryBlok');
@@ -2869,6 +3018,9 @@
 
       const nbkInput = document.getElementById('entryNbk');
       if (nbkInput) nbkInput.value = opts.nbk ? String(opts.nbk) : '';
+      if (opts.nbk) {
+        handleEntryBlokOrNbkSelected(true);
+      }
 
       currentEntryBatch = Number(opts.batch || 1);
       entryChecks = {};
@@ -2915,6 +3067,8 @@
 
     function closeEntryModal() {
       activeRecheckContext = null;
+      entryStartTimestampMs = null;
+      entryTrackedNbkKey = '';
       document.getElementById('entryModal')?.classList.add('hidden');
     }
 
@@ -2931,6 +3085,14 @@
         promptKasiPinAccess(viewName);
         return;
       }
+      if (viewName === 'kapabilitas' && !hasKapabilitasAccess()) {
+        if (state.role === 'Kaur') {
+          showToast('Akses menu KAPABILITAS untuk Kaur belum diaktifkan oleh Kasi.', 'error');
+        } else {
+          promptKasiPinAccess('kapabilitas');
+        }
+        return;
+      }
 
       state.activeView = viewName;
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
@@ -2939,6 +3101,7 @@
 
       const MENU_TITLES = {
         'dashboard': 'DASHBOARD INTERAKTIF',
+        'kapabilitas': 'KAPABILITAS',
         'riwayat': 'RIWAYAT',
         'laporan': 'LAPORAN & PROGRESS',
         'master-verifikasi': 'MASTER VERIFIKASI',
@@ -2964,6 +3127,18 @@
 
     function hasKasiPinAccess() {
       return state.role === 'Kasi' && Boolean(state.kasiUnlocked);
+    }
+
+    function hasKapabilitasAccess() {
+      if (hasKasiPinAccess()) return true;
+      if (state.role === 'Kaur' && Boolean(state.settings.allowKaurKapabilitas)) return true;
+      return false;
+    }
+
+    function updateKapabilitasNavVisibility() {
+      const navKap = document.getElementById('nav-kapabilitas');
+      if (!navKap) return;
+      navKap.classList.remove('hidden');
     }
 
     function promptKasiPinAccess(targetViewAfterUnlock = null) {
@@ -3001,6 +3176,10 @@
       ensureValidCoverageScope();
       savePicStateLocal();
       if ((state.activeView === 'master-verifikasi' || state.activeView === 'kelola') && !hasKasiPinAccess()) {
+        navigateTo('dashboard');
+        return;
+      }
+      if (state.activeView === 'kapabilitas' && !hasKapabilitasAccess()) {
         navigateTo('dashboard');
         return;
       }
@@ -3046,6 +3225,7 @@
 
     function updateHeaderAndBanner() {
       const pic = getActivePic();
+      updateKapabilitasNavVisibility();
       syncAllCoverageSelectors();
       const roleCoverageText = getRoleDefaultCoverageLabel();
       const activeScopeText = getActiveCoverageDisplayText();
@@ -3078,59 +3258,6 @@
       const quickMetaEl = document.getElementById('headerQuickPicMeta');
       if (quickMetaEl) {
         quickMetaEl.textContent = `${state.role} · ${activeScopeText}`;
-      }
-    }
-
-    function cancelKasiPinModal() {
-      pendingKasiTarget = null;
-      document.getElementById('pinModal').classList.add('hidden');
-      document.getElementById('headerRoleSelect').value = state.role;
-    }
-
-    function handlePicChange(picId) {
-      state.selectedPicId = picId;
-      savePicStateLocal();
-      refreshAllViews();
-    }
-
-    function updateHeaderAndBanner() {
-      const pic = getActivePic();
-      const covList = parseCoverageBloks(pic.coverageBlok, pic.blok);
-      const blokSummary = covList.length === ALL_BLOKS.length
-        ? 'Semua Blok (A01–A13)'
-        : covList.join(', ');
-      const wilayahLabel = pic.wilayah === 'All' ? 'Semua Wilayah (1–3)' : `Wilayah ${pic.wilayah}`;
-
-      const menuCovBadge = document.getElementById('activeMenuSubtitleBadge');
-      if (menuCovBadge) {
-        menuCovBadge.textContent = covList.length === ALL_BLOKS.length
-          ? 'All Blok'
-          : (covList.length === 1 ? `Blok ${covList[0]}` : `${covList.length} Blok`);
-      }
-
-      const roleSel = document.getElementById('headerRoleSelect');
-      if (roleSel) roleSel.value = state.role;
-
-      const picSel = document.getElementById('headerPicSelect');
-      if (picSel) {
-        const candidates = getEmployeesByRole(state.role);
-        picSel.innerHTML = candidates.map(e => `<option value="${e.id}">${escapeHTML(e.nama || formatPicDisplayName(e))}</option>`).join('');
-        picSel.value = pic.id;
-      }
-
-      const headerBlokEl = document.getElementById('headerBlokLabel');
-      if (headerBlokEl) headerBlokEl.textContent = blokSummary;
-
-      const modalWilBadge = document.getElementById('picModalWilayahBadge');
-      if (modalWilBadge) modalWilBadge.textContent = wilayahLabel;
-
-      const quickNameEl = document.getElementById('headerQuickPicName');
-      if (quickNameEl) quickNameEl.textContent = pic.nama || '-';
-
-      const quickMetaEl = document.getElementById('headerQuickPicMeta');
-      if (quickMetaEl) {
-        const shortBlok = covList.length === ALL_BLOKS.length ? 'All Blok' : (covList.length === 1 ? `Blok ${covList[0]}` : `${covList.length} Blok`);
-        quickMetaEl.textContent = `${state.role} · ${shortBlok}`;
       }
     }
 
@@ -3828,6 +3955,7 @@
     function refreshAllViews() {
       updateHeaderAndBanner();
       if (state.activeView === 'dashboard') renderDashboard();
+      if (state.activeView === 'kapabilitas') renderKapabilitasView();
       if (state.activeView === 'riwayat') renderRiwayatThumbnails();
       if (state.activeView === 'laporan') renderReportView();
       if (state.activeView === 'master-verifikasi') renderMasterVerifikasiView();
@@ -3844,12 +3972,73 @@
       };
     }
 
+    // Konsep hitung baru:
+    // 1. Jika ada action (centang / silang) pada checklistState, dihitung sebagai pembagi.
+    // 2. Jika salah satu saja parameter cek hasil ada angka ter-input > 1, jumlah sample dihitung sesuai sample size sebagai pembagi.
+    function getRecordActionDenominator(rec) {
+      if (!rec) return { checkedCount: 1, checkedLabels: [] };
+      const bNum = Number(rec.batch || 1);
+      const cfg = BATCH_CONFIG[bNum] || { items: [], hasKebersihan: false };
+      const cs = rec.checklistState && typeof rec.checklistState === 'object' ? rec.checklistState : null;
+
+      if (cs) {
+        const checkedLabels = [];
+        (cfg.items || []).forEach(it => {
+          if (cs[it.id] === true || cs[it.id] === false) {
+            checkedLabels.push(it.label);
+          }
+        });
+        if (cfg.hasKebersihan) {
+          KEBERSIHAN_ITEMS.forEach(k => {
+            if (cs[k.id] === true || cs[k.id] === false) {
+              checkedLabels.push(k.label);
+            }
+          });
+        }
+        if (checkedLabels.length > 0) {
+          return { checkedCount: checkedLabels.length, checkedLabels };
+        }
+      }
+
+      const fallbackItems = [
+        ...getActiveBatchChecklistItems(bNum).map(i => i.label),
+        ...(cfg.hasKebersihan ? KEBERSIHAN_ITEMS.map(k => k.label) : [])
+      ];
+      return {
+        checkedCount: Math.max(1, fallbackItems.length),
+        checkedLabels: fallbackItems
+      };
+    }
+
+    function getRecordCekHasilActionInfo(rec) {
+      if (!rec) return { active: false, v: 0, d: 0, b: 0, sampleV: 0, sampleD: 0, sampleB: 0, totalStandar: 0, totalSample: 0, pct: 0 };
+      const bNum = Number(rec.batch || 1);
+      const sm = getSampleMaxes(bNum);
+      const v = Number(rec.skorVisual || 0);
+      const d = Number(rec.skorDimensi || 0);
+      const b = Number(rec.skorBerat || 0);
+      const hasAnyGtOne = sm.active && (v > 1 || d > 1 || b > 1);
+      if (!hasAnyGtOne) {
+        return { active: false, v, d, b, sampleV: 0, sampleD: 0, sampleB: 0, totalStandar: 0, totalSample: 0, pct: 0 };
+      }
+      const totalStandar = v + d + b;
+      const totalSample = Math.max(1, sm.vMax + sm.dMax + sm.bMax);
+      return {
+        active: true,
+        v,
+        d,
+        b,
+        sampleV: sm.vMax,
+        sampleD: sm.dMax,
+        sampleB: sm.bMax,
+        totalStandar,
+        totalSample,
+        pct: Math.min(100, (totalStandar / totalSample) * 100)
+      };
+    }
+
     function getRecordCekHasilPct(rec) {
-      if (!rec) return 0;
-      const { vMax, dMax, bMax } = getSampleMaxes(Number(rec.batch || 1));
-      const totalStandar = Number(rec.skorVisual || 0) + Number(rec.skorDimensi || 0) + Number(rec.skorBerat || 0);
-      const totalSample = Math.max(1, vMax + dMax + bMax);
-      return Math.min(100, (totalStandar / totalSample) * 100);
+      return getRecordCekHasilActionInfo(rec).pct;
     }
 
     function renderDashboard() {
@@ -3875,10 +4064,7 @@
 
       const totalSilang = recs.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
       const totalChecklistChecked = recs.reduce((s, r) => {
-        const bNum = Number(r.batch || 1);
-        const cfg = BATCH_CONFIG[bNum] || { items: [], hasKebersihan: false };
-        const itemCount = getActiveBatchChecklistItems(bNum).length + (cfg.hasKebersihan ? KEBERSIHAN_ITEMS.length : 0);
-        return s + Math.max(1, itemCount);
+        return s + getRecordActionDenominator(r).checkedCount;
       }, 0);
       const penyimpanganPct = totalChecklistChecked > 0
         ? ((totalSilang / totalChecklistChecked) * 100).toFixed(1)
@@ -3897,16 +4083,17 @@
           topBatchLabel = `Batch ${bNum}`;
         }
       });
-      // --- BARIS 2: Akumulasi Jumlah Rokok Standar Visual OK, Dimensi OK, Berat OK vs Total Akumulasi Sample + Prosentase ---
-      const cekHasilRecs = recs.filter(r => getBatchCekHasilConfig(Number(r.batch || 1)).active);
 
-      const sumVisualOk = cekHasilRecs.reduce((s, r) => s + Number(r.skorVisual || 0), 0);
-      const sumDimensiOk = cekHasilRecs.reduce((s, r) => s + Number(r.skorDimensi || 0), 0);
-      const sumBeratOk = cekHasilRecs.reduce((s, r) => s + Number(r.skorBerat || 0), 0);
+      // --- BARIS 2: Akumulasi Jumlah Rokok Standar Visual OK, Dimensi OK, Berat OK vs Total Akumulasi Sample (hanya jika ada parameter > 1) ---
+      const cekHasilInfos = recs.map(r => getRecordCekHasilActionInfo(r)).filter(info => info.active);
 
-      const totalSampleVisual = cekHasilRecs.reduce((s, r) => s + getSampleMaxes(Number(r.batch || 1)).vMax, 0);
-      const totalSampleDimensi = cekHasilRecs.reduce((s, r) => s + getSampleMaxes(Number(r.batch || 1)).dMax, 0);
-      const totalSampleBerat = cekHasilRecs.reduce((s, r) => s + getSampleMaxes(Number(r.batch || 1)).bMax, 0);
+      const sumVisualOk = cekHasilInfos.reduce((s, info) => s + info.v, 0);
+      const sumDimensiOk = cekHasilInfos.reduce((s, info) => s + info.d, 0);
+      const sumBeratOk = cekHasilInfos.reduce((s, info) => s + info.b, 0);
+
+      const totalSampleVisual = cekHasilInfos.reduce((s, info) => s + info.sampleV, 0);
+      const totalSampleDimensi = cekHasilInfos.reduce((s, info) => s + info.sampleD, 0);
+      const totalSampleBerat = cekHasilInfos.reduce((s, info) => s + info.sampleB, 0);
 
       const pctVisualOk = totalSampleVisual > 0
         ? Math.min(100, (sumVisualOk / totalSampleVisual) * 100).toFixed(1)
@@ -4238,218 +4425,220 @@
 
     function getRecordScorePct(rec) {
       if (!rec) return null;
-      const bNum = Number(rec.batch || 1);
-      const cekHasilCfg = getBatchCekHasilConfig(bNum);
-      const totalItems = Math.max(1, getActiveBatchChecklistItems(bNum).length);
+      const totalItems = Math.max(1, getRecordActionDenominator(rec).checkedCount);
       const silang = Number(rec.jumlahSilang || 0);
       const checkPct = Math.max(0, ((totalItems - silang) / totalItems) * 100);
-      if (!cekHasilCfg.active) {
+      const cekHasilInfo = getRecordCekHasilActionInfo(rec);
+      if (!cekHasilInfo.active) {
         return Number(checkPct.toFixed(1));
       }
-      const hasilPct = getRecordCekHasilPct(rec);
-      return Number((hasilPct * 0.5 + checkPct * 0.5).toFixed(1));
+      return Number((cekHasilInfo.pct * 0.5 + checkPct * 0.5).toFixed(1));
     }
 
-    function getRecordJamDisplay(rec) {
-      if (!rec) return '';
-      if (rec.jam && String(rec.jam).trim()) {
-        return String(rec.jam).trim().slice(0, 5);
-      }
-      const ts = String(rec.timestamp || '').trim();
-      const match = ts.match(/(\d{2}:\d{2})/);
-      return match ? match[1] : '';
-    }
-
-    function getRiwayatThumbnailTheme(latestRec) {
-      if (!latestRec) {
+    function getRiwayatThumbnailTheme(rec) {
+      if (!rec) {
         return {
-          key: 'BELUM_DIPERIKSA',
-          pctText: '0%',
-          cardClass: 'bg-white border-slate-300 text-slate-900',
-          circleClass: 'bg-white text-slate-800 border border-slate-400',
-          scorePct: null
+          key: 'PUTIH',
+          cardClass: 'bg-white text-slate-900 border-slate-300',
+          badgeClass: 'bg-white text-slate-700 border-2 border-slate-400',
+          scoreText: '0%'
         };
       }
-      const pct = getRecordScorePct(latestRec);
-      const pctStr = `${Math.round(pct)}%`;
+      const pct = getRecordScorePct(rec) ?? 0;
       const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
+
       if (evaluateColorRule(pct, rules.red)) {
         return {
           key: 'MERAH',
-          pctText: pctStr,
-          cardClass: 'bg-rose-100 border-rose-400 text-rose-950',
-          circleClass: 'bg-rose-600 text-white',
-          scorePct: pct
+          cardClass: 'bg-rose-50 text-rose-950 border-rose-300',
+          badgeClass: 'bg-rose-600 text-white',
+          scoreText: `${Math.round(pct)}%`
         };
       }
       if (evaluateColorRule(pct, rules.yellow)) {
         return {
           key: 'KUNING',
-          pctText: pctStr,
-          cardClass: 'bg-amber-100 border-amber-400 text-amber-950',
-          circleClass: 'bg-amber-500 text-slate-950',
-          scorePct: pct
+          cardClass: 'bg-amber-50 text-amber-950 border-amber-300',
+          badgeClass: 'bg-amber-500 text-white',
+          scoreText: `${Math.round(pct)}%`
         };
       }
       if (evaluateColorRule(pct, rules.green)) {
         return {
           key: 'HIJAU',
-          pctText: pctStr,
-          cardClass: 'bg-emerald-100 border-emerald-400 text-emerald-950',
-          circleClass: 'bg-emerald-600 text-white',
-          scorePct: pct
+          cardClass: 'bg-emerald-50 text-emerald-950 border-emerald-300',
+          badgeClass: 'bg-emerald-600 text-white',
+          scoreText: `${Math.round(pct)}%`
         };
       }
-      return Number(latestRec.jumlahSilang || 0) > 0
-        ? {
-            key: 'MERAH',
-            pctText: pctStr,
-            cardClass: 'bg-rose-100 border-rose-400 text-rose-950',
-            circleClass: 'bg-rose-600 text-white',
-            scorePct: pct
-          }
-        : {
-            key: 'HIJAU',
-            pctText: pctStr,
-            cardClass: 'bg-emerald-100 border-emerald-400 text-emerald-950',
-            circleClass: 'bg-emerald-600 text-white',
-            scorePct: pct
-          };
+
+      if (pct <= 70) {
+        return {
+          key: 'MERAH',
+          cardClass: 'bg-rose-50 text-rose-950 border-rose-300',
+          badgeClass: 'bg-rose-600 text-white',
+          scoreText: `${Math.round(pct)}%`
+        };
+      }
+      if (pct < 90) {
+        return {
+          key: 'KUNING',
+          cardClass: 'bg-amber-50 text-amber-950 border-amber-300',
+          badgeClass: 'bg-amber-500 text-white',
+          scoreText: `${Math.round(pct)}%`
+        };
+      }
+      return {
+        key: 'HIJAU',
+        cardClass: 'bg-emerald-50 text-emerald-950 border-emerald-300',
+        badgeClass: 'bg-emerald-600 text-white',
+        scoreText: `${Math.round(pct)}%`
+      };
+    }
+
+    function getRecordJamDisplay(rec) {
+      if (!rec) return '';
+      if (rec.jam && /^\d{2}:\d{2}$/.test(String(rec.jam).trim())) {
+        return String(rec.jam).trim();
+      }
+      const ts = String(rec.timestamp || '').trim();
+      const m = ts.match(/(\d{2}:\d{2})/);
+      return m ? m[1] : '';
     }
 
     function renderRiwayatThumbnails() {
+      syncAllCoverageSelectors();
+      const allowedBloks = getScopedCoverageBlocks();
       const grid = document.getElementById('riwayatThumbnailGrid');
       if (!grid) return;
 
       const tglInput = document.getElementById('riwayatTanggalFilter');
-      if (tglInput && !tglInput.value) tglInput.value = getTodayISO();
-      syncFormattedDateLabel('riwayatTanggalFilter', 'riwayatTglFmt');
-      const tgl = tglInput?.value || getTodayISO();
-
-      syncAllCoverageSelectors();
-      const targetBloks = getScopedCoverageBlocks();
+      const selectedDate = tglInput?.value || getTodayISO();
       const statusFilter = document.getElementById('riwayatCekUlangFilter')?.value || 'ALL';
       const searchQ = (document.getElementById('riwayatSearchNbk')?.value || '').trim().toLowerCase();
-      const nbkMap = new Map();
 
-      targetBloks.forEach(blk => {
-        state.records
-          .filter(r => r.blok === blk && String(r.nbk || '').trim() !== '')
-          .forEach(r => {
-            const key = `${blk}::${String(r.nbk).trim()}`;
-            if (!nbkMap.has(key)) {
-              nbkMap.set(key, { blok: blk, nbk: String(r.nbk).trim(), records: [] });
-            }
-            nbkMap.get(key).records.push(r);
-          });
+      const periodRecs = state.records.filter(r => allowedBloks.includes(r.blok) && matchesPeriodFilter(r.tanggal, 'riwayat'));
+
+      const cardMap = new Map();
+      periodRecs.forEach(r => {
+        const nbkStr = String(r.nbk || '').trim();
+        if (!nbkStr) return;
+        const key = `${r.blok}::${nbkStr}`;
+        if (!cardMap.has(key)) {
+          cardMap.set(key, { blok: r.blok, nbk: nbkStr, records: [] });
+        }
+        cardMap.get(key).records.push(r);
       });
 
-      const cards = Array.from(nbkMap.values())
-        .filter(entry => !searchQ || entry.nbk.toLowerCase().includes(searchQ) || entry.blok.toLowerCase().includes(searchQ))
-        .map(entry => {
-          const periodRows = entry.records
-            .filter(r => matchesPeriodFilter(r.tanggal, 'riwayat'))
-            .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')) || Number(b.batch || 0) - Number(a.batch || 0) || String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
-          const latestRec = periodRows[0] || null;
-          const theme = getRiwayatThumbnailTheme(latestRec);
-
-          const isAlreadyRechecked = Boolean(latestRec && latestRec.statusCekUlang === 'Sudah Cek Ulang');
-          const needsRecheckAction = Boolean(latestRec && (theme.key === 'MERAH' || theme.key === 'KUNING'));
-
-          let cekUlangState = 'BELUM_DIPERIKSA';
-          if (latestRec) {
-            cekUlangState = isAlreadyRechecked ? 'SUDAH_CEK_ULANG' : 'PERLU_CEK_ULANG';
+      allowedBloks.forEach(b => {
+        ['1', '2', '3', '4'].forEach(defaultNbk => {
+          const key = `${b}::${defaultNbk}`;
+          if (!cardMap.has(key)) {
+            cardMap.set(key, { blok: b, nbk: defaultNbk, records: [] });
           }
+        });
+      });
 
-          return {
-            ...entry,
-            latestRec,
-            theme,
-            isAlreadyRechecked,
-            needsRecheckAction,
-            cekUlangState
-          };
-        })
-        .filter(item => statusFilter === 'ALL' || item.cekUlangState === statusFilter)
-        .sort((a, b) => a.blok.localeCompare(b.blok) || Number(a.nbk) - Number(b.nbk));
+      let cards = Array.from(cardMap.values()).sort((a, b) => {
+        return a.blok.localeCompare(b.blok) || Number(a.nbk) - Number(b.nbk);
+      });
 
-      if (cards.length === 0) {
-        grid.innerHTML = `<div class="col-span-full theme-card border rounded-2xl p-8 text-center text-xs opacity-70">Tidak ada thumbnail NBK pada filter periode/blok ini.</div>`;
+      cards = cards.filter(c => {
+        if (searchQ && !`nbk ${c.nbk} ${c.blok}`.toLowerCase().includes(searchQ)) return false;
+
+        const sorted = [...c.records].sort((a, b) =>
+          String(b.tanggal || '').localeCompare(String(a.tanggal || '')) ||
+          Number(b.batch || 0) - Number(a.batch || 0) ||
+          String(b.timestamp || '').localeCompare(String(a.timestamp || ''))
+        );
+        const latestRec = sorted[0] || null;
+        const theme = getRiwayatThumbnailTheme(latestRec);
+        const isAlreadyRechecked = latestRec?.statusCekUlang === 'Sudah Cek Ulang';
+        const needsRecheck = !isAlreadyRechecked && (
+          latestRec?.statusCekUlang === 'Perlu Cek Ulang' ||
+          theme.key === 'MERAH' ||
+          theme.key === 'KUNING'
+        );
+
+        if (statusFilter === 'PERLU_CEK_ULANG') return needsRecheck;
+        if (statusFilter === 'SUDAH_CEK_ULANG') return isAlreadyRechecked;
+        if (statusFilter === 'BELUM_DIPERIKSA') return !latestRec;
+        return true;
+      });
+
+      if (!cards.length) {
+        grid.innerHTML = `<div class="col-span-full theme-card border rounded-2xl p-6 text-center text-xs opacity-70">Tidak ada NBK yang sesuai dengan filter Riwayat.</div>`;
         return;
       }
 
-      grid.innerHTML = cards.map(item => {
-        const rec = item.latestRec;
-        const recTgl = rec?.tanggal || tgl;
-        const batchNum = rec ? Number(rec.batch || 1) : 1;
-        const jamText = rec ? getRecordJamDisplay(rec) : '';
-        const cekHasilActive = getBatchCekHasilConfig(batchNum).active;
-        const openCall = `openRecheckFromThumbnail('${escapeHTML(item.blok)}','${escapeHTML(item.nbk)}','${escapeHTML(recTgl)}',${batchNum},'${rec ? escapeHTML(rec.id) : ''}')`;
+      grid.innerHTML = cards.map(c => {
+        const sorted = [...c.records].sort((a, b) =>
+          String(b.tanggal || '').localeCompare(String(a.tanggal || '')) ||
+          Number(b.batch || 0) - Number(a.batch || 0) ||
+          String(b.timestamp || '').localeCompare(String(a.timestamp || ''))
+        );
+        const latestRec = sorted[0] || null;
+        const theme = getRiwayatThumbnailTheme(latestRec);
+        const isAlreadyRechecked = latestRec?.statusCekUlang === 'Sudah Cek Ulang';
+        const needsRecheck = !isAlreadyRechecked && (
+          latestRec?.statusCekUlang === 'Perlu Cek Ulang' ||
+          theme.key === 'MERAH' ||
+          theme.key === 'KUNING'
+        );
 
-        let actionBtnHtml = '';
-        if (item.needsRecheckAction) {
-          if (item.isAlreadyRechecked) {
-            actionBtnHtml = `<button type="button" disabled class="w-full py-1 px-1.5 rounded-lg bg-slate-300/80 text-slate-700 text-[9px] sm:text-[10px] font-extrabold cursor-not-allowed truncate">sudah cek ulang</button>`;
-          } else {
-            actionBtnHtml = `<button type="button" onclick="event.stopPropagation(); ${openCall}" class="w-full py-1 px-1.5 rounded-lg bg-slate-950 text-white text-[9px] sm:text-[10px] font-extrabold hover:opacity-90 transition truncate">Cek Ulang</button>`;
-          }
-        }
+        const targetDate = latestRec?.tanggal || selectedDate;
+        const targetBatch = latestRec?.batch || 1;
+        const jamStr = getRecordJamDisplay(latestRec);
 
-        const detailLine = rec
-          ? (cekHasilActive
-              ? (() => {
-                  const sm = getSampleMaxes(batchNum);
-                  return `B${batchNum} · V:${rec.skorVisual}/${sm.vMax} D:${rec.skorDimensi}/${sm.dMax} B:${rec.skorBerat}/${sm.bMax}`;
-                })()
-              : `B${batchNum} · Silang:${rec.jumlahSilang}`)
+        const statusBtnHtml = isAlreadyRechecked
+          ? `<div class="mt-1.5 w-full py-1 px-1.5 rounded-lg bg-slate-200/90 text-slate-700 text-[9px] sm:text-[10px] font-extrabold text-center truncate">sudah cek ulang</div>`
+          : (needsRecheck
+              ? `<div class="mt-1.5 w-full py-1 px-1.5 rounded-lg bg-rose-600 text-white text-[9px] sm:text-[10px] font-extrabold text-center truncate">Cek Ulang</div>`
+              : '');
+
+        const cekHasilInfo = getRecordCekHasilActionInfo(latestRec);
+        const subInfoHtml = latestRec
+          ? (cekHasilInfo.active
+              ? `B${latestRec.batch} · V:${latestRec.skorVisual} D:${latestRec.skorDimensi} B:${latestRec.skorBerat}`
+              : `B${latestRec.batch} · Silang: ${latestRec.jumlahSilang}`)
           : 'Belum diperiksa';
 
         return `
-          <div onclick="${openCall}" class="cursor-pointer rounded-xl sm:rounded-2xl border-2 p-2 sm:p-2.5 shadow-2xs hover:scale-[1.01] transition flex flex-col justify-between gap-1.5 min-w-0 ${item.theme.cardClass}">
-            <div class="flex items-start justify-between gap-1">
+          <button type="button" onclick="openRiwayatThumbnailEntry('${escapeHTML(c.blok)}','${escapeHTML(c.nbk)}','${escapeHTML(targetDate)}',${Number(targetBatch)})" class="text-left rounded-2xl border-2 p-2.5 sm:p-3 transition hover:shadow-md active:scale-[0.98] flex flex-col justify-between min-h-[112px] sm:min-h-[126px] min-w-0 ${theme.cardClass}">
+            <div class="flex items-start justify-between gap-1.5">
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1 text-[9px] sm:text-[10px] font-bold uppercase opacity-75 truncate">
-                  <span>${escapeHTML(item.blok)}</span>
-                  ${jamText ? `<span class="opacity-50">•</span><span class="font-mono">${escapeHTML(jamText)}</span>` : ''}
+                <div class="flex items-center justify-between gap-1 text-[10px] font-extrabold opacity-75">
+                  <span class="truncate">${escapeHTML(c.blok)}</span>
+                  ${jamStr ? `<span class="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-black/5 shrink-0">${escapeHTML(jamStr)}</span>` : ''}
                 </div>
-                <div class="text-xs sm:text-sm font-black tracking-tight leading-tight truncate">NBK ${escapeHTML(item.nbk)}</div>
+                <div class="text-sm sm:text-base font-black leading-tight mt-0.5 truncate">NBK ${escapeHTML(c.nbk)}</div>
               </div>
-              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full ${item.theme.circleClass} flex items-center justify-center text-[9px] sm:text-[10px] font-black shrink-0 shadow-2xs">
-                ${escapeHTML(item.theme.pctText)}
-              </div>
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[10px] sm:text-[11px] font-black shrink-0 ${theme.badgeClass}">
+                ${theme.scoreText}
+              </span>
             </div>
 
-            <div class="text-[9px] sm:text-[10px] font-bold leading-tight truncate opacity-90">
-              ${detailLine}
+            <div class="mt-2 pt-1.5 border-t border-black/10">
+              <div class="text-[9px] sm:text-[11px] font-bold opacity-85 truncate">${escapeHTML(subInfoHtml)}</div>
+              ${statusBtnHtml}
             </div>
-
-            ${actionBtnHtml}
-          </div>
+          </button>
         `;
       }).join('');
     }
 
-    function openRecheckFromThumbnail(blok, nbk, tanggal, batchNum, recordId) {
-      const existing = (recordId ? state.records.find(r => r.id === recordId) : null) ||
-        state.records.find(r => r.tanggal === tanggal && r.blok === blok && String(r.nbk) === String(nbk) && Number(r.batch) === Number(batchNum)) ||
-        state.records.find(r => r.blok === blok && String(r.nbk) === String(nbk)) || null;
-
-      activeRecheckContext = {
-        isRecheck: true,
-        tanggal: tanggal || getTodayISO(),
-        blok,
-        nbk: String(nbk),
-        batch: Number(batchNum || 1),
-        previousRecord: existing
-      };
-
+    function openRiwayatThumbnailEntry(blok, nbk, tanggal, batchNum) {
+      const sameRows = state.records
+        .filter(r => r.blok === blok && String(r.nbk) === String(nbk) && String(r.tanggal) === String(tanggal))
+        .sort((a, b) => Number(b.batch || 0) - Number(a.batch || 0) || String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
+      const prevRec = sameRows[0] || null;
       openEntryModal({
-        recheckMode: true,
-        tanggal: activeRecheckContext.tanggal,
-        blok: activeRecheckContext.blok,
-        nbk: activeRecheckContext.nbk,
-        batch: activeRecheckContext.batch,
-        previousRecord: existing
+        blok,
+        nbk,
+        tanggal,
+        batch: prevRec ? Number(prevRec.batch) : Number(batchNum || 1),
+        recheckMode: Boolean(prevRec),
+        previousRecord: prevRec
       });
     }
 
@@ -4461,59 +4650,485 @@
       return getScopedCoverageBlocks();
     }
 
-    function getReportSelectedBloks() {
-      const allowedBloks = getActiveCoverageBlocks();
-      const covVal = document.getElementById('reportCoverageSelect')?.value || 'ALL_COVERAGE';
-      if (covVal.startsWith('WIL_')) {
-        const w = covVal.replace('WIL_', '');
-        return allowedBloks.filter(b => getWilayahByBlok(b) === w);
-      }
-      if (covVal.startsWith('BLOK_')) {
-        const b = covVal.replace('BLOK_', '');
-        return allowedBloks.includes(b) ? [b] : allowedBloks;
-      }
-      return allowedBloks;
-    }
-
-    function matchesPenyimpanganTeknis(rec, penyimpanganFilter) {
-      if (!penyimpanganFilter || penyimpanganFilter === 'ALL') return true;
-      const rawItems = String(rec.itemMenyimpang || '').toLowerCase();
-      if (penyimpanganFilter === 'Kebersihan') {
-        return rawItems.includes('kebersihan') || rawItems.includes('lop') || rawItems.includes('batukan') || rawItems.includes('ban giling');
-      }
-      return rawItems.includes(penyimpanganFilter.toLowerCase());
+    function matchesPenyimpanganTeknis(rec, filterVal) {
+      if (!filterVal || filterVal === 'ALL') return true;
+      return String(rec.itemMenyimpang || '').toLowerCase().includes(filterVal.toLowerCase());
     }
 
     function renderReportPeriodLineChart(rows, win, penyimpanganFilter) {
+      const captionEl = document.getElementById('reportChartRangeCaption');
+      if (captionEl) {
+        const devText = penyimpanganFilter === 'ALL' ? 'Semua Penyimpangan' : penyimpanganFilter;
+        captionEl.textContent = `${getActiveCoverageDisplayText()} · ${win.label} · ${devText}`;
+      }
+
       const ctx = document.getElementById('chartReportPeriodLine');
       if (!ctx || typeof Chart === 'undefined') return;
       destroyChart('reportPeriodLine');
-
-      const caption = document.getElementById('reportChartRangeCaption');
-      if (caption) {
-        const penyLabel = penyimpanganFilter === 'ALL' ? 'Semua Penyimpangan Teknis' : penyimpanganFilter;
-        caption.textContent = `Rentang: ${win.label} · Filter: ${penyLabel}`;
-      }
 
       const byDate = new Map();
       rows.forEach(r => {
         const d = r.tanggal || getTodayISO();
         byDate.set(d, (byDate.get(d) || 0) + Number(r.jumlahSilang || 0));
       });
-      const sortedDates = Array.from(byDate.keys()).sort();
+      const dates = Array.from(byDate.keys()).sort();
 
       chartInstances['reportPeriodLine'] = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: sortedDates.length ? sortedDates.map(formatDdMmmYyyy) : [formatDdMmmYyyy(win.start || getTodayISO())],
+          labels: dates.length ? dates.map(formatDdMmmYyyy) : [formatDdMmmYyyy(getTodayISO())],
           datasets: [{
-            label: 'Jumlah Penyimpangan (✕)',
-            data: sortedDates.length ? sortedDates.map(d => byDate.get(d)) : [0],
-            borderColor: '#5b21b6',
-            backgroundColor: 'rgba(124,58,237,0.15)',
+            label: 'Jumlah Silang (✕)',
+            data: dates.length ? dates.map(d => byDate.get(d)) : [0],
+            borderColor: '#7c3aed',
+            backgroundColor: 'rgba(124,58,237,0.14)',
             tension: 0.3,
             fill: true
           }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // =========================================================================
+    // MENU KAPABILITAS (PERHITUNGAN METRIK & KOMPARASI CHART LINE)
+    // =========================================================================
+    const KAPABILITAS_METRIC_DEFS = [
+      { key: 'avgVerifyHour', label: 'Rata-rata Waktu Verifikasi / Batch', unit: 'jam' },
+      { key: 'avgDurationBatch', label: 'Rata-rata Durasi / Batch', unit: 'menit' },
+      { key: 'avgDurationNbk', label: 'Rata-rata Durasi / NBK', unit: 'menit' },
+      { key: 'avgPeoplePerPic', label: 'Rata-rata Orang Terverifikasi / PIC', unit: 'orang' },
+      { key: 'pctFullBatch', label: '% Orang Terverifikasi 100% Batch', unit: '%' },
+      { key: 'pctDiffPrevBatchItems', label: '% NBK Item Tidak Sama dgn Batch Sebelumnya', unit: '%' },
+      { key: 'mandorKaurMatchPct', label: 'Tingkat Kecocokan Mandor vs Kaur', unit: '%' },
+      { key: 'mandorKaurStrictPct', label: 'Ketelitian Mandor (Lebih Ketat/Sama)', unit: '%' },
+      { key: 'kaurTop10ChancePct', label: '% Peluang Kaur Cek 10 Besar Penyimpangan', unit: '%' },
+      { key: 'mandorTop2DomPct', label: '% Peluang Mandor Sasar 2 Penyimpangan Dominan', unit: '%' },
+      { key: 'avgDeviationDropPct', label: '% Rata-rata Penurunan Temuan Penyimpangan', unit: '%' },
+      { key: 'deviationShiftPct', label: '% Peluang Pergantian Jenis Penyimpangan / Batch', unit: '%' }
+    ];
+
+    function parseRecordMinutesOfDay(rec) {
+      const jamStr = getRecordJamDisplay(rec);
+      const m = jamStr.match(/^(\d{2}):(\d{2})$/);
+      if (!m) return null;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function formatMinutesOfDayToHHMM(totalMins) {
+      if (totalMins === null || isNaN(totalMins)) return '-';
+      const rounded = Math.round(totalMins);
+      const hh = String(Math.floor(rounded / 60) % 24).padStart(2, '0');
+      const mm = String(rounded % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function getRecordDurationMinutes(rec) {
+      if (rec && rec.durationMinutes !== undefined && Number(rec.durationMinutes) > 0) {
+        return Number(rec.durationMinutes);
+      }
+      const actionCnt = getRecordActionDenominator(rec).checkedCount;
+      const hasHasil = getRecordCekHasilActionInfo(rec).active ? 2 : 0;
+      return Math.max(2, Math.round(actionCnt * 0.8 + hasHasil));
+    }
+
+    function computeKapabilitasSnapshot(recs) {
+      const totalBatchStd = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
+      if (!recs.length) {
+        return {
+          avgVerifyTimeText: '-',
+          avgVerifyByBatchText: 'Belum ada data batch',
+          avgVerifyHourNumeric: 0,
+          avgDurationBatch: 0,
+          avgDurationNbk: 0,
+          avgPeoplePerPic: 0,
+          pctFullBatch: 0,
+          pctDiffPrevBatchItems: 0,
+          mandorKaurMatchPct: 0,
+          mandorKaurMatchLabel: 'Belum ada pasangan',
+          mandorKaurStrictPct: 0,
+          mandorKaurStrictLabel: 'Belum ada pasangan',
+          kaurTop10ChancePct: 0,
+          mandorTop2DomPct: 0,
+          avgDeviationDropPct: 0,
+          deviationShiftPct: 0
+        };
+      }
+
+      // 1. Rata-rata waktu awal dimulainya verifikasi per masing-masing batch (Batch 1, Batch 2, dst.)
+      const minsList = recs.map(parseRecordMinutesOfDay).filter(v => v !== null);
+      const avgMinsOfDay = minsList.length ? minsList.reduce((a, b) => a + b, 0) / minsList.length : null;
+      const avgVerifyHourNumeric = avgMinsOfDay !== null ? Number((avgMinsOfDay / 60).toFixed(2)) : 0;
+
+      const batchHoursParts = [];
+      for (let b = 1; b <= totalBatchStd; b++) {
+        const bMins = recs
+          .filter(r => Number(r.batch || 1) === b)
+          .map(parseRecordMinutesOfDay)
+          .filter(v => v !== null);
+        const bTime = bMins.length
+          ? formatMinutesOfDayToHHMM(bMins.reduce((a, c) => a + c, 0) / bMins.length)
+          : '-';
+        batchHoursParts.push(`B${b}: ${bTime}`);
+      }
+      const avgVerifyTimeText = batchHoursParts.slice(0, 2).join(' · ');
+      const avgVerifyByBatchText = batchHoursParts.length > 2
+        ? batchHoursParts.slice(2).join(' · ')
+        : 'Jam awal per batch';
+
+      // 2. Rata-rata durasi waktu per batch (akumulasi durasi 1 sesi batch per tanggal + blok + PIC + batch)
+      const batchSessionDurMap = new Map();
+      recs.forEach(r => {
+        const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
+        const sessionKey = `${r.tanggal}::${r.blok}::${picKey}::B${Number(r.batch || 1)}`;
+        batchSessionDurMap.set(sessionKey, (batchSessionDurMap.get(sessionKey) || 0) + getRecordDurationMinutes(r));
+      });
+      const sessionDurs = Array.from(batchSessionDurMap.values());
+      const avgDurationBatch = sessionDurs.length
+        ? Number((sessionDurs.reduce((a, b) => a + b, 0) / sessionDurs.length).toFixed(1))
+        : 0;
+
+      // 3. Rata-rata durasi penyelesaian verifikasi per NBK per batch (menit, bukan akumulasi)
+      const nbkBatchDurMap = new Map();
+      recs.forEach(r => {
+        const key = `${r.tanggal}::${r.blok}::${String(r.nbk).trim()}::B${Number(r.batch || 1)}`;
+        if (!nbkBatchDurMap.has(key)) nbkBatchDurMap.set(key, []);
+        nbkBatchDurMap.get(key).push(getRecordDurationMinutes(r));
+      });
+      const perNbkBatchAvgs = Array.from(nbkBatchDurMap.values()).map(
+        durs => durs.reduce((a, b) => a + b, 0) / durs.length
+      );
+      const avgDurationNbk = perNbkBatchAvgs.length
+        ? Number((perNbkBatchAvgs.reduce((a, b) => a + b, 0) / perNbkBatchAvgs.length).toFixed(1))
+        : 0;
+
+      // 4. Rata-rata jumlah orang (NBK) terverifikasi per PIC / verifikator
+      const picPeopleMap = new Map();
+      recs.forEach(r => {
+        const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
+        if (!picPeopleMap.has(picKey)) picPeopleMap.set(picKey, new Set());
+        picPeopleMap.get(picKey).add(`${r.tanggal}::${r.blok}::${String(r.nbk).trim()}`);
+      });
+      const avgPeoplePerPic = picPeopleMap.size
+        ? Number((Array.from(picPeopleMap.values()).reduce((s, set) => s + set.size, 0) / picPeopleMap.size).toFixed(1))
+        : 0;
+
+      // 5. % rata-rata orang terverifikasi 100% batch (rata-rata batch terverifikasi per NBK : jumlah standar batch)
+      const nbkBatchesMap = new Map();
+      recs.forEach(r => {
+        const key = `${r.tanggal}::${r.blok}::${String(r.nbk).trim()}`;
+        if (!nbkBatchesMap.has(key)) nbkBatchesMap.set(key, new Set());
+        nbkBatchesMap.get(key).add(Number(r.batch || 1));
+      });
+      const avgBatchPerNbk = nbkBatchesMap.size
+        ? Array.from(nbkBatchesMap.values()).reduce((s, set) => s + set.size, 0) / nbkBatchesMap.size
+        : 0;
+      const pctFullBatch = Number(Math.min(100, (avgBatchPerNbk / totalBatchStd) * 100).toFixed(1));
+
+      // 6. % NBK terverifikasi yang item verifikasinya tidak sama dengan batch sebelumnya (minimal 2 kecocokan item dianggap sama)
+      const nbkSequenceMap = new Map();
+      recs.forEach(r => {
+        const key = `${r.blok}::${String(r.nbk).trim()}`;
+        if (!nbkSequenceMap.has(key)) nbkSequenceMap.set(key, []);
+        nbkSequenceMap.get(key).push(r);
+      });
+      let comparedPairs = 0;
+      let diffFromPrevCount = 0;
+      nbkSequenceMap.forEach(list => {
+        const sorted = [...list].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || Number(a.batch) - Number(b.batch));
+        for (let i = 1; i < sorted.length; i++) {
+          const prevLabels = new Set(getRecordActionDenominator(sorted[i - 1]).checkedLabels.map(x => x.toLowerCase()));
+          const curLabels = getRecordActionDenominator(sorted[i]).checkedLabels.map(x => x.toLowerCase());
+          const matchCount = curLabels.filter(lbl => prevLabels.has(lbl)).length;
+          comparedPairs++;
+          if (matchCount < 2) {
+            diffFromPrevCount++;
+          }
+        }
+      });
+      const pctDiffPrevBatchItems = comparedPairs > 0
+        ? Number(((diffFromPrevCount / comparedPairs) * 100).toFixed(1))
+        : 0;
+
+      // 7 & 8. Tingkat kecocokan & ketelitian hasil verifikasi Mandor vs Kaur di NBK yang sama
+      const sameNbkRoleMap = new Map();
+      recs.forEach(r => {
+        const key = `${r.tanggal}::${r.blok}::${String(r.nbk).trim()}`;
+        if (!sameNbkRoleMap.has(key)) sameNbkRoleMap.set(key, { mandor: [], kaur: [] });
+        const role = String(r.picJabatan || '');
+        if (role === 'Mandor') sameNbkRoleMap.get(key).mandor.push(r);
+        if (role === 'Kaur') sameNbkRoleMap.get(key).kaur.push(r);
+      });
+      let mkPairs = 0;
+      let mkSesuai = 0;
+      let mkKurang = 0;
+      let mkTidak = 0;
+      let mkKetat = 0;
+      let mkSama = 0;
+      let mkLonggar = 0;
+      let diffPctSum = 0;
+
+      sameNbkRoleMap.forEach(pair => {
+        if (!pair.mandor.length || !pair.kaur.length) return;
+        const mAvgScore = pair.mandor.reduce((s, r) => s + (getRecordScorePct(r) || 0), 0) / pair.mandor.length;
+        const kAvgScore = pair.kaur.reduce((s, r) => s + (getRecordScorePct(r) || 0), 0) / pair.kaur.length;
+        const absDiff = Math.abs(mAvgScore - kAvgScore);
+        diffPctSum += absDiff;
+        mkPairs++;
+
+        if (absDiff <= 10) mkSesuai++;
+        else if (absDiff <= 30) mkKurang++;
+        else mkTidak++;
+
+        const mSilangAvg = pair.mandor.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0) / pair.mandor.length;
+        const kSilangAvg = pair.kaur.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0) / pair.kaur.length;
+        if (mSilangAvg > kSilangAvg + 0.1) mkKetat++;
+        else if (Math.abs(mSilangAvg - kSilangAvg) <= 0.1) mkSama++;
+        else mkLonggar++;
+      });
+
+      const mandorKaurMatchPct = mkPairs > 0 ? Number(((mkSesuai / mkPairs) * 100).toFixed(1)) : 0;
+      let mandorKaurMatchLabel = 'Belum ada pasangan';
+      if (mkPairs > 0) {
+        const avgDiff = diffPctSum / mkPairs;
+        mandorKaurMatchLabel = avgDiff <= 10
+          ? `Sesuai (Δ ${avgDiff.toFixed(1)}%)`
+          : (avgDiff <= 30 ? `Kurang sesuai (Δ ${avgDiff.toFixed(1)}%)` : `Tidak sesuai (Δ ${avgDiff.toFixed(1)}%)`);
+      }
+
+      const mandorKaurStrictPct = mkPairs > 0 ? Number((((mkKetat + mkSama) / mkPairs) * 100).toFixed(1)) : 0;
+      let mandorKaurStrictLabel = 'Belum ada pasangan';
+      if (mkPairs > 0) {
+        if (mkKetat >= mkSama && mkKetat >= mkLonggar) mandorKaurStrictLabel = `Lebih ketat (${mkKetat}/${mkPairs})`;
+        else if (mkSama >= mkKetat && mkSama >= mkLonggar) mandorKaurStrictLabel = `Sama dengan (${mkSama}/${mkPairs})`;
+        else mandorKaurStrictLabel = `Lebih longgar (${mkLonggar}/${mkPairs})`;
+      }
+
+      // 9. % peluang Kaur memeriksa 10 besar NBK tertinggi nilai penyimpangannya
+      const nbkDevRanking = new Map();
+      recs.forEach(r => {
+        const key = `${r.blok}::${String(r.nbk).trim()}`;
+        if (!nbkDevRanking.has(key)) nbkDevRanking.set(key, { silang: 0, checkedByKaur: false });
+        const st = nbkDevRanking.get(key);
+        st.silang += Number(r.jumlahSilang || 0);
+        if (String(r.picJabatan || '') === 'Kaur') st.checkedByKaur = true;
+      });
+      const top10Nbks = Array.from(nbkDevRanking.values())
+        .filter(x => x.silang > 0)
+        .sort((a, b) => b.silang - a.silang)
+        .slice(0, 10);
+      const kaurTop10Hits = top10Nbks.filter(x => x.checkedByKaur).length;
+      const kaurTop10ChancePct = top10Nbks.length > 0
+        ? Number(((kaurTop10Hits / top10Nbks.length) * 100).toFixed(1))
+        : 0;
+
+      // 10. % peluang Mandor menyasar 2 penyimpangan dominan per ID
+      const devFreqMap = new Map();
+      recs.forEach(r => {
+        String(r.itemMenyimpang || '').split(',').map(s => s.trim()).filter(Boolean).forEach(lbl => {
+          devFreqMap.set(lbl, (devFreqMap.get(lbl) || 0) + 1);
+        });
+      });
+      const top2DomLabels = new Set(
+        Array.from(devFreqMap.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(x => x[0].toLowerCase())
+      );
+      const mandorRecs = recs.filter(r => String(r.picJabatan || '') === 'Mandor');
+      let mandorDomHits = 0;
+      mandorRecs.forEach(r => {
+        const checkedSet = getRecordActionDenominator(r).checkedLabels.map(x => x.toLowerCase());
+        if (checkedSet.some(lbl => top2DomLabels.has(lbl))) mandorDomHits++;
+      });
+      const mandorTop2DomPct = (mandorRecs.length > 0 && top2DomLabels.size > 0)
+        ? Number(((mandorDomHits / mandorRecs.length) * 100).toFixed(1))
+        : 0;
+
+      // 11. % rata-rata Penurunan temuan penyimpangan dari semua NBK
+      const dropRates = [];
+      nbkSequenceMap.forEach(list => {
+        const sorted = [...list].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || Number(a.batch) - Number(b.batch));
+        if (sorted.length >= 2) {
+          const firstSilang = Number(sorted[0].jumlahSilang || 0);
+          const lastSilang = Number(sorted[sorted.length - 1].jumlahSilang || 0);
+          if (firstSilang > 0) {
+            const drop = ((firstSilang - lastSilang) / firstSilang) * 100;
+            dropRates.push(drop);
+          } else if (lastSilang === 0) {
+            dropRates.push(0);
+          }
+        }
+      });
+      const avgDeviationDropPct = dropRates.length > 0
+        ? Number((dropRates.reduce((a, b) => a + b, 0) / dropRates.length).toFixed(1))
+        : 0;
+
+      // 12. % peluang pergantian jenis penyimpangan per batch per ID
+      let shiftPairs = 0;
+      let shiftedCount = 0;
+      nbkSequenceMap.forEach(list => {
+        const sorted = [...list].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || Number(a.batch) - Number(b.batch));
+        for (let i = 1; i < sorted.length; i++) {
+          const prevDev = String(sorted[i - 1].itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+          const curDev = String(sorted[i].itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (prevDev.length > 0 || curDev.length > 0) {
+            shiftPairs++;
+            const prevSet = new Set(prevDev);
+            const hasNewType = curDev.some(d => !prevSet.has(d)) || (prevDev.length > 0 && curDev.length === 0);
+            if (hasNewType) shiftedCount++;
+          }
+        }
+      });
+      const deviationShiftPct = shiftPairs > 0
+        ? Number(((shiftedCount / shiftPairs) * 100).toFixed(1))
+        : 0;
+
+      return {
+        avgVerifyTimeText,
+        avgVerifyByBatchText,
+        avgVerifyHourNumeric,
+        avgDurationBatch,
+        avgDurationNbk,
+        avgPeoplePerPic,
+        pctFullBatch,
+        pctDiffPrevBatchItems,
+        mandorKaurMatchPct,
+        mandorKaurMatchLabel,
+        mandorKaurStrictPct,
+        mandorKaurStrictLabel,
+        kaurTop10ChancePct,
+        mandorTop2DomPct,
+        avgDeviationDropPct,
+        deviationShiftPct
+      };
+    }
+
+    function handleKapAllowKaurChange(val) {
+      if (!hasKasiPinAccess()) {
+        showToast('Hanya Kasi yang dapat mengubah hak akses Kaur.', 'error');
+        return;
+      }
+      state.settings.allowKaurKapabilitas = val === 'YES';
+      saveSettingsLocal();
+      updateKapabilitasNavVisibility();
+      showToast(state.settings.allowKaurKapabilitas ? 'Akses menu KAPABILITAS untuk Kaur diaktifkan.' : 'Akses menu KAPABILITAS untuk Kaur dinonaktifkan.', 'success');
+    }
+
+    function renderKapabilitasView() {
+      const unlocked = hasKapabilitasAccess();
+      const lockedNotice = document.getElementById('kapabilitasLockedNotice');
+      const contentPanel = document.getElementById('kapabilitasContentPanel');
+      if (lockedNotice) lockedNotice.classList.toggle('hidden', unlocked);
+      if (contentPanel) contentPanel.classList.toggle('hidden', !unlocked);
+      if (!unlocked) return;
+
+      const allowBox = document.getElementById('kapKaurAccessControlBox');
+      const allowSel = document.getElementById('kapAllowKaurSelect');
+      if (allowBox) allowBox.classList.toggle('hidden', !hasKasiPinAccess());
+      if (allowSel) allowSel.value = state.settings.allowKaurKapabilitas ? 'YES' : 'NO';
+
+      const recs = getFilteredRecordsByCoverage('kap');
+      const snap = computeKapabilitasSnapshot(recs);
+
+      const cards = [
+        { title: 'Rata-rata Waktu Verifikasi / Batch', value: snap.avgVerifyTimeText, sub: snap.avgVerifyByBatchText },
+        { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Total durasi per sesi batch' },
+        { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Rata-rata per NBK per batch' },
+        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'NBK terverifikasi per verifikator' },
+        { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch` },
+        { title: 'Item Beda dgn Batch Sebelumnya', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Kecocokan item < 2 item' },
+        { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel },
+        { title: 'Ketelitian Mandor vs Kaur', value: `${snap.mandorKaurStrictPct}%`, sub: snap.mandorKaurStrictLabel },
+        { title: 'Peluang Kaur Cek 10 Besar Silang', value: `${snap.kaurTop10ChancePct}%`, sub: 'NBK penyimpangan tertinggi' },
+        { title: 'Peluang Mandor Sasar 2 Dominan', value: `${snap.mandorTop2DomPct}%`, sub: '2 penyimpangan dominan per ID' },
+        { title: 'Rata-rata Penurunan Penyimpangan', value: `${snap.avgDeviationDropPct}%`, sub: 'Penurunan temuan seluruh NBK' },
+        { title: 'Peluang Pergantian Penyimpangan', value: `${snap.deviationShiftPct}%`, sub: 'Pergantian jenis per batch/ID' }
+      ];
+
+      const grid = document.getElementById('kapabilitasMetricsGrid');
+      if (grid) {
+        grid.innerHTML = cards.map(c => `
+          <div class="theme-card border rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-w-0">
+            <div class="text-[10px] sm:text-xs font-extrabold opacity-75 leading-snug">${escapeHTML(c.title)}</div>
+            <div class="text-base sm:text-xl font-black mt-1 leading-tight truncate">${escapeHTML(c.value)}</div>
+            <div class="text-[10px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">${escapeHTML(c.sub)}</div>
+          </div>
+        `).join('');
+      }
+
+      const sel1 = document.getElementById('kapCompareMetric1');
+      const sel2 = document.getElementById('kapCompareMetric2');
+      if (sel1 && !sel1.options.length) {
+        sel1.innerHTML = KAPABILITAS_METRIC_DEFS.map(m => `<option value="${m.key}">${escapeHTML(m.label)}</option>`).join('');
+        sel1.value = 'avgDurationBatch';
+      }
+      if (sel2 && !sel2.options.length) {
+        sel2.innerHTML = KAPABILITAS_METRIC_DEFS.map(m => `<option value="${m.key}">${escapeHTML(m.label)}</option>`).join('');
+        sel2.value = 'mandorKaurMatchPct';
+      }
+
+      renderKapabilitasCompareChart(recs);
+    }
+
+    function getMetricValueFromSnap(snap, key) {
+      if (key === 'avgVerifyHour') return snap.avgVerifyHourNumeric;
+      return Number(snap[key] ?? 0);
+    }
+
+    function renderKapabilitasCompareChart(recsInput) {
+      const ctx = document.getElementById('chartKapabilitasCompare');
+      if (!ctx || typeof Chart === 'undefined') return;
+      destroyChart('kapabilitasCompare');
+
+      const recs = recsInput || getFilteredRecordsByCoverage('kap');
+      const m1Key = document.getElementById('kapCompareMetric1')?.value || 'avgDurationBatch';
+      const m2Key = document.getElementById('kapCompareMetric2')?.value || 'mandorKaurMatchPct';
+      const def1 = KAPABILITAS_METRIC_DEFS.find(d => d.key === m1Key) || KAPABILITAS_METRIC_DEFS[1];
+      const def2 = KAPABILITAS_METRIC_DEFS.find(d => d.key === m2Key) || KAPABILITAS_METRIC_DEFS[6];
+
+      const subEl = document.getElementById('kapChartSubtitle');
+      if (subEl) {
+        subEl.textContent = `${def1.label} (${def1.unit}) vs ${def2.label} (${def2.unit})`;
+      }
+
+      const byDate = new Map();
+      recs.forEach(r => {
+        const d = r.tanggal || getTodayISO();
+        if (!byDate.has(d)) byDate.set(d, []);
+        byDate.get(d).push(r);
+      });
+      const sortedDates = Array.from(byDate.keys()).sort();
+      const labels = sortedDates.length ? sortedDates.map(formatDdMmmYyyy) : [formatDdMmmYyyy(getTodayISO())];
+      const series1 = sortedDates.length
+        ? sortedDates.map(d => getMetricValueFromSnap(computeKapabilitasSnapshot(byDate.get(d)), m1Key))
+        : [0];
+      const series2 = sortedDates.length
+        ? sortedDates.map(d => getMetricValueFromSnap(computeKapabilitasSnapshot(byDate.get(d)), m2Key))
+        : [0];
+
+      chartInstances['kapabilitasCompare'] = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: `${def1.label} (${def1.unit})`,
+              data: series1,
+              borderColor: '#7c3aed',
+              backgroundColor: 'rgba(124,58,237,0.14)',
+              tension: 0.3,
+              fill: false
+            },
+            {
+              label: `${def2.label} (${def2.unit})`,
+              data: series2,
+              borderColor: '#059669',
+              backgroundColor: 'rgba(5,150,105,0.14)',
+              tension: 0.3,
+              fill: false
+            }
+          ]
         },
         options: {
           responsive: true,
