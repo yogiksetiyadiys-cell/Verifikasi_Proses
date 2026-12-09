@@ -2382,62 +2382,7 @@
     }
 
     function buildSampleRecords() {
-      const makeRec = (id, tanggal, jam, durationMinutes, blok, wilayah, nbk, bNum, picJabatan, picNama, visual, dimensi, berat, failedLabels, checkedLabels, statusCekUlang = 'Belum Cek Ulang') => {
-        const jumlahSilang = failedLabels.length;
-        const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
-        const checklistState = {};
-        const cfg = BATCH_CONFIG[bNum] || DEFAULT_MASTER_VERIFIKASI.batches[bNum] || { items: [] };
-        (checkedLabels || []).forEach(lbl => {
-          const found = (cfg.items || []).find(it => it.label.toLowerCase() === lbl.toLowerCase());
-          if (found) {
-            checklistState[found.id] = !failedLabels.some(f => f.toLowerCase() === lbl.toLowerCase());
-          }
-          const foundKeb = KEBERSIHAN_ITEMS.find(k => k.label.toLowerCase() === lbl.toLowerCase());
-          if (foundKeb) {
-            checklistState[foundKeb.id] = !failedLabels.some(f => f.toLowerCase() === lbl.toLowerCase());
-          }
-        });
-        return {
-          id,
-          timestamp: `${tanggal} ${jam}:00`,
-          tanggal,
-          jam,
-          durationMinutes,
-          picId: '',
-          picJabatan,
-          picNama,
-          blok,
-          wilayah,
-          nbk: String(nbk),
-          batch: bNum,
-          skorVisual: visual,
-          skorDimensi: dimensi,
-          skorBerat: berat,
-          jumlahSilang,
-          statusKonsistensi,
-          statusCekUlang,
-          checklistState,
-          itemMenyimpang: failedLabels.join(', '),
-          catatan: jumlahSilang === 0 ? 'Semua standar terpenuhi' : failedLabels.join(', ')
-        };
-      };
-
-      const today = getTodayISO();
-      const prevDay = addDaysIso(today, -1);
-      return [
-        makeRec('VKP-SIM-01', today, '07:45', 6, 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 9, 5, 5, [], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-01B', today, '09:10', 5, 'A01', '1', 4, 1, 'Kaur', 'Dewi Sartika', 9, 5, 5, [], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-02', today, '08:15', 7, 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 8, 2, 4, ['Setting'], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang', 'Cocohan'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-03', today, '10:20', 9, 'A02', '1', 7, 2, 'Kaur', 'Dewi Sartika', 7, 2, 3, ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop'], ['Perataan', 'Tarikan stang', 'Genggam <5btg', 'Peletakan ambri', 'Kebersihan - Lop', 'Kebersihan - Batukan'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-04', today, '07:50', 5, 'A03', '1', 11, 1, 'Mandor', 'Agus Setiawan', 8, 4, 4, ['Cek timbangan'], ['Cek timbangan', 'Setting', 'Perataan'], 'Belum Cek Ulang'),
-        makeRec('VKP-SIM-05', today, '09:30', 8, 'A05', '2', 15, 2, 'Kaur', 'Siti Aminah', 8, 3, 4, ['Perataan', 'Cocohan'], ['Perataan', 'Cocohan', 'Setting', 'Tarikan stang'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-06', today, '11:10', 6, 'A06', '2', 9, 3, 'Mandor', 'Dedi Kurniawan', 7, 3, 3, ['Lorot dan Setting', 'Tarikan stang'], ['Lorot dan Setting', 'Tarikan stang', 'Pesutan'], 'Belum Cek Ulang'),
-        makeRec('VKP-SIM-07', today, '08:05', 4, 'A07', '2', 14, 1, 'Mandor', 'Rudi Hartono', 10, 5, 5, [], ['Cek timbangan', 'Setting'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-08', today, '10:00', 7, 'A10', '3', 18, 1, 'Kaur', 'Nurul Hidayah', 8, 4, 3, ['Cek timbangan', 'Setting'], ['Cek timbangan', 'Setting', 'Perataan'], 'Perlu Cek Ulang'),
-        makeRec('VKP-SIM-09', today, '13:15', 6, 'A11', '3', 21, 4, 'Mandor', 'Andi Saputra', 9, 5, 5, [], ['Cek timbangan', 'Setting', 'Perataan'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-10', prevDay, '08:30', 6, 'A01', '1', 4, 1, 'Mandor', 'Budi Santoso', 8, 4, 4, ['Setting'], ['Cek timbangan', 'Setting', 'Perataan'], 'Sudah Cek Ulang'),
-        makeRec('VKP-SIM-11', prevDay, '09:15', 8, 'A02', '1', 7, 1, 'Mandor', 'Slamet Riyadi', 7, 3, 3, ['Setting', 'Cek timbangan'], ['Cek timbangan', 'Setting', 'Perataan', 'Tarikan stang'], 'Perlu Cek Ulang')
-      ];
+      return [];
     }
 
     function applyMasterVerifikasiConfig(cfg) {
@@ -2560,9 +2505,15 @@
 
       try {
         const rawRec = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || 'null');
-        state.records = Array.isArray(rawRec) && rawRec.length ? rawRec : buildSampleRecords();
+        const cleanedRec = Array.isArray(rawRec)
+          ? rawRec.filter(r => r && !String(r.id || '').startsWith('VKP-SIM-'))
+          : [];
+        state.records = cleanedRec;
+        if (Array.isArray(rawRec) && cleanedRec.length !== rawRec.length) {
+          saveRecordsLocal();
+        }
       } catch (e) {
-        state.records = buildSampleRecords();
+        state.records = [];
       }
 
       try {
