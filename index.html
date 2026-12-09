@@ -756,19 +756,28 @@
             </div>
 
             <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
-              <h3 class="text-sm font-extrabold">Cek Hasil (Sample Size — Free Text Numeric)</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="mvCekHasilBatchTitle" class="text-sm font-extrabold">Cek Hasil — Batch 1 (Sample Size &amp; Status Aktif)</h3>
+                  <p class="text-[11px] opacity-70">Atur apakah pemeriksaan Cek Hasil (Visual, Dimensi, Berat) aktif pada batch ini beserta jumlah sample size-nya</p>
+                </div>
+                <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 cursor-pointer text-xs font-extrabold text-violet-950">
+                  <input id="mvBatchHasCekHasil" type="checkbox" checked onchange="toggleMvBatchCekHasil(this.checked)" class="w-4 h-4 rounded accent-violet-700" />
+                  <span id="mvBatchHasCekHasilLabel">Aktif</span>
+                </label>
+              </div>
+              <div id="mvSampleSizeInputsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label class="block text-xs font-bold opacity-80 mb-1">Sub 2.1 · V (Visual Sample Size)</label>
-                  <input id="mvSampleV" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 10" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
+                  <input id="mvSampleV" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'');updateMvBatchSampleSize('v',this.value)" placeholder="Contoh: 10" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold opacity-80 mb-1">Sub 2.2 · D (Dimensi Sample Size)</label>
-                  <input id="mvSampleD" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
+                  <input id="mvSampleD" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'');updateMvBatchSampleSize('d',this.value)" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold opacity-80 mb-1">Sub 2.3 · B (Berat Sample Size)</label>
-                  <input id="mvSampleB" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
+                  <input id="mvSampleB" type="text" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'');updateMvBatchSampleSize('b',this.value)" placeholder="Contoh: 5" class="w-full px-3 py-2 rounded-xl border text-xs font-mono font-bold" />
                 </div>
               </div>
             </div>
@@ -1164,7 +1173,7 @@
 
             <div id="entryChecklistContainer" class="border border-slate-200/80 rounded-2xl p-3.5 space-y-2.5"></div>
 
-            <div class="border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
+            <div id="entryCekHasilSection" class="border border-slate-200/80 rounded-2xl p-3.5 space-y-3">
               <div class="text-xs font-extrabold">Cek Hasil</div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -1448,6 +1457,8 @@
         1: {
           title: 'Batch 1',
           hasKebersihan: false,
+          hasCekHasil: true,
+          sampleSize: { v: '10', d: '5', b: '5' },
           items: [
             { id: 'b1_1', label: 'Cek timbangan', active: true },
             { id: 'b1_2', label: 'Setting', active: true },
@@ -1467,6 +1478,8 @@
         2: {
           title: 'Batch 2',
           hasKebersihan: true,
+          hasCekHasil: true,
+          sampleSize: { v: '10', d: '5', b: '5' },
           items: [
             { id: 'b2_1', label: 'Cek timbangan', active: true },
             { id: 'b2_2', label: 'Setting', active: true },
@@ -1486,6 +1499,8 @@
         3: {
           title: 'Batch 3',
           hasKebersihan: true,
+          hasCekHasil: true,
+          sampleSize: { v: '10', d: '5', b: '5' },
           items: [
             { id: 'b3_1', label: 'Cek timbangan', active: true },
             { id: 'b3_2', label: 'Setting', active: true },
@@ -1505,6 +1520,8 @@
         4: {
           title: 'Batch 4',
           hasKebersihan: true,
+          hasCekHasil: true,
+          sampleSize: { v: '10', d: '5', b: '5' },
           items: [
             { id: 'b4_1', label: 'Cek timbangan', active: true },
             { id: 'b4_2', label: 'Setting', active: true },
@@ -2157,9 +2174,16 @@
         if (cfg.batches && typeof cfg.batches === 'object') {
           Object.keys(cfg.batches).forEach(k => {
             const rawItems = Array.isArray(cfg.batches[k].items) ? cfg.batches[k].items : [];
+            const batchSample = cfg.batches[k].sampleSize || merged.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
             merged.batches[k] = {
               title: cfg.batches[k].title || `Batch ${k}`,
               hasKebersihan: cfg.batches[k].hasKebersihan !== undefined ? Boolean(cfg.batches[k].hasKebersihan) : Number(k) >= 2,
+              hasCekHasil: cfg.batches[k].hasCekHasil !== undefined ? Boolean(cfg.batches[k].hasCekHasil) : true,
+              sampleSize: {
+                v: String(batchSample.v ?? merged.sampleSize.v ?? '10'),
+                d: String(batchSample.d ?? merged.sampleSize.d ?? '5'),
+                b: String(batchSample.b ?? merged.sampleSize.b ?? '5')
+              },
               items: rawItems.map((it, idx) => ({
                 id: it.id || `item_b${k}_${idx + 1}`,
                 label: it.label || '',
@@ -2174,6 +2198,8 @@
           merged.batches[b] = {
             title: `Batch ${b}`,
             hasKebersihan: b >= 2,
+            hasCekHasil: true,
+            sampleSize: { ...merged.sampleSize },
             items: DEFAULT_MASTER_VERIFIKASI.batches[1].items.map((it, idx) => ({
               id: `b${b}_${idx + 1}`,
               label: it.label,
@@ -2184,6 +2210,18 @@
       }
       masterVerifikasi = merged;
       BATCH_CONFIG = merged.batches;
+    }
+
+    function getBatchCekHasilConfig(bNum) {
+      const cfg = BATCH_CONFIG[Number(bNum)] || BATCH_CONFIG[1] || {};
+      const fallbackSs = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      const ss = cfg.sampleSize || fallbackSs;
+      return {
+        active: cfg.hasCekHasil !== false,
+        v: Math.max(1, Number(ss.v || fallbackSs.v || 10)),
+        d: Math.max(1, Number(ss.d || fallbackSs.d || 5)),
+        b: Math.max(1, Number(ss.b || fallbackSs.b || 5))
+      };
     }
 
     function getActiveBatchChecklistItems(bNum) {
@@ -2307,29 +2345,35 @@
       });
     }
 
-    function toggleSidebar(force) {
-      const sb = document.getElementById('appSidebar');
-      if (!sb) return;
-      const isHidden = sb.classList.contains('-translate-x-full');
-      const shouldShow = force !== undefined ? force : isHidden;
-      sb.classList.toggle('-translate-x-full', !shouldShow);
-    }
+    function updateSampleSizeLabels(bNum = currentEntryBatch) {
+      const batchCfg = getBatchCekHasilConfig(bNum);
+      const cekHasilSection = document.getElementById('entryCekHasilSection');
+      if (cekHasilSection) {
+        cekHasilSection.classList.toggle('hidden', !batchCfg.active);
+      }
 
-    function updateSampleSizeLabels() {
-      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
       const vLbl = document.getElementById('labelScoreVisual');
       const dLbl = document.getElementById('labelScoreDimensi');
       const bLbl = document.getElementById('labelScoreBerat');
-      const vMax = Math.max(1, Number(ss.v || 10));
-      const dMax = Math.max(1, Number(ss.d || 5));
-      const bMax = Math.max(1, Number(ss.b || 5));
+      const vMax = batchCfg.v;
+      const dMax = batchCfg.d;
+      const bMax = batchCfg.b;
 
       const vInp = document.getElementById('scoreVisual');
       const dInp = document.getElementById('scoreDimensi');
       const bInp = document.getElementById('scoreBerat');
-      if (vInp) vInp.max = String(vMax);
-      if (dInp) dInp.max = String(dMax);
-      if (bInp) bInp.max = String(bMax);
+      if (vInp) {
+        vInp.max = String(vMax);
+        if (Number(vInp.value || 0) > vMax) vInp.value = String(vMax);
+      }
+      if (dInp) {
+        dInp.max = String(dMax);
+        if (Number(dInp.value || 0) > dMax) dInp.value = String(dMax);
+      }
+      if (bInp) {
+        bInp.max = String(bMax);
+        if (Number(bInp.value || 0) > bMax) bInp.value = String(bMax);
+      }
 
       if (vLbl) vLbl.textContent = `Visual (V) · Sample ${vMax}`;
       if (dLbl) dLbl.textContent = `Dimensi (D) · Sample ${dMax}`;
@@ -2351,6 +2395,7 @@
         `;
       }).join('');
 
+      updateSampleSizeLabels(currentEntryBatch);
       renderEntryChecklistForBatch(currentEntryBatch);
       updateEntryNbkStatusBanner();
     }
@@ -2452,10 +2497,10 @@
           }
         });
       }
-
-      const skorVisual = Number(document.getElementById('scoreVisual')?.value || 0);
-      const skorDimensi = Number(document.getElementById('scoreDimensi')?.value || 0);
-      const skorBerat = Number(document.getElementById('scoreBerat')?.value || 0);
+      const batchCekHasil = getBatchCekHasilConfig(bNum);
+      const skorVisual = batchCekHasil.active ? Number(document.getElementById('scoreVisual')?.value || 0) : 0;
+      const skorDimensi = batchCekHasil.active ? Number(document.getElementById('scoreDimensi')?.value || 0) : 0;
+      const skorBerat = batchCekHasil.active ? Number(document.getElementById('scoreBerat')?.value || 0) : 0;
       const catatanBase = (document.getElementById('entryCatatan')?.value || '').trim();
       const recheckNote = (document.getElementById('recheckNotesInput')?.value || '').trim();
       const isRecheck = Boolean(activeRecheckContext && activeRecheckContext.isRecheck);
@@ -2620,6 +2665,14 @@
     function closeEntryModal() {
       activeRecheckContext = null;
       document.getElementById('entryModal')?.classList.add('hidden');
+    }
+
+    function toggleSidebar(forceOpen) {
+      const sidebar = document.getElementById('appSidebar');
+      if (!sidebar) return;
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : isClosed;
+      sidebar.classList.toggle('-translate-x-full', !shouldOpen);
     }
 
     function navigateTo(viewName) {
@@ -2799,14 +2852,6 @@
         batchSel.value = String(curBatch);
       }
 
-      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
-      const inpV = document.getElementById('mvSampleV');
-      const inpD = document.getElementById('mvSampleD');
-      const inpB = document.getElementById('mvSampleB');
-      if (inpV) inpV.value = ss.v ?? '10';
-      if (inpD) inpD.value = ss.d ?? '5';
-      if (inpB) inpB.value = ss.b ?? '5';
-
       const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
       const setRuleInputs = (prefix, r) => {
         if (!r) return;
@@ -2863,6 +2908,8 @@
           masterVerifikasi.batches[b] = {
             title: `Batch ${b}`,
             hasKebersihan: b >= 2,
+            hasCekHasil: true,
+            sampleSize: { ...(masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize) },
             items: DEFAULT_MASTER_VERIFIKASI.batches[1].items.map((it, idx) => ({
               id: `b${b}_${idx + 1}`,
               label: it.label,
@@ -2889,13 +2936,48 @@
 
     function renderMasterVerifikasiBatchEditor() {
       const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
-      const batchObj = masterVerifikasi.batches[bNum] || { title: `Batch ${bNum}`, hasKebersihan: bNum >= 2, items: [] };
+      const fallbackSs = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      const batchObj = masterVerifikasi.batches[bNum] || {
+        title: `Batch ${bNum}`,
+        hasKebersihan: bNum >= 2,
+        hasCekHasil: true,
+        sampleSize: { ...fallbackSs },
+        items: []
+      };
+      if (!batchObj.sampleSize) {
+        batchObj.sampleSize = { ...fallbackSs };
+      }
+      if (batchObj.hasCekHasil === undefined) {
+        batchObj.hasCekHasil = true;
+      }
       masterVerifikasi.batches[bNum] = batchObj;
 
       const subTitle = document.getElementById('mvBatchSubTitle');
       if (subTitle) {
         subTitle.textContent = `Sub 2: Daftar Verifikasi — Batch ${bNum}`;
       }
+
+      const cekHasilTitle = document.getElementById('mvCekHasilBatchTitle');
+      if (cekHasilTitle) {
+        cekHasilTitle.textContent = `Cek Hasil — Batch ${bNum} (Sample Size & Status Aktif)`;
+      }
+      const cekHasilActive = batchObj.hasCekHasil !== false;
+      const cekHasilCb = document.getElementById('mvBatchHasCekHasil');
+      const cekHasilLbl = document.getElementById('mvBatchHasCekHasilLabel');
+      const sampleGrid = document.getElementById('mvSampleSizeInputsGrid');
+      if (cekHasilCb) cekHasilCb.checked = cekHasilActive;
+      if (cekHasilLbl) cekHasilLbl.textContent = cekHasilActive ? 'Aktif' : 'Nonaktif';
+      if (sampleGrid) {
+        sampleGrid.classList.toggle('opacity-50', !cekHasilActive);
+        sampleGrid.classList.toggle('pointer-events-none', !cekHasilActive);
+      }
+
+      const inpV = document.getElementById('mvSampleV');
+      const inpD = document.getElementById('mvSampleD');
+      const inpB = document.getElementById('mvSampleB');
+      if (inpV) inpV.value = batchObj.sampleSize.v ?? fallbackSs.v ?? '10';
+      if (inpD) inpD.value = batchObj.sampleSize.d ?? fallbackSs.d ?? '5';
+      if (inpB) inpB.value = batchObj.sampleSize.b ?? fallbackSs.b ?? '5';
 
       const listEl = document.getElementById('mvItemsList');
       if (!listEl) return;
@@ -2944,11 +3026,55 @@
 
     function toggleMvBatchKebersihan(bNum, checked) {
       if (!masterVerifikasi.batches[bNum]) {
-        masterVerifikasi.batches[bNum] = { title: `Batch ${bNum}`, hasKebersihan: Boolean(checked), items: [] };
+        masterVerifikasi.batches[bNum] = {
+          title: `Batch ${bNum}`,
+          hasKebersihan: Boolean(checked),
+          hasCekHasil: true,
+          sampleSize: { ...(masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize) },
+          items: []
+        };
       } else {
         masterVerifikasi.batches[bNum].hasKebersihan = Boolean(checked);
       }
       renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function toggleMvBatchCekHasil(checked) {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      if (!masterVerifikasi.batches[bNum]) {
+        masterVerifikasi.batches[bNum] = {
+          title: `Batch ${bNum}`,
+          hasKebersihan: bNum >= 2,
+          hasCekHasil: Boolean(checked),
+          sampleSize: { ...(masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize) },
+          items: []
+        };
+      } else {
+        masterVerifikasi.batches[bNum].hasCekHasil = Boolean(checked);
+      }
+      BATCH_CONFIG = masterVerifikasi.batches;
+      renderMasterVerifikasiBatchEditor();
+      renderMasterVerifikasiPreview();
+    }
+
+    function updateMvBatchSampleSize(key, rawVal) {
+      const bNum = Number(document.getElementById('mvActiveBatchSelect')?.value || 1);
+      const fallbackSs = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+      if (!masterVerifikasi.batches[bNum]) {
+        masterVerifikasi.batches[bNum] = {
+          title: `Batch ${bNum}`,
+          hasKebersihan: bNum >= 2,
+          hasCekHasil: true,
+          sampleSize: { ...fallbackSs },
+          items: []
+        };
+      }
+      if (!masterVerifikasi.batches[bNum].sampleSize) {
+        masterVerifikasi.batches[bNum].sampleSize = { ...fallbackSs };
+      }
+      masterVerifikasi.batches[bNum].sampleSize[key] = rawVal;
+      BATCH_CONFIG = masterVerifikasi.batches;
       renderMasterVerifikasiPreview();
     }
 
@@ -3055,7 +3181,8 @@
       const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
 
       const batchCardsHtml = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
-        const cfg = masterVerifikasi.batches[b] || { title: `Batch ${b}`, hasKebersihan: b >= 2, items: [] };
+        const cfg = masterVerifikasi.batches[b] || { title: `Batch ${b}`, hasKebersihan: b >= 2, hasCekHasil: true, items: [] };
+        const cekHasilCfg = getBatchCekHasilConfig(b);
         const activeItems = getActiveBatchChecklistItems(b);
         const itemsList = activeItems.map((it, idx) => `
           <li class="flex items-center justify-between py-1 border-b border-slate-200/60 last:border-0 text-xs">
@@ -3068,6 +3195,10 @@
           ? `<div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] font-bold text-violet-700">+ Kebersihan: Lop, Batukan, Ban Giling</div>`
           : `<div class="mt-2 pt-2 border-t border-slate-200/70 text-[11px] opacity-60">Tanpa item kebersihan</div>`;
 
+        const cekHasilBadge = cekHasilCfg.active
+          ? `<div class="mt-1 text-[11px] font-bold text-emerald-700">+ Cek Hasil Aktif (V:${cekHasilCfg.v} · D:${cekHasilCfg.d} · B:${cekHasilCfg.b})</div>`
+          : `<div class="mt-1 text-[11px] opacity-60">Cek Hasil: Nonaktif</div>`;
+
         return `
           <div class="theme-subtle border rounded-2xl p-3.5 space-y-2 flex flex-col justify-between">
             <div>
@@ -3077,7 +3208,10 @@
               </div>
               <ul class="theme-card border rounded-xl px-3 py-1.5">${itemsList}</ul>
             </div>
-            ${kebBadge}
+            <div>
+              ${kebBadge}
+              ${cekHasilBadge}
+            </div>
           </div>
         `;
       }).join('');
@@ -3086,12 +3220,15 @@
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="theme-subtle border rounded-2xl p-3.5 space-y-1.5">
-              <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Ringkasan Paket &amp; Sample Size</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">Ringkasan Paket &amp; Cek Hasil per Batch</div>
               <div class="text-sm font-black">Total Paket Aktif: ${totalB} Batch</div>
-              <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
-                <span class="px-2.5 py-1 rounded-xl theme-card border">Visual (V): ${escapeHTML(String(ss.v || '10'))} sample</span>
-                <span class="px-2.5 py-1 rounded-xl theme-card border">Dimensi (D): ${escapeHTML(String(ss.d || '5'))} sample</span>
-                <span class="px-2.5 py-1 rounded-xl theme-card border">Berat (B): ${escapeHTML(String(ss.b || '5'))} sample</span>
+              <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-bold">
+                ${Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
+                  const ch = getBatchCekHasilConfig(b);
+                  return ch.active
+                    ? `<span class="px-2 py-0.5 rounded-lg theme-card border">B${b}: V:${ch.v} D:${ch.d} B:${ch.b}</span>`
+                    : `<span class="px-2 py-0.5 rounded-lg bg-slate-200/80 text-slate-600">B${b}: Cek Hasil Off</span>`;
+                }).join('')}
               </div>
             </div>
 
@@ -3120,9 +3257,16 @@
 
     async function saveMasterVerifikasiConfig() {
       const totalB = Math.min(6, Math.max(1, Number(document.getElementById('mvJumlahBatchSelect')?.value || 4)));
+      const activeB = Math.min(totalB, Math.max(1, Number(document.getElementById('mvActiveBatchSelect')?.value || 1)));
       const vVal = (document.getElementById('mvSampleV')?.value || '').trim() || '10';
       const dVal = (document.getElementById('mvSampleD')?.value || '').trim() || '5';
       const bVal = (document.getElementById('mvSampleB')?.value || '').trim() || '5';
+      const cekHasilChecked = document.getElementById('mvBatchHasCekHasil')?.checked !== false;
+
+      if (masterVerifikasi.batches[activeB]) {
+        masterVerifikasi.batches[activeB].hasCekHasil = cekHasilChecked;
+        masterVerifikasi.batches[activeB].sampleSize = { v: vVal, d: dVal, b: bVal };
+      }
 
       const readRule = (prefix, fallback) => ({
         op1: document.getElementById(`${prefix}Op1`)?.value || fallback.op1,
@@ -3145,7 +3289,7 @@
 
       applyMasterVerifikasiConfig(nextConfig);
       saveMasterVerifikasiLocal();
-      updateSampleSizeLabels();
+      updateSampleSizeLabels(currentEntryBatch);
       renderMasterVerifikasiView();
       showToast('Konfigurasi Master Verifikasi berhasil disimpan.', 'success');
 
@@ -3388,19 +3532,19 @@
       if (state.activeView === 'kelola') renderKelolaView();
       if (state.activeView === 'settings') renderSettingsView();
     }
-
-    function getSampleMaxes() {
-      const ss = masterVerifikasi.sampleSize || DEFAULT_MASTER_VERIFIKASI.sampleSize;
+    function getSampleMaxes(bNum = 1) {
+      const cfg = getBatchCekHasilConfig(bNum);
       return {
-        vMax: Math.max(1, Number(ss.v || 10)),
-        dMax: Math.max(1, Number(ss.d || 5)),
-        bMax: Math.max(1, Number(ss.b || 5))
+        active: cfg.active,
+        vMax: cfg.v,
+        dMax: cfg.d,
+        bMax: cfg.b
       };
     }
 
     function getRecordCekHasilPct(rec) {
       if (!rec) return 0;
-      const { vMax, dMax, bMax } = getSampleMaxes();
+      const { vMax, dMax, bMax } = getSampleMaxes(Number(rec.batch || 1));
       const vPct = Math.min(100, (Number(rec.skorVisual || 0) / vMax) * 100);
       const dPct = Math.min(100, (Number(rec.skorDimensi || 0) / dMax) * 100);
       const bPct = Math.min(100, (Number(rec.skorBerat || 0) / bMax) * 100);
@@ -3411,7 +3555,7 @@
       const recs = getFilteredRecordsByCoverage('dash');
       const allowedBloks = getActiveCoverageBlocks();
       const totalLog = recs.length;
-      const { vMax, dMax, bMax } = getSampleMaxes();
+      const defaultMaxes = getSampleMaxes(1);
       const totalBatchConfigured = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
 
       // --- BARIS 1: Total NBK Terverifikasi + Breakdown per Batch, Frekuensi Penyimpangan + %, Batch Penyimpangan Terbanyak ---
@@ -3455,20 +3599,29 @@
       });
 
       // --- BARIS 2: Rata-rata Produk Visual OK, Dimensi OK, Berat OK + Prosentase ---
-      const avgVisual = totalLog ? recs.reduce((s, r) => s + Number(r.skorVisual || 0), 0) / totalLog : 0;
-      const avgDimensi = totalLog ? recs.reduce((s, r) => s + Number(r.skorDimensi || 0), 0) / totalLog : 0;
-      const avgBerat = totalLog ? recs.reduce((s, r) => s + Number(r.skorBerat || 0), 0) / totalLog : 0;
+      const cekHasilRecs = recs.filter(r => getBatchCekHasilConfig(Number(r.batch || 1)).active);
+      const cekHasilCount = cekHasilRecs.length;
+      const avgVisual = cekHasilCount ? cekHasilRecs.reduce((s, r) => s + Number(r.skorVisual || 0), 0) / cekHasilCount : 0;
+      const avgDimensi = cekHasilCount ? cekHasilRecs.reduce((s, r) => s + Number(r.skorDimensi || 0), 0) / cekHasilCount : 0;
+      const avgBerat = cekHasilCount ? cekHasilRecs.reduce((s, r) => s + Number(r.skorBerat || 0), 0) / cekHasilCount : 0;
 
-      const avgVisualPct = totalLog ? Math.min(100, (avgVisual / vMax) * 100).toFixed(1) : '0.0';
-      const avgDimensiPct = totalLog ? Math.min(100, (avgDimensi / dMax) * 100).toFixed(1) : '0.0';
-      const avgBeratPct = totalLog ? Math.min(100, (avgBerat / bMax) * 100).toFixed(1) : '0.0';
-
-      // --- BARIS 3: Status NBK Hijau, Cek Ulang, dan Sudah Cek Ulang ---
+      const avgVisualPct = cekHasilCount
+        ? Math.min(100, (cekHasilRecs.reduce((s, r) => s + (Number(r.skorVisual || 0) / getSampleMaxes(Number(r.batch || 1)).vMax) * 100, 0) / cekHasilCount)).toFixed(1)
+        : '0.0';
+      const avgDimensiPct = cekHasilCount
+        ? Math.min(100, (cekHasilRecs.reduce((s, r) => s + (Number(r.skorDimensi || 0) / getSampleMaxes(Number(r.batch || 1)).dMax) * 100, 0) / cekHasilCount)).toFixed(1)
+        : '0.0';
+      const avgBeratPct = cekHasilCount
+        ? Math.min(100, (cekHasilRecs.reduce((s, r) => s + (Number(r.skorBerat || 0) / getSampleMaxes(Number(r.batch || 1)).bMax) * 100, 0) / cekHasilCount)).toFixed(1)
+        : '0.0';
+      const vMax = defaultMaxes.vMax;
+      const dMax = defaultMaxes.dMax;
+      const bMax = defaultMaxes.bMax;
       const nbkGroupMap = new Map();
       recs.forEach(r => {
-        const nbkStr = String(r.nbk || '').trim();
-        if (!nbkStr) return;
-        const key = `${r.blok}::${nbkStr}`;
+        const nbkVal = String(r.nbk || '').trim();
+        if (!nbkVal) return;
+        const key = `${r.blok}::${nbkVal}`;
         if (!nbkGroupMap.has(key)) nbkGroupMap.set(key, []);
         nbkGroupMap.get(key).push(r);
       });
@@ -3784,11 +3937,26 @@
 
     function getRecordScorePct(rec) {
       if (!rec) return null;
-      const hasilPct = getRecordCekHasilPct(rec);
-      const totalItems = Math.max(1, getActiveBatchChecklistItems(Number(rec.batch || 1)).length);
+      const bNum = Number(rec.batch || 1);
+      const cekHasilCfg = getBatchCekHasilConfig(bNum);
+      const totalItems = Math.max(1, getActiveBatchChecklistItems(bNum).length);
       const silang = Number(rec.jumlahSilang || 0);
       const checkPct = Math.max(0, ((totalItems - silang) / totalItems) * 100);
+      if (!cekHasilCfg.active) {
+        return Number(checkPct.toFixed(1));
+      }
+      const hasilPct = getRecordCekHasilPct(rec);
       return Number((hasilPct * 0.5 + checkPct * 0.5).toFixed(1));
+    }
+
+    function getRecordJamDisplay(rec) {
+      if (!rec) return '';
+      if (rec.jam && String(rec.jam).trim()) {
+        return String(rec.jam).trim().slice(0, 5);
+      }
+      const ts = String(rec.timestamp || '').trim();
+      const match = ts.match(/(\d{2}:\d{2})/);
+      return match ? match[1] : '';
     }
 
     function getRiwayatThumbnailTheme(latestRec) {
@@ -3923,6 +4091,8 @@
         const rec = item.latestRec;
         const recTgl = rec?.tanggal || tgl;
         const batchNum = rec ? Number(rec.batch || 1) : 1;
+        const jamText = rec ? getRecordJamDisplay(rec) : '';
+        const cekHasilActive = getBatchCekHasilConfig(batchNum).active;
         const openCall = `openRecheckFromThumbnail('${escapeHTML(item.blok)}','${escapeHTML(item.nbk)}','${escapeHTML(recTgl)}',${batchNum},'${rec ? escapeHTML(rec.id) : ''}')`;
 
         let actionBtnHtml = '';
@@ -3934,20 +4104,29 @@
           }
         }
 
+        const detailLine = rec
+          ? (cekHasilActive
+              ? `B${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}`
+              : `B${batchNum} · Silang:${rec.jumlahSilang}`)
+          : 'Belum diperiksa';
+
         return `
-          <div onclick="${openCall}" class="cursor-pointer rounded-xl sm:rounded-2xl border-2 p-2 sm:p-3 shadow-2xs hover:scale-[1.01] transition flex flex-col justify-between gap-1.5 ${item.theme.cardClass}">
+          <div onclick="${openCall}" class="cursor-pointer rounded-xl sm:rounded-2xl border-2 p-2 sm:p-2.5 shadow-2xs hover:scale-[1.01] transition flex flex-col justify-between gap-1.5 min-w-0 ${item.theme.cardClass}">
             <div class="flex items-start justify-between gap-1">
-              <div class="min-w-0">
-                <div class="text-[9px] sm:text-[10px] font-bold uppercase opacity-75 truncate">${escapeHTML(item.blok)}</div>
-                <div class="text-xs sm:text-sm font-black tracking-tight truncate">NBK ${escapeHTML(item.nbk)}</div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1 text-[9px] sm:text-[10px] font-bold uppercase opacity-75 truncate">
+                  <span>${escapeHTML(item.blok)}</span>
+                  ${jamText ? `<span class="opacity-50">•</span><span class="font-mono">${escapeHTML(jamText)}</span>` : ''}
+                </div>
+                <div class="text-xs sm:text-sm font-black tracking-tight leading-tight truncate">NBK ${escapeHTML(item.nbk)}</div>
               </div>
-              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full ${item.theme.circleClass} flex items-center justify-center text-[9px] sm:text-[11px] font-black shrink-0 shadow-2xs">
+              <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full ${item.theme.circleClass} flex items-center justify-center text-[9px] sm:text-[10px] font-black shrink-0 shadow-2xs">
                 ${escapeHTML(item.theme.pctText)}
               </div>
             </div>
 
-            <div class="text-[9px] sm:text-[10px] font-bold leading-tight truncate">
-              ${rec ? `B${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}` : 'Belum diperiksa'}
+            <div class="text-[9px] sm:text-[10px] font-bold leading-tight truncate opacity-90">
+              ${detailLine}
             </div>
 
             ${actionBtnHtml}
