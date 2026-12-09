@@ -3697,17 +3697,15 @@
     function getRecordCekHasilPct(rec) {
       if (!rec) return 0;
       const { vMax, dMax, bMax } = getSampleMaxes(Number(rec.batch || 1));
-      const vPct = Math.min(100, (Number(rec.skorVisual || 0) / vMax) * 100);
-      const dPct = Math.min(100, (Number(rec.skorDimensi || 0) / dMax) * 100);
-      const bPct = Math.min(100, (Number(rec.skorBerat || 0) / bMax) * 100);
-      return (vPct + dPct + bPct) / 3;
+      const totalStandar = Number(rec.skorVisual || 0) + Number(rec.skorDimensi || 0) + Number(rec.skorBerat || 0);
+      const totalSample = Math.max(1, vMax + dMax + bMax);
+      return Math.min(100, (totalStandar / totalSample) * 100);
     }
 
     function renderDashboard() {
       const recs = getFilteredRecordsByCoverage('dash');
       const allowedBloks = getScopedCoverageBlocks();
       const totalLog = recs.length;
-      const defaultMaxes = getSampleMaxes(1);
       const totalBatchConfigured = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
 
       // --- BARIS 1: Total NBK Terverifikasi + Breakdown per Batch, Frekuensi Penyimpangan + %, Batch Penyimpangan Terbanyak ---
@@ -3749,26 +3747,27 @@
           topBatchLabel = `Batch ${bNum}`;
         }
       });
-
-      // --- BARIS 2: Rata-rata Produk Visual OK, Dimensi OK, Berat OK + Prosentase ---
+      // --- BARIS 2: Akumulasi Jumlah Rokok Standar Visual OK, Dimensi OK, Berat OK vs Total Akumulasi Sample + Prosentase ---
       const cekHasilRecs = recs.filter(r => getBatchCekHasilConfig(Number(r.batch || 1)).active);
-      const cekHasilCount = cekHasilRecs.length;
-      const avgVisual = cekHasilCount ? cekHasilRecs.reduce((s, r) => s + Number(r.skorVisual || 0), 0) / cekHasilCount : 0;
-      const avgDimensi = cekHasilCount ? cekHasilRecs.reduce((s, r) => s + Number(r.skorDimensi || 0), 0) / cekHasilCount : 0;
-      const avgBerat = cekHasilCount ? cekHasilRecs.reduce((s, r) => s + Number(r.skorBerat || 0), 0) / cekHasilCount : 0;
 
-      const avgVisualPct = cekHasilCount
-        ? Math.min(100, (cekHasilRecs.reduce((s, r) => s + (Number(r.skorVisual || 0) / getSampleMaxes(Number(r.batch || 1)).vMax) * 100, 0) / cekHasilCount)).toFixed(1)
+      const sumVisualOk = cekHasilRecs.reduce((s, r) => s + Number(r.skorVisual || 0), 0);
+      const sumDimensiOk = cekHasilRecs.reduce((s, r) => s + Number(r.skorDimensi || 0), 0);
+      const sumBeratOk = cekHasilRecs.reduce((s, r) => s + Number(r.skorBerat || 0), 0);
+
+      const totalSampleVisual = cekHasilRecs.reduce((s, r) => s + getSampleMaxes(Number(r.batch || 1)).vMax, 0);
+      const totalSampleDimensi = cekHasilRecs.reduce((s, r) => s + getSampleMaxes(Number(r.batch || 1)).dMax, 0);
+      const totalSampleBerat = cekHasilRecs.reduce((s, r) => s + getSampleMaxes(Number(r.batch || 1)).bMax, 0);
+
+      const pctVisualOk = totalSampleVisual > 0
+        ? Math.min(100, (sumVisualOk / totalSampleVisual) * 100).toFixed(1)
         : '0.0';
-      const avgDimensiPct = cekHasilCount
-        ? Math.min(100, (cekHasilRecs.reduce((s, r) => s + (Number(r.skorDimensi || 0) / getSampleMaxes(Number(r.batch || 1)).dMax) * 100, 0) / cekHasilCount)).toFixed(1)
+      const pctDimensiOk = totalSampleDimensi > 0
+        ? Math.min(100, (sumDimensiOk / totalSampleDimensi) * 100).toFixed(1)
         : '0.0';
-      const avgBeratPct = cekHasilCount
-        ? Math.min(100, (cekHasilRecs.reduce((s, r) => s + (Number(r.skorBerat || 0) / getSampleMaxes(Number(r.batch || 1)).bMax) * 100, 0) / cekHasilCount)).toFixed(1)
+      const pctBeratOk = totalSampleBerat > 0
+        ? Math.min(100, (sumBeratOk / totalSampleBerat) * 100).toFixed(1)
         : '0.0';
-      const vMax = defaultMaxes.vMax;
-      const dMax = defaultMaxes.dMax;
-      const bMax = defaultMaxes.bMax;
+
       const nbkGroupMap = new Map();
       recs.forEach(r => {
         const nbkVal = String(r.nbk || '').trim();
@@ -3837,28 +3836,28 @@
           <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
             <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Visual OK</div>
             <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
-              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${avgVisual.toFixed(1)}</span>
-              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${avgVisualPct}%)</span>
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${sumVisualOk}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${pctVisualOk}%)</span>
             </div>
-            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Sample ${vMax}</div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Dari ${totalSampleVisual} sample</div>
           </div>
 
           <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
             <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Dimensi OK</div>
             <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
-              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${avgDimensi.toFixed(1)}</span>
-              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${avgDimensiPct}%)</span>
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${sumDimensiOk}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${pctDimensiOk}%)</span>
             </div>
-            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Sample ${dMax}</div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Dari ${totalSampleDimensi} sample</div>
           </div>
 
           <div class="theme-card border rounded-2xl p-2.5 sm:p-4 flex flex-col justify-between min-w-0">
             <div class="text-[10px] sm:text-xs font-extrabold opacity-75 truncate">Berat OK</div>
             <div class="flex items-baseline gap-1 mt-0.5 flex-wrap">
-              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${avgBerat.toFixed(1)}</span>
-              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${avgBeratPct}%)</span>
+              <span class="text-lg sm:text-2xl font-black text-emerald-600 leading-tight">${sumBeratOk}</span>
+              <span class="text-[10px] sm:text-xs font-extrabold text-emerald-600">(${pctBeratOk}%)</span>
             </div>
-            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Sample ${bMax}</div>
+            <div class="text-[9px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">Dari ${totalSampleBerat} sample</div>
           </div>
         </div>
 
@@ -4248,7 +4247,10 @@
 
         const detailLine = rec
           ? (cekHasilActive
-              ? `B${batchNum} · V:${rec.skorVisual} D:${rec.skorDimensi} B:${rec.skorBerat}`
+              ? (() => {
+                  const sm = getSampleMaxes(batchNum);
+                  return `B${batchNum} · V:${rec.skorVisual}/${sm.vMax} D:${rec.skorDimensi}/${sm.dMax} B:${rec.skorBerat}/${sm.bMax}`;
+                })()
               : `B${batchNum} · Silang:${rec.jumlahSilang}`)
           : 'Belum diperiksa';
 
@@ -4390,21 +4392,27 @@
       if (countBadge) countBadge.textContent = `${rows.length} baris`;
 
       document.getElementById('reportTableBody').innerHTML = rows.length
-        ? rows.map(r => `
+        ? rows.map(r => {
+            const sm = getSampleMaxes(Number(r.batch || 1));
+            const cekHasilText = sm.active
+              ? `${r.skorVisual}/${sm.vMax} · ${r.skorDimensi}/${sm.dMax} · ${r.skorBerat}/${sm.bMax}`
+              : 'Off';
+            return `
             <tr class="hover:opacity-90">
               <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
               <td class="py-2 px-3">Wil ${escapeHTML(String(r.wilayah || getWilayahByBlok(r.blok)))}</td>
               <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
               <td class="py-2 px-3"><button type="button" onclick="openNbkProfilePopup('${escapeHTML(String(r.nbk))}')" class="font-extrabold text-indigo-600 underline">NBK ${escapeHTML(String(r.nbk))}</button></td>
               <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
-              <td class="py-2 px-3 font-mono">${r.skorVisual}/${r.skorDimensi}/${r.skorBerat}</td>
+              <td class="py-2 px-3 font-mono">${cekHasilText}</td>
               <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahSilang}</td>
               <td class="py-2 px-3">${escapeHTML(r.statusKonsistensi)}</td>
               <td class="py-2 px-3 font-semibold">${escapeHTML(r.statusCekUlang || 'Belum Cek Ulang')}</td>
               <td class="py-2 px-3">${escapeHTML(r.itemMenyimpang || '-')}</td>
               <td class="py-2 px-3">${escapeHTML(r.picNama || '-')}</td>
             </tr>
-          `).join('')
+          `;
+          }).join('')
         : `<tr><td colspan="11" class="py-6 text-center opacity-60">Tidak ada data pada filter ini.</td></tr>`;
     }
 
@@ -4537,19 +4545,25 @@
       const tbody = document.getElementById('nbkPopupTableBody');
       if (tbody) {
         tbody.innerHTML = rows.length
-          ? rows.map(r => `
+          ? rows.map(r => {
+              const sm = getSampleMaxes(Number(r.batch || 1));
+              const cekHasilText = sm.active
+                ? `${r.skorVisual}/${sm.vMax} · ${r.skorDimensi}/${sm.dMax} · ${r.skorBerat}/${sm.bMax}`
+                : 'Off';
+              return `
               <tr class="hover:opacity-90">
                 <td class="py-2 px-3 font-mono">${escapeHTML(formatDdMmmYyyy(r.tanggal))}</td>
                 <td class="py-2 px-3 font-bold">${escapeHTML(r.blok)}</td>
                 <td class="py-2 px-3 font-extrabold">NBK ${escapeHTML(String(r.nbk))}</td>
                 <td class="py-2 px-3">Batch ${escapeHTML(String(r.batch))}</td>
-                <td class="py-2 px-3 font-mono">${r.skorVisual}/${r.skorDimensi}/${r.skorBerat}</td>
+                <td class="py-2 px-3 font-mono">${cekHasilText}</td>
                 <td class="py-2 px-3 font-bold ${Number(r.jumlahSilang) > 0 ? 'text-rose-600' : 'text-emerald-600'}">${r.jumlahSilang}</td>
                 <td class="py-2 px-3 font-semibold">${escapeHTML(r.statusCekUlang || 'Belum Cek Ulang')}</td>
                 <td class="py-2 px-3">${escapeHTML(r.itemMenyimpang || '-')}</td>
                 <td class="py-2 px-3">${escapeHTML(r.picNama || '-')}</td>
               </tr>
-            `).join('')
+            `;
+            }).join('')
           : `<tr><td colspan="9" class="py-6 text-center opacity-60">Tidak ada data pada periode &amp; filter ini.</td></tr>`;
       }
     }
@@ -4557,12 +4571,12 @@
     function openSingleEditLogModal(id) {
       const rec = state.records.find(r => r.id === id);
       if (!rec) return;
-      document.getElementById('kelolaEditTargetIds').value = id;
-      document.getElementById('kelolaEditPanelTitle').textContent = `Edit Data: ${formatDdMmmYyyy(rec.tanggal)} · Blok ${rec.blok} · NBK ${rec.nbk} · Batch ${rec.batch}`;
+      document.getElementById('kelolaEditTargetIds').value = rec.id;
+      document.getElementById('kelolaEditPanelTitle').textContent = `Edit Data: ${rec.blok} · NBK ${rec.nbk} · Batch ${rec.batch} (${formatDdMmmYyyy(rec.tanggal)})`;
       document.getElementById('kelolaEditVisual').value = rec.skorVisual ?? '';
       document.getElementById('kelolaEditDimensi').value = rec.skorDimensi ?? '';
       document.getElementById('kelolaEditBerat').value = rec.skorBerat ?? '';
-      document.getElementById('kelolaEditCekUlang').value = rec.statusCekUlang || '';
+      document.getElementById('kelolaEditCekUlang').value = rec.statusCekUlang || 'Belum Cek Ulang';
       document.getElementById('kelolaEditCatatan').value = rec.catatan || '';
       document.getElementById('kelolaEditRecordPanel').classList.remove('hidden');
     }
