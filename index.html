@@ -2864,9 +2864,20 @@
         r => r.tanggal === tanggal && r.blok === blok && String(r.nbk) === nbk && Number(r.batch) === bNum && String(r.picJabatan || '') === String(pic.jabatan || state.role)
       );
 
+      const previewScorePct = getRecordScorePct({
+        batch: bNum,
+        skorVisual,
+        skorDimensi,
+        skorBerat,
+        jumlahSilang,
+        checklistState: { ...entryChecks }
+      });
+      const previewColorKey = getColorCategoryKeyByScore(previewScorePct);
+      const isRecheckRequiredByRange = previewColorKey === 'MERAH' || previewColorKey === 'KUNING';
+
       const statusCekUlang = isRecheck
         ? 'Sudah Cek Ulang'
-        : (jumlahSilang > 0 ? 'Perlu Cek Ulang' : 'Belum Cek Ulang');
+        : (isRecheckRequiredByRange ? 'Perlu Cek Ulang' : 'Belum Cek Ulang');
 
       const combinedCatatan = [catatanBase, isRecheck && recheckNote ? `[Cek Ulang] ${recheckNote}` : '']
         .filter(Boolean)
@@ -4082,7 +4093,6 @@
         const isAlreadyRechecked = latestRec?.statusCekUlang === 'Sudah Cek Ulang';
         const hadRecheckStatus =
           isAlreadyRechecked ||
-          latestRec?.statusCekUlang === 'Perlu Cek Ulang' ||
           theme.key === 'MERAH' ||
           theme.key === 'KUNING';
 
@@ -4387,6 +4397,20 @@
       return Number((cekHasilInfo.pct * 0.5 + checkPct * 0.5).toFixed(1));
     }
 
+    function getColorCategoryKeyByScore(pct) {
+      const score = Number(pct ?? 0);
+      const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
+      if (evaluateColorRule(score, rules.red)) return 'MERAH';
+      if (evaluateColorRule(score, rules.yellow)) return 'KUNING';
+      if (evaluateColorRule(score, rules.green)) return 'HIJAU';
+
+      const redUpper = Number(rules.red?.val2 ?? 70);
+      const yellowUpper = Number(rules.yellow?.val2 ?? 90);
+      if (score <= redUpper) return 'MERAH';
+      if (score <= yellowUpper) return 'KUNING';
+      return 'HIJAU';
+    }
+
     function getRiwayatThumbnailTheme(rec) {
       if (!rec) {
         return {
@@ -4397,9 +4421,9 @@
         };
       }
       const pct = getRecordScorePct(rec) ?? 0;
-      const rules = masterVerifikasi.colorRules || DEFAULT_MASTER_VERIFIKASI.colorRules;
+      const colorKey = getColorCategoryKeyByScore(pct);
 
-      if (evaluateColorRule(pct, rules.red)) {
+      if (colorKey === 'MERAH') {
         return {
           key: 'MERAH',
           cardClass: 'bg-rose-50 text-rose-950 border-rose-300',
@@ -4407,32 +4431,7 @@
           scoreText: `${Math.round(pct)}%`
         };
       }
-      if (evaluateColorRule(pct, rules.yellow)) {
-        return {
-          key: 'KUNING',
-          cardClass: 'bg-amber-50 text-amber-950 border-amber-300',
-          badgeClass: 'bg-amber-500 text-white',
-          scoreText: `${Math.round(pct)}%`
-        };
-      }
-      if (evaluateColorRule(pct, rules.green)) {
-        return {
-          key: 'HIJAU',
-          cardClass: 'bg-emerald-50 text-emerald-950 border-emerald-300',
-          badgeClass: 'bg-emerald-600 text-white',
-          scoreText: `${Math.round(pct)}%`
-        };
-      }
-
-      if (pct <= 70) {
-        return {
-          key: 'MERAH',
-          cardClass: 'bg-rose-50 text-rose-950 border-rose-300',
-          badgeClass: 'bg-rose-600 text-white',
-          scoreText: `${Math.round(pct)}%`
-        };
-      }
-      if (pct < 90) {
+      if (colorKey === 'KUNING') {
         return {
           key: 'KUNING',
           cardClass: 'bg-amber-50 text-amber-950 border-amber-300',
@@ -4507,7 +4506,6 @@
         const theme = getRiwayatThumbnailTheme(latestRec);
         const isAlreadyRechecked = latestRec?.statusCekUlang === 'Sudah Cek Ulang';
         const needsRecheck = !isAlreadyRechecked && (
-          latestRec?.statusCekUlang === 'Perlu Cek Ulang' ||
           theme.key === 'MERAH' ||
           theme.key === 'KUNING'
         );
@@ -4533,7 +4531,6 @@
         const theme = getRiwayatThumbnailTheme(latestRec);
         const isAlreadyRechecked = latestRec?.statusCekUlang === 'Sudah Cek Ulang';
         const needsRecheck = !isAlreadyRechecked && (
-          latestRec?.statusCekUlang === 'Perlu Cek Ulang' ||
           theme.key === 'MERAH' ||
           theme.key === 'KUNING'
         );
