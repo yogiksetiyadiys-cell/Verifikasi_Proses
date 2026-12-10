@@ -727,24 +727,24 @@
                 <h2 class="text-xs sm:text-sm font-extrabold">Komparasi Trend Data Kapabilitas</h2>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full sm:w-auto">
-                <div>
-                  <label class="block text-[10px] font-bold opacity-75 mb-0.5">Parameter 1 (Garis Ungu)</label>
-                  <select id="kapCompareMetric1" onchange="renderKapabilitasCompareChart()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs font-bold"></select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold opacity-75 mb-0.5">Dibandingkan Dengan (Garis Hijau)</label>
-                  <select id="kapCompareMetric2" onchange="renderKapabilitasCompareChart()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs font-bold"></select>
-                </div>
-              </div>
+            <div>
+              <label class="block text-[10px] font-bold opacity-75 mb-0.5">Parameter 1 (Garis Ungu)</label>
+              <select id="kapCompareMetric1" onchange="renderKapabilitasCompareChart()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs font-bold"></select>
             </div>
-            <div class="h-60 sm:h-64 w-full relative">
-              <canvas id="chartKapabilitasCompare"></canvas>
+            <div>
+              <label class="block text-[10px] font-bold opacity-75 mb-0.5">Dibandingkan Dengan (Garis Hijau)</label>
+              <select id="kapCompareMetric2" onchange="renderKapabilitasCompareChart()" class="w-full px-2.5 py-1.5 rounded-xl border text-xs font-bold"></select>
             </div>
           </div>
         </div>
-      </section>
+        <div class="h-60 sm:h-64 w-full relative">
+          <canvas id="chartKapabilitasCompare"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <!-- VIEW 2: MENU RIWAYAT -->
+  <!-- VIEW 2: MENU RIWAYAT -->
       <section id="view-riwayat" class="view-section hidden space-y-4">
         <div class="theme-card border rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1258,6 +1258,7 @@
                     <th class="py-2 px-3">Nama</th>
                     <th class="py-2 px-3">Wilayah</th>
                     <th class="py-2 px-3">Coverage Blok</th>
+                    <th class="py-2 px-3">Status PIN</th>
                     <th class="py-2 px-3 text-right">Aksi</th>
                   </tr>
                 </thead>
@@ -1689,10 +1690,116 @@
           <div id="headerBlokLabel" class="text-xs font-extrabold">Blok A01</div>
         </div>
 
-        <div class="flex justify-end pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="logoutCurrentUserSession()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold">Keluar / Kunci Sesi</button>
           <button type="button" onclick="closePicSelectorModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-extrabold">Selesai</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL GERBANG LOGIN PIN USER (TERKUNCI SAAT BUKA LINK / BELUM LOGIN) -->
+  <div id="userLoginGateModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="theme-card border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div class="theme-grad-badge text-white px-5 py-4 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full">Verifikasi Akses User</span>
+          <span class="text-[11px] font-bold">V1.0</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold">Login Aplikasi Verifikasi Proses</h3>
+        <p class="text-[11px] text-violet-100">Pilih Jabatan, Nama PIC, dan masukkan PIN pribadi Anda</p>
+      </div>
+
+      <form onsubmit="submitUserLoginGate(event)" class="p-4 sm:p-5 space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Jabatan</label>
+          <select id="loginGateRoleSelect" onchange="handleLoginGateRoleChange()" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold cursor-pointer">
+            <option value="Mandor">Mandor</option>
+            <option value="Kaur">Kaur</option>
+            <option value="Kasi">Kasi</option>
+            <option value="Auditor">Auditor</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Nama PIC</label>
+          <select id="loginGatePicSelect" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold cursor-pointer"></select>
+          <p id="loginGateEmptyHint" class="hidden text-[11px] font-semibold text-amber-700 mt-1">Belum ada user tersinkron dari database. Klik <strong>↻ Sync User DB</strong> atau buat akun Kasi awal jika database masih kosong.</p>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">PIN Login (4–6 Digit)</label>
+          <input id="loginGatePinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="Masukkan PIN (default awal: 1234)" class="w-full px-3 py-2.5 rounded-xl border text-sm font-mono font-bold tracking-widest" />
+        </div>
+
+        <p id="loginGateError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="syncEmployeesFromLoginGate()" class="px-3 py-2.5 rounded-xl border text-[11px] font-bold hover:opacity-90">↻ Sync User DB</button>
+          <button id="loginGateBootstrapKasiBtn" type="button" onclick="openBootstrapKasiSetup()" class="hidden px-3 py-2.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-extrabold hover:bg-amber-200">+ Buat Akun Kasi</button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl theme-btn-primary text-xs font-extrabold">Masuk Aplikasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL BUAT AKUN KASI AWAL (JIKA DATABASE MASTER_KARYAWAN MASIH KOSONG) -->
+  <div id="bootstrapKasiModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="theme-card border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div class="theme-grad-badge text-white px-5 py-4 space-y-1">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full">Inisialisasi Database Kosong</span>
+        <h3 class="text-base font-extrabold">Buat Akun Kasi Pertama</h3>
+        <p class="text-[11px] text-violet-100">Database Master_Karyawan masih kosong. Buat akun Kasi agar dapat mengisi Data Karyawan.</p>
+      </div>
+
+      <form onsubmit="submitBootstrapKasiSetup(event)" class="p-4 sm:p-5 space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Nama Lengkap Kasi</label>
+          <input id="bootstrapKasiNameInput" type="text" required placeholder="Masukkan nama Kasi" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Buat PIN Pribadi (4–6 Digit Angka)</label>
+          <input id="bootstrapKasiPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="Selain 1234" class="w-full px-3 py-2.5 rounded-xl border text-sm font-mono font-bold tracking-widest" />
+        </div>
+
+        <p id="bootstrapKasiError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="closeBootstrapKasiSetup()" class="px-4 py-2.5 rounded-xl border text-xs font-bold">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl theme-btn-primary text-xs font-extrabold">✓ Simpan &amp; Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL WAJIB GANTI PIN SAAT LOGIN PERTAMA KALI -->
+  <div id="forceChangePinModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="theme-card border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden my-auto">
+      <div class="theme-grad-badge text-white px-5 py-4 space-y-1">
+        <span class="text-[10px] font-extrabold uppercase tracking-widest bg-amber-400/30 px-2.5 py-0.5 rounded-full">Keamanan Akun Wajib</span>
+        <h3 class="text-base font-extrabold">Buat PIN Pribadi Baru</h3>
+        <p id="forceChangePinUserLabel" class="text-[11px] text-violet-100">Anda masih menggunakan PIN default (1234). Silakan buat PIN baru sebelum melanjutkan.</p>
+      </div>
+
+      <form onsubmit="submitForceChangePin(event)" class="p-4 sm:p-5 space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">PIN Baru (4–6 Digit Angka)</label>
+          <input id="newUserPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="Contoh: 4829" class="w-full px-3 py-2.5 rounded-xl border text-sm font-mono font-bold tracking-widest" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Konfirmasi PIN Baru</label>
+          <input id="confirmNewUserPinInput" type="password" inputmode="numeric" maxlength="6" required placeholder="Ketik ulang PIN baru" class="w-full px-3 py-2.5 rounded-xl border text-sm font-mono font-bold tracking-widest" />
+        </div>
+
+        <p id="forceChangePinError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="cancelForceChangePin()" class="px-4 py-2.5 rounded-xl border text-xs font-bold">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl theme-btn-primary text-xs font-extrabold">✓ Simpan PIN Baru &amp; Masuk</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1881,8 +1988,9 @@
     const state = {
       activeView: 'dashboard',
       role: 'Mandor',
-      selectedPicId: 'EMP-01',
+      selectedPicId: '',
       selectedCoverageScope: 'DEFAULT',
+      isAuthenticated: false,
       kasiUnlocked: false,
       records: [],
       employees: [],
@@ -1896,13 +2004,12 @@
 
     let masterVerifikasi = JSON.parse(JSON.stringify(DEFAULT_MASTER_VERIFIKASI));
     let BATCH_CONFIG = masterVerifikasi.batches;
-    let mvEditingItemId = null;
-    let activeRecheckContext = null;
-
     let currentEntryBatch = 1;
     let entryChecks = {};
     let entryStartTimestampMs = null;
     let entryTrackedNbkKey = '';
+    let activeRecheckContext = null;
+    let mvEditingItemId = null;
     let chartInstances = {};
     let dashSelectedTrendBatches = new Set([1, 2, 3, 4]);
     let recSelectedCekHasil = new Set(['V', 'D', 'B']);
@@ -1912,6 +2019,7 @@
     let selectedKelolaRecordIds = new Set();
     let deferredPwaPrompt = null;
     let pendingKasiTarget = null;
+    let pendingForcePinEmpId = null;
 
     function getTodayISO() {
       const now = new Date();
@@ -2463,19 +2571,35 @@
     }
 
     function buildDefaultEmployees() {
-      return [
-        { id: 'EMP-01', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1', coverageBlok: ['A01'] },
-        { id: 'EMP-02', jabatan: 'Mandor', nama: 'Slamet Riyadi', blok: 'A02', wilayah: '1', coverageBlok: ['A02'] },
-        { id: 'EMP-03', jabatan: 'Mandor', nama: 'Agus Setiawan', blok: 'A03', wilayah: '1', coverageBlok: ['A03'] },
-        { id: 'EMP-04', jabatan: 'Kaur', nama: 'Dewi Sartika', blok: 'A01', wilayah: '1', coverageBlok: ['A01', 'A02', 'A03', 'A04'] },
-        { id: 'EMP-05', jabatan: 'Kaur', nama: 'Siti Aminah', blok: 'A05', wilayah: '2', coverageBlok: ['A05', 'A06', 'A07', 'A08'] },
-        { id: 'EMP-06', jabatan: 'Mandor', nama: 'Dedi Kurniawan', blok: 'A06', wilayah: '2', coverageBlok: ['A06'] },
-        { id: 'EMP-07', jabatan: 'Mandor', nama: 'Rudi Hartono', blok: 'A07', wilayah: '2', coverageBlok: ['A07'] },
-        { id: 'EMP-08', jabatan: 'Kaur', nama: 'Nurul Hidayah', blok: 'A09', wilayah: '3', coverageBlok: ['A09', 'A10', 'A11', 'A12', 'A13'] },
-        { id: 'EMP-09', jabatan: 'Mandor', nama: 'Andi Saputra', blok: 'A11', wilayah: '3', coverageBlok: ['A11'] },
-        { id: 'EMP-10', jabatan: 'Kasi', nama: 'Hendra Wijaya', blok: 'A01', wilayah: 'All', coverageBlok: [...ALL_BLOKS] },
-        { id: 'EMP-11', jabatan: 'Auditor', nama: 'Rina Marlina', blok: 'A01', wilayah: 'All', coverageBlok: [...ALL_BLOKS] }
-      ];
+      return [];
+    }
+
+    const LEGACY_SIMULATED_EMP_IDS = new Set([
+      'EMP-01', 'EMP-02', 'EMP-03', 'EMP-04', 'EMP-05',
+      'EMP-06', 'EMP-07', 'EMP-08', 'EMP-09', 'EMP-10', 'EMP-11'
+    ]);
+
+    function isSimulatedEmployee(emp) {
+      if (!emp) return true;
+      const id = String(emp.id || '').trim();
+      const nama = String(emp.nama || '').trim();
+      if (LEGACY_SIMULATED_EMP_IDS.has(id)) {
+        const simNames = new Set([
+          'Budi Santoso', 'Slamet Riyadi', 'Agus Setiawan', 'Dewi Sartika',
+          'Siti Aminah', 'Dedi Kurniawan', 'Rudi Hartono', 'Nurul Hidayah',
+          'Andi Saputra', 'Hendra Wijaya', 'Rina Marlina'
+        ]);
+        if (simNames.has(nama)) return true;
+      }
+      return false;
+    }
+
+    function normalizeEmployeePinFields(emp) {
+      if (!emp) return emp;
+      const rawPin = String(emp.pin || '').trim();
+      const pin = /^\d{4,6}$/.test(rawPin) ? rawPin : '1234';
+      const pinChanged = emp.pinChanged === true || String(emp.pinChanged).toLowerCase() === 'true' || pin !== '1234';
+      return { ...emp, pin, pinChanged };
     }
 
     function buildSampleRecords() {
@@ -2605,6 +2729,7 @@
       localStorage.setItem(STORAGE_KEYS.PIC_STATE, JSON.stringify({
         role: state.role,
         selectedPicId: state.selectedPicId,
+        isAuthenticated: state.isAuthenticated,
         kasiUnlocked: state.kasiUnlocked
       }));
     }
@@ -2631,9 +2756,15 @@
 
       try {
         const rawEmp = JSON.parse(localStorage.getItem(STORAGE_KEYS.EMPLOYEES) || 'null');
-        state.employees = Array.isArray(rawEmp) && rawEmp.length ? rawEmp : buildDefaultEmployees();
+        const cleanedEmp = Array.isArray(rawEmp)
+          ? rawEmp.filter(emp => emp && !isSimulatedEmployee(emp))
+          : [];
+        state.employees = cleanedEmp.map(normalizeEmployeePinFields);
+        if (Array.isArray(rawEmp) && cleanedEmp.length !== rawEmp.length) {
+          saveEmployeesLocal();
+        }
       } catch (e) {
-        state.employees = buildDefaultEmployees();
+        state.employees = [];
       }
 
       try {
@@ -2652,8 +2783,15 @@
       try {
         const rawPic = JSON.parse(localStorage.getItem(STORAGE_KEYS.PIC_STATE) || '{}');
         if (rawPic.role) state.role = rawPic.role;
-        if (rawPic.selectedPicId) state.selectedPicId = rawPic.selectedPicId;
+        if (rawPic.selectedPicId && !LEGACY_SIMULATED_EMP_IDS.has(rawPic.selectedPicId)) {
+          state.selectedPicId = rawPic.selectedPicId;
+        }
+        if (typeof rawPic.isAuthenticated === 'boolean') state.isAuthenticated = rawPic.isAuthenticated;
         if (typeof rawPic.kasiUnlocked === 'boolean') state.kasiUnlocked = rawPic.kasiUnlocked;
+        if (!state.employees.some(e => e.id === state.selectedPicId)) {
+          state.isAuthenticated = false;
+          state.kasiUnlocked = false;
+        }
       } catch (e) {}
 
       ensureValidPicSelection();
@@ -2680,21 +2818,27 @@
     }
 
     function getEmployeesByRole(role) {
-      const list = state.employees.filter(e => e.jabatan === role);
-      return list.length ? list : state.employees;
+      return state.employees.filter(e => e.jabatan === role);
     }
 
     function ensureValidPicSelection() {
       const candidates = getEmployeesByRole(state.role);
-      if (!candidates.some(e => e.id === state.selectedPicId)) {
-        state.selectedPicId = candidates[0]?.id || '';
+      if (candidates.length) {
+        if (!candidates.some(e => e.id === state.selectedPicId)) {
+          state.selectedPicId = candidates[0].id;
+        }
+      } else if (state.employees.length) {
+        state.role = state.employees[0].jabatan || 'Mandor';
+        state.selectedPicId = state.employees[0].id;
+      } else {
+        state.selectedPicId = '';
       }
     }
 
     function getActivePic() {
       ensureValidPicSelection();
       return state.employees.find(e => e.id === state.selectedPicId) || state.employees[0] || {
-        id: 'EMP-01', jabatan: 'Mandor', nama: 'Budi Santoso', blok: 'A01', wilayah: '1', coverageBlok: ['A01']
+        id: '', jabatan: state.role || 'Mandor', nama: 'Belum Login', blok: 'A01', wilayah: '1', coverageBlok: ['A01']
       };
     }
 
@@ -3297,37 +3441,268 @@
       document.getElementById('picSelectorModal')?.classList.add('hidden');
     }
 
-    function handleRoleChange(newRole) {
-      if (newRole === 'Kasi' && !state.kasiUnlocked) {
-        const roleSel = document.getElementById('headerRoleSelect');
-        if (roleSel) roleSel.value = state.role;
-        promptKasiPinAccess(null);
+    function openUserLoginGate(preferredRole = null, preferredPicId = null) {
+      const gate = document.getElementById('userLoginGateModal');
+      if (!gate) return;
+      const roleSel = document.getElementById('loginGateRoleSelect');
+      if (roleSel) {
+        roleSel.value = preferredRole || state.role || 'Mandor';
+      }
+      handleLoginGateRoleChange(preferredPicId || state.selectedPicId);
+      const pinInp = document.getElementById('loginGatePinInput');
+      const errEl = document.getElementById('loginGateError');
+      if (pinInp) pinInp.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      gate.classList.remove('hidden');
+      setTimeout(() => pinInp?.focus(), 60);
+    }
+
+    function handleLoginGateRoleChange(preferredPicId = null) {
+      const roleVal = document.getElementById('loginGateRoleSelect')?.value || 'Mandor';
+      const picSel = document.getElementById('loginGatePicSelect');
+      const emptyHint = document.getElementById('loginGateEmptyHint');
+      const bootstrapBtn = document.getElementById('loginGateBootstrapKasiBtn');
+      if (!picSel) return;
+
+      const list = getEmployeesByRole(roleVal);
+      if (!list.length) {
+        picSel.innerHTML = `<option value="">-- Tidak ada user jabatan ${escapeHTML(roleVal)} --</option>`;
+      } else {
+        picSel.innerHTML = list.map(e => `<option value="${escapeHTML(e.id)}">${escapeHTML(e.nama || formatPicDisplayName(e))}</option>`).join('');
+        if (preferredPicId && list.some(e => e.id === preferredPicId)) {
+          picSel.value = preferredPicId;
+        }
+      }
+
+      const isTotalEmpty = state.employees.length === 0;
+      if (emptyHint) emptyHint.classList.toggle('hidden', !isTotalEmpty);
+      if (bootstrapBtn) bootstrapBtn.classList.toggle('hidden', !isTotalEmpty);
+    }
+
+    function openBootstrapKasiSetup() {
+      document.getElementById('userLoginGateModal')?.classList.add('hidden');
+      const nameInp = document.getElementById('bootstrapKasiNameInput');
+      const pinInp = document.getElementById('bootstrapKasiPinInput');
+      const errEl = document.getElementById('bootstrapKasiError');
+      if (nameInp) nameInp.value = '';
+      if (pinInp) pinInp.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('bootstrapKasiModal')?.classList.remove('hidden');
+      setTimeout(() => nameInp?.focus(), 60);
+    }
+
+    function closeBootstrapKasiSetup() {
+      document.getElementById('bootstrapKasiModal')?.classList.add('hidden');
+      openUserLoginGate('Kasi');
+    }
+
+    async function submitBootstrapKasiSetup(e) {
+      e.preventDefault();
+      const nama = (document.getElementById('bootstrapKasiNameInput')?.value || '').trim();
+      const pin = (document.getElementById('bootstrapKasiPinInput')?.value || '').trim();
+      const errEl = document.getElementById('bootstrapKasiError');
+
+      if (!nama) {
+        if (errEl) {
+          errEl.textContent = 'Nama lengkap Kasi wajib diisi.';
+          errEl.classList.remove('hidden');
+        }
         return;
       }
-      if (newRole !== 'Kasi') {
-        state.kasiUnlocked = false;
+      if (!/^\d{4,6}$/.test(pin) || pin === '1234') {
+        if (errEl) {
+          errEl.textContent = 'PIN harus 4–6 digit angka dan tidak boleh 1234.';
+          errEl.classList.remove('hidden');
+        }
+        return;
       }
-      state.role = newRole;
-      ensureValidPicSelection();
+
+      const newKasi = {
+        id: `EMP-${Date.now()}`,
+        jabatan: 'Kasi',
+        nama,
+        blok: 'A01',
+        wilayah: 'All',
+        coverageBlok: [...ALL_BLOKS],
+        pin,
+        pinChanged: true,
+        updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+      };
+
+      state.employees = [newKasi];
+      state.settings.kasiPin = pin;
+      saveEmployeesLocal();
+      saveSettingsLocal();
+
+      document.getElementById('bootstrapKasiModal')?.classList.add('hidden');
+      completeAuthenticatedLogin(newKasi);
+      showToast(`Akun Kasi ${nama} berhasil dibuat & disinkronkan ke DB.`, 'success');
+      await postToGas({ sheet: 'Master_Karyawan', action: 'upsert', record: newKasi });
+    }
+
+    async function syncEmployeesFromLoginGate() {
+      showToast('Menarik daftar user terbaru dari DB...', 'info');
+      await pullFromSheets(true);
+      if (state.employees.length) {
+        const currentRoleVal = document.getElementById('loginGateRoleSelect')?.value || 'Mandor';
+        if (!getEmployeesByRole(currentRoleVal).length) {
+          const firstRole = state.employees[0].jabatan || 'Mandor';
+          const roleSel = document.getElementById('loginGateRoleSelect');
+          if (roleSel) roleSel.value = firstRole;
+        }
+      }
+      handleLoginGateRoleChange();
+    }
+
+    function completeAuthenticatedLogin(emp) {
+      const normalized = normalizeEmployeePinFields(emp);
+      state.role = normalized.jabatan || 'Mandor';
+      state.selectedPicId = normalized.id;
+      state.isAuthenticated = true;
+      state.kasiUnlocked = normalized.jabatan === 'Kasi';
       state.selectedCoverageScope = 'DEFAULT';
       ensureValidCoverageScope();
       savePicStateLocal();
-      if ((state.activeView === 'master-verifikasi' || state.activeView === 'kelola') && !hasKasiPinAccess()) {
-        navigateTo('dashboard');
-        return;
-      }
-      if (state.activeView === 'kapabilitas' && !hasKapabilitasAccess()) {
-        navigateTo('dashboard');
-        return;
-      }
+      document.getElementById('userLoginGateModal')?.classList.add('hidden');
+      document.getElementById('forceChangePinModal')?.classList.add('hidden');
+      closePicSelectorModal();
       refreshAllViews();
+      showToast(`Selamat datang, ${normalized.nama} (${normalized.jabatan}).`, 'success');
+    }
+
+    function submitUserLoginGate(e) {
+      e.preventDefault();
+      const picId = document.getElementById('loginGatePicSelect')?.value || '';
+      const enteredPin = (document.getElementById('loginGatePinInput')?.value || '').trim();
+      const errEl = document.getElementById('loginGateError');
+
+      const empIdx = state.employees.findIndex(x => x.id === picId);
+      if (empIdx === -1) {
+        if (errEl) {
+          errEl.textContent = 'User tidak ditemukan. Silakan sinkronkan data user.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const emp = normalizeEmployeePinFields(state.employees[empIdx]);
+      state.employees[empIdx] = emp;
+
+      const validPins = new Set([emp.pin]);
+      if (emp.jabatan === 'Kasi' && state.settings.kasiPin) {
+        validPins.add(String(state.settings.kasiPin).trim());
+      }
+
+      if (!validPins.has(enteredPin)) {
+        if (errEl) {
+          errEl.textContent = 'PIN salah. Masukkan PIN pribadi Anda (atau 1234 jika belum pernah diganti).';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (errEl) errEl.classList.add('hidden');
+
+      if (!emp.pinChanged || emp.pin === '1234') {
+        pendingForcePinEmpId = emp.id;
+        document.getElementById('userLoginGateModal')?.classList.add('hidden');
+        const lbl = document.getElementById('forceChangePinUserLabel');
+        if (lbl) {
+          lbl.textContent = `Halo ${emp.nama} (${emp.jabatan}), Anda masih memakai PIN default (1234). Wajib buat PIN baru (4–6 digit) sebelum masuk.`;
+        }
+        const n1 = document.getElementById('newUserPinInput');
+        const n2 = document.getElementById('confirmNewUserPinInput');
+        const fErr = document.getElementById('forceChangePinError');
+        if (n1) n1.value = '';
+        if (n2) n2.value = '';
+        if (fErr) fErr.classList.add('hidden');
+        document.getElementById('forceChangePinModal')?.classList.remove('hidden');
+        setTimeout(() => n1?.focus(), 60);
+        return;
+      }
+
+      completeAuthenticatedLogin(emp);
+    }
+
+    async function submitForceChangePin(e) {
+      e.preventDefault();
+      const newPin = (document.getElementById('newUserPinInput')?.value || '').trim();
+      const confirmPin = (document.getElementById('confirmNewUserPinInput')?.value || '').trim();
+      const errEl = document.getElementById('forceChangePinError');
+
+      if (!/^\d{4,6}$/.test(newPin)) {
+        if (errEl) {
+          errEl.textContent = 'PIN baru harus terdiri dari 4 sampai 6 digit angka.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (newPin === '1234') {
+        if (errEl) {
+          errEl.textContent = 'PIN baru tidak boleh sama dengan PIN default (1234).';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      if (newPin !== confirmPin) {
+        if (errEl) {
+          errEl.textContent = 'Konfirmasi PIN baru tidak cocok.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const idx = state.employees.findIndex(x => x.id === pendingForcePinEmpId);
+      if (idx === -1) return;
+
+      const updatedEmp = {
+        ...state.employees[idx],
+        pin: newPin,
+        pinChanged: true,
+        updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+      };
+      state.employees[idx] = updatedEmp;
+      saveEmployeesLocal();
+
+      if (updatedEmp.jabatan === 'Kasi') {
+        state.settings.kasiPin = newPin;
+        saveSettingsLocal();
+      }
+
+      pendingForcePinEmpId = null;
+      completeAuthenticatedLogin(updatedEmp);
+      showToast('PIN pribadi baru berhasil disimpan & disinkronkan!', 'success');
+      await postToGas({ sheet: 'Master_Karyawan', action: 'upsert', record: updatedEmp });
+    }
+
+    function cancelForceChangePin() {
+      const prevId = pendingForcePinEmpId;
+      pendingForcePinEmpId = null;
+      document.getElementById('forceChangePinModal')?.classList.add('hidden');
+      openUserLoginGate(null, prevId);
+    }
+
+    function logoutCurrentUserSession() {
+      state.isAuthenticated = false;
+      state.kasiUnlocked = false;
+      savePicStateLocal();
+      closePicSelectorModal();
+      openUserLoginGate(state.role, state.selectedPicId);
+    }
+
+    function handleRoleChange(newRole) {
+      closePicSelectorModal();
+      openUserLoginGate(newRole);
     }
 
     function verifyKasiPin() {
       const entered = document.getElementById('pinModalInput').value.trim();
-      if (entered === String(state.settings.kasiPin || '1234')) {
+      const kasiUser = state.employees.find(e => e.jabatan === 'Kasi');
+      const validKasiPin = kasiUser ? normalizeEmployeePinFields(kasiUser).pin : String(state.settings.kasiPin || '1234');
+      if (entered === validKasiPin || entered === String(state.settings.kasiPin || '1234')) {
         const nextView = pendingKasiTarget;
         pendingKasiTarget = null;
+        state.isAuthenticated = true;
         state.kasiUnlocked = true;
         state.role = 'Kasi';
         ensureValidPicSelection();
@@ -3353,11 +3728,8 @@
     }
 
     function handlePicChange(picId) {
-      state.selectedPicId = picId;
-      state.selectedCoverageScope = 'DEFAULT';
-      ensureValidCoverageScope();
-      savePicStateLocal();
-      refreshAllViews();
+      closePicSelectorModal();
+      openUserLoginGate(state.role, picId);
     }
 
     function updateHeaderAndBanner() {
@@ -4009,21 +4381,27 @@
       if (!tbody) return;
 
       if (!state.employees.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center opacity-60">Belum ada data karyawan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center opacity-60">Belum ada data karyawan.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = state.employees.map(emp => {
+      tbody.innerHTML = state.employees.map(rawEmp => {
+        const emp = normalizeEmployeePinFields(rawEmp);
         const covList = parseCoverageBloks(emp.coverageBlok, emp.blok);
         const covText = covList.length === ALL_BLOKS.length ? 'Semua Blok (A01–A13)' : covList.join(', ');
         const wilText = emp.wilayah === 'All' ? 'All Wilayah' : `Wilayah ${emp.wilayah || getWilayahByBlok(covList[0])}`;
+        const pinBadgeHtml = emp.pinChanged
+          ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">PIN Aktif</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Default (1234)</span>`;
         return `
           <tr class="hover:opacity-90">
             <td class="py-2.5 px-3 font-extrabold">${escapeHTML(emp.jabatan || '-')}</td>
             <td class="py-2.5 px-3 font-bold">${escapeHTML(emp.nama || '-')}</td>
             <td class="py-2.5 px-3">${escapeHTML(wilText)}</td>
             <td class="py-2.5 px-3 font-mono text-[11px]">${escapeHTML(covText)}</td>
-            <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+            <td class="py-2.5 px-3">${pinBadgeHtml}</td>
+            <td class="py-2.5 px-3 text-right space-x-1 whitespace-nowrap">
+              <button type="button" onclick="resetEmployeePinToDefault('${escapeHTML(emp.id)}')" class="px-2 py-1 rounded-lg bg-violet-100 text-violet-900 hover:bg-violet-200 font-bold text-[11px]">Reset PIN</button>
               <button type="button" onclick="editEmployee('${escapeHTML(emp.id)}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold text-[11px]">Edit</button>
               <button type="button" onclick="deleteEmployee('${escapeHTML(emp.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 hover:bg-rose-200 font-bold text-[11px]">Hapus</button>
             </td>
@@ -4032,17 +4410,33 @@
       }).join('');
     }
 
+    async function resetEmployeePinToDefault(id) {
+      const idx = state.employees.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const updatedEmp = {
+        ...state.employees[idx],
+        pin: '1234',
+        pinChanged: false,
+        updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
+      };
+      state.employees[idx] = updatedEmp;
+      saveEmployeesLocal();
+      renderEmployeeTable();
+      showToast(`PIN ${updatedEmp.nama} direset ke default (1234). Wajib ganti PIN saat login berikutnya.`, 'info');
+      await postToGas({ sheet: 'Master_Karyawan', action: 'upsert', record: updatedEmp });
+    }
+
     function getFilteredKelolaLogs() {
-      const dateFilter = document.getElementById('kelolaLogDateFilter')?.value || '';
-      const allowedBloks = new Set(getScopedCoverageBlocks());
-      const searchQ = (document.getElementById('kelolaLogSearchInput')?.value || '').trim().toLowerCase();
+      const allowedBloks = getScopedCoverageBlocks();
+      const tglVal = document.getElementById('kelolaLogDateFilter')?.value || '';
+      const q = (document.getElementById('kelolaLogSearchInput')?.value || '').trim().toLowerCase();
 
       return state.records.filter(r => {
-        if (!allowedBloks.has(r.blok)) return false;
-        if (dateFilter && String(r.tanggal || '') !== dateFilter) return false;
-        if (searchQ) {
-          const hay = `${r.nbk || ''} ${r.picNama || ''} ${r.blok || ''} ${r.statusKonsistensi || ''} ${r.statusCekUlang || ''}`.toLowerCase();
-          if (!hay.includes(searchQ)) return false;
+        if (!allowedBloks.includes(r.blok)) return false;
+        if (tglVal && String(r.tanggal || '') !== tglVal) return false;
+        if (q) {
+          const hay = `${r.nbk || ''} ${r.blok || ''} ${r.picNama || ''} ${r.statusCekUlang || ''} ${r.itemMenyimpang || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
@@ -6095,6 +6489,9 @@
         return;
       }
 
+      const existingEmp = idInput ? state.employees.find(x => x.id === idInput) : null;
+      const prevNorm = existingEmp ? normalizeEmployeePinFields(existingEmp) : { pin: '1234', pinChanged: false };
+
       const empObj = {
         id: idInput || `EMP-${Date.now()}`,
         jabatan,
@@ -6102,6 +6499,8 @@
         blok: chosenBloks[0],
         wilayah,
         coverageBlok: chosenBloks,
+        pin: prevNorm.pin,
+        pinChanged: prevNorm.pinChanged,
         updatedAt: new Date().toISOString().slice(0, 19).replace('T', ' ')
       };
 
@@ -6356,7 +6755,8 @@
             saveRecordsLocal();
           }
           if (Array.isArray(data.karyawan) && data.karyawan.length) {
-            state.employees = data.karyawan;
+            const realUsers = data.karyawan.filter(emp => emp && !isSimulatedEmployee(emp));
+            state.employees = realUsers.map(normalizeEmployeePinFields);
             saveEmployeesLocal();
           }
           const isEditingMasterVer = !showFeedback && state.activeView === 'master-verifikasi';
@@ -6376,6 +6776,15 @@
             }
           }
           ensureValidPicSelection();
+          if (!state.isAuthenticated) {
+            const currentRoleVal = document.getElementById('loginGateRoleSelect')?.value || state.role || 'Mandor';
+            if (state.employees.length && !getEmployeesByRole(currentRoleVal).length) {
+              const firstRole = state.employees[0].jabatan || 'Mandor';
+              const roleSel = document.getElementById('loginGateRoleSelect');
+              if (roleSel) roleSel.value = firstRole;
+            }
+            handleLoginGateRoleChange(state.selectedPicId);
+          }
           if (!isEditingMasterVer) {
             refreshAllViews();
           }
@@ -6393,7 +6802,12 @@
       initPeriodFilterDefaults();
       populateReportCoverageOptions();
       refreshAllViews();
-      pullFromSheets(false);
+      if (!state.isAuthenticated) {
+        openUserLoginGate();
+        pullFromSheets(false);
+      } else {
+        pullFromSheets(false);
+      }
       setInterval(() => pullFromSheets(false), 20000);
     });
   </script>
