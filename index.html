@@ -4803,34 +4803,22 @@
         ? Number((perNbkBatchAvgs.reduce((a, b) => a + b, 0) / perNbkBatchAvgs.length).toFixed(1))
         : 0;
 
-      // 4. Rata-rata jumlah orang (NBK) terverifikasi per tanggal per batch per PIC dibagi jumlah PIC per tanggal per batch
-      const dateBatchPicNbkMap = new Map();
+      // 4. Rata-rata jumlah orang terverifikasi per PIC (Matriks PIC x Batch: =AVERAGE(seluruh sel PIC x Batch))
+      const picBatchNbkMatrix = new Map();
       recs.forEach(r => {
         const nbkStr = String(r.nbk || '').trim();
         if (!nbkStr) return;
         const tgl = String(r.tanggal || '').trim();
         const bNum = Number(r.batch || 1);
         const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
-        const dbKey = `${tgl}::B${bNum}`;
-        if (!dateBatchPicNbkMap.has(dbKey)) dateBatchPicNbkMap.set(dbKey, new Map());
-        const picMap = dateBatchPicNbkMap.get(dbKey);
-        if (!picMap.has(picKey)) picMap.set(picKey, new Set());
-        picMap.get(picKey).add(`${r.blok}::${nbkStr}`);
+        const cellKey = `${tgl}::${picKey}::B${bNum}`;
+        if (!picBatchNbkMatrix.has(cellKey)) picBatchNbkMatrix.set(cellKey, new Set());
+        picBatchNbkMatrix.get(cellKey).add(`${r.blok}::${nbkStr}`);
       });
 
-      const perDateBatchAvgPeople = [];
-      dateBatchPicNbkMap.forEach(picMap => {
-        const picCount = picMap.size;
-        if (picCount > 0) {
-          let totalNbkInDateBatch = 0;
-          picMap.forEach(nbkSet => {
-            totalNbkInDateBatch += nbkSet.size;
-          });
-          perDateBatchAvgPeople.push(totalNbkInDateBatch / picCount);
-        }
-      });
-      const avgPeoplePerPic = perDateBatchAvgPeople.length
-        ? Number((perDateBatchAvgPeople.reduce((a, b) => a + b, 0) / perDateBatchAvgPeople.length).toFixed(1))
+      const matrixCellCounts = Array.from(picBatchNbkMatrix.values()).map(set => set.size);
+      const avgPeoplePerPic = matrixCellCounts.length
+        ? Number((matrixCellCounts.reduce((a, b) => a + b, 0) / matrixCellCounts.length).toFixed(1))
         : 0;
 
       // 5. % rata-rata orang terverifikasi 100% batch (rata-rata batch terverifikasi per NBK : jumlah standar batch)
@@ -5055,7 +5043,7 @@
         { title: 'Rata-rata Waktu Verifikasi / Batch', value: snap.avgVerifyTimeText, sub: snap.avgVerifyByBatchText, fullRow: true },
         { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Rata-rata mulai NBK awal s/d simpan akhir per PIC Mandor', fullRow: true },
         { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Rata-rata per NBK per batch', fullRow: false },
-        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'NBK/PIC per tanggal & per batch', fullRow: false },
+        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'Rata-rata matriks PIC × Batch', fullRow: false },
         { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch`, fullRow: false },
         { title: 'Item Beda dgn Batch Sebelumnya', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Kecocokan item < 2 item', fullRow: false },
         { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel, fullRow: false },
