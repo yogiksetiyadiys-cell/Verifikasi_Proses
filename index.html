@@ -2338,9 +2338,39 @@
       applyTheme(nextTheme);
     }
 
+    function getDynamicWilayahBlocksMap() {
+      const map = { '1': new Set(), '2': new Set(), '3': new Set() };
+      (state.employees || []).forEach(emp => {
+        const w = String(emp.wilayah || '').trim();
+        if (!['1', '2', '3'].includes(w)) return;
+        const bloks = parseCoverageBloks(emp.coverageBlok, emp.blok);
+        bloks.forEach(b => {
+          if (ALL_BLOKS.includes(b)) map[w].add(b);
+        });
+      });
+
+      const result = {};
+      ['1', '2', '3'].forEach(w => {
+        const list = Array.from(map[w]).sort((a, b) => ALL_BLOKS.indexOf(a) - ALL_BLOKS.indexOf(b));
+        result[w] = list.length ? list : [...(WILAYAH_MAP[w] || [])];
+      });
+      return result;
+    }
+
+    function getBlocksByWilayah(wilayahKey) {
+      const w = String(wilayahKey || '').trim();
+      const dynMap = getDynamicWilayahBlocksMap();
+      return dynMap[w] ? [...dynMap[w]] : [...ALL_BLOKS];
+    }
+
     function getWilayahByBlok(blok) {
+      const targetBlok = String(blok || '').trim().toUpperCase();
+      const dynMap = getDynamicWilayahBlocksMap();
+      for (const [w, list] of Object.entries(dynMap)) {
+        if (list.includes(targetBlok)) return w;
+      }
       for (const [w, list] of Object.entries(WILAYAH_MAP)) {
-        if (list.includes(blok)) return w;
+        if (list.includes(targetBlok)) return w;
       }
       return '1';
     }
@@ -2563,7 +2593,15 @@
 
     function getActiveCoverageBlocks() {
       const pic = getActivePic();
-      return parseCoverageBloks(pic.coverageBlok, pic.blok);
+      const role = pic.jabatan || state.role;
+      const explicitBloks = parseCoverageBloks(pic.coverageBlok, pic.blok);
+      if (role === 'Kaur' && pic.wilayah && ['1', '2', '3'].includes(String(pic.wilayah))) {
+        const hasCustomBloks = Array.isArray(pic.coverageBlok)
+          ? pic.coverageBlok.length > 0
+          : Boolean(String(pic.coverageBlok || '').trim());
+        return hasCustomBloks ? explicitBloks : getBlocksByWilayah(pic.wilayah);
+      }
+      return explicitBloks;
     }
 
     function getRoleDefaultCoverageLabel() {
@@ -2589,7 +2627,8 @@
       if (role === 'Kasi' || role === 'Auditor') {
         options.push({ value: 'ALL_AREA', label: 'Area' });
         ['1', '2', '3'].forEach(w => {
-          if (baseBloks.some(b => getWilayahByBlok(b) === w)) {
+          const wilBloks = getBlocksByWilayah(w).filter(b => baseBloks.includes(b));
+          if (wilBloks.length) {
             options.push({ value: `WIL_${w}`, label: `Wilayah ${w}` });
           }
         });
@@ -2624,14 +2663,20 @@
     }
 
     function getScopedCoverageBlocks() {
+      const pic = getActivePic();
+      const role = pic.jabatan || state.role;
       const baseBloks = getActiveCoverageBlocks();
       const opts = ensureValidCoverageScope();
       const scope = state.selectedCoverageScope || opts[0]?.value || 'ALL_AREA';
 
       if (scope.startsWith('WIL_')) {
         const w = scope.replace('WIL_', '');
-        const filtered = baseBloks.filter(b => getWilayahByBlok(b) === w);
-        return filtered.length ? filtered : baseBloks;
+        if (role === 'Kaur' && String(pic.wilayah || '') === w) {
+          return baseBloks;
+        }
+        const wilBloks = getBlocksByWilayah(w);
+        const filtered = baseBloks.filter(b => wilBloks.includes(b));
+        return filtered.length ? filtered : (wilBloks.length ? wilBloks : baseBloks);
       }
       if (scope.startsWith('BLOK_')) {
         const b = scope.replace('BLOK_', '');
@@ -4212,7 +4257,7 @@
       destroyChart('wilayah');
 
       const wScores = ['1', '2', '3'].map(w => {
-        const list = recs.filter(r => String(r.wilayah || getWilayahByBlok(r.blok)) === w);
+        const list = recs.filter(r => getWilayahByBlok(r.blok) === w);
         const silang = list.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
         return { label: `Wilayah ${w}`, silang };
       }).sort((a, b) => b.silang - a.silang);
