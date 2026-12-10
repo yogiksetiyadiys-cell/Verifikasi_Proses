@@ -2857,6 +2857,9 @@
       const elapsedMinutes = entryStartTimestampMs
         ? Math.max(0.1, Number(((Date.now() - entryStartTimestampMs) / 60000).toFixed(1)))
         : 1.0;
+      const startEpochMs = entryStartTimestampMs || (Date.now() - Math.round(elapsedMinutes * 60000));
+      const startDt = new Date(startEpochMs);
+      const jamMulai = `${String(startDt.getHours()).padStart(2, '0')}:${String(startDt.getMinutes()).padStart(2, '0')}`;
       const jumlahSilang = failedLabels.length;
       const statusKonsistensi = jumlahSilang === 0 ? 'Konsisten' : 'Ada Penyimpangan';
 
@@ -2888,6 +2891,9 @@
         timestamp: `${tanggal} ${jam}:00`,
         tanggal,
         jam,
+        jamMulai,
+        startEpochMs,
+        endEpochMs: Date.now(),
         durationMinutes: elapsedMinutes,
         picId: pic.id || '',
         picJabatan: pic.jabatan || state.role,
@@ -4664,6 +4670,38 @@
       return Number(m[1]) * 60 + Number(m[2]);
     }
 
+    function parseRecordStartAndEndMinutes(rec) {
+      if (!rec) return null;
+      if (rec.startEpochMs && rec.endEpochMs && Number(rec.endEpochMs) >= Number(rec.startEpochMs)) {
+        const sDt = new Date(Number(rec.startEpochMs));
+        const eDt = new Date(Number(rec.endEpochMs));
+        const startMin = sDt.getHours() * 60 + sDt.getMinutes() + sDt.getSeconds() / 60;
+        const endMin = eDt.getHours() * 60 + eDt.getMinutes() + eDt.getSeconds() / 60;
+        return { startMin, endMin };
+      }
+
+      const ts = String(rec.timestamp || '').trim();
+      const mFull = ts.match(/(\d{2}):(\d{2})(?::(\d{2}))?/);
+      let endMin = null;
+      if (mFull) {
+        endMin = Number(mFull[1]) * 60 + Number(mFull[2]) + (Number(mFull[3] || 0) / 60);
+      } else {
+        const fallbackEnd = parseRecordMinutesOfDay(rec);
+        if (fallbackEnd !== null) endMin = fallbackEnd;
+      }
+      if (endMin === null) return null;
+
+      let startMin = endMin;
+      if (rec.jamMulai && /^\d{2}:\d{2}$/.test(String(rec.jamMulai).trim())) {
+        const [sh, sm] = String(rec.jamMulai).trim().split(':').map(Number);
+        startMin = sh * 60 + sm;
+      } else if (rec.durationMinutes !== undefined && Number(rec.durationMinutes) > 0) {
+        startMin = Math.max(0, endMin - Number(rec.durationMinutes));
+      }
+      if (startMin > endMin) startMin = endMin;
+      return { startMin, endMin };
+    }
+
     function formatMinutesOfDayToHHMM(totalMins) {
       if (totalMins === null || isNaN(totalMins)) return '-';
       const rounded = Math.round(totalMins);
@@ -4723,16 +4761,32 @@
       const avgVerifyTimeText = batchHoursParts.join(' · ');
       const avgVerifyByBatchText = 'Rata-rata jam mulai per batch';
 
-      // 2. Rata-rata durasi waktu per batch (akumulasi durasi 1 sesi batch per tanggal + blok + PIC + batch)
-      const batchSessionDurMap = new Map();
-      recs.forEach(r => {
+      // 2. Rata-rata durasi waktu per batch:
+      // Waktu awal masing-masing PIC Mandor memilih NBK pertama di batch tsb sampai action Simpan NBK terakhir di batch tsb,
+      // lalu dirata-ratakan dari seluruh PIC Mandor yang melakukan verifikasi di batch yang sama.
+      const mandorOnlyRecs = recs.filter(r => String(r.picJabatan || '').trim() === 'Mandor');
+      const sourceForBatchDur = mandorOnlyRecs.length ? mandorOnlyRecs : recs;
+      const batchPicSpanMap = new Map();
+
+      sourceForBatchDur.forEach(r => {
+        const span = parseRecordStartAndEndMinutes(r);
+        if (!span) return;
         const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
         const sessionKey = `${r.tanggal}::${r.blok}::${picKey}::B${Number(r.batch || 1)}`;
-        batchSessionDurMap.set(sessionKey, (batchSessionDurMap.get(sessionKey) || 0) + getRecordDurationMinutes(r));
+        if (!batchPicSpanMap.has(sessionKey)) {
+          batchPicSpanMap.set(sessionKey, { minStart: span.startMin, maxEnd: span.endMin });
+        } else {
+          const cur = batchPicSpanMap.get(sessionKey);
+          if (span.startMin < cur.minStart) cur.minStart = span.startMin;
+          if (span.endMin > cur.maxEnd) cur.maxEnd = span.endMin;
+        }
       });
-      const sessionDurs = Array.from(batchSessionDurMap.values());
-      const avgDurationBatch = sessionDurs.length
-        ? Number((sessionDurs.reduce((a, b) => a + b, 0) / sessionDurs.length).toFixed(1))
+
+      const picBatchDurations = Array.from(batchPicSpanMap.values()).map(item =>
+        Math.max(0, Number((item.maxEnd - item.minStart).toFixed(2)))
+      );
+      const avgDurationBatch = picBatchDurations.length
+        ? Number((picBatchDurations.reduce((a, b) => a + b, 0) / picBatchDurations.length).toFixed(2))
         : 0;
 
       // 3. Rata-rata durasi penyelesaian verifikasi per NBK per batch (menit, bukan akumulasi)
@@ -4749,15 +4803,34 @@
         ? Number((perNbkBatchAvgs.reduce((a, b) => a + b, 0) / perNbkBatchAvgs.length).toFixed(1))
         : 0;
 
-      // 4. Rata-rata jumlah orang (NBK) terverifikasi per PIC / verifikator
-      const picPeopleMap = new Map();
+      // 4. Rata-rata jumlah orang (NBK) terverifikasi per tanggal per batch per PIC dibagi jumlah PIC per tanggal per batch
+      const dateBatchPicNbkMap = new Map();
       recs.forEach(r => {
+        const nbkStr = String(r.nbk || '').trim();
+        if (!nbkStr) return;
+        const tgl = String(r.tanggal || '').trim();
+        const bNum = Number(r.batch || 1);
         const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
-        if (!picPeopleMap.has(picKey)) picPeopleMap.set(picKey, new Set());
-        picPeopleMap.get(picKey).add(`${r.tanggal}::${r.blok}::${String(r.nbk).trim()}`);
+        const dbKey = `${tgl}::B${bNum}`;
+        if (!dateBatchPicNbkMap.has(dbKey)) dateBatchPicNbkMap.set(dbKey, new Map());
+        const picMap = dateBatchPicNbkMap.get(dbKey);
+        if (!picMap.has(picKey)) picMap.set(picKey, new Set());
+        picMap.get(picKey).add(`${r.blok}::${nbkStr}`);
       });
-      const avgPeoplePerPic = picPeopleMap.size
-        ? Number((Array.from(picPeopleMap.values()).reduce((s, set) => s + set.size, 0) / picPeopleMap.size).toFixed(1))
+
+      const perDateBatchAvgPeople = [];
+      dateBatchPicNbkMap.forEach(picMap => {
+        const picCount = picMap.size;
+        if (picCount > 0) {
+          let totalNbkInDateBatch = 0;
+          picMap.forEach(nbkSet => {
+            totalNbkInDateBatch += nbkSet.size;
+          });
+          perDateBatchAvgPeople.push(totalNbkInDateBatch / picCount);
+        }
+      });
+      const avgPeoplePerPic = perDateBatchAvgPeople.length
+        ? Number((perDateBatchAvgPeople.reduce((a, b) => a + b, 0) / perDateBatchAvgPeople.length).toFixed(1))
         : 0;
 
       // 5. % rata-rata orang terverifikasi 100% batch (rata-rata batch terverifikasi per NBK : jumlah standar batch)
@@ -4980,9 +5053,9 @@
 
       const cards = [
         { title: 'Rata-rata Waktu Verifikasi / Batch', value: snap.avgVerifyTimeText, sub: snap.avgVerifyByBatchText, fullRow: true },
-        { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Total durasi per sesi batch', fullRow: true },
+        { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Rata-rata mulai NBK awal s/d simpan akhir per PIC Mandor', fullRow: true },
         { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Rata-rata per NBK per batch', fullRow: false },
-        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'NBK terverifikasi per verifikator', fullRow: false },
+        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'NBK/PIC per tanggal & per batch', fullRow: false },
         { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch`, fullRow: false },
         { title: 'Item Beda dgn Batch Sebelumnya', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Kecocokan item < 2 item', fullRow: false },
         { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel, fullRow: false },
