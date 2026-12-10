@@ -142,24 +142,6 @@
       .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
-        }
-      }
-    };
-  </script>
-
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      margin: 0;
-      padding: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      -webkit-text-size-adjust: 100%;
-    }
 
     /* Kompatibilitas universal untuk segala resolusi layar HP (320px, 360px, 390px, 430px+) */
     main, section, .view-section, .theme-card, .theme-subtle {
@@ -561,9 +543,9 @@
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="min-w-0">
                 <h2 class="text-xs sm:text-sm font-extrabold truncate">Ranking Kategori Coverage: Semua Blok</h2>
-                <p class="text-[11px] opacity-70 truncate">Peringkat penyimpangan per Blok dalam coverage PIC aktif</p>
+                <p class="text-[11px] opacity-70 truncate">Penyimpangan teknis tertinggi &amp; korelasi nilai Cek Hasil (%)</p>
               </div>
-              <span class="text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border shrink-0">Blok Coverage</span>
+              <span class="text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full theme-subtle border shrink-0">Silang vs Hasil</span>
             </div>
             <div class="h-56 sm:h-64 w-full relative">
               <canvas id="chartRankingSemuaBlok"></canvas>
@@ -571,53 +553,91 @@
           </div>
         </div>
 
+        <div class="space-y-3">
+          <div class="theme-card border rounded-2xl p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold">Filter Batch (Trend Harian &amp; Top Item):</span>
+            <div id="dashTrendBatchFilterGroup" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-xs sm:text-sm font-extrabold">Trend Penyimpangan Harian</h2>
+                <span class="text-[11px] opacity-70 font-semibold">Coverage Aktif</span>
+              </div>
+              <div class="h-56 sm:h-60 w-full relative">
+                <canvas id="chartTrendDaily"></canvas>
+              </div>
+            </div>
+
+            <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="text-xs sm:text-sm font-extrabold">Top Item Menyimpang</h2>
+                <span class="text-[11px] opacity-70 font-semibold">Frekuensi Silang (✕)</span>
+              </div>
+              <div class="h-56 sm:h-60 w-full relative">
+                <canvas id="chartTopIssues"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOTAK KATEGORI JUMLAH NBK (TEKNIS VS HASIL) -->
+        <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold">Kategori Jumlah NBK (Teknis Proses vs Cek Hasil)</h2>
+              <p class="text-[11px] opacity-70">Klasifikasi NBK terverifikasi berdasarkan konsistensi teknis proses dan capaian Cek Hasil</p>
+            </div>
+            <span id="dashQuadrantTotalBadge" class="px-2.5 py-1 rounded-full theme-subtle border text-[11px] font-bold">0 NBK</span>
+          </div>
+          <div id="dashNbkQuadrantGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"></div>
+        </div>
+
+        <!-- REKOMENDASI CONCERN PERBAIKAN PER BLOK & TARGET NBK (POSISI PALING BAWAH) -->
         <div class="theme-card border rounded-2xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/60 pb-3">
+          <div class="space-y-3 border-b border-slate-200/60 pb-3.5">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold">Rekomendasi Concern Perbaikan per Blok &amp; Target NBK</h2>
-              <p class="text-xs opacity-70">Prioritas pembinaan berdasarkan Total Nilai Cek Hasil (V+D+B) maupun Concern Teknis Tertentu pada coverage aktif</p>
+              <p class="text-xs opacity-70">Prioritas pembinaan berdasarkan Cek Hasil (Visual, Dimensi, Berat) dan Teknis Proses pada coverage terpilih</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="recBasisSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">
-                <option value="SCORE">Basis: Total Cek Hasil (V+D+B Terendah)</option>
-                <option value="CONCERN">Basis: Concern Teknis Tertentu</option>
-              </select>
-              <select id="recConcernSelect" onchange="renderRecommendationSection()" class="px-3 py-1.5 rounded-xl border text-xs font-bold">
-                <option value="ALL">Semua Concern Teknis</option>
-                <option value="Cek timbangan">Cek timbangan</option>
-                <option value="Setting">Setting</option>
-                <option value="Perataan">Perataan</option>
-                <option value="Tarikan stang">Tarikan stang</option>
-                <option value="Cocohan">Cocohan</option>
-                <option value="Genggam <5btg">Genggam &lt;5btg</option>
-                <option value="Peletakan ambri">Peletakan ambri</option>
-                <option value="Kebersihan">Kebersihan (Lop/Batukan/Ban Giling)</option>
-              </select>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Pilih Coverage</label>
+                <select id="recCoverageSelect" onchange="renderRecommendationSection()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold"></select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Jumlah Data</label>
+                <select id="recLimitSelect" onchange="renderRecommendationSection()" class="w-full px-3 py-2 rounded-xl border text-xs font-bold">
+                  <option value="3">3 NBK / Blok</option>
+                  <option value="4" selected>4 NBK / Blok</option>
+                  <option value="5">5 NBK / Blok</option>
+                  <option value="10">10 NBK / Blok</option>
+                  <option value="ALL">Semua NBK</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Pilihan 1 · Cek Hasil</label>
+                <div id="recCekHasilButtons" class="grid grid-cols-3 gap-1.5">
+                  <button type="button" data-ch-key="V" onclick="toggleRecCekHasilParam('V')" class="py-2 px-1.5 rounded-xl border text-[11px] font-extrabold theme-btn-primary transition">Visual</button>
+                  <button type="button" data-ch-key="D" onclick="toggleRecCekHasilParam('D')" class="py-2 px-1.5 rounded-xl border text-[11px] font-extrabold theme-btn-primary transition">Dimensi</button>
+                  <button type="button" data-ch-key="B" onclick="toggleRecCekHasilParam('B')" class="py-2 px-1.5 rounded-xl border text-[11px] font-extrabold theme-btn-primary transition">Berat</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold opacity-75 mb-1">Pilihan 2 · Teknis Proses</label>
+                <button type="button" onclick="openRecTeknisPopup()" class="w-full py-2 px-3 rounded-xl theme-btn-primary text-xs font-extrabold flex items-center justify-between gap-2">
+                  <span>Pilih Teknis Proses</span>
+                  <span id="recTeknisCountBadge" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">Semua</span>
+                </button>
+              </div>
             </div>
           </div>
           <div id="recommendationGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <h2 class="text-xs sm:text-sm font-extrabold">Trend Penyimpangan Harian</h2>
-              <span class="text-[11px] opacity-70 font-semibold">Coverage Aktif</span>
-            </div>
-            <div class="h-56 sm:h-60 w-full relative">
-              <canvas id="chartTrendDaily"></canvas>
-            </div>
-          </div>
-
-          <div class="theme-card border rounded-2xl p-3.5 sm:p-4 min-w-0">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <h2 class="text-xs sm:text-sm font-extrabold">Top Item Menyimpang</h2>
-              <span class="text-[11px] opacity-70 font-semibold">Frekuensi Silang (✕)</span>
-            </div>
-            <div class="h-56 sm:h-60 w-full relative">
-              <canvas id="chartTopIssues"></canvas>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1000,18 +1020,31 @@
               </div>
             </div>
 
+            <!-- JADWAL BATCH (JAM AWAL PER BATCH) -->
+            <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
+              <div>
+                <h3 class="text-sm font-extrabold">Jadwal Batch (Jam Awal per Batch)</h3>
+                <p class="text-[11px] opacity-70">Apabila waktu saat ini sudah memasuki jadwal batch berikutnya, tombol batch verifikasi sebelumnya (termasuk Cek Ulang) otomatis dinonaktifkan.</p>
+              </div>
+              <div id="mvBatchScheduleGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5"></div>
+            </div>
+
+            <!-- SUB 2: DAFTAR ITEM VERIFIKASI PER BATCH -->
             <div class="border border-slate-200/80 rounded-2xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 id="mvBatchSubTitle" class="text-sm font-extrabold">Sub 2: Daftar Verifikasi — Batch 1</h3>
-                <span id="mvEditingBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Mode Edit Item</span>
+                <div>
+                  <h3 id="mvBatchSubTitle" class="text-sm font-extrabold">Sub 2: Daftar Verifikasi — Batch 1</h3>
+                  <p class="text-[11px] opacity-70">Tambah, ubah urutan, aktifkan/nonaktifkan, atau hapus item verifikasi teknis proses pada batch terpilih</p>
+                </div>
+                <span id="mvEditingBadge" class="hidden px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">Mode Edit Item</span>
               </div>
 
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="mvItemInput" type="text" placeholder="Tambah / edit nama item verifikasi per batch..." class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold" />
-                <button type="button" onclick="saveMasterVerifikasiItem()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-bold">
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <input id="mvItemInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();saveMasterVerifikasiItem();}" placeholder="Nama item verifikasi baru..." class="w-full flex-1 px-3 py-2 rounded-xl border text-xs font-semibold" />
+                <button type="button" onclick="saveMasterVerifikasiItem()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-extrabold shrink-0">
                   <span id="mvSaveItemBtnLabel">+ Tambah Item</span>
                 </button>
-                <button id="mvCancelEditItemBtn" type="button" onclick="cancelEditMvItem()" class="hidden px-3 py-2 rounded-xl border text-xs font-bold">Batal</button>
+                <button id="mvCancelEditItemBtn" type="button" onclick="cancelEditMvItem()" class="hidden px-3 py-2 rounded-xl border text-xs font-bold shrink-0">Batal</button>
               </div>
 
               <div id="mvItemsList" class="space-y-2"></div>
@@ -1646,20 +1679,46 @@
             <label class="block text-[11px] font-extrabold uppercase tracking-wider opacity-75 mb-1">Nama PIC</label>
             <select id="headerPicSelect" onchange="handlePicChange(this.value)" class="w-full px-3 py-2.5 rounded-xl border text-xs font-bold focus:outline-none cursor-pointer"></select>
           </div>
-
-          <div class="theme-subtle border rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-extrabold uppercase tracking-wider opacity-75">Cakupan Blok</span>
-              <span id="picModalWilayahBadge" class="px-2 py-0.5 rounded-full theme-grad-badge text-white text-[10px] font-bold">Wilayah 1</span>
-            </div>
-            <div id="headerBlokLabel" class="text-xs font-extrabold break-words">-</div>
-          </div>
         </div>
 
-        <div class="flex justify-end pt-2 border-t border-slate-200/70">
-          <button type="button" onclick="closePicSelectorModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-extrabold">
-            ✓ Selesai &amp; Terapkan
-          </button>
+        <div class="theme-subtle border rounded-2xl p-3.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Cakupan Blok Aktif</span>
+            <span id="picModalWilayahBadge" class="px-2 py-0.5 rounded-full theme-grad-badge text-white text-[10px] font-extrabold">Wilayah 1</span>
+          </div>
+          <div id="headerBlokLabel" class="text-xs font-extrabold">Blok A01</div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="closePicSelectorModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-extrabold">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POPUP PILIH TEKNIS PROSES (DASHBOARD REKOMENDASI) -->
+  <div id="recTeknisPopupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto no-print">
+    <div class="theme-card border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-auto">
+      <div class="theme-grad-badge text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold">Pilih Teknis Proses</h3>
+          <p class="text-[11px] text-violet-100">Pilih satu atau beberapa item verifikasi untuk memfilter concern perbaikan</p>
+        </div>
+        <button type="button" onclick="closeRecTeknisPopup()" class="text-violet-100 hover:text-white text-sm font-bold px-2.5 py-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3 max-h-[75vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+          <span class="text-xs font-bold opacity-75">Daftar Item Verifikasi</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setAllDraftRecTeknisItems(true)" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold">Pilih Semua</button>
+            <button type="button" onclick="setAllDraftRecTeknisItems(false)" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold">Kosongkan</button>
+          </div>
+        </div>
+        <div id="recTeknisItemsChecklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200/70">
+          <button type="button" onclick="closeRecTeknisPopup()" class="px-4 py-2 rounded-xl border text-xs font-bold">Batal</button>
+          <button type="button" onclick="confirmRecTeknisPopup()" class="px-5 py-2 rounded-xl theme-btn-primary text-xs font-extrabold">Confirm</button>
         </div>
       </div>
     </div>
@@ -1710,6 +1769,14 @@
       id: 'MV-DEFAULT',
       totalBatch: 4,
       sampleSize: { v: '10', d: '5', b: '5' },
+      batchSchedules: {
+        1: '',
+        2: '',
+        3: '',
+        4: '',
+        5: '',
+        6: ''
+      },
       colorRules: {
         red: { op1: '≥', val1: 0, op2: '≤', val2: 70 },
         yellow: { op1: '>', val1: 70, op2: '<', val2: 90 },
@@ -1837,6 +1904,10 @@
     let entryStartTimestampMs = null;
     let entryTrackedNbkKey = '';
     let chartInstances = {};
+    let dashSelectedTrendBatches = new Set([1, 2, 3, 4]);
+    let recSelectedCekHasil = new Set(['V', 'D', 'B']);
+    let recSelectedTeknisItems = [];
+    let draftRecTeknisItems = new Set();
     let kelolaActiveSubTab = 'karyawan';
     let selectedKelolaRecordIds = new Set();
     let deferredPwaPrompt = null;
@@ -2416,6 +2487,7 @@
       if (cfg && typeof cfg === 'object') {
         merged.totalBatch = Math.min(6, Math.max(1, Number(cfg.totalBatch || 4)));
         merged.sampleSize = { ...merged.sampleSize, ...(cfg.sampleSize || {}) };
+        merged.batchSchedules = { ...merged.batchSchedules, ...(cfg.batchSchedules || {}) };
         merged.colorRules = {
           red: { ...merged.colorRules.red, ...((cfg.colorRules && cfg.colorRules.red) || {}) },
           yellow: { ...merged.colorRules.yellow, ...((cfg.colorRules && cfg.colorRules.yellow) || {}) },
@@ -2463,6 +2535,41 @@
       }
       masterVerifikasi = merged;
       BATCH_CONFIG = merged.batches;
+    }
+
+    function parseHHMMToMinutes(timeStr) {
+      const m = String(timeStr || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      const hh = Number(m[1]);
+      const mm = Number(m[2]);
+      if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+      return hh * 60 + mm;
+    }
+
+    function getCurrentActiveScheduledBatch(tanggalStr) {
+      const targetDate = String(tanggalStr || getTodayISO()).trim();
+      const today = getTodayISO();
+      if (targetDate !== today) return 1;
+
+      const totalB = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
+      const schedules = masterVerifikasi.batchSchedules || {};
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      let activeMinBatch = 1;
+      for (let b = 2; b <= totalB; b++) {
+        const schedMins = parseHHMMToMinutes(schedules[b]);
+        if (schedMins !== null && nowMins >= schedMins) {
+          activeMinBatch = b;
+        }
+      }
+      return activeMinBatch;
+    }
+
+    function isBatchLockedBySchedule(batchNum, tanggalStr) {
+      const b = Number(batchNum || 1);
+      const minAllowed = getCurrentActiveScheduledBatch(tanggalStr);
+      return b < minAllowed;
     }
 
     function getBatchCekHasilConfig(bNum) {
@@ -2755,13 +2862,21 @@
       const grid = document.getElementById('entryBatchButtonsGrid');
       if (!grid) return;
       const totalB = Number(masterVerifikasi.totalBatch || 4);
+      const tgl = document.getElementById('entryTanggal')?.value || getTodayISO();
+      const minAllowedBatch = getCurrentActiveScheduledBatch(tgl);
       if (currentEntryBatch > totalB) currentEntryBatch = 1;
+      if (currentEntryBatch < minAllowedBatch && minAllowedBatch <= totalB) {
+        currentEntryBatch = minAllowedBatch;
+      }
 
       grid.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
-        const active = Number(currentEntryBatch) === b;
+        const locked = isBatchLockedBySchedule(b, tgl);
+        const active = Number(currentEntryBatch) === b && !locked;
+        const schedVal = (masterVerifikasi.batchSchedules || {})[b] || '';
+        const schedHint = schedVal ? ` (${schedVal})` : '';
         return `
-          <button type="button" onclick="selectEntryBatch(${b})" class="px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition ${active ? 'theme-btn-primary' : 'theme-card hover:opacity-90'}">
-            Batch ${b}
+          <button type="button" ${locked ? 'disabled title="Waktu sudah masuk jadwal batch berikutnya"' : `onclick="selectEntryBatch(${b})"`} class="px-3.5 py-1.5 rounded-xl border text-xs font-extrabold transition ${locked ? 'bg-slate-200/80 text-slate-400 border-slate-300 cursor-not-allowed opacity-65' : (active ? 'theme-btn-primary' : 'theme-card hover:opacity-90')}">
+            Batch ${b}${escapeHTML(schedHint)}
           </button>
         `;
       }).join('');
@@ -2772,6 +2887,11 @@
     }
 
     function selectEntryBatch(bNum) {
+      const tgl = document.getElementById('entryTanggal')?.value || getTodayISO();
+      if (isBatchLockedBySchedule(bNum, tgl)) {
+        showToast(`Batch ${bNum} sudah dinonaktifkan karena waktu telah masuk jadwal batch berikutnya.`, 'error');
+        return;
+      }
       currentEntryBatch = Number(bNum || 1);
       renderBatchChoiceButtons();
     }
@@ -2866,6 +2986,10 @@
       }
 
       const bNum = Number(currentEntryBatch || 1);
+      if (isBatchLockedBySchedule(bNum, tanggal)) {
+        showToast(`Batch ${bNum} sudah dinonaktifkan sesuai jadwal batch.`, 'error');
+        return;
+      }
       const cfg = BATCH_CONFIG[bNum] || { items: [], hasKebersihan: false };
       const failedLabels = [];
       const kebersihanFailed = [];
@@ -3020,9 +3144,10 @@
         blokSel.value = (opts.blok && allowedBloks.includes(opts.blok)) ? opts.blok : allowedBloks[0];
       }
 
+      const targetDate = opts.tanggal || getTodayISO();
       const tglInput = document.getElementById('entryTanggal');
       if (tglInput) {
-        tglInput.value = opts.tanggal || getTodayISO();
+        tglInput.value = targetDate;
         syncFormattedDateLabel('entryTanggal', 'entryTglFmt');
       }
 
@@ -3032,7 +3157,9 @@
         handleEntryBlokOrNbkSelected(true);
       }
 
-      currentEntryBatch = Number(opts.batch || 1);
+      const minAllowedBatch = getCurrentActiveScheduledBatch(targetDate);
+      const requestedBatch = Number(opts.batch || 1);
+      currentEntryBatch = requestedBatch < minAllowedBatch ? minAllowedBatch : requestedBatch;
       entryChecks = {};
 
       document.getElementById('scoreVisual').value = 0;
@@ -3311,8 +3438,31 @@
       setRuleInputs('mvYellow', rules.yellow);
       setRuleInputs('mvGreen', rules.green);
 
+      renderMasterVerifikasiScheduleGrid();
       renderMasterVerifikasiBatchEditor();
       renderMasterVerifikasiPreview();
+    }
+
+    function renderMasterVerifikasiScheduleGrid() {
+      const grid = document.getElementById('mvBatchScheduleGrid');
+      if (!grid) return;
+      const totalB = Math.min(6, Math.max(1, Number(masterVerifikasi.totalBatch || 4)));
+      const schedules = masterVerifikasi.batchSchedules || {};
+
+      grid.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
+        const val = schedules[b] || '';
+        return `
+          <div class="theme-subtle border rounded-xl p-2.5 space-y-1">
+            <label class="block text-[11px] font-extrabold">Batch ${b}</label>
+            <input type="time" value="${escapeHTML(val)}" onchange="updateMvBatchSchedule(${b}, this.value)" class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-mono font-bold" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateMvBatchSchedule(bNum, timeVal) {
+      if (!masterVerifikasi.batchSchedules) masterVerifikasi.batchSchedules = {};
+      masterVerifikasi.batchSchedules[bNum] = String(timeVal || '').trim();
     }
 
     function switchMasterVerSubTab(tabName) {
@@ -3373,6 +3523,7 @@
         batchSel.value = String(prev);
       }
 
+      renderMasterVerifikasiScheduleGrid();
       renderMasterVerifikasiBatchEditor();
       renderMasterVerifikasiPreview();
     }
@@ -3722,6 +3873,7 @@
         id: masterVerifikasi.id || 'MV-DEFAULT',
         totalBatch: totalB,
         sampleSize: { v: vVal, d: dVal, b: bVal },
+        batchSchedules: { ...(masterVerifikasi.batchSchedules || {}) },
         colorRules: {
           red: readRule('mvRed', DEFAULT_MASTER_VERIFIKASI.colorRules.red),
           yellow: readRule('mvYellow', DEFAULT_MASTER_VERIFIKASI.colorRules.yellow),
@@ -4240,8 +4392,10 @@
 
       renderRankingWilayahChart(recs);
       renderRankingSemuaBlokChart(recs, allowedBloks);
-      renderRecommendationSection(recs, allowedBloks);
+      renderDashTrendBatchButtons();
       renderTrendAndIssuesCharts(recs);
+      renderDashboardNbkQuadrants(recs);
+      renderRecommendationSection();
     }
 
     function destroyChart(id) {
@@ -4285,38 +4439,304 @@
       const bScores = allowedBloks.map(b => {
         const list = recs.filter(r => r.blok === b);
         const silang = list.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
-        return { label: b, silang };
-      }).sort((a, b) => b.silang - a.silang);
+        const chList = list.map(r => getRecordCekHasilActionInfo(r)).filter(info => info.active);
+        const avgHasilPct = chList.length
+          ? Number((chList.reduce((s, info) => s + info.pct, 0) / chList.length).toFixed(1))
+          : 0;
+        return { label: b, silang, avgHasilPct };
+      }).sort((a, b) => b.silang - a.silang || a.avgHasilPct - b.avgHasilPct);
 
       chartInstances['blok'] = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: bScores.map(x => x.label),
-          datasets: [{
-            label: 'Total Silang (✕)',
-            data: bScores.map(x => x.silang),
-            backgroundColor: '#7c3aed',
-            borderRadius: 8
-          }]
+          datasets: [
+            {
+              label: 'Penyimpangan Teknis (✕)',
+              data: bScores.map(x => x.silang),
+              backgroundColor: '#7c3aed',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Nilai Cek Hasil (%)',
+              data: bScores.map(x => x.avgHasilPct),
+              backgroundColor: '#10b981',
+              borderRadius: 6,
+              yAxisID: 'y1'
+            }
+          ]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: true } },
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              title: { display: true, text: 'Silang (✕)', font: { size: 10, weight: 'bold' } }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 0,
+              max: 100,
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: 'Cek Hasil (%)', font: { size: 10, weight: 'bold' } }
+            }
+          }
+        }
       });
     }
 
-    function renderRecommendationSection(recsInput, allowedBloksInput) {
+    function renderDashTrendBatchButtons() {
+      const container = document.getElementById('dashTrendBatchFilterGroup');
+      if (!container) return;
+      const totalB = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
+      if (!dashSelectedTrendBatches || dashSelectedTrendBatches.size === 0) {
+        dashSelectedTrendBatches = new Set(Array.from({ length: totalB }, (_, i) => i + 1));
+      }
+      container.innerHTML = Array.from({ length: totalB }, (_, i) => i + 1).map(b => {
+        const active = dashSelectedTrendBatches.has(b);
+        return `
+          <button type="button" onclick="toggleDashTrendBatch(${b})" class="px-3 py-1 rounded-xl border text-xs font-extrabold transition ${active ? 'theme-btn-primary' : 'theme-card opacity-65 hover:opacity-100'}">
+            B${b}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleDashTrendBatch(bNum) {
+      const b = Number(bNum);
+      if (dashSelectedTrendBatches.has(b)) {
+        if (dashSelectedTrendBatches.size > 1) {
+          dashSelectedTrendBatches.delete(b);
+        } else {
+          showToast('Minimal 1 batch harus dipilih.', 'info');
+          return;
+        }
+      } else {
+        dashSelectedTrendBatches.add(b);
+      }
+      renderDashTrendBatchButtons();
+      renderTrendAndIssuesCharts(getFilteredRecordsByCoverage('dash'));
+    }
+
+    function renderDashboardNbkQuadrants(recs) {
+      const grid = document.getElementById('dashNbkQuadrantGrid');
+      const totalBadge = document.getElementById('dashQuadrantTotalBadge');
+      if (!grid) return;
+
+      const nbkMap = new Map();
+      recs.forEach(r => {
+        const nbkStr = String(r.nbk || '').trim();
+        if (!nbkStr) return;
+        const key = `${r.blok}::${nbkStr}`;
+        if (!nbkMap.has(key)) nbkMap.set(key, []);
+        nbkMap.get(key).push(r);
+      });
+
+      const greenThreshold = Number((masterVerifikasi.colorRules?.green?.val1) ?? 90);
+      let teknisBaikHasilKurang = 0;
+      let teknisKurangHasilBaik = 0;
+      let teknisBaikHasilBaik = 0;
+      let teknisKurangHasilKurang = 0;
+
+      nbkMap.forEach(list => {
+        const totalSilang = list.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0);
+        const teknisBaik = totalSilang === 0;
+
+        const chInfos = list.map(r => getRecordCekHasilActionInfo(r)).filter(info => info.active);
+        const avgHasilPct = chInfos.length
+          ? chInfos.reduce((s, info) => s + info.pct, 0) / chInfos.length
+          : 100;
+        const hasilBaik = avgHasilPct >= greenThreshold;
+
+        if (teknisBaik && !hasilBaik) teknisBaikHasilKurang++;
+        else if (!teknisBaik && hasilBaik) teknisKurangHasilBaik++;
+        else if (teknisBaik && hasilBaik) teknisBaikHasilBaik++;
+        else teknisKurangHasilKurang++;
+      });
+
+      const totalNbk = nbkMap.size;
+      if (totalBadge) totalBadge.textContent = `${totalNbk} NBK`;
+
+      const pctOf = (cnt) => (totalNbk > 0 ? ((cnt / totalNbk) * 100).toFixed(1) : '0.0');
+      const items = [
+        {
+          label: 'Teknis baik , hasil kurang',
+          count: teknisBaikHasilKurang,
+          tone: 'bg-amber-50/80 border-amber-300 text-amber-950',
+          numTone: 'text-amber-700'
+        },
+        {
+          label: 'Teknis kurang, hasil Baik',
+          count: teknisKurangHasilBaik,
+          tone: 'bg-sky-50/80 border-sky-300 text-sky-950',
+          numTone: 'text-sky-700'
+        },
+        {
+          label: 'Teknis baik, hasil Baik',
+          count: teknisBaikHasilBaik,
+          tone: 'bg-emerald-50/80 border-emerald-300 text-emerald-950',
+          numTone: 'text-emerald-700'
+        },
+        {
+          label: 'Teknis kurang, hasil kurang',
+          count: teknisKurangHasilKurang,
+          tone: 'bg-rose-50/80 border-rose-300 text-rose-950',
+          numTone: 'text-rose-700'
+        }
+      ];
+
+      grid.innerHTML = items.map(it => `
+        <div class="rounded-2xl border p-3 sm:p-4 flex flex-col justify-between min-w-0 ${it.tone}">
+          <div class="text-[11px] sm:text-xs font-extrabold leading-snug">${escapeHTML(it.label)}</div>
+          <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap">
+            <span class="text-xl sm:text-2xl font-black leading-tight ${it.numTone}">${it.count}</span>
+            <span class="text-[10px] sm:text-xs font-extrabold opacity-80">NBK (${pctOf(it.count)}%)</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function syncRecCoverageOptions() {
+      const sel = document.getElementById('recCoverageSelect');
+      if (!sel) return;
+      const opts = getCoverageOptionsForActiveRole();
+      const prevVal = sel.value;
+      sel.innerHTML = opts.map(o => `<option value="${escapeHTML(o.value)}">${escapeHTML(o.label)}</option>`).join('');
+      if (opts.some(o => o.value === prevVal)) {
+        sel.value = prevVal;
+      } else {
+        sel.value = state.selectedCoverageScope || opts[0]?.value || 'ALL_AREA';
+      }
+    }
+
+    function getRecScopedBloks() {
+      const selVal = document.getElementById('recCoverageSelect')?.value || state.selectedCoverageScope;
+      const baseBloks = getActiveCoverageBlocks();
+      if (selVal && selVal.startsWith('WIL_')) {
+        const w = selVal.replace('WIL_', '');
+        const wilBloks = getBlocksByWilayah(w);
+        const filtered = baseBloks.filter(b => wilBloks.includes(b));
+        return filtered.length ? filtered : (wilBloks.length ? wilBloks : baseBloks);
+      }
+      if (selVal && selVal.startsWith('BLOK_')) {
+        const b = selVal.replace('BLOK_', '');
+        return baseBloks.includes(b) ? [b] : [baseBloks[0]];
+      }
+      return baseBloks;
+    }
+
+    function toggleRecCekHasilParam(paramKey) {
+      if (recSelectedCekHasil.has(paramKey)) {
+        if (recSelectedCekHasil.size > 1) {
+          recSelectedCekHasil.delete(paramKey);
+        } else {
+          showToast('Minimal 1 parameter Cek Hasil dipilih.', 'info');
+          return;
+        }
+      } else {
+        recSelectedCekHasil.add(paramKey);
+      }
+      document.querySelectorAll('#recCekHasilButtons button[data-ch-key]').forEach(btn => {
+        const k = btn.getAttribute('data-ch-key');
+        const active = recSelectedCekHasil.has(k);
+        btn.className = active
+          ? 'py-2 px-1.5 rounded-xl border text-[11px] font-extrabold theme-btn-primary transition'
+          : 'py-2 px-1.5 rounded-xl border text-[11px] font-extrabold theme-card opacity-65 hover:opacity-100 transition';
+      });
+      renderRecommendationSection();
+    }
+
+    function getAllMasterTeknisProcessLabels() {
+      const labelsSet = new Set();
+      const totalB = Number(masterVerifikasi.totalBatch || 4);
+      for (let b = 1; b <= totalB; b++) {
+        (BATCH_CONFIG[b]?.items || []).forEach(it => {
+          if (it && it.label) labelsSet.add(it.label);
+        });
+        if (BATCH_CONFIG[b]?.hasKebersihan) {
+          KEBERSIHAN_ITEMS.forEach(k => labelsSet.add(k.label));
+        }
+      }
+      return Array.from(labelsSet);
+    }
+
+    function openRecTeknisPopup() {
+      const allLabels = getAllMasterTeknisProcessLabels();
+      draftRecTeknisItems = new Set(
+        recSelectedTeknisItems.length ? recSelectedTeknisItems : allLabels
+      );
+      renderRecTeknisChecklistModal(allLabels);
+      document.getElementById('recTeknisPopupModal')?.classList.remove('hidden');
+    }
+
+    function closeRecTeknisPopup() {
+      document.getElementById('recTeknisPopupModal')?.classList.add('hidden');
+    }
+
+    function renderRecTeknisChecklistModal(allLabelsInput) {
+      const container = document.getElementById('recTeknisItemsChecklist');
+      if (!container) return;
+      const allLabels = allLabelsInput || getAllMasterTeknisProcessLabels();
+      container.innerHTML = allLabels.map(lbl => {
+        const checked = draftRecTeknisItems.has(lbl);
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer text-xs font-bold transition ${checked ? 'theme-subtle border-violet-400' : 'theme-card opacity-80'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDraftRecTeknisItem('${escapeHTML(lbl)}', this.checked)" class="w-4 h-4 rounded accent-violet-700 shrink-0" />
+            <span class="truncate">${escapeHTML(lbl)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleDraftRecTeknisItem(label, checked) {
+      if (checked) draftRecTeknisItems.add(label);
+      else draftRecTeknisItems.delete(label);
+    }
+
+    function setAllDraftRecTeknisItems(selectAll) {
+      const allLabels = getAllMasterTeknisProcessLabels();
+      draftRecTeknisItems = selectAll ? new Set(allLabels) : new Set();
+      renderRecTeknisChecklistModal(allLabels);
+    }
+
+    function confirmRecTeknisPopup() {
+      const allLabels = getAllMasterTeknisProcessLabels();
+      if (draftRecTeknisItems.size === 0 || draftRecTeknisItems.size === allLabels.length) {
+        recSelectedTeknisItems = [];
+      } else {
+        recSelectedTeknisItems = Array.from(draftRecTeknisItems);
+      }
+      const badge = document.getElementById('recTeknisCountBadge');
+      if (badge) {
+        badge.textContent = recSelectedTeknisItems.length ? `${recSelectedTeknisItems.length} item` : 'Semua';
+      }
+      closeRecTeknisPopup();
+      renderRecommendationSection();
+    }
+
+    function renderRecommendationSection() {
       const grid = document.getElementById('recommendationGrid');
       if (!grid) return;
 
-      const recs = recsInput || getFilteredRecordsByCoverage('dash');
-      const allowedBloks = allowedBloksInput || getScopedCoverageBlocks();
-      const basis = document.getElementById('recBasisSelect')?.value || 'SCORE';
-      const concernFilter = document.getElementById('recConcernSelect')?.value || 'ALL';
+      syncRecCoverageOptions();
+      const allowedBloks = getRecScopedBloks();
+      const allowedSet = new Set(allowedBloks);
+      const recs = state.records.filter(r => allowedSet.has(r.blok) && matchesPeriodFilter(r.tanggal, 'dash'));
+      const limitVal = document.getElementById('recLimitSelect')?.value || '4';
+      const selectedTeknisLower = recSelectedTeknisItems.map(x => x.toLowerCase());
 
       const cards = allowedBloks.map(blok => {
         const blokRecs = recs.filter(r => {
           if (r.blok !== blok) return false;
-          if (concernFilter === 'ALL') return true;
-          return String(r.itemMenyimpang || '').toLowerCase().includes(concernFilter.toLowerCase());
+          if (!selectedTeknisLower.length) return true;
+          const devStr = String(r.itemMenyimpang || '').toLowerCase();
+          return selectedTeknisLower.some(lbl => devStr.includes(lbl));
         });
 
         const nbkStats = new Map();
@@ -4326,27 +4746,37 @@
             nbkStats.set(nbkKey, { nbk: nbkKey, scoreSum: 0, count: 0, silangSum: 0 });
           }
           const st = nbkStats.get(nbkKey);
-          st.scoreSum += Number(r.skorVisual || 0) + Number(r.skorDimensi || 0) + Number(r.skorBerat || 0);
+          let selectedScore = 0;
+          if (recSelectedCekHasil.has('V')) selectedScore += Number(r.skorVisual || 0);
+          if (recSelectedCekHasil.has('D')) selectedScore += Number(r.skorDimensi || 0);
+          if (recSelectedCekHasil.has('B')) selectedScore += Number(r.skorBerat || 0);
+          st.scoreSum += selectedScore;
           st.count += 1;
-          st.silangSum += Number(r.jumlahSilang || 0);
+
+          if (!selectedTeknisLower.length) {
+            st.silangSum += Number(r.jumlahSilang || 0);
+          } else {
+            const devTokens = String(r.itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+            const matchedSilang = devTokens.filter(tok => selectedTeknisLower.some(lbl => tok.includes(lbl))).length;
+            st.silangSum += matchedSilang;
+          }
         });
 
         const sortedNbks = Array.from(nbkStats.values()).sort((a, b) => {
-          if (basis === 'CONCERN') {
-            return b.silangSum - a.silangSum || a.scoreSum - b.scoreSum;
-          }
-          return a.scoreSum - b.scoreSum || b.silangSum - a.silangSum;
+          return b.silangSum - a.silangSum || a.scoreSum - b.scoreSum;
         });
 
         return { blok, sortedNbks, totalSilang: blokRecs.reduce((s, r) => s + Number(r.jumlahSilang || 0), 0) };
       });
 
+      const activeChLabel = Array.from(recSelectedCekHasil).join('+');
       grid.innerHTML = cards.map(c => {
-        const nbkListHtml = c.sortedNbks.length
-          ? c.sortedNbks.slice(0, 4).map(n => `
+        const displayNbks = limitVal === 'ALL' ? c.sortedNbks : c.sortedNbks.slice(0, Number(limitVal || 4));
+        const nbkListHtml = displayNbks.length
+          ? displayNbks.map(n => `
               <li class="flex items-center justify-between text-xs py-1 border-b border-slate-200/60 last:border-0">
                 <span class="font-bold">NBK ${escapeHTML(n.nbk)}</span>
-                <span class="text-[11px] opacity-80">Hasil: <strong>${n.scoreSum}</strong> · Silang: <strong class="text-rose-600">${n.silangSum}</strong></span>
+                <span class="text-[11px] opacity-80">Hasil (${escapeHTML(activeChLabel)}): <strong>${n.scoreSum}</strong> · Silang: <strong class="text-rose-600">${n.silangSum}</strong></span>
               </li>
             `).join('')
           : `<li class="text-xs opacity-60 py-2">Belum ada catatan pada filter ini.</li>`;
@@ -4363,12 +4793,15 @@
       }).join('');
     }
 
-    function renderTrendAndIssuesCharts(recs) {
+    function renderTrendAndIssuesCharts(recsInput) {
       const ctxTrend = document.getElementById('chartTrendDaily');
       const ctxIssues = document.getElementById('chartTopIssues');
       if (!ctxTrend || !ctxIssues || typeof Chart === 'undefined') return;
       destroyChart('trend');
       destroyChart('issues');
+
+      const baseRecs = recsInput || getFilteredRecordsByCoverage('dash');
+      const recs = baseRecs.filter(r => dashSelectedTrendBatches.has(Number(r.batch || 1)));
 
       const byDate = new Map();
       recs.forEach(r => {
@@ -4585,11 +5018,14 @@
         const targetDate = latestRec?.tanggal || selectedDate;
         const targetBatch = latestRec?.batch || 1;
         const jamStr = getRecordJamDisplay(latestRec);
+        const isRecheckLockedBySched = needsRecheck && isBatchLockedBySchedule(targetBatch, targetDate);
 
         const statusBtnHtml = isAlreadyRechecked
           ? `<div class="mt-1.5 w-full py-1 px-1.5 rounded-lg bg-slate-200/90 text-slate-700 text-[9px] sm:text-[10px] font-extrabold text-center truncate">sudah cek ulang</div>`
           : (needsRecheck
-              ? `<div class="mt-1.5 w-full py-1 px-1.5 rounded-lg bg-rose-600 text-white text-[9px] sm:text-[10px] font-extrabold text-center truncate">Cek Ulang</div>`
+              ? (isRecheckLockedBySched
+                  ? `<div title="Waktu sudah masuk jadwal batch berikutnya" class="mt-1.5 w-full py-1 px-1.5 rounded-lg bg-slate-300 text-slate-500 text-[9px] sm:text-[10px] font-extrabold text-center truncate cursor-not-allowed">Cek Ulang (Tutup)</div>`
+                  : `<div class="mt-1.5 w-full py-1 px-1.5 rounded-lg bg-rose-600 text-white text-[9px] sm:text-[10px] font-extrabold text-center truncate">Cek Ulang</div>`)
               : '');
 
         const cekHasilInfo = getRecordCekHasilActionInfo(latestRec);
@@ -4628,11 +5064,16 @@
         .filter(r => r.blok === blok && String(r.nbk) === String(nbk) && String(r.tanggal) === String(tanggal))
         .sort((a, b) => Number(b.batch || 0) - Number(a.batch || 0) || String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
       const prevRec = sameRows[0] || null;
+      const targetBatch = prevRec ? Number(prevRec.batch) : Number(batchNum || 1);
+      if (prevRec && isBatchLockedBySchedule(targetBatch, tanggal)) {
+        showToast(`Cek ulang Batch ${targetBatch} sudah dinonaktifkan karena waktu telah masuk jadwal batch berikutnya.`, 'error');
+        return;
+      }
       openEntryModal({
         blok,
         nbk,
         tanggal,
-        batch: prevRec ? Number(prevRec.batch) : Number(batchNum || 1),
+        batch: targetBatch,
         recheckMode: Boolean(prevRec),
         previousRecord: prevRec
       });
@@ -4692,14 +5133,14 @@
     const KAPABILITAS_METRIC_DEFS = [
       { key: 'avgVerifyHour', label: 'Rata-rata Waktu Verifikasi / Batch', unit: 'jam' },
       { key: 'avgDurationBatch', label: 'Rata-rata Durasi / Batch', unit: 'menit' },
-      { key: 'avgDurationNbk', label: 'Rata-rata Durasi / NBK', unit: 'menit' },
+      { key: 'avgDurationNbk', label: 'Rata-rata Durasi Verifikasi / NBK', unit: 'menit' },
       { key: 'avgPeoplePerPic', label: 'Rata-rata Orang Terverifikasi / PIC', unit: 'orang' },
       { key: 'pctFullBatch', label: '% Orang Terverifikasi 100% Batch', unit: '%' },
-      { key: 'pctDiffPrevBatchItems', label: '% NBK Item Tidak Sama dgn Batch Sebelumnya', unit: '%' },
+      { key: 'pctDiffPrevBatchItems', label: 'Temuan Berulang (%)', unit: '%' },
       { key: 'mandorKaurMatchPct', label: 'Tingkat Kecocokan Mandor vs Kaur', unit: '%' },
       { key: 'mandorKaurStrictPct', label: 'Ketelitian Mandor (Lebih Ketat/Sama)', unit: '%' },
       { key: 'kaurTop10ChancePct', label: '% Peluang Kaur Cek 10 Besar Penyimpangan', unit: '%' },
-      { key: 'mandorTop2DomPct', label: '% Peluang Mandor Sasar 2 Penyimpangan Dominan', unit: '%' },
+      { key: 'mandorTop2DomPct', label: 'Peluang Mandor Sasar 2 Penyimpangan Dominan', unit: '%' },
       { key: 'avgDeviationDropPct', label: '% Rata-rata Penurunan Temuan Penyimpangan', unit: '%' },
       { key: 'deviationShiftPct', label: '% Peluang Pergantian Jenis Penyimpangan / Batch', unit: '%' }
     ];
@@ -4763,11 +5204,24 @@
     function computeKapabilitasSnapshot(recs) {
       const totalBatchStd = Math.max(1, Number(masterVerifikasi.totalBatch || 4));
       if (!recs.length) {
+        const emptyBatchCols = Array.from({ length: totalBatchStd }, (_, i) => ({
+          batch: i + 1,
+          label: `Batch ${i + 1}`,
+          timeText: '-',
+          avgDuration: 0
+        }));
+        const emptyPairCols = Array.from({ length: Math.max(1, totalBatchStd - 1) }, (_, i) => ({
+          label: `B${i + 1} & B${i + 2}`,
+          dropPct: 0,
+          shiftPct: 0
+        }));
         return {
           avgVerifyTimeText: '-',
           avgVerifyByBatchText: 'Belum ada data batch',
           avgVerifyHourNumeric: 0,
           avgDurationBatch: 0,
+          batchBreakdownCols: emptyBatchCols,
+          batchPairCols: emptyPairCols,
           avgDurationNbk: 0,
           avgPeoplePerPic: 0,
           pctFullBatch: 0,
@@ -4783,66 +5237,67 @@
         };
       }
 
-      // 1. Rata-rata waktu awal dimulainya verifikasi per masing-masing batch (Batch 1, Batch 2, dst.)
+      // 1. Rata-rata waktu awal dimulainya verifikasi & durasi per masing-masing batch (Batch 1, Batch 2, dst.)
       const minsList = recs.map(parseRecordMinutesOfDay).filter(v => v !== null);
       const avgMinsOfDay = minsList.length ? minsList.reduce((a, b) => a + b, 0) / minsList.length : null;
       const avgVerifyHourNumeric = avgMinsOfDay !== null ? Number((avgMinsOfDay / 60).toFixed(2)) : 0;
 
       const batchHoursParts = [];
+      const batchBreakdownCols = [];
       for (let b = 1; b <= totalBatchStd; b++) {
-        const bMins = recs
-          .filter(r => Number(r.batch || 1) === b)
-          .map(parseRecordMinutesOfDay)
-          .filter(v => v !== null);
+        const bRecs = recs.filter(r => Number(r.batch || 1) === b);
+        const bMins = bRecs.map(parseRecordMinutesOfDay).filter(v => v !== null);
         const bTime = bMins.length
           ? formatMinutesOfDayToHHMM(bMins.reduce((a, c) => a + c, 0) / bMins.length)
           : '-';
         batchHoursParts.push(`B${b}: ${bTime}`);
+
+        const bBlokDurMap = new Map();
+        bRecs.forEach(r => {
+          const bk = String(r.blok || '').trim();
+          bBlokDurMap.set(bk, (bBlokDurMap.get(bk) || 0) + getRecordDurationMinutes(r));
+        });
+        const bTotalDur = Array.from(bBlokDurMap.values()).reduce((a, c) => a + c, 0);
+        const bAvgDur = bBlokDurMap.size > 0 ? Number((bTotalDur / bBlokDurMap.size).toFixed(1)) : 0;
+
+        batchBreakdownCols.push({
+          batch: b,
+          label: `Batch ${b}`,
+          timeText: bTime,
+          avgDuration: bAvgDur
+        });
       }
       const avgVerifyTimeText = batchHoursParts.join(' · ');
       const avgVerifyByBatchText = 'Rata-rata jam mulai per batch';
 
-      // 2. Rata-rata durasi waktu per batch:
-      // Waktu awal masing-masing PIC Mandor memilih NBK pertama di batch tsb sampai action Simpan NBK terakhir di batch tsb,
-      // lalu dirata-ratakan dari seluruh PIC Mandor yang melakukan verifikasi di batch yang sama.
-      const mandorOnlyRecs = recs.filter(r => String(r.picJabatan || '').trim() === 'Mandor');
-      const sourceForBatchDur = mandorOnlyRecs.length ? mandorOnlyRecs : recs;
-      const batchPicSpanMap = new Map();
-
-      sourceForBatchDur.forEach(r => {
-        const span = parseRecordStartAndEndMinutes(r);
-        if (!span) return;
-        const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
-        const sessionKey = `${r.tanggal}::${r.blok}::${picKey}::B${Number(r.batch || 1)}`;
-        if (!batchPicSpanMap.has(sessionKey)) {
-          batchPicSpanMap.set(sessionKey, { minStart: span.startMin, maxEnd: span.endMin });
-        } else {
-          const cur = batchPicSpanMap.get(sessionKey);
-          if (span.startMin < cur.minStart) cur.minStart = span.startMin;
-          if (span.endMin > cur.maxEnd) cur.maxEnd = span.endMin;
-        }
-      });
-
-      const picBatchDurations = Array.from(batchPicSpanMap.values()).map(item =>
-        Math.max(0, Number((item.maxEnd - item.minStart).toFixed(2)))
-      );
-      const avgDurationBatch = picBatchDurations.length
-        ? Number((picBatchDurations.reduce((a, b) => a + b, 0) / picBatchDurations.length).toFixed(2))
-        : 0;
-
-      // 3. Rata-rata durasi penyelesaian verifikasi per NBK per batch (menit, bukan akumulasi)
-      const nbkBatchDurMap = new Map();
+      // 2. Rata-rata Durasi / Batch keseluruhan:
+      // Akumulasi durasi waktu (awal ketik NBK s/d klik Simpan) dari setiap NBK yang diperiksa setiap batch
+      // dibagi jumlah pasangan (Blok × Batch) dalam coverage & periode yang dipilih.
+      const blokBatchDurMap = new Map();
       recs.forEach(r => {
-        const key = `${r.tanggal}::${r.blok}::${String(r.nbk).trim()}::B${Number(r.batch || 1)}`;
-        if (!nbkBatchDurMap.has(key)) nbkBatchDurMap.set(key, []);
-        nbkBatchDurMap.get(key).push(getRecordDurationMinutes(r));
+        const key = `${r.blok}::B${Number(r.batch || 1)}`;
+        blokBatchDurMap.set(key, (blokBatchDurMap.get(key) || 0) + getRecordDurationMinutes(r));
       });
-      const perNbkBatchAvgs = Array.from(nbkBatchDurMap.values()).map(
-        durs => durs.reduce((a, b) => a + b, 0) / durs.length
-      );
-      const avgDurationNbk = perNbkBatchAvgs.length
-        ? Number((perNbkBatchAvgs.reduce((a, b) => a + b, 0) / perNbkBatchAvgs.length).toFixed(1))
+      const totalAllBlokBatchDur = Array.from(blokBatchDurMap.values()).reduce((a, b) => a + b, 0);
+      const totalBlokBatchCount = blokBatchDurMap.size;
+      const avgDurationBatch = totalBlokBatchCount > 0
+        ? Number((totalAllBlokBatchDur / totalBlokBatchCount).toFixed(1))
         : 0;
+
+      // 3. Rata-rata Durasi Verifikasi / NBK:
+      // Total waktu awal ketik NBK s/d klik Simpan dibagi jumlah NBK unik sesuai coverage Blok & periode yang ditentukan.
+      const uniqueNbkSet = new Set();
+      let totalDurationAllNbks = 0;
+      recs.forEach(r => {
+        const nbkStr = String(r.nbk || '').trim();
+        if (!nbkStr) return;
+        uniqueNbkSet.add(`${r.blok}::${nbkStr}`);
+        totalDurationAllNbks += getRecordDurationMinutes(r);
+      });
+      const avgDurationNbk = uniqueNbkSet.size > 0
+        ? Number((totalDurationAllNbks / uniqueNbkSet.size).toFixed(1))
+        : 0;
+
       // 4. Rata-rata jumlah orang terverifikasi per PIC (Matriks Tanggal × Blok × PIC × Batch: =AVERAGE(H7:K17))
       const picBatchNbkMatrix = new Map();
       recs.forEach(r => {
@@ -4874,29 +5329,37 @@
         : 0;
       const pctFullBatch = Number(Math.min(100, (avgBatchPerNbk / totalBatchStd) * 100).toFixed(1));
 
-      // 6. % NBK terverifikasi yang item verifikasinya tidak sama dengan batch sebelumnya (minimal 2 kecocokan item dianggap sama)
+      // 6. Temuan Berulang (%):
+      // Item penyimpangan pada NBK terjadi kembali di batch berikutnya dibagi rata-rata item terverifikasi batch sebelumnya & terbaru.
       const nbkSequenceMap = new Map();
       recs.forEach(r => {
         const key = `${r.blok}::${String(r.nbk).trim()}`;
         if (!nbkSequenceMap.has(key)) nbkSequenceMap.set(key, []);
         nbkSequenceMap.get(key).push(r);
       });
-      let comparedPairs = 0;
-      let diffFromPrevCount = 0;
+      let repeatedDevSum = 0;
+      let avgVerifiedItemsSum = 0;
       nbkSequenceMap.forEach(list => {
         const sorted = [...list].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || Number(a.batch) - Number(b.batch));
         for (let i = 1; i < sorted.length; i++) {
-          const prevLabels = new Set(getRecordActionDenominator(sorted[i - 1]).checkedLabels.map(x => x.toLowerCase()));
-          const curLabels = getRecordActionDenominator(sorted[i]).checkedLabels.map(x => x.toLowerCase());
-          const matchCount = curLabels.filter(lbl => prevLabels.has(lbl)).length;
-          comparedPairs++;
-          if (matchCount < 2) {
-            diffFromPrevCount++;
-          }
+          const prevRec = sorted[i - 1];
+          const curRec = sorted[i];
+          const prevDevSet = new Set(
+            String(prevRec.itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+          );
+          const curDevs = String(curRec.itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+          const repeatedCount = curDevs.filter(lbl => prevDevSet.has(lbl)).length;
+
+          const prevVerifiedCnt = getRecordActionDenominator(prevRec).checkedCount;
+          const curVerifiedCnt = getRecordActionDenominator(curRec).checkedCount;
+          const pairAvgVerified = (prevVerifiedCnt + curVerifiedCnt) / 2;
+
+          repeatedDevSum += repeatedCount;
+          avgVerifiedItemsSum += pairAvgVerified;
         }
       });
-      const pctDiffPrevBatchItems = comparedPairs > 0
-        ? Number(((diffFromPrevCount / comparedPairs) * 100).toFixed(1))
+      const pctDiffPrevBatchItems = avgVerifiedItemsSum > 0
+        ? Number(((repeatedDevSum / avgVerifiedItemsSum) * 100).toFixed(1))
         : 0;
 
       // 7 & 8. Tingkat kecocokan & ketelitian hasil verifikasi Mandor vs Kaur di NBK yang sama
@@ -5033,11 +5496,64 @@
         ? Number(((shiftedCount / shiftPairs) * 100).toFixed(1))
         : 0;
 
+      // 13. Rincian per pasangan batch berurutan (B1 & B2, B2 & B3, B3 & B4, dst.) untuk Penurunan & Pergantian Penyimpangan
+      const batchPairCols = [];
+      for (let b = 1; b < totalBatchStd; b++) {
+        const bNext = b + 1;
+        const pairDropRates = [];
+        let pairShiftTotal = 0;
+        let pairShiftHits = 0;
+
+        const dayNbkMap = new Map();
+        recs.forEach(r => {
+          const bNum = Number(r.batch || 1);
+          if (bNum !== b && bNum !== bNext) return;
+          const k = `${r.tanggal}::${r.blok}::${String(r.nbk).trim()}`;
+          if (!dayNbkMap.has(k)) dayNbkMap.set(k, {});
+          dayNbkMap.get(k)[bNum] = r;
+        });
+
+        dayNbkMap.forEach(pairObj => {
+          const rPrev = pairObj[b];
+          const rCur = pairObj[bNext];
+          if (!rPrev || !rCur) return;
+
+          const s1 = Number(rPrev.jumlahSilang || 0);
+          const s2 = Number(rCur.jumlahSilang || 0);
+          if (s1 > 0) {
+            pairDropRates.push(((s1 - s2) / s1) * 100);
+          } else if (s2 === 0) {
+            pairDropRates.push(0);
+          }
+
+          const d1 = String(rPrev.itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+          const d2 = String(rCur.itemMenyimpang || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+          if (d1.length > 0 || d2.length > 0) {
+            pairShiftTotal++;
+            const d1Set = new Set(d1);
+            const changed = d2.some(x => !d1Set.has(x)) || (d1.length > 0 && d2.length === 0);
+            if (changed) pairShiftHits++;
+          }
+        });
+
+        batchPairCols.push({
+          label: `B${b} & B${bNext}`,
+          dropPct: pairDropRates.length > 0
+            ? Number((pairDropRates.reduce((a, c) => a + c, 0) / pairDropRates.length).toFixed(1))
+            : 0,
+          shiftPct: pairShiftTotal > 0
+            ? Number(((pairShiftHits / pairShiftTotal) * 100).toFixed(1))
+            : 0
+        });
+      }
+
       return {
         avgVerifyTimeText,
         avgVerifyByBatchText,
         avgVerifyHourNumeric,
         avgDurationBatch,
+        batchBreakdownCols,
+        batchPairCols,
         avgDurationNbk,
         avgPeoplePerPic,
         pctFullBatch,
@@ -5080,30 +5596,99 @@
       const recs = getFilteredRecordsByCoverage('kap');
       const snap = computeKapabilitasSnapshot(recs);
 
-      const cards = [
-        { title: 'Rata-rata Waktu Verifikasi / Batch', value: snap.avgVerifyTimeText, sub: snap.avgVerifyByBatchText, fullRow: true },
-        { title: 'Rata-rata Durasi / Batch', value: `${snap.avgDurationBatch} menit`, sub: 'Rata-rata mulai NBK awal s/d simpan akhir per PIC Mandor', fullRow: true },
-        { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Rata-rata per NBK per batch', fullRow: false },
-        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'Rata-rata matriks PIC × Batch', fullRow: false },
-        { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch`, fullRow: false },
-        { title: 'Item Beda dgn Batch Sebelumnya', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Kecocokan item < 2 item', fullRow: false },
-        { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel, fullRow: false },
-        { title: 'Ketelitian Mandor vs Kaur', value: `${snap.mandorKaurStrictPct}%`, sub: snap.mandorKaurStrictLabel, fullRow: false },
-        { title: 'Peluang Kaur Cek 10 Besar Silang', value: `${snap.kaurTop10ChancePct}%`, sub: 'NBK penyimpangan tertinggi', fullRow: false },
-        { title: 'Peluang Mandor Sasar 2 Dominan', value: `${snap.mandorTop2DomPct}%`, sub: '2 penyimpangan dominan per ID', fullRow: false },
-        { title: 'Rata-rata Penurunan Penyimpangan', value: `${snap.avgDeviationDropPct}%`, sub: 'Penurunan temuan seluruh NBK', fullRow: false },
-        { title: 'Peluang Pergantian Penyimpangan', value: `${snap.deviationShiftPct}%`, sub: 'Pergantian jenis per batch/ID', fullRow: false }
+      const renderBatchMatrixCard = (title, cols, valueGetter) => `
+        <div class="col-span-2 theme-card border rounded-2xl overflow-hidden min-w-0">
+          <div class="px-3.5 sm:px-4 py-2.5 border-b border-slate-200/70 flex items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-extrabold">${escapeHTML(title)}</div>
+            <span class="px-2 py-0.5 rounded-full theme-subtle border text-[10px] font-bold">Per Batch</span>
+          </div>
+          <div class="grid divide-x divide-slate-200/70 text-center" style="grid-template-columns: repeat(${Math.max(1, cols.length)}, minmax(0, 1fr));">
+            ${cols.map(c => `
+              <div class="flex flex-col min-w-0">
+                <div class="py-1.5 px-1 theme-subtle border-b border-slate-200/70 text-[11px] sm:text-xs font-extrabold truncate">${escapeHTML(c.label)}</div>
+                <div class="py-2.5 sm:py-3 px-1 text-sm sm:text-lg font-black truncate">${escapeHTML(valueGetter(c))}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const renderPeriodAndBatchPairsCard = (title, periodValueHtml, pairCols, valueHtmlGetter) => {
+        const totalCols = 1 + pairCols.length;
+        return `
+          <div class="col-span-2 theme-card border rounded-2xl overflow-hidden min-w-0">
+            <div class="px-3.5 sm:px-4 py-2.5 border-b border-slate-200/70 flex items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold">${escapeHTML(title)}</div>
+              <span class="px-2 py-0.5 rounded-full theme-subtle border text-[10px] font-bold">Periode &amp; Antar-Batch</span>
+            </div>
+            <div class="grid divide-x divide-slate-200/70 text-center" style="grid-template-columns: repeat(${totalCols}, minmax(0, 1fr));">
+              <div class="flex flex-col min-w-0 bg-violet-50/40">
+                <div class="py-1.5 px-1.5 theme-subtle border-b border-slate-200/70 text-[10px] sm:text-xs font-extrabold leading-tight flex items-center justify-center min-h-[34px]">rata-rata 1 periode</div>
+                <div class="py-2.5 sm:py-3 px-1.5 text-sm sm:text-lg font-black text-violet-800 truncate">${periodValueHtml}</div>
+              </div>
+              ${pairCols.map(p => `
+                <div class="flex flex-col min-w-0">
+                  <div class="py-1.5 px-1.5 theme-subtle border-b border-slate-200/70 text-[10px] sm:text-xs font-extrabold leading-tight flex items-center justify-center min-h-[34px] truncate">${escapeHTML(p.label)}</div>
+                  <div class="py-2.5 sm:py-3 px-1.5 text-sm sm:text-lg font-black truncate">${valueHtmlGetter(p)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      const formatDropRateIndicatorHtml = (rawVal) => {
+        const num = Number(rawVal || 0);
+        const absText = `${Math.abs(num)}%`;
+        if (num < 0) {
+          return `<span class="inline-flex items-center justify-center gap-1 text-rose-600"><span aria-hidden="true">▲</span><span>${escapeHTML(absText)}</span></span>`;
+        }
+        if (num > 0) {
+          return `<span class="inline-flex items-center justify-center gap-1 text-emerald-600"><span aria-hidden="true">▼</span><span>${escapeHTML(absText)}</span></span>`;
+        }
+        return `<span>0%</span>`;
+      };
+
+      const standardTwoColCards = [
+        { title: 'Rata-rata Durasi Verifikasi / NBK', value: `${snap.avgDurationNbk} menit`, sub: 'Total durasi dibagi jumlah NBK' },
+        { title: 'Rata-rata Orang Terverifikasi / PIC', value: `${snap.avgPeoplePerPic}`, sub: 'Rata-rata matriks PIC × Batch' },
+        { title: 'Terverifikasi 100% Batch', value: `${snap.pctFullBatch}%`, sub: `Rasio batch/NBK vs ${masterVerifikasi.totalBatch} batch` },
+        { title: 'Temuan Berulang', value: `${snap.pctDiffPrevBatchItems}%`, sub: 'Penyimpangan berulang vs rata-rata item' },
+        { title: 'Kecocokan Mandor vs Kaur', value: `${snap.mandorKaurMatchPct}%`, sub: snap.mandorKaurMatchLabel },
+        { title: 'Ketelitian Mandor vs Kaur', value: `${snap.mandorKaurStrictPct}%`, sub: snap.mandorKaurStrictLabel },
+        { title: 'Peluang Kaur Cek 10 Besar Silang', value: `${snap.kaurTop10ChancePct}%`, sub: 'NBK penyimpangan tertinggi' },
+        { title: 'Peluang Mandor Sasar 2 Penyimpangan Dominan', value: `${snap.mandorTop2DomPct}%`, sub: '2 penyimpangan dominan per ID' }
       ];
 
       const grid = document.getElementById('kapabilitasMetricsGrid');
       if (grid) {
-        grid.innerHTML = cards.map(c => `
-          <div class="${c.fullRow ? 'col-span-2' : ''} theme-card border rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-w-0">
+        const topBatchTablesHtml =
+          renderBatchMatrixCard('Rata-rata Waktu Verifikasi / Batch', snap.batchBreakdownCols, c => c.timeText) +
+          renderBatchMatrixCard('Rata-rata Durasi / Batch', snap.batchBreakdownCols, c => `${c.avgDuration} mnt`);
+
+        const middleCardsHtml = standardTwoColCards.map(c => `
+          <div class="theme-card border rounded-2xl p-3 sm:p-4 flex flex-col justify-between min-w-0">
             <div class="text-[10px] sm:text-xs font-extrabold opacity-75 leading-snug">${escapeHTML(c.title)}</div>
-            <div class="${c.fullRow ? 'text-sm sm:text-lg break-words' : 'text-base sm:text-xl truncate'} font-black mt-1 leading-tight">${escapeHTML(c.value)}</div>
+            <div class="text-base sm:text-xl truncate font-black mt-1 leading-tight">${escapeHTML(c.value)}</div>
             <div class="text-[10px] sm:text-[11px] font-bold opacity-70 mt-1 truncate">${escapeHTML(c.sub)}</div>
           </div>
         `).join('');
+
+        const bottomPairTablesHtml =
+          renderPeriodAndBatchPairsCard(
+            'Rata-rata Penurunan Penyimpangan',
+            formatDropRateIndicatorHtml(snap.avgDeviationDropPct),
+            snap.batchPairCols,
+            p => formatDropRateIndicatorHtml(p.dropPct)
+          ) +
+          renderPeriodAndBatchPairsCard(
+            'Peluang Pergantian Item Penyimpangan',
+            escapeHTML(`${snap.deviationShiftPct}%`),
+            snap.batchPairCols,
+            p => escapeHTML(`${p.shiftPct}%`)
+          );
+
+        grid.innerHTML = topBatchTablesHtml + middleCardsHtml + bottomPairTablesHtml;
       }
 
       const sel1 = document.getElementById('kapCompareMetric1');
