@@ -158,32 +158,28 @@
       margin: 0;
       padding: 0;
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* Fallback proteksi ukuran SVG & elemen dasar jika CDN Tailwind lambat/offline */
-    svg {
+    /* Kompatibilitas universal untuk segala resolusi layar HP (320px, 360px, 390px, 430px+) */
+    main, section, .view-section, .theme-card, .theme-subtle {
       max-width: 100%;
-      flex-shrink: 0;
     }
-    header svg, nav svg, button svg {
-      width: 1.15rem;
-      height: 1.15rem;
+    input, select, textarea, button {
+      max-width: 100%;
     }
-    .hidden {
-      display: none !important;
+    input[type="date"] {
+      min-width: 0;
     }
-    #appSidebar.-translate-x-full {
-      transform: translateX(-110%);
-      position: fixed;
-      left: 0;
-      top: 4rem;
-      z-index: 40;
-      width: 16rem;
-    }
-    @media (min-width: 1024px) {
-      #appSidebar.-translate-x-full {
-        transform: none;
-        position: sticky;
+    @media (max-width: 360px) {
+      #riwayatThumbnailGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      #kpiGrid > div {
+        gap: 0.375rem !important;
+      }
+      #kpiGrid .rounded-2xl {
+        padding: 0.5rem !important;
       }
     }
 
@@ -4802,18 +4798,18 @@
       const avgDurationNbk = perNbkBatchAvgs.length
         ? Number((perNbkBatchAvgs.reduce((a, b) => a + b, 0) / perNbkBatchAvgs.length).toFixed(1))
         : 0;
-
-      // 4. Rata-rata jumlah orang terverifikasi per PIC (Matriks PIC x Batch: =AVERAGE(seluruh sel PIC x Batch))
+      // 4. Rata-rata jumlah orang terverifikasi per PIC (Matriks Tanggal × Blok × PIC × Batch: =AVERAGE(H7:K17))
       const picBatchNbkMatrix = new Map();
       recs.forEach(r => {
         const nbkStr = String(r.nbk || '').trim();
         if (!nbkStr) return;
         const tgl = String(r.tanggal || '').trim();
+        const blokStr = String(r.blok || '').trim();
         const bNum = Number(r.batch || 1);
         const picKey = String(r.picId || `${r.picJabatan || ''}::${r.picNama || '-'}`);
-        const cellKey = `${tgl}::${picKey}::B${bNum}`;
+        const cellKey = `${tgl}::${blokStr}::${picKey}::B${bNum}`;
         if (!picBatchNbkMatrix.has(cellKey)) picBatchNbkMatrix.set(cellKey, new Set());
-        picBatchNbkMatrix.get(cellKey).add(`${r.blok}::${nbkStr}`);
+        picBatchNbkMatrix.get(cellKey).add(nbkStr);
       });
 
       const matrixCellCounts = Array.from(picBatchNbkMatrix.values()).map(set => set.size);
